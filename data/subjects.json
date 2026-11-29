@@ -1,7 +1,7 @@
 {
   "title": "سنة تالتة — الترم الأول",
   "subtitle": "نظم المعلومات · ملازم ومحاضرات ومراجعات",
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "subjects": [
     {
       "id": "computer-networks",
@@ -4043,6 +4043,39 @@
                 "pdf",
                 "المحاضرة",
                 "06"
+              ]
+            },
+            {
+              "id": "lecture-7",
+              "title": "المحاضرة 07",
+              "original": "Lecture. 7.pdf",
+              "path": "files/system-analysis/lectures/lecture-7.pdf",
+              "ext": "pdf",
+              "size": 2098546,
+              "youtube": "",
+              "addedAt": "2026-11-29T15:56:09.930Z",
+              "lecture": 7,
+              "lectureLocked": true,
+              "kind": "lecture",
+              "kindLocked": true,
+              "midtermReview": false,
+              "keywords": [
+                "محاضرة",
+                "محاضرات",
+                "lecture",
+                "lec",
+                "تحليل النظم",
+                "System Analysis",
+                "system-analysis",
+                "المحاضرات",
+                "Lectures",
+                "محاضرة 7",
+                "lecture 7",
+                "lec 7",
+                "7",
+                "pdf",
+                "المحاضرة",
+                "07"
               ]
             }
           ]
