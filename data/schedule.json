@@ -43,6 +43,21 @@
   ],
   "weeklyTasks": [
     {
+      "id": "task-20261130-it-final-blueprint",
+      "subjectId": "information-theory",
+      "kind": "news",
+      "title": "تم تحديد شكل امتحان الفاينل في نظرية المعلومات",
+      "details": "",
+      "authorRole": "doctor",
+      "authorName": "د/ إسراء جمال",
+      "sections": "all",
+      "dueDate": null,
+      "expiresAt": "2027-01-21",
+      "href": "#information-theory",
+      "skipNotif": true,
+      "createdAt": "2026-11-30T21:00:00.000Z"
+    },
+    {
       "id": "task-20261122-d6vv1w",
       "subjectId": "general",
       "kind": "news",
@@ -132,7 +147,103 @@
       ],
       "totalMarks": 100,
       "remainingMarks": 75,
-      "remainingMarksText": "75 درجة متبقية من 100"
+      "remainingMarksText": "75 درجة متبقية من 100",
+      "finalBlueprint": {
+        "title": "شكل وتوزيع امتحان الفاينل",
+        "source": "تحديد د/ إسراء جمال — المنهج كامل (Ch 1–9)",
+        "updatedAt": "2026-11-30",
+        "chapters": [
+          {
+            "chapter": 1,
+            "lecture": 1,
+            "format": "mcq",
+            "badge": "MCQ نظري",
+            "summary": "أسئلة اختيار من متعدد نظرية فقط.",
+            "topics": []
+          },
+          {
+            "chapter": 2,
+            "lecture": 2,
+            "format": "laws",
+            "badge": "قوانين",
+            "summary": "قوانين القنوات (Laws of channels).",
+            "topics": [
+              "H(X)",
+              "H(Y)",
+              "I(X, Y)"
+            ]
+          },
+          {
+            "chapter": 3,
+            "lecture": 3,
+            "format": "mcq",
+            "badge": "MCQ نظري",
+            "summary": "أسئلة اختيار من متعدد نظرية على المفاهيم الأساسية.",
+            "topics": [
+              "Mutual Information",
+              "Entropy",
+              "Conditional Entropy",
+              "Relative Entropy"
+            ]
+          },
+          {
+            "chapter": 4,
+            "lecture": 4,
+            "format": "mcq-essay",
+            "badge": "MCQ + مقالي",
+            "summary": "أنواع الـ Channels: رسمة القناة وتحديد نوعها.",
+            "topics": [
+              "Channel Types",
+              "Channel Diagrams"
+            ]
+          },
+          {
+            "chapter": 5,
+            "lecture": 5,
+            "format": "mcq",
+            "badge": "MCQ",
+            "summary": "أنواع الأكواد (اختيار من متعدد).",
+            "topics": [
+              "Types of Codes"
+            ]
+          },
+          {
+            "chapter": 6,
+            "lecture": 6,
+            "format": "mcq-essay",
+            "badge": "MCQ + مقالي",
+            "summary": "أنواع الـ Channels وإثباتاتها (مقالي و MCQ).",
+            "topics": [
+              "Channel Types",
+              "Channel Proofs"
+            ]
+          },
+          {
+            "chapter": 7,
+            "lecture": null,
+            "format": "mcq",
+            "badge": "MCQ فقط",
+            "summary": "أسئلة اختيار من متعدد فقط (MCQ only).",
+            "topics": []
+          },
+          {
+            "chapter": 8,
+            "lecture": null,
+            "format": "mcq",
+            "badge": "MCQ فقط",
+            "summary": "أسئلة اختيار من متعدد فقط (MCQ only).",
+            "topics": []
+          },
+          {
+            "chapter": 9,
+            "lecture": null,
+            "format": "mcq",
+            "badge": "MCQ فقط",
+            "summary": "أسئلة اختيار من متعدد فقط (MCQ only).",
+            "topics": []
+          }
+        ]
+      }
     },
     "research-methods": {
       "code": "IS315T",

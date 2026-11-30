@@ -65,6 +65,7 @@ const state = {
   sectionPicked: false,
   homeSectionDrawerOpen: false,
   homeLecturesExpanded: false,
+  countdownExpanded: false,
 };
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -92,7 +93,9 @@ const modeSwitcherEl = $("#mode-switcher");
 const tabsBarEl = $("#tabs-bar");
 const midtermPinEl = $("#midterm-pin");
 const examCountdownEl = $("#exam-countdown");
-const COUNTDOWN_DISMISSED_KEY = "hub:countdownDismissed";
+const ecTopToggleEl = $("#ec-top-toggle");
+const ecTopIconEl = $("#ec-top-icon");
+const ecTopDaysEl = $("#ec-top-days");
 const SECTION_PICKED_KEY = "hub:sectionPicked";
 let pendingCalendarScroll = false;
 let lastCountdownSignature = "";
@@ -787,25 +790,16 @@ function formatCountdownDaysAr(days) {
   return `باقي ${days} يوم`;
 }
 
+function formatCountdownShortBadge(days) {
+  if (days <= 0) return "اليوم";
+  if (days === 1) return "غداً";
+  return `${days} يوم`;
+}
+
 function daysBetweenDates(fromDate, toDate) {
   const fromMid = new Date(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate());
   const toMid = new Date(toDate.getFullYear(), toDate.getMonth(), toDate.getDate());
   return Math.round((toMid.getTime() - fromMid.getTime()) / 86400000);
-}
-
-function getDismissedCountdownPhases() {
-  const raw = store.getJson(COUNTDOWN_DISMISSED_KEY, []);
-  return Array.isArray(raw) ? raw.filter((key) => typeof key === "string") : [];
-}
-
-function isCountdownDismissed(phaseKey) {
-  return getDismissedCountdownPhases().includes(phaseKey);
-}
-
-function dismissCountdownPhase(phaseKey) {
-  const list = getDismissedCountdownPhases().filter((key) => key !== phaseKey);
-  list.push(phaseKey);
-  store.setJson(COUNTDOWN_DISMISSED_KEY, list.slice(-12));
 }
 
 function resolveExamCountdownPhase(now = getCountdownNow()) {
@@ -831,6 +825,8 @@ function resolveExamCountdownPhase(now = getCountdownNow()) {
         key: "practical-upcoming",
         tone: "practical",
         badge: "المرحلة القادمة",
+        shortTitle: "العملي والشفوي",
+        shortPill: formatCountdownShortBadge(days),
         title: "الامتحانات العملية والشفوية",
         pill: formatCountdownDaysAr(days),
         meta: formatRange(practical.startDate, practical.endDate),
@@ -847,6 +843,8 @@ function resolveExamCountdownPhase(now = getCountdownNow()) {
         key: "practical-active",
         tone: "live",
         badge: "جارية الآن",
+        shortTitle: "العملي والشفوي",
+        shortPill: finalsDays && finalsDays > 0 ? formatCountdownShortBadge(finalsDays) : "الآن",
         title: "الامتحانات العملية والشفوية",
         pill: finalsDays && finalsDays > 0 ? `نص السنة: ${formatCountdownDaysAr(finalsDays)}` : "بالتوفيق!",
         meta: `حتى ${formatDateShort(practical.endDate)}`,
@@ -864,6 +862,8 @@ function resolveExamCountdownPhase(now = getCountdownNow()) {
         key: "finals-upcoming",
         tone: "finals",
         badge: "امتحانات نص السنة",
+        shortTitle: "امتحانات الفاينل",
+        shortPill: formatCountdownShortBadge(days),
         title: "امتحانات نهاية الفصل الدراسي الأول (النظري)",
         pill: formatCountdownDaysAr(days),
         meta: formatRange(finals.startDate, finals.endDate),
@@ -876,6 +876,8 @@ function resolveExamCountdownPhase(now = getCountdownNow()) {
         key: "finals-active",
         tone: "finals-live",
         badge: "جارية الآن",
+        shortTitle: "امتحانات الفاينل",
+        shortPill: daysLeft === 0 ? "اليوم" : formatCountdownShortBadge(daysLeft),
         title: "امتحانات نص السنة — بالتوفيق!",
         pill:
           daysLeft === 0
@@ -891,15 +893,33 @@ function resolveExamCountdownPhase(now = getCountdownNow()) {
 }
 
 function renderExamCountdown() {
-  if (!examCountdownEl) return;
-  if (!state.schedule || searchActive() || state.filtersOpen) {
-    examCountdownEl.hidden = true;
-    lastCountdownSignature = "";
-    return;
+  const phase = state.schedule ? resolveExamCountdownPhase() : null;
+  const expanded = Boolean(phase && state.countdownExpanded);
+
+  if (ecTopToggleEl) {
+    if (!phase) {
+      ecTopToggleEl.hidden = true;
+    } else {
+      const iconHtml = phase.tone.includes("live")
+        ? '<span class="ec-pulse" aria-hidden="true"></span>'
+        : ICONS.clock;
+      ecTopToggleEl.hidden = false;
+      ecTopToggleEl.dataset.tone = phase.tone;
+      ecTopToggleEl.classList.toggle("is-active", expanded);
+      ecTopToggleEl.setAttribute("aria-expanded", String(expanded));
+      const label = `${phase.shortTitle || phase.title} · ${phase.pill}`;
+      ecTopToggleEl.title = label;
+      ecTopToggleEl.setAttribute("aria-label", label);
+      if (ecTopIconEl) ecTopIconEl.innerHTML = iconHtml;
+      if (ecTopDaysEl) {
+        ecTopDaysEl.textContent = phase.shortPill || phase.pill;
+        ecTopDaysEl.hidden = false;
+      }
+    }
   }
 
-  const phase = resolveExamCountdownPhase();
-  if (!phase || isCountdownDismissed(phase.key)) {
+  if (!examCountdownEl) return;
+  if (!phase || !expanded) {
     examCountdownEl.hidden = true;
     lastCountdownSignature = "";
     return;
@@ -911,10 +931,15 @@ function renderExamCountdown() {
   lastCountdownSignature = signature;
   examCountdownEl.dataset.tone = phase.tone;
   examCountdownEl.hidden = false;
+
+  const indicatorHtml = phase.tone.includes("live")
+    ? '<span class="ec-pulse" aria-hidden="true"></span>'
+    : ICONS.clock;
+
   examCountdownEl.innerHTML = `<div class="ec-inner">
     <div class="ec-main">
       <span class="ec-badge">
-        ${phase.tone.includes("live") ? '<span class="ec-pulse" aria-hidden="true"></span>' : ICONS.clock}
+        ${indicatorHtml}
         <span>${esc(phase.badge)}</span>
       </span>
       <div class="ec-copy">
@@ -927,23 +952,29 @@ function renderExamCountdown() {
     <div class="ec-end">
       <span class="ec-pill">${esc(phase.pill)}</span>
       <button class="ec-link" type="button" data-ec-calendar="1">${ICONS.calendar}<span>الخريطة الزمنية</span></button>
-      <button class="ec-close" type="button" data-ec-dismiss="${esc(phase.key)}" aria-label="إخفاء الشريط" title="إخفاء لهذه المرحلة">
-        <svg viewBox="0 0 24 24" fill="none"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <button class="ec-close" type="button" data-ec-toggle="1" aria-expanded="true" aria-label="إغلاق الشريط" title="تصغير">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m18 15-6-6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
   </div>`;
 }
 
+ecTopToggleEl?.addEventListener("click", () => {
+  state.countdownExpanded = !state.countdownExpanded;
+  lastCountdownSignature = "";
+  renderExamCountdown();
+});
+
 examCountdownEl?.addEventListener("click", (event) => {
-  const dismissBtn = event.target.closest("[data-ec-dismiss]");
-  if (dismissBtn) {
-    dismissCountdownPhase(dismissBtn.dataset.ecDismiss);
+  if (event.target.closest("[data-ec-toggle]")) {
+    state.countdownExpanded = false;
     lastCountdownSignature = "";
-    examCountdownEl.hidden = true;
+    renderExamCountdown();
     return;
   }
 
   if (event.target.closest("[data-ec-calendar]")) {
+    state.countdownExpanded = false;
     pendingCalendarScroll = true;
     navigate("schedule");
   }
@@ -1290,11 +1321,23 @@ function buildNotifications() {
     accent: networksSubject?.accent || "#4e8d9c",
   });
 
+  const infoTheorySubject = subjectById("information-theory");
+  items.push({
+    id: "announcement-it-final-blueprint",
+    kind: "announcement",
+    priority: 0,
+    title: "تم تحديد شكل امتحان الفاينل",
+    meta: "نظرية المعلومات · Information Theory",
+    href: "#information-theory",
+    ctaLabel: "فتح المادة",
+    accent: infoTheorySubject?.accent || "#235347",
+  });
+
   const now = new Date();
   const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const doneMap = getTasksDone();
   for (const task of getActiveWeeklyTasks({ section: state.section })) {
-    if (doneMap[task.id]) continue;
+    if (task.skipNotif || doneMap[task.id]) continue;
     const due = task.dueDate ? parseDateParts(task.dueDate) : null;
     const days = due && !Number.isNaN(due.getTime())
       ? Math.round((due - todayMid) / 86400000)
@@ -1314,7 +1357,7 @@ function buildNotifications() {
       meta: `${subject?.nameAr || "عام — القسم"} · ${kindMeta.label}${
         task.dueDate ? ` · ${formatDateShort(task.dueDate)}` : ""
       }`,
-      href: "#schedule",
+      href: task.href || "#schedule",
       ctaLabel: "التفاصيل",
       accent: subject?.accent || "#4e8d9c",
     });
@@ -2042,6 +2085,77 @@ function renderCourseInfo(subject) {
   </details>`;
 }
 
+function finalBlueprintByLecture(subjectId) {
+  const chapters = state.schedule?.coursesMeta?.[subjectId]?.finalBlueprint?.chapters;
+  const map = new Map();
+  if (!Array.isArray(chapters)) return map;
+  for (const entry of chapters) {
+    if (Number.isInteger(entry?.lecture) && !map.has(entry.lecture)) {
+      map.set(entry.lecture, entry);
+    }
+  }
+  return map;
+}
+
+function renderFinalBlueprint(subject) {
+  const blueprint = state.schedule?.coursesMeta?.[subject.id]?.finalBlueprint;
+  const chapters = Array.isArray(blueprint?.chapters) ? blueprint.chapters : [];
+  if (!chapters.length) return "";
+
+  const isOpen = store.get(`blueprint:${subject.id}`) !== "closed";
+  const mcqOnlyCount = chapters.filter((ch) => ch.format === "mcq").length;
+  const essayCount = chapters.filter((ch) => ch.format === "mcq-essay").length;
+  const lawsCount = chapters.filter((ch) => ch.format === "laws").length;
+
+  const statsPills = [
+    mcqOnlyCount ? `<span class="exam-format-pill is-mcq">${mcqOnlyCount} فصول MCQ</span>` : "",
+    lawsCount ? `<span class="exam-format-pill is-laws">${lawsCount} قوانين</span>` : "",
+    essayCount ? `<span class="exam-format-pill is-mcq-essay">${essayCount} MCQ + مقالي</span>` : "",
+  ]
+    .filter(Boolean)
+    .join("");
+
+  const itemsHtml = chapters
+    .map((ch) => {
+      const format = ch.format || "mcq";
+      const topics = Array.isArray(ch.topics) ? ch.topics.filter(Boolean) : [];
+      const topicsHtml = topics.length
+        ? `<div class="fb-topics" dir="ltr">${topics
+            .map((topic) => `<span class="fb-topic-chip">${esc(topic)}</span>`)
+            .join("")}</div>`
+        : "";
+      const lecLinkHtml = Number.isInteger(ch.lecture)
+        ? `<a class="fb-lec-link" href="#${esc(subject.id)}/lec-${ch.lecture}">محاضرة ${ch.lecture}</a>`
+        : "";
+
+      return `<div class="fb-item is-${esc(format)}">
+        <div class="fb-item-top">
+          <span class="fb-ch-badge" dir="ltr">Ch ${esc(ch.chapter)}</span>
+          <span class="exam-format-pill is-${esc(format)}">${esc(ch.badge || "")}</span>
+          ${lecLinkHtml}
+        </div>
+        ${ch.summary ? `<p class="fb-summary">${esc(ch.summary)}</p>` : ""}
+        ${topicsHtml}
+      </div>`;
+    })
+    .join("");
+
+  return `<details class="final-blueprint-card" id="sec-final-blueprint" data-section="final-blueprint" data-blueprint-subject="${esc(subject.id)}" data-spy-section="final-blueprint" data-spy-label="توزيع الفاينل" style="--accent:${subject.accent}"${isOpen ? " open" : ""}>
+    <summary class="final-blueprint-summary">
+      <span class="fb-summary-icon">${ICONS.bolt}</span>
+      <span class="fb-summary-text">
+        <strong>${esc(blueprint.title || "شكل وتوزيع امتحان الفاينل")}</strong>
+        ${blueprint.source ? `<span class="fb-summary-sub">${esc(blueprint.source)}</span>` : ""}
+      </span>
+      <span class="fb-summary-stats">${statsPills}</span>
+      <span class="ci-summary-chevron" aria-hidden="true">▾</span>
+    </summary>
+    <div class="final-blueprint-body">
+      <div class="fb-grid">${itemsHtml}</div>
+    </div>
+  </details>`;
+}
+
 function renderReviewBlock(subject, files) {
   const practiceHref = `#practice/${esc(subject.id)}`;
   const midtermSection = subject.sections?.find((section) => section.id === "midterm-revision");
@@ -2087,6 +2201,7 @@ function renderLectureCard({
   columns,
   subject,
   dataAttrs = "",
+  extraPills = "",
 }) {
   const pills =
     columns
@@ -2113,7 +2228,7 @@ function renderLectureCard({
         <span class="lec-head-main">
           <span class="lec-title">${esc(title)}</span>
           ${sub ? `<span class="lec-sub" dir="ltr">${esc(sub)}</span>` : ""}
-          <span class="lec-slot-pills">${pills}</span>
+          <span class="lec-slot-pills">${pills}${extraPills}</span>
         </span>
       </button>
       <div class="lec-head-end">
@@ -2158,6 +2273,7 @@ function renderMatrix(subject) {
     { key: "solution", label: "الحل", icon: ICONS.check },
   ];
   const cards = [];
+  const blueprintMap = finalBlueprintByLecture(subject.id);
 
   for (let lecture = 1; lecture <= lectureCount; lecture += 1) {
     const lectureFiles = files.filter((file) => fileAppliesToLecture(file, lecture));
@@ -2170,6 +2286,10 @@ function renderMatrix(subject) {
       questions: lectureFiles.filter((file) => file.kind === "questions"),
       solution: lectureFiles.filter((file) => file.kind === "solution"),
     };
+    const bp = blueprintMap.get(lecture);
+    const extraPills = bp
+      ? `<span class="exam-format-pill is-${esc(bp.format || "mcq")}" title="${esc(bp.summary || "")}">الفاينل: ${esc(bp.badge)}</span>`
+      : "";
     cards.push(
       renderLectureCard({
         cardKey: key,
@@ -2182,6 +2302,7 @@ function renderMatrix(subject) {
         columns: columns.map((col) => ({ ...col, files: slots[col.key] })),
         subject,
         dataAttrs: `data-lecture="${lecture}"`,
+        extraPills,
       }),
     );
   }
@@ -2427,6 +2548,7 @@ function renderSubject(subject) {
       </div>
     </div>
     ${renderCourseInfo(subject)}
+    ${renderFinalBlueprint(subject)}
     ${toggle}
     ${bookmarksSlotMarkup(subject)}
     ${body}
@@ -3800,11 +3922,14 @@ function route() {
       if (!parsed.fileId) sectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
     } else if (!parsed.fileId) {
       const fallback =
-        parsed.sectionId === "midterm-revision"
-          ? viewEl.querySelector(".review-block")
-          : parsed.sectionId === "lectures"
-            ? viewEl.querySelector("#sec-matrix, .lec-list, .matrix-wrap")
-            : null;
+        parsed.sectionId === "sec-final-blueprint" || parsed.sectionId === "final-blueprint"
+          ? viewEl.querySelector("#sec-final-blueprint")
+          : parsed.sectionId === "midterm-revision"
+            ? viewEl.querySelector(".review-block")
+            : parsed.sectionId === "lectures"
+              ? viewEl.querySelector("#sec-matrix, .lec-list, .matrix-wrap")
+              : null;
+      if (fallback?.tagName === "DETAILS") fallback.open = true;
       fallback?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
@@ -4106,6 +4231,17 @@ viewEl.addEventListener("change", (event) => {
 
 smartStripEl?.addEventListener("change", handleTaskDoneChange);
 viewEl.addEventListener("change", handleTaskDoneChange);
+
+viewEl.addEventListener(
+  "toggle",
+  (event) => {
+    const details = event.target;
+    if (!(details instanceof HTMLDetailsElement)) return;
+    const subjectId = details.dataset.blueprintSubject;
+    if (subjectId) store.set(`blueprint:${subjectId}`, details.open ? "open" : "closed");
+  },
+  true,
+);
 
 viewEl.addEventListener("keydown", (event) => {
   const head = event.target.closest?.('.section-head[role="button"]');
