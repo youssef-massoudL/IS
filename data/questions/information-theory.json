@@ -2404,7 +2404,7 @@
   {
     "id": "it-l7-100",
     "subjectId": "information-theory",
-    "lecture": 7,
+    "lecture": 8,
     "difficulty": "easy",
     "type": "mcq",
     "q": "What is a sample space?",
@@ -2420,7 +2420,7 @@
   {
     "id": "it-l7-101",
     "subjectId": "information-theory",
-    "lecture": 7,
+    "lecture": 8,
     "difficulty": "easy",
     "type": "mcq",
     "q": "When throwing a standard die, the sample space is:",
@@ -2436,7 +2436,7 @@
   {
     "id": "it-l7-102",
     "subjectId": "information-theory",
-    "lecture": 7,
+    "lecture": 8,
     "difficulty": "easy",
     "type": "mcq",
     "q": "An event (E) is defined as:",
@@ -2452,7 +2452,7 @@
   {
     "id": "it-l7-103",
     "subjectId": "information-theory",
-    "lecture": 7,
+    "lecture": 8,
     "difficulty": "easy",
     "type": "mcq",
     "q": "When rolling a die, the event of getting an odd number is:",
@@ -2468,7 +2468,7 @@
   {
     "id": "it-l7-104",
     "subjectId": "information-theory",
-    "lecture": 7,
+    "lecture": 8,
     "difficulty": "easy",
     "type": "mcq",
     "q": "Two events are mutually exclusive if:",
@@ -2484,7 +2484,7 @@
   {
     "id": "it-l7-105",
     "subjectId": "information-theory",
-    "lecture": 7,
+    "lecture": 8,
     "difficulty": "easy",
     "type": "mcq",
     "q": "Two events A and B are independent if:",
@@ -2500,7 +2500,7 @@
   {
     "id": "it-l7-106",
     "subjectId": "information-theory",
-    "lecture": 7,
+    "lecture": 8,
     "difficulty": "medium",
     "type": "mcq",
     "q": "If A and B are independent events, then:",
@@ -2516,7 +2516,7 @@
   {
     "id": "it-l7-107",
     "subjectId": "information-theory",
-    "lecture": 7,
+    "lecture": 8,
     "difficulty": "easy",
     "type": "mcq",
     "q": "Conditional probability is the probability of:",
@@ -2532,7 +2532,7 @@
   {
     "id": "it-l7-108",
     "subjectId": "information-theory",
-    "lecture": 7,
+    "lecture": 8,
     "difficulty": "easy",
     "type": "mcq",
     "q": "Conditional probability is:",
@@ -2548,7 +2548,7 @@
   {
     "id": "it-l7-109",
     "subjectId": "information-theory",
-    "lecture": 7,
+    "lecture": 8,
     "difficulty": "medium",
     "type": "mcq",
     "q": "A partition of a sample space consists of events that are:",
@@ -2564,7 +2564,7 @@
   {
     "id": "it-l7-110",
     "subjectId": "information-theory",
-    "lecture": 7,
+    "lecture": 8,
     "difficulty": "medium",
     "type": "mcq",
     "q": "The law of total probability is used to calculate:",
@@ -2580,7 +2580,7 @@
   {
     "id": "it-l7-111",
     "subjectId": "information-theory",
-    "lecture": 7,
+    "lecture": 8,
     "difficulty": "medium",
     "type": "mcq",
     "q": "The multiplication rule is used to find the probability of:",
@@ -2596,7 +2596,7 @@
   {
     "id": "it-l7-112",
     "subjectId": "information-theory",
-    "lecture": 7,
+    "lecture": 8,
     "difficulty": "medium",
     "type": "mcq",
     "q": "Bayes' rule is mainly used to:",
@@ -2612,7 +2612,7 @@
   {
     "id": "it-l7-113",
     "subjectId": "information-theory",
-    "lecture": 7,
+    "lecture": 8,
     "difficulty": "easy",
     "type": "mcq",
     "q": "Bayes' rule is useful for:",
@@ -2628,7 +2628,7 @@
   {
     "id": "it-l7-114",
     "subjectId": "information-theory",
-    "lecture": 7,
+    "lecture": 8,
     "difficulty": "medium",
     "type": "mcq",
     "q": "In medical diagnosis, Bayes' rule can calculate:",
@@ -2644,7 +2644,7 @@
   {
     "id": "it-l7-115",
     "subjectId": "information-theory",
-    "lecture": 7,
+    "lecture": 8,
     "difficulty": "medium",
     "type": "mcq",
     "q": "A random variable is a function from:",
@@ -2660,7 +2660,7 @@
   {
     "id": "it-l7-116",
     "subjectId": "information-theory",
-    "lecture": 7,
+    "lecture": 8,
     "difficulty": "easy",
     "type": "mcq",
     "q": "The expected value of a random variable is also called:",
@@ -2676,7 +2676,7 @@
   {
     "id": "it-l7-117",
     "subjectId": "information-theory",
-    "lecture": 7,
+    "lecture": 8,
     "difficulty": "easy",
     "type": "mcq",
     "q": "Expected value represents:",
@@ -2692,7 +2692,7 @@
   {
     "id": "it-l7-118",
     "subjectId": "information-theory",
-    "lecture": 7,
+    "lecture": 8,
     "difficulty": "easy",
     "type": "mcq",
     "q": "Variance measures:",
@@ -2704,5 +2704,293 @@
     ],
     "answer": 0,
     "explanation": "Variance measures how far values spread from the mean. التباين يقيس تشتت القيم حول المتوسط."
+  },
+  {
+    "id": "it-l7-201",
+    "subjectId": "information-theory",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Kraft's inequality is mainly associated with:",
+    "options": [
+      "Channel capacity",
+      "Variable-length codes",
+      "Data encryption",
+      "Signal transmission"
+    ],
+    "answer": 1,
+    "explanation": "Kraft's inequality governs codeword lengths of variable-length prefix codes. ترتبط متباينة كرافت بأطوال الأكواد متغيرة الطول."
+  },
+  {
+    "id": "it-l7-202",
+    "subjectId": "information-theory",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Kraft's inequality is a necessary and sufficient condition for:",
+    "options": [
+      "Codeword lengths of a prefix code",
+      "Channel noise reduction",
+      "Data encryption",
+      "Probability calculation"
+    ],
+    "answer": 0,
+    "explanation": "A prefix code exists for a set of lengths if and only if they satisfy Kraft's inequality. متباينة كرافت شرط لازم وكافٍ لوجود كود بادئة بهذه الأطوال."
+  },
+  {
+    "id": "it-l7-203",
+    "subjectId": "information-theory",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Kraft's inequality for a binary prefix code is:",
+    "options": [
+      "Σ 2^(nᵢ) ≤ 1",
+      "Σ 2^(−nᵢ) ≤ 1",
+      "Σ nᵢ ≤ 2",
+      "Σ 2^(nᵢ) ≥ 1"
+    ],
+    "answer": 1,
+    "explanation": "For a binary alphabet (D = 2), Kraft's inequality is Σ 2^(−nᵢ) ≤ 1. للكود الثنائي تكون متباينة كرافت Σ 2^(−nᵢ) ≤ 1."
+  },
+  {
+    "id": "it-l7-204",
+    "subjectId": "information-theory",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In Kraft's inequality, nᵢ (or lᵢ) represents:",
+    "options": [
+      "Number of source symbols",
+      "Codeword length",
+      "Probability of a symbol",
+      "Number of channels"
+    ],
+    "answer": 1,
+    "explanation": "nᵢ (or lᵢ) is the length of the i-th codeword. يمثل طول كلمة الكود."
+  },
+  {
+    "id": "it-l7-205",
+    "subjectId": "information-theory",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "For binary codewords, the value of D in Kraft's inequality is:",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "Binary codes use two symbols {0, 1}, so the code alphabet size is D = 2. الأكواد الثنائية تستخدم رمزين فقط فـ D = 2."
+  },
+  {
+    "id": "it-l7-206",
+    "subjectId": "information-theory",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Given binary codeword lengths (1, 2, 3, 3), what is the Kraft sum?",
+    "options": [
+      "0.5",
+      "0.75",
+      "1",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "2⁻¹ + 2⁻² + 2⁻³ + 2⁻³ = 0.5 + 0.25 + 0.125 + 0.125 = 1. مجموع كرافت للأطوال (1, 2, 3, 3) يساوي 1."
+  },
+  {
+    "id": "it-l7-207",
+    "subjectId": "information-theory",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which expression represents the binary Kraft sum for lengths (1, 2, 3, 3)?",
+    "options": [
+      "2⁻¹ + 2⁻² + 2⁻³ + 2⁻³",
+      "2¹ + 2² + 2³ + 2³",
+      "1 + 2 + 3 + 3",
+      "2⁻¹ + 2⁻²"
+    ],
+    "answer": 0,
+    "explanation": "Each codeword of length l contributes D^(−l) = 2^(−l) to the Kraft sum. كل طول يساهم بالحد 2^(−l)."
+  },
+  {
+    "id": "it-l7-208",
+    "subjectId": "information-theory",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is the value of 2⁻¹?",
+    "options": [
+      "0.25",
+      "0.5",
+      "1",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "2⁻¹ = 1/2 = 0.5."
+  },
+  {
+    "id": "it-l7-209",
+    "subjectId": "information-theory",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is the value of 2⁻²?",
+    "options": [
+      "0.25",
+      "0.5",
+      "0.75",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "2⁻² = 1/4 = 0.25."
+  },
+  {
+    "id": "it-l7-210",
+    "subjectId": "information-theory",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If the Kraft sum equals 1, the codeword lengths:",
+    "options": [
+      "Violate Kraft's inequality",
+      "Satisfy Kraft's inequality with equality",
+      "Cannot form a prefix code",
+      "Must all be equal"
+    ],
+    "answer": 1,
+    "explanation": "Since 1 ≤ 1 holds with equality, a complete prefix code exists with those lengths. عند تساوي المجموع مع 1 تتحقق المتباينة بالمساواة."
+  },
+  {
+    "id": "it-l7-211",
+    "subjectId": "information-theory",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "If the Kraft sum is greater than 1, then:",
+    "options": [
+      "The codeword lengths satisfy Kraft's inequality",
+      "The codeword lengths violate Kraft's inequality",
+      "The code is always instantaneous",
+      "The code is always optimal"
+    ],
+    "answer": 1,
+    "explanation": "Kraft's inequality requires Σ D^(−lᵢ) ≤ 1; a sum > 1 violates it and no prefix code can have those lengths. إذا زاد المجموع عن 1 فلا يمكن بناء كود بادئة."
+  },
+  {
+    "id": "it-l7-212",
+    "subjectId": "information-theory",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "A prefix code is also known as:",
+    "options": [
+      "Instantaneous code",
+      "Singular code",
+      "Random code",
+      "Fixed code"
+    ],
+    "answer": 0,
+    "explanation": "Prefix codes are instantaneous because each codeword can be decoded as soon as its last symbol arrives. كود البادئة يُسمى أيضاً بالكود الفوري."
+  },
+  {
+    "id": "it-l7-213",
+    "subjectId": "information-theory",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "A prefix-free code means:",
+    "options": [
+      "Every codeword is a prefix of another",
+      "No codeword is the beginning of another codeword",
+      "All codewords have the same length",
+      "Every codeword contains only zeros"
+    ],
+    "answer": 1,
+    "explanation": "In a prefix-free code, no codeword appears as the leading prefix of any other codeword. لا توجد كلمة كود تبدأ بها كلمة أخرى."
+  },
+  {
+    "id": "it-l7-214",
+    "subjectId": "information-theory",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the lecture's worked example, codewords for A, B, C, and D with lengths (1, 2, 3, 3) are:",
+    "options": [
+      "0, 10, 110, 111",
+      "00, 01, 10, 11",
+      "1, 11, 111, 1111",
+      "0, 1, 01, 11"
+    ],
+    "answer": 0,
+    "explanation": "{0, 10, 110, 111} has lengths (1, 2, 3, 3) and no codeword is a prefix of another. هذه الكلمات تحقق أطوال (1, 2, 3, 3) بدون بادئة مشتركة."
+  },
+  {
+    "id": "it-l7-215",
+    "subjectId": "information-theory",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "A prefix-code tree represents codewords using:",
+    "options": [
+      "A binary tree",
+      "A circular graph",
+      "A database table",
+      "A linear equation"
+    ],
+    "answer": 0,
+    "explanation": "Binary prefix codes are represented as binary trees where codewords correspond to leaves. يُمثَّل كود البادئة الثنائي بشجرة ثنائية."
+  },
+  {
+    "id": "it-l7-216",
+    "subjectId": "information-theory",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In a binary prefix-code tree, the two branches at each node are labeled:",
+    "options": [
+      "1 and 2",
+      "0 and 1",
+      "A and B",
+      "X and Y"
+    ],
+    "answer": 1,
+    "explanation": "The two outgoing branches of a binary code tree are labeled 0 and 1. الفرعان في الشجرة الثنائية يحملان القيمتين 0 و1."
+  },
+  {
+    "id": "it-l7-217",
+    "subjectId": "information-theory",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "One main application of Kraft's inequality is to:",
+    "options": [
+      "Find the optimal expected code length",
+      "Increase transmission errors",
+      "Calculate network temperature",
+      "Encrypt source messages"
+    ],
+    "answer": 0,
+    "explanation": "Kraft's inequality serves as the constraint when minimizing expected codeword length Σ p(x)l(x). تُستخدم متباينة كرافت لإيجاد أقل متوسط طول متوقع للكود."
+  },
+  {
+    "id": "it-l7-218",
+    "subjectId": "information-theory",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "According to the lecture, the expected code length of an optimal D-ary code is lower-bounded by:",
+    "options": [
+      "Probability",
+      "Entropy (H_D(X))",
+      "Channel noise",
+      "Redundancy"
+    ],
+    "answer": 1,
+    "explanation": "By the source coding theorem via Kraft's inequality, L ≥ H_D(X). الحد الأدنى لمتوسط طول الكود هو الإنتروبي."
   }
 ]

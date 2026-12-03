@@ -2085,18 +2085,6 @@ function renderCourseInfo(subject) {
   </details>`;
 }
 
-function finalBlueprintByLecture(subjectId) {
-  const chapters = state.schedule?.coursesMeta?.[subjectId]?.finalBlueprint?.chapters;
-  const map = new Map();
-  if (!Array.isArray(chapters)) return map;
-  for (const entry of chapters) {
-    if (Number.isInteger(entry?.lecture) && !map.has(entry.lecture)) {
-      map.set(entry.lecture, entry);
-    }
-  }
-  return map;
-}
-
 function renderFinalBlueprint(subject) {
   const blueprint = state.schedule?.coursesMeta?.[subject.id]?.finalBlueprint;
   const chapters = Array.isArray(blueprint?.chapters) ? blueprint.chapters : [];
@@ -2201,7 +2189,6 @@ function renderLectureCard({
   columns,
   subject,
   dataAttrs = "",
-  extraPills = "",
 }) {
   const pills =
     columns
@@ -2228,7 +2215,7 @@ function renderLectureCard({
         <span class="lec-head-main">
           <span class="lec-title">${esc(title)}</span>
           ${sub ? `<span class="lec-sub" dir="ltr">${esc(sub)}</span>` : ""}
-          <span class="lec-slot-pills">${pills}${extraPills}</span>
+          <span class="lec-slot-pills">${pills}</span>
         </span>
       </button>
       <div class="lec-head-end">
@@ -2273,7 +2260,6 @@ function renderMatrix(subject) {
     { key: "solution", label: "الحل", icon: ICONS.check },
   ];
   const cards = [];
-  const blueprintMap = finalBlueprintByLecture(subject.id);
 
   for (let lecture = 1; lecture <= lectureCount; lecture += 1) {
     const lectureFiles = files.filter((file) => fileAppliesToLecture(file, lecture));
@@ -2286,10 +2272,6 @@ function renderMatrix(subject) {
       questions: lectureFiles.filter((file) => file.kind === "questions"),
       solution: lectureFiles.filter((file) => file.kind === "solution"),
     };
-    const bp = blueprintMap.get(lecture);
-    const extraPills = bp
-      ? `<span class="exam-format-pill is-${esc(bp.format || "mcq")}" title="${esc(bp.summary || "")}">الفاينل: ${esc(bp.badge)}</span>`
-      : "";
     cards.push(
       renderLectureCard({
         cardKey: key,
@@ -2302,7 +2284,6 @@ function renderMatrix(subject) {
         columns: columns.map((col) => ({ ...col, files: slots[col.key] })),
         subject,
         dataAttrs: `data-lecture="${lecture}"`,
-        extraPills,
       }),
     );
   }
