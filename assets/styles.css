@@ -11493,8 +11493,8 @@ h3 {
   overflow: auto;
   padding: 18px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
 }
 .wrapped-head {
@@ -11520,16 +11520,17 @@ h3 {
   padding: 3px;
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 .wrapped-tabs button {
   padding: 6px 10px;
   color: var(--text-soft);
   background: transparent;
   border: 0;
-  border-radius: 7px;
+  border-radius: 6px;
   font: inherit;
-  font-size: 0.76rem;
+  font-family: var(--mono);
+  font-size: var(--text-xs);
   cursor: pointer;
 }
 .wrapped-tabs button.is-active {
@@ -11554,22 +11555,23 @@ h3 {
   border: 1px solid var(--border);
   border-radius: 8px;
   font: inherit;
+  font-family: var(--mono);
   font-weight: 400;
 }
 .wrapped-preview {
   display: grid;
   place-items: center;
   padding: 8px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  background: #0d0c14;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
 }
 .wrapped-preview canvas {
   display: block;
   width: 100%;
   height: auto;
   max-height: 58vh;
-  border-radius: 10px;
+  border-radius: 6px;
 }
 .wrapped-note {
   min-height: 18px;

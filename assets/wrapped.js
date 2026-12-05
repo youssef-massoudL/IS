@@ -8,6 +8,9 @@
   var CORRECTED_KEY = "hub:corrected";
   var FLASHCARDS_KEY = "hub:flashcards";
   var STUDIED_KEY = "hub:studied";
+  var FONT_TEXT = '"Thmanyah Serif Text", Georgia, serif';
+  var FONT_DISPLAY = '"Thmanyah Serif Display", "Thmanyah Serif Text", Georgia, serif';
+  var FONT_MONO = '"SFMono-Regular", ui-monospace, "Cascadia Mono", Consolas, monospace';
 
   var state = {
     mode: "week",
@@ -106,12 +109,29 @@
     return (subject && (subject.nameAr || subject.name || subject.id)) || "مادة";
   }
 
-  function nickname() {
-    return String(readText(NICKNAME_KEY, "") || "")
+  function accentColor(value, fallback) {
+    var accent = String(value || "").trim();
+    if (!accent) return fallback;
+    var match = /^var\(\s*(--[\w-]+)\s*\)$/.exec(accent);
+    if (!match) return accent;
+    try {
+      var resolved = window.getComputedStyle(document.documentElement).getPropertyValue(match[1]).trim();
+      return resolved || fallback;
+    } catch (error) {
+      return fallback;
+    }
+  }
+
+  function cleanNickname(value) {
+    return String(value == null ? "" : value)
       .replace(/[<>&"']/g, "")
       .replace(/\s+/g, " ")
       .trim()
       .slice(0, 24);
+  }
+
+  function nickname() {
+    return cleanNickname(readText(NICKNAME_KEY, ""));
   }
 
   function countStudiedCoreUnits(studied, subjects) {
@@ -177,7 +197,7 @@
       answered += Math.max(0, number(entry.answered) || number(entry.total));
       correct += Math.max(0, number(entry.correct));
     });
-    var quizAccuracy = answered ? Math.round((correct / answered) * 100) : 0;
+    var quizAccuracy = answered ? Math.min(100, Math.max(0, Math.round((correct / answered) * 100))) : 0;
 
     var corrected = asObject(readJson(CORRECTED_KEY, {}));
     var masteredMistakes = Object.keys(corrected).filter(function (id) {
@@ -205,7 +225,7 @@
         return {
           id: subjectId,
           name: subjectName(subjectById[subjectId]),
-          accent: (subjectById[subjectId] && subjectById[subjectId].accent) || "#4e8d9c",
+          accent: accentColor(subjectById[subjectId] && subjectById[subjectId].accent, "#6aaab8"),
           minutes: Math.max(0, number(bySubject[subjectId])),
         };
       })
@@ -242,7 +262,8 @@
         focusMinutes === 0 &&
         history.length === 0 &&
         masteredMistakes === 0 &&
-        flashcardsReviewed === 0,
+        flashcardsReviewed === 0 &&
+        studiedCount === 0,
     };
   }
 
@@ -263,37 +284,60 @@
 
   function fitText(ctx, text, maxWidth) {
     var value = String(text || "");
+    if (maxWidth <= 0) return "";
     if (ctx.measureText(value).width <= maxWidth) return value;
-    while (value.length > 2 && ctx.measureText(value + "…").width > maxWidth) {
+    while (value.length > 0 && ctx.measureText(value + "…").width > maxWidth) {
       value = value.slice(0, -1);
     }
-    return value + "…";
+    return value ? value + "…" : "";
   }
 
-  function drawMetric(ctx, x, y, width, height, label, value, hint, accent) {
-    ctx.fillStyle = "rgba(255,255,255,0.07)";
-    roundRect(ctx, x, y, width, height, 26);
+  function drawMetric(ctx, x, y, width, height, tag, label, value, hint, accent) {
+    ctx.save();
+    ctx.fillStyle = "#1b1826";
+    roundRect(ctx, x, y, width, height, 8);
     ctx.fill();
-    ctx.strokeStyle = "rgba(255,255,255,0.11)";
+    ctx.strokeStyle = "#322e45";
     ctx.lineWidth = 2;
-    roundRect(ctx, x, y, width, height, 26);
+    roundRect(ctx, x, y, width, height, 8);
     ctx.stroke();
+
+    ctx.save();
+    roundRect(ctx, x, y, width, height, 8);
+    ctx.clip();
+    ctx.fillStyle = "#221f30";
+    ctx.fillRect(x, y, width, 46);
+    ctx.fillStyle = "#322e45";
+    ctx.fillRect(x, y + 46, width, 1);
+    ctx.restore();
+
     ctx.fillStyle = accent;
-    ctx.beginPath();
-    ctx.arc(x + width - 34, y + 36, 8, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "rgba(255,255,255,0.66)";
-    ctx.font = '500 27px "Thmanyah Serif Text", Georgia, serif';
+    ctx.fillRect(x + width - 4, y + 2, 4, height - 4);
+
+    ctx.direction = "ltr";
+    ctx.textAlign = "left";
+    ctx.fillStyle = accent;
+    ctx.font = "700 18px " + FONT_MONO;
+    ctx.fillText(tag, x + 18, y + 30);
+
+    ctx.direction = "rtl";
     ctx.textAlign = "right";
-    ctx.fillText(label, x + width - 24, y + 52);
-    ctx.fillStyle = "#ffffff";
-    ctx.font = '700 56px "Thmanyah Serif Display", "Thmanyah Serif Text", Georgia, serif';
-    ctx.fillText(fitText(ctx, value, width - 48), x + width - 24, y + 128);
+    ctx.fillStyle = "#cbc7bc";
+    ctx.font = "500 22px " + FONT_TEXT;
+    ctx.fillText(fitText(ctx, label, width - 160), x + width - 22, y + 31);
+
+    var valueY = height <= 168 ? y + 106 : y + 122;
+    var hintY = y + height - 22;
+    ctx.fillStyle = "#eeece4";
+    ctx.font = "700 50px " + FONT_DISPLAY;
+    ctx.fillText(fitText(ctx, value, width - 48), x + width - 24, valueY);
+
     if (hint) {
-      ctx.fillStyle = "rgba(255,255,255,0.52)";
-      ctx.font = '400 23px "Thmanyah Serif Text", Georgia, serif';
-      ctx.fillText(fitText(ctx, hint, width - 48), x + width - 24, y + 166);
+      ctx.fillStyle = "#9893a3";
+      ctx.font = "400 21px " + FONT_TEXT;
+      ctx.fillText(fitText(ctx, hint, width - 48), x + width - 24, hintY);
     }
+    ctx.restore();
   }
 
   function drawCanvas(stats) {
@@ -301,86 +345,178 @@
     canvas.width = WIDTH;
     canvas.height = HEIGHT;
     var ctx = canvas.getContext("2d");
-    var gradient = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
-    gradient.addColorStop(0, "#13111c");
-    gradient.addColorStop(0.62, "#211843");
-    gradient.addColorStop(1, "#281c59");
-    ctx.fillStyle = gradient;
+    var winX = 40;
+    var winY = 40;
+    var winW = 1000;
+    var winH = 1270;
+
+    ctx.fillStyle = "#0d0c14";
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
     ctx.save();
-    ctx.globalAlpha = 0.22;
-    ctx.fillStyle = "#4e8d9c";
+    roundRect(ctx, winX, winY, winW, winH, 12);
+    ctx.fillStyle = "#13111c";
+    ctx.fill();
+    ctx.strokeStyle = "#413c58";
+    ctx.lineWidth = 2;
+    roundRect(ctx, winX, winY, winW, winH, 12);
+    ctx.stroke();
+
+    ctx.save();
+    roundRect(ctx, winX, winY, winW, winH, 12);
+    ctx.clip();
+    ctx.fillStyle = "#1b1826";
+    ctx.fillRect(winX, winY, winW, 64);
+    ctx.fillStyle = "#322e45";
+    ctx.fillRect(winX, winY + 64, winW, 2);
+    ctx.restore();
+
+    ctx.direction = "ltr";
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#dc7a85";
     ctx.beginPath();
-    ctx.arc(80, 170, 190, 0, Math.PI * 2);
+    ctx.arc(76, 72, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#d9ad5c";
+    ctx.beginPath();
+    ctx.arc(102, 72, 8, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = "#85c79a";
     ctx.beginPath();
-    ctx.arc(1010, 1130, 250, 0, Math.PI * 2);
+    ctx.arc(128, 72, 8, 0, Math.PI * 2);
     ctx.fill();
-    ctx.restore();
+
+    ctx.direction = "ltr";
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#9893a3";
+    ctx.font = "400 19px " + FONT_MONO;
+    ctx.fillText("study-wrapped — bash — 1080x1350", 1008, 78);
+
+    ctx.direction = "ltr";
+    ctx.textAlign = "left";
+    ctx.font = "500 22px " + FONT_MONO;
+    var prompt = "~/study-hub";
+    var dollar = " $ ";
+    var command = "wrapped --range=" + stats.mode + (stats.nickname ? ' --user="' + stats.nickname + '"' : "");
+    var promptWidth = ctx.measureText(prompt).width;
+    var dollarWidth = ctx.measureText(dollar).width;
+    var commandWidth = Math.max(0, winW - 72 - promptWidth - dollarWidth);
+    command = fitText(ctx, command, commandWidth);
+    ctx.fillStyle = "#6aaab8";
+    ctx.fillText(prompt, 76, 160);
+    ctx.fillStyle = "#85c79a";
+    ctx.fillText(dollar, 76 + promptWidth, 160);
+    ctx.fillStyle = "#eeece4";
+    ctx.fillText(command, 76 + promptWidth + dollarWidth, 160);
 
     ctx.direction = "rtl";
     ctx.textAlign = "right";
-    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#eeece4";
+    ctx.font = "700 66px " + FONT_DISPLAY;
+    ctx.fillText(stats.mode === "week" ? "حصيلتك الدراسية" : "مشوارك الدراسي", 1004, 236);
 
+    ctx.direction = "rtl";
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#9893a3";
+    ctx.font = "400 24px " + FONT_TEXT;
+    ctx.fillText(
+      (stats.nickname ? "// يا " + stats.nickname + " — " : "// ") + stats.rangeLabel,
+      1004,
+      282
+    );
+
+    var colW = 452;
+    var rowH = 188;
+    drawMetric(ctx, 72, 320, colW, rowH, "[FOCUS]", "دقائق التركيز", formatMinutes(stats.focusMinutes), stats.trendPct ? "تغيّر " + (stats.trendPct > 0 ? "+" : "") + stats.trendPct + "%" : "وقت مركّز", "#6aaab8");
+    drawMetric(ctx, 556, 320, colW, rowH, "[STREAK]", "السلسلة الحالية", stats.currentStreak + " يوم", "أطول سلسلة " + stats.bestStreak + " يوم", "#85c79a");
+    drawMetric(ctx, 72, 532, colW, rowH, "[QUIZ]", "دقة الاختبارات", stats.quizAccuracy + "%", stats.quizAttempts + " محاولة", "#dc7a85");
+    drawMetric(ctx, 556, 532, colW, rowH, "[MISTAKES]", "أخطاء تم إتقانها", String(stats.masteredMistakes), "من بنك الأسئلة", "#d9ad5c");
+    drawMetric(ctx, 72, 744, 936, 164, "[CARDS]", "بطاقات راجعتها", String(stats.flashcardsReviewed), stats.studiedCount + " وحدة متذاكرة", "#9d8df1");
+
+    ctx.direction = "ltr";
+    ctx.textAlign = "left";
     ctx.fillStyle = "#85c79a";
-    ctx.font = '700 26px "Thmanyah Serif Text", Georgia, serif';
-    ctx.fillText("STUDY WRAPPED · " + stats.rangeLabel, 980, 92);
+    ctx.font = "500 20px " + FONT_MONO;
+    ctx.fillText("$ top --subjects --limit=4", 72, 968);
 
-    ctx.fillStyle = "#ffffff";
-    ctx.font = '700 78px "Thmanyah Serif Display", "Thmanyah Serif Text", Georgia, serif';
-    ctx.fillText(stats.mode === "week" ? "حصيلتك الدراسية" : "مشوارك الدراسي", 980, 198);
-
-    ctx.fillStyle = "rgba(255,255,255,0.62)";
-    ctx.font = '400 30px "Thmanyah Serif Text", Georgia, serif';
-    ctx.fillText(stats.nickname ? "يا " + stats.nickname + "، دي حصيلة الفترة:" : "دي حصيلة الفترة:", 980, 246);
-
-    var cardWidth = 434;
-    var cardHeight = 188;
-    drawMetric(ctx, 62, 320, cardWidth, cardHeight, "دقائق التركيز", formatMinutes(stats.focusMinutes), stats.trendPct ? "تغيّر " + stats.trendPct + "%" : "وقت مركّز", "#4e8d9c");
-    drawMetric(ctx, 584, 320, cardWidth, cardHeight, "السلسلة الحالية", stats.currentStreak + " يوم", "أطول سلسلة " + stats.bestStreak + " يوم", "#85c79a");
-    drawMetric(ctx, 62, 548, cardWidth, cardHeight, "دقة الاختبارات", stats.quizAccuracy + "%", stats.quizAttempts + " محاولة", "#c85f6b");
-    drawMetric(ctx, 584, 548, cardWidth, cardHeight, "أخطاء تم إتقانها", String(stats.masteredMistakes), "من بنك الأسئلة", "#a67c52");
-    drawMetric(ctx, 62, 776, 956, 146, "بطاقات راجعتها", String(stats.flashcardsReviewed), stats.studiedCount + " وحدة متذاكرة", "#7c6ad9");
-
-    ctx.fillStyle = "#ffffff";
-    ctx.font = '700 36px "Thmanyah Serif Display", "Thmanyah Serif Text", Georgia, serif';
-    ctx.fillText("أكتر مواد خدت وقتك", 980, 998);
+    ctx.direction = "rtl";
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#eeece4";
+    ctx.font = "700 30px " + FONT_DISPLAY;
+    ctx.fillText("أكتر مواد خدت وقتك", 1004, 968);
 
     if (stats.topSubjects.length) {
+      var maxMinutes = stats.topSubjects[0].minutes || 1;
       stats.topSubjects.forEach(function (subject, index) {
-        var y = 1048 + index * 60;
-        var max = stats.topSubjects[0].minutes || 1;
-        var trackX = 180;
-        var trackW = 470;
-        var barWidth = Math.max(10, Math.round((subject.minutes / max) * trackW));
-        ctx.fillStyle = "rgba(255,255,255,0.82)";
-        ctx.font = '500 26px "Thmanyah Serif Text", Georgia, serif';
+        var y = 1020 + index * 52;
+        var trackX = 200;
+        var trackW = 490;
+        var barH = 18;
+        var barWidth = Math.min(trackW, Math.max(10, Math.round((subject.minutes / maxMinutes) * trackW)));
+
+        ctx.direction = "rtl";
         ctx.textAlign = "right";
-        ctx.fillText(fitText(ctx, subject.name, 300), 980, y + 6);
-        ctx.fillStyle = "rgba(255,255,255,0.10)";
-        roundRect(ctx, trackX, y - 15, trackW, 22, 11);
+        ctx.fillStyle = "#eeece4";
+        ctx.font = "500 23px " + FONT_TEXT;
+        ctx.fillText(fitText(ctx, subject.name, 290), 1004, y + 6);
+
+        ctx.fillStyle = "#221f30";
+        roundRect(ctx, trackX, y - 14, trackW, barH, 3);
         ctx.fill();
-        ctx.fillStyle = subject.accent || "#4e8d9c";
-        roundRect(ctx, trackX + trackW - barWidth, y - 15, barWidth, 22, 11);
+        ctx.strokeStyle = "#322e45";
+        ctx.lineWidth = 1;
+        roundRect(ctx, trackX, y - 14, trackW, barH, 3);
+        ctx.stroke();
+
+        ctx.fillStyle = subject.accent || "#6aaab8";
+        roundRect(ctx, trackX + trackW - barWidth, y - 14, barWidth, barH, 3);
         ctx.fill();
-        ctx.fillStyle = "rgba(255,255,255,0.68)";
-        ctx.font = '500 22px "Thmanyah Serif Text", Georgia, serif';
-        ctx.fillText(fitText(ctx, formatMinutes(subject.minutes), 100), 160, y + 6);
+
+        ctx.direction = "ltr";
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#cbc7bc";
+        ctx.font = "500 20px " + FONT_MONO;
+        ctx.fillText(fitText(ctx, formatMinutes(subject.minutes), 112), 72, y + 6);
       });
-    } else if (stats.starter) {
-      ctx.fillStyle = "rgba(255,255,255,0.66)";
-      ctx.font = '400 30px "Thmanyah Serif Text", Georgia, serif';
-      ctx.fillText("لسه البداية — أول جلسة تركيز هتظهر هنا.", 980, 1080);
+    } else {
+      ctx.fillStyle = "#1b1826";
+      roundRect(ctx, 72, 1004, 936, 92, 8);
+      ctx.fill();
+      ctx.strokeStyle = "#322e45";
+      ctx.lineWidth = 1;
+      roundRect(ctx, 72, 1004, 936, 92, 8);
+      ctx.stroke();
+
+      ctx.direction = "ltr";
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#cbc7bc";
+      ctx.font = "500 22px " + FONT_TEXT;
+      var status = stats.starter
+        ? "> status: idle — ابدأ أول جلسة تركيز وهتظهر إحصائياتك هنا ▌"
+        : "> focus_log: 0m — لسه مفيش جلسات تركيز مسجلة في الفترة دي ▌";
+      ctx.fillText(fitText(ctx, status, 900), 90, 1058);
     }
 
-    ctx.fillStyle = "rgba(255,255,255,0.45)";
-    ctx.font = '400 24px "Thmanyah Serif Text", Georgia, serif';
-    ctx.fillText(fitText(ctx, stats.cohortTitle, 700), 980, 1298);
-    ctx.textAlign = "left";
-    ctx.fillText(stats.dateLabel, 70, 1298);
+    ctx.fillStyle = "#322e45";
+    ctx.fillRect(72, 1236, 936, 2);
 
+    ctx.direction = "rtl";
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#9893a3";
+    ctx.font = "400 22px " + FONT_TEXT;
+    ctx.fillText(fitText(ctx, stats.cohortTitle, 640), 1004, 1280);
+
+    ctx.direction = "ltr";
+    ctx.textAlign = "left";
+    ctx.font = "500 20px " + FONT_MONO;
+    var ok = "[OK] ";
+    var date = dateKey(new Date());
+    ctx.fillStyle = "#85c79a";
+    ctx.fillText(ok, 72, 1280);
+    ctx.fillStyle = "#9893a3";
+    ctx.fillText(date, 72 + ctx.measureText(ok).width, 1280);
+
+    ctx.restore();
     return canvas;
   }
 
@@ -408,7 +544,9 @@
         type: "image/png",
       });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], title: "Study Wrapped" }).catch(function () {});
+        navigator.share({ files: [file], title: "Study Wrapped" }).catch(function (error) {
+          if (!error || error.name !== "AbortError") downloadCanvas();
+        });
       } else {
         downloadCanvas();
       }
@@ -431,6 +569,7 @@
   }
 
   var keydownBound = false;
+  var inputTimer = null;
 
   function onKeydown(event) {
     if (event.key === "Escape" && state.overlay && !state.overlay.hidden) {
@@ -473,8 +612,12 @@
     });
     state.overlay.addEventListener("input", function (event) {
       if (!event.target.matches("[data-wrapped-name]")) return;
-      writeText(NICKNAME_KEY, event.target.value);
-      refreshCanvas();
+      writeText(NICKNAME_KEY, cleanNickname(event.target.value));
+      if (inputTimer) clearTimeout(inputTimer);
+      inputTimer = setTimeout(function () {
+        inputTimer = null;
+        refreshCanvas();
+      }, 120);
     });
   }
 
@@ -513,6 +656,10 @@
 
   function close() {
     if (!state.overlay) return;
+    if (inputTimer) {
+      clearTimeout(inputTimer);
+      inputTimer = null;
+    }
     window.HubDialog?.close?.(state.overlay.querySelector(".wrapped-dialog"));
     state.overlay.hidden = true;
     document.documentElement.style.overflow = "";

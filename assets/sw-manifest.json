@@ -1,5 +1,5 @@
 {
-  "buildVersion": "b1f3094009",
+  "buildVersion": "244d088593",
   "hubId": "fcis-is-y3-t1-2026",
   "shell": [
     "assets/app.js?v=20261205i",
@@ -35,7 +35,7 @@
     "assets/readiness.js?v=20261204q",
     "assets/styles.css?v=20261205o",
     "assets/summarizer.js?v=20261205a",
-    "assets/wrapped.js?v=20261204q",
+    "assets/wrapped.js?v=20261205t",
     "index.html",
     "manifest.webmanifest"
   ],
