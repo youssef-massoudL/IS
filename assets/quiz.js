@@ -1115,6 +1115,7 @@
       renderResult(container);
       return;
     }
+    setExamActiveClass(false);
     container.innerHTML =
       '<div class="feature-page quiz-page">' +
       '<h2 class="sr-only">بنك الأسئلة والامتحانات التفاعلية</h2>' +
@@ -1278,7 +1279,7 @@
       '<span class="chip">' +
       esc(entry.examType) +
       "</span>" +
-      '<span class="chip is-wrong">أخطأت ' +
+      '<span class="chip is-wrong">للمراجعة · أخطأت ' +
       entry.wrongCount +
       " مرة</span>" +
       (hard && streak > 0
@@ -1452,6 +1453,7 @@
       renderResult(container);
       return;
     }
+    setExamActiveClass(false);
     var activeEntries = mistakeEntries();
     var corrected = correctedEntries();
     var baseEntries = ui.mistakesView === "corrected" ? corrected : activeEntries;
@@ -1806,12 +1808,27 @@
     return count;
   }
 
+  function timerUrgency(leftMs) {
+    if (leftMs <= 60000) return "final";
+    if (leftMs <= 5 * 60000) return "soon";
+    return "calm";
+  }
+
+  function setExamActiveClass(active) {
+    if (typeof document !== "undefined" && document.body) {
+      document.body.classList.toggle("is-exam-active", !!active);
+    }
+  }
+
   function examHeader(session, question, total) {
     var subject = subjectById(question.subjectId);
+    var leftMs = (session.deadline || Date.now()) - Date.now();
     var timer =
       session.mode === "timed"
-        ? '<span class="quiz-timer" data-quiz-timer>' +
-          formatTime((session.deadline || Date.now()) - Date.now()) +
+        ? '<span class="quiz-timer" data-quiz-timer data-urgency="' +
+          timerUrgency(leftMs) +
+          '">' +
+          formatTime(leftMs) +
           "</span>"
         : "";
     return (
@@ -1867,6 +1884,7 @@
       finishSession();
       return;
     }
+    setExamActiveClass(true);
     var subject = subjectById(question.subjectId);
     var selected = session.answers[question.id];
     var revealed = session.revealed[question.id];
@@ -2020,11 +2038,13 @@
     recordHistoryFromSession(session);
     ui.screen = "result";
     clearTimer();
+    setExamActiveClass(false);
     rerender();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function renderResult(container) {
+    setExamActiveClass(false);
     var session = ui.session;
     var questions = sessionQuestions(session);
     var correct = correctCount(session);
@@ -2167,7 +2187,10 @@
       }
       var left = (session.deadline || Date.now()) - Date.now();
       var el = ui.container && ui.container.querySelector("[data-quiz-timer]");
-      if (el) el.textContent = formatTime(left);
+      if (el) {
+        el.textContent = formatTime(left);
+        el.setAttribute("data-urgency", timerUrgency(left));
+      }
       if (left <= 0) {
         clearTimer();
         finishSession(true);
@@ -3487,6 +3510,7 @@
       ui.message = "";
       ui.mastered = 0;
       clearTimer();
+      setExamActiveClass(false);
     },
     renderPractice: renderPractice,
     renderMistakes: renderMistakes,
