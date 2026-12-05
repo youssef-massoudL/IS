@@ -2,6 +2,12 @@
   "use strict";
 
   var LANG_STORAGE_KEY = "guides:lang";
+  var EXAM_CIRCLE_ICON =
+    '<svg class="guide-inline-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+    '<circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.9"/>' +
+    '<path d="M12 7.5v5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+    '<circle cx="12" cy="16.4" r="1.05" fill="currentColor"/>' +
+    "</svg>";
 
   function loadInitialLang() {
     try {
@@ -711,7 +717,8 @@
       '" data-guide-action="toggle-exam-only" aria-pressed="' +
       (ui.examOnly ? "true" : "false") +
       '">' +
-      (en ? "Exam Hotspots Only 🔥" : "مواضع الامتحانات فقط 🔥") +
+      (en ? "Previously in Exams " : "في الامتحانات السابقة ") +
+      EXAM_CIRCLE_ICON +
       "</button>" +
       "</div>";
 
@@ -771,8 +778,8 @@
           examBadge =
             '<span class="guide-badge guide-badge-exam">' +
             (en
-              ? "🔥 Appeared in " + st.maxExamCount + " past exams"
-              : "🔥 جاء في " + st.maxExamCount + " امتحانات سابقة") +
+              ? EXAM_CIRCLE_ICON + " Appeared in " + st.maxExamCount + " past exams"
+              : EXAM_CIRCLE_ICON + " جاء في " + st.maxExamCount + " امتحانات سابقة") +
             "</span>";
         } else if (st.linkedCount > 0) {
           examBadge =
@@ -1150,7 +1157,9 @@
         ? '<button type="button" class="qchip' +
           (ui.qaFilter === "exam" ? " is-active" : "") +
           '" data-guide-action="qa-filter" data-value="exam">' +
-          (en ? "Past Exams 🔥 (" : "امتحانات سابقة 🔥 (") +
+          (en ? "Past Exams " : "امتحانات سابقة ") +
+          EXAM_CIRCLE_ICON +
+          " (" +
           examCountInPool +
           ")</button>"
         : "") +
@@ -1212,7 +1221,9 @@
         var examChip =
           st && Number(st.examCount) > 0
             ? '<span class="guide-badge guide-badge-exam">' +
-              (en ? "🔥 Appeared " + st.examCount + "× in exams" : "🔥 ورد " + st.examCount + "× في امتحانات") +
+              (en
+                ? EXAM_CIRCLE_ICON + " Appeared " + st.examCount + "× in exams"
+                : EXAM_CIRCLE_ICON + " ورد " + st.examCount + "× في امتحانات") +
               "</span>"
             : "";
         var optionsHtml = (q.options || [])

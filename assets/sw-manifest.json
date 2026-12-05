@@ -1,5 +1,5 @@
 {
-  "buildVersion": "f49344e698",
+  "buildVersion": "4faa5d3462",
   "hubId": "fcis-is-y3-t1-2026",
   "shell": [
     "assets/app.js?v=20261205i",
@@ -22,7 +22,7 @@
     "assets/fonts/thmanyah-serif-text-Light.woff2",
     "assets/fonts/thmanyah-serif-text-Medium.woff2",
     "assets/fonts/thmanyah-serif-text-Regular.woff2",
-    "assets/guides.js?v=20261205h",
+    "assets/guides.js?v=20261205j",
     "assets/hub-core.js?v=20261205a",
     "assets/icons/icon-192.png",
     "assets/icons/icon-512.png",
@@ -33,7 +33,7 @@
     "assets/qr.js?v=20261115h",
     "assets/quiz.js?v=20261205a",
     "assets/readiness.js?v=20261204q",
-    "assets/styles.css?v=20261205k",
+    "assets/styles.css?v=20261205l",
     "assets/summarizer.js?v=20261205a",
     "assets/wrapped.js?v=20261204q",
     "index.html",
