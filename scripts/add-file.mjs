@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
+import { resolveHubPaths } from "./hub-config.mjs";
 
 const SITE = path.resolve(import.meta.dirname, "..");
-const MANIFEST = path.join(SITE, "data", "subjects.json");
 const FILES = path.join(SITE, "files");
 
 const argv = process.argv.slice(2);
@@ -14,6 +14,8 @@ for (let i = 0; i < argv.length; i += 1) {
   const value = argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[(i += 1)] : "true";
   opt[key] = value;
 }
+
+const { manifestPath: MANIFEST } = resolveHubPaths(SITE, opt.hub || null);
 
 const usage = `usage:
   node scripts/add-file.mjs --subject <id> --section <id> --file <path> [--title "…"] [--slug name] [--youtube URL]

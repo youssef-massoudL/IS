@@ -18,6 +18,7 @@ Skills
 node_modules
 downloads
 _site
+.tmp
 Dockerfile
 railway.json
 package.json

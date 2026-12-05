@@ -1,0 +1,2 @@
+window.__SITE_OCR__ = window.__SITE_OCR__ || {};
+window.__SITE_OCR__["system-analysis-book"] = {"id":"system-analysis-book","mode":"merge","pageCount":143,"ocrPages":{"1":"Lectures Handbook of\nSystem Analysis\n2025 - 2026","6":"Chapter 1\nIntroduction to System Analysis and Design","38":"Chapter 2\nBusiness Planning and Project Management","65":"Chapter 3\nIntroduction To Requirements Modeling","89":"Chapter 4\nRequirements Modeling In Practical","125":"Chapter 6\nObject Modeling"}};

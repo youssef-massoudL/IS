@@ -117,15 +117,15 @@
     "lecture": 2,
     "difficulty": "hard",
     "type": "mcq",
-    "q": "In the network, all of the following are lines of defense, except ............ • CS/IS Options:",
+    "q": "In the network, all of the following are lines of defense, except ............",
     "options": [
       "access restrictions",
       "authentication",
       "DNS",
-      "firewalls →"
+      "firewalls"
     ],
     "answer": 2,
-    "explanation": "DNS • Credit Options: (A) encryption (B) gateway (C) integrity checks (D) firewalls → ✓ Answer: (B) gateway (Lecture 2, Slide 40 lists the 5 lines of defense: authentication, confidentiality via encryption, integrity checks, access restrictions, firewalls)."
+    "explanation": "DNS is a naming service, not a security line of defense. Lecture 2 (Slide 40) lists the 5 lines of defense: authentication, confidentiality via encryption, integrity checks, access restrictions, and firewalls."
   },
   {
     "id": "cn-l1-009",
@@ -141,7 +141,7 @@
       "2.4 ms"
     ],
     "answer": 1,
-    "explanation": "21.6 ms Step-by-Step Solution: Packet size $L = 1500 imes 8 = 12,000 ext{ bits}$. Link rate $R = 2.5 ext{ Mbps} = 2,500,000 ext{ bps}$. Transmission time of 1 packet $= L/R = 12,000 / 2,500,000 = 0.0048 ext{ s} = 4.8 ext{ ms}$. Since 4 packets are waiting in the queue and 0.5 packet is left from the currently transmitting packet, total wait $= 4.5 imes 4.8 ext{ ms} = \\mathbf{21.6 ext{ ms}}$."
+    "explanation": "21.6 ms Step-by-Step Solution: Packet size $L = 1500 \\times 8 = 12,000 \\text{ bits}$. Link rate $R = 2.5 \\text{ Mbps} = 2,500,000 \\text{ bps}$. Transmission time of 1 packet $= L/R = 12,000 / 2,500,000 = 0.0048 \\text{ s} = 4.8 \\text{ ms}$. Since 4 packets are waiting in the queue and 0.5 packet is left from the currently transmitting packet, total wait $= 4.5 \\times 4.8 \\text{ ms} = \\mathbf{21.6 \\text{ ms}}$."
   },
   {
     "id": "cn-l1-010",
@@ -371,17 +371,17 @@
     "id": "cn-l1-024",
     "subjectId": "computer-networks",
     "lecture": 1,
-    "difficulty": "hard",
+    "difficulty": "medium",
     "type": "mcq",
-    "q": "UDP vs. TCP Complete Exam Set: • 2025 CS/IS Q11: The UDP segment header consists of ............ bytes. → ✓ Answer: 8 bytes (64 bits) (Chapter 5, Page 112). • 2025 CS/IS Q14: All of the following are the main features of the UDP, except ............ → ✓ Answer:",
+    "q": "All of the following are main features of UDP, except:",
     "options": [
-      "Large header size (UDP has a tiny 8-byte header). • 2023 Q15: Primary difference between UDP and TCP? →",
-      "UDP. • 2025 Credit Q50: In ............, demultiplexing uses 4-tuple: source and destination IP addresses and port numbers. →",
-      "TCP. • 2025 Credit Q30: UDP can be used for all of the following, except ............ →",
-      "IMAP (uses TCP)."
+      "Connectionless communication without handshaking",
+      "Small 8-byte segment header overhead",
+      "Large header size with guaranteed retransmission",
+      "Checksum-based error detection without flow control"
     ],
     "answer": 2,
-    "explanation": "Large header size (UDP has a tiny 8-byte header). • 2023 Q15: Primary difference between UDP and TCP? → ✓ Answer: B) UDP is faster than TCP but less reliable. • 2023 Q16: The purpose of UDP is to provide: → ✓ Answer: D) quick data transmission with minimal overhead. • 2023 Q17: Which application is likely to use UDP? → ✓ Answer: C) Video streaming (Chapter 5, Page 114). • 2023 Q18: Does UDP provide error-checking and retransmission? → ✓ Answer: B) Yes, it provides error-checking (via Checksum) but not retransmission. • 2025 CS/IS Q46 & 2023 Q32: In ............, demultiplexing uses destination port number only (or destination IP + destination port). → ✓ Answer: (A) UDP. • 2025 Credit Q50: In ............, demultiplexing uses 4-tuple: source and destination IP addresses and port numbers. → ✓ Answer: (C) TCP. • 2025 Credit Q30: UDP can be used for all of the following, except ............ → ✓ Answer: (D) IMAP (uses TCP)."
+    "explanation": "UDP uses a compact 8-byte header and provides fast, connectionless transmission with checksum error checking, without guaranteed delivery or retransmission."
   },
   {
     "id": "cn-l5-025",
@@ -4124,7 +4124,7 @@
       "Printed encyclopedias"
     ],
     "answer": 2,
-    "explanation": "Online digital libraries and e-books are presented as advancements over mere access to online newspapers. 🔁 Quick Revision BY : Ahmed M Elsayyad .Donald Davis وPaul Baran  كانواpacket switching أول ناس طوروا فكرة .1969  كانت أول شبكة حقيقية سنةARPANET الـ .X.25 أول بروتوكول تجاري كان .Aloha network  اتبنت على فكرةEthernet الـ .token passing  استخدمتARCNET الـ .1995  سنةMbit/s 100  وصلت لـEthernet سرعة .resources + transport path + protocols الشبكات محتاجة .أبسط شبكة = جهازين بيتبادلوا البيانات .file/resource sharing + communication :أهم فوائد الشبكات .passwords & access control الأمان بيزيد بـ .E-mail, Airline booking, Online dictionary :أشهر التطبيقات .channel capacity وreliability قبل دراسة الشبكات لازم تفهم . هو الأساس لتطبيقات الويبClient-server model الـ . بتخلي التواصل أرخص وأسهلVoIP الـ .mobile devices :أسرع نمو في السوق .Wi-Fi (802.11) الاتصال في الأماكن العامة بيكون بـ .، كل مستخدم بيدير داتابيزه محل ًياP2P systems في .social & collaborative sites  أمثلة علىWikipedia وFacebook الـ .الشبكات اللاسلكية مهمة للمستخدمين المتنقلين .digital libraries التطور الطبيعي بعد الصحف هو"
+    "explanation": "Online digital libraries and e-books are presented as advancements over mere access to online newspapers."
   },
   {
     "id": "cn-atwan-ch2-026",
@@ -4700,7 +4700,7 @@
       "Used with UTP cables"
     ],
     "answer": 1,
-    "explanation": "BNC connectors are standard for coaxial cable networks and are not used for fiber or twisted pair cables. يعني انتقال البيانات بين الأجهزة أوData Communication الشابتر بيتكلم عن حاجه اسمها .الكمبيوترات، وده مهم علشان الشبكات تشتغل كويس : للاتصالmode فيه كذا طريقة أو Simplex: البيانات بتمشي في اتجاه واحد بس، زي لما صاروخ يبعد صور للأرض. Half Duplex: البيانات بتمشي رايح جاي، لكن مش في نفس الوقت، يعني واحد يبعت والتاني يرد بعدين. Full Duplex: البيانات بتتحرك في الاتجاهين في نفس الوقت، زي المكالمات الصوتية. (بتوصل لمجموعةMulticast  (البيانات بتوصل لكل الأجهزة في الشبكة)، وBroadcast فيه برضو .)معينة بس (المقدار اللي بيتبعت هو اللي بيتستقبل بالظبط) أوSymmetric ممكن البيانات تبقى ماشية .) (يعني كمية البيانات اللي بتتبعت مختلفة عن اللي بتستقبلAsymmetric :مفيش شبكة من غير اختيار نوع طريقة نقل البيانات Circuit-Switched Network: زي الخط الأرضي، لازم يتعمل connection قبل ما تبعت بيانات، زي PSTN و ISDN (ده بيأخد وقت في البداية علشان يوصل الطرف التاني). Packet-Switched Network: البيانات بتتقسم لpackets وكل packet ليها address خاص بيخليها تروح مكانها، وفيه نوعين: Connection-oriented: لازم يتعمل connection الأول. Connectionless: البيانات بتتبع عنوانها من غير connection مسبق، زي معظم الإنترنت. :Transmission Media عشان الاجهزة تبعت بيانات محتاجين وسيط معروف باسم :أنواع الكابلات المشهورة UTP (Unshielded Twisted Pair): الرخيص، ومنه كذا Category زي CAT5, CAT6... كل واحد ليه سرعة ومسافة. STP (Shielded Twisted Pair): معمول فيه عزل أكتر ضد التشويش الكهربائي. Coaxial Cable: فيه منه Thin (10Base2) -  متر، و200 بيوصلThick (10Base5) -  متر500 بيوصل. BY : Ahmed M Elsayyad . للكابلات ديBNC Connector فيه وصلة اسمها Fiber Optic Cable: بينقل بيانات عن طريق الضوء، مش الكهرباء، فمش بيأثر عليه التشويش، وبيوصل لمسافات وسرعات عالية ج ًدا (10 زيBaseF  متر2000 لحد). .) أصغر وأكتر انتشار مؤخ ًراSC( SC connectors  وST وصلات الألياف بتستخدم في الأماكن اللي الكابلات فيها مشMicrowave Links  أوSatellite ممكن نقل البيانات يحصل من خلال .عملية أو مكلفة ج ًدا، الساتالايت بيستخدم موجات كهرومغناطيسية بين الأرض والفضاء : ليها أنواعEthernet الكابلات في Straight-through cable: يوصل جهاز بكومبيوتر بسويتش أو هب. Crossover cable: يربط جهازين ببعض مباشرة أو هب بهب. Rolled cable: يستخدم في توصيل الكمبيوتر بـ console port في الراوتر. 2000  لحد10BaseF ، متر100  يوصل لحد10BaseT الكل نوع كابل ليه مواصفات زي الطول الأقصى (مث .UTP  مشهورة في الـRJ-45 متر)، ووصلة زي :شرح الألياف الضوئية فيه أنواع Multimode stepped index و graded index بيسمحوا بأكتر من موجة تمشي من قلب الكابل. Single-mode fiber أسرع لأن النبضة بتوصل زي ما هي. تخلي الكابل ينقل كذا قناةWavelength Division Multiplexing (WDM) فيه حاجه اسمها .بسرعة كبيرة في نفس الوقت ،الكابلات والكلام ده كله مهم في تأسيس الشبكات اللي عليها كل الخدمات زي الإنترنت، المكالمات .والتلفزيون Simplex, Duplex, Circuit-Switched, Packet-Switched, UTP, STP, Coaxial, كل كلمة أساسية زي محتاجة تبقى في بالك وهيFiber Optic, Satellite, Microwave, Ethernet, RJ-45, BNC, SC, WDM .بتتكرر في الشبكات"
+    "explanation": "BNC connectors are standard for coaxial cable networks and are not used for fiber or twisted pair cables."
   },
   {
     "id": "cn-atwan-ch3-062",
@@ -5196,7 +5196,7 @@
       "PPP"
     ],
     "answer": 2,
-    "explanation": "Ethernet is the most used protocol for wired LANs, especially in star topologies. كبيرةRAM : هو أهم جهاز في الشبكة (زي قلب الشبكة) ولازم يكون سريع ج ًدا وفيهFile Serverالـ ومساحة تخزين واسعة وكارت شبكة عالي الأداء. عليه نظام التشغيل الخاص بالشبكة وكل البرامج .والداتا اللي بتتشارك بين كل الأجهزة، وهو اللي بينظم التواصل بين الأجهزة وبعضها في الشبكة . بيتحط عليه كارتworkstations : أي جهاز كمبيوتر عادي بيتوصل بالشبكة ويتسمىWorkstationالـ workstation )، برامج الشبكة المناسبة، والكابلات الصح. أي جهاز كمبيوتر ممكن يشتغل كـNICشبكة (الـ .طالما متوصل صح card : ده كارت الشبكة اللي بيربط الكمبيوتر بالشبكة فع ًلا — سواءNetwork Interface Card (NIC)الـ . هو اللي بيحدد سرعة وكفاءة الاتصال بالشبكة إلى حد كبيرNIC في اللابتوب. الـbuilt-in داخلي أو .Token Ring و الـEthernetالأشهر هما الـ “ودهcoaxial ” أوRJ-45  “وده موصلtwisted pair  ليه نوعين اتصال: يإماEthernetكارت الـ .”BNC موصل .DIN 9 pin connector بيستخدم الـToken Ringكارت الـ ويشوفpacket )، لأنه بيفحص كلhub( : جهاز ذكي ج ًدا في الشبكة وبيشتغل عكس الهبSwitchالـ مين المرسل والمستقبل ويقرر يبعته فين بدل ما يذيعه على الكل. وكمان لو في بيانات فيها مشكلة أو )RJ-45  منفذ24 , أو12 ,8(  عادة بيبقوا بعدد مختلف من المنافذSwitchesضايعة مش هيبعتها لحد. الـ .tree topology  أوstar وبيستخدموا أكتر حاجة في : وظيفة الجهاز ده إنه يقوي الإشارة اللي ماشية في الكابل لما بتمشي لمسافات كبيرةRepeaterالـ متر). ممكن يكون جهاز منفصل أو جزء من أجهزة100  يزيد عنUTP وبتبدأ تضعف (زي لما طول كابل .Switchتانية زي الـ : بيقسم الشبكة الكبيرة إلى أجزاء أصغر ويربط بينهم أو بيوصل شبكتين بأنظمة كابلات مختلفةBridgeالـ مع بعض، وبيسمح بس بمرور الباكيتات اللي مطلوبة للنحية التانية. وكمان بيقدر يسمع عناوين الأجهزة .اللي على الجانبين ويمرر الداتا المطلوبة : ده اللي بيحول البيانات بين شبكتين أو أكتر وذكي ج ًدا (زي جسر متطور ج ًدا). بيختار أفضلRouterالـ ، ويقدر يتجنب الزحمة ويوجه البيانات لطريق أسرع. بيشتغل بمعظمIPطريق للبيانات حسب عنوان الـ لوNetwork Address Translation (NAT))، وبيعمل الـBGP وOSPF وRIP بروتوكولات التوجيه (زي Network للحماية. بيشتغل عادة في الـfirewall الشبكة عايزة تخرج على الإنترنت، وكمان عنده وظائف .OSI  في نموذجlayer :) (طرق التوصيلTopologiesالـ )، والبيانات بتعدي على الكل وأي مشكلةlinear( : كل الأجهزة متوصلة على كابل رئيسي واحدBusالـ .في الكابل الرئيسي الشبكة كلها تقع الشبكة كلهاlink : كل جهاز متوصل بجهازين اللي جنبه، بشكل دايرة، وأي مشكلة فيRingالـ .)FDDI تتعطل (بس في أنظمة حديثة ممكن تتفادى ده زي BY : Ahmed M Elsayyad )، لو الكابل بتاع جهاز اتقطعswitch  أوhub( : كل الأجهزة متوصلة مباشرة بجهاز مركزيStarالـ .يحصل مشكلة للجهاز ده بس. لو الجهاز المركزي وقع الشبكة كلها تتوقف )، ودهbackbone( يس مع بعض وكله بيتركب على كابل رئيstar topology : تجميع لكذاTreeالـ .بيساعد الشبكة تكبر بسهولة مع الوقت : كل جهاز متوصل بكل الأجهزة التانية، وده بيديك موثوقية عالية بس مكلف ومحتاجMeshالـ .كابلات كتير : شبكة صغيرة ُتستخدم في شركة أو مبنى أو حرم جامعة لمسافةLAN (Local Area Network)الـ ... جيجا في الثانية). بتوصل أجهزة الكمبيوتر والطابعات إلخ10  ميجا لحد100( قصيرة وسرعة عالية .لتشارك الملفات والموارد وكل جهاز بيتواصلIEEE 802.11 بس بدون كابلات، بتعتمد على الـLAN : شبكةWiFi (Wireless LAN)الـ . أو راوترAccess Point مع RJ-11)، بينما الـUTP : هو الموصل اللازم لإنك توصل معظم كابلات الشبكة (كابلاتRJ-45 connectorالـ .يضبيتستخدم مع الخطوط الأر .: معدل كمية الداتا اللي بتعدي من نقطة معينة في الشبكة في الثانيةThroughput Rateالـ .: الفرق بين أكبر وأقل تردد الشبكة تقدر تنقله، وكل ما زاد كل ما الشبكة شالت داتا أسرعBandwidthالـ"
+    "explanation": "Ethernet is the most used protocol for wired LANs, especially in star topologies."
   },
   {
     "id": "cn-atwan-ch4-093",
@@ -5836,7 +5836,7 @@
       "ICMP (ping, error messages)"
     ],
     "answer": 3,
-    "explanation": "ICMP is essential for diagnostics and error communication. OSIمقدمة عن نموذج الـ :OSI الطبقات السبع في نموذج ) (الطبقة الفيزيائيةPhysical Layer. الـ1 .ISO من منظمة الـ1984  هو معيار عالمي لتنظيم طريقة عمل الشبكات، اتوافق عليه سنةOSIنموذج الـ هدفه يس ّهل الاتصال بين الأجهزة بغض النظر عن نوعها أو الشركة المصنعة ويجعل الشبكات قابلة .للتطوير وإضافة بروتوكولات جديدة بسهولة ) (طبقة ربط البياناتData Link Layer. الـ2 ) (طبقة الشبكةNetwork Layer. الـ3 ) (طبقة النقلTransport Layer. الـ4 ) فعل ًيا عبر الوسط الفيزيائي زي الكابلات، الألياف الضوئية أو موجات1  و0( Bitsوظيفتها نقل البيانات كـ .)الراديو (هواء .)تهتم بتحديد الصفات الكهربائية/الميكانيكية (نوع الإشارة، طول الكابل، شكل الموصل :بروتوكولات وأمثلة : كيف تمشي البيانات فعل ًيا في السلك) (فيزيائيEthernetالـ USB : لنقل البيانات عبر كابلاتUSBالـ : تواصل لا سلكي لمسافات قصيرةBluetoothالـ : الجزء الفيزيائي في الواي فايIEEE802.11الـ .) (كارت الشبكةHub، NIC :الأجهزة وتعمل كشفFramesترسل البيانات بين جهازين على نفس الشبكة ( ُعقدتين متجاورتين)، وتقسم الداتا لـ .وتصحيح أخطاء .)MAC Address( تتحكم في تدفق البيانات وتضمن ترتيبها واستقرار الإرسال، وتستخدم عناوين محلية .تدعم التقنية اللي تسمح بإعادة إرسال البيانات عند حدوث خطأ :بروتوكولات Ethernetالـ PPP (Point to Point Protocol)الـ ATMالـ Wi-Fi/IEEE802.11 الـ .Switch، NIC :الأجهزة .IP تحدد طريق الداتا بين الشبكات المختلفة، وتوظف عنونة منطقية عبر عنوان . لو الداتا كبيرةreassembly وfragmentation ،، جداول التوجيهRoutingمسئولة عن الـ .)، تزاحم الشبكة، وتقلل فقد البياناتQoS( تتحكم في جودة الخدمة IP (IPv4/IPv6)الـ- :بروتوكولات ARP (Address Resolution Protocol)الـ )، رسائل تحكم وخطأPing( ICMPالـ ) (تأمين البياناتIPSecالـ .Router :الأجهزة ) (طبقة الجلسةSession Layer. الـ5 ) (طبقة العرضPresentation Layer. الـ6 ) (طبقة التطبيقاتApplication Layer. الـ7 ) وبتقسمها إلىend-to-end( مسئولة عن نقل البيانات بين التطبيقات الموجودة على الأجهزة . وتعيد تجميعهاSegments .تضمن سلامة البيانات، وتعيد إرسالها عند فقد أو خطأ، وتتحكم في تدفق البيانات بين الأجهزة :بروتوكولات : اتصال مضمون، ترتيب البيانات، تصحيح الأخطاءTCPالـ : اتصال غير مضمون، سرعة أعلى وأبسط، مناسب للبث والألعابUDPالـ .)reassembly( ) وإعادة التجميعsegmentation( في الطبقة دي بيتم عمل التجزئة .) بين تطبيقين على جهازين مختلفينsessions( تنشئ وتدير وتحافظ على الاتصال ) فيcheckpoint( )، وضع نقاط استرجاعdialog( )، التحكم في الحوارsync( تستعمل تقنيات زي المزامنة .حالة انقطاع الاتصال .مهمتها إدارة الجلسة وتحديد من يبدأ الإرسال، وإعادة الجلسة بعد الانقطاع أو العطل في الاتصال :بروتوكولات ) (لنقل الداتا بين برامج ويندوزNetBIOSالـ ) وجلسات آمنةVPN  (لإنشاءPPTPالـ تح ّول البيانات لصيغ موحدة (منظمة)، وتعمل تشفير وفك تشفير، وضغط للبيانات لتسريع انتقالها .وتقليل حجمها والعكس لتوحيد طريقة التبادل بين الأجهزةUnicode  إلىASCII تترجم وترمز البيانات مثل التحويل من .المختلفة .مسؤولة عن حماية البيانات بالتشفير وفك التشفير عند الإرسال والاستقبال :بروتوكولات SSL (Secure Sockets Layer)الـ TLS (Transport Layer Security)الـ .)...أقرب طبقة للمستخدم، تتعامل مع البرامج التي تستخدم الشبكة مباشرة (متصفح، إيميل، شات ) وتحدد البروتوكولات المستخدمة في تشغيل البرامج عبرAPI( فيها كل الخدمات والواجهات البرمجية .الشبكة :بروتوكولات ) (مواقع الإنترنتHTTPالـ ) (نقل الملفاتFTPالـ وحدة البيانات في كل طبقة مبادئ النموذج وأهم مميزاته أمثلة عملية للتدرج في إرسال البيانات عبر الطبقات الأجهزة وأنواعها في كل طبقة )IP  (تحويل اسم الموقع لعنوانDNSالـ ) (لإدارة الشبكةSNMPالـ ) (للدخول والتحكم في الأجهزة عن بعدTelnetالـ .هنا يبدأ تفاعل المستخدم الفعلي مع الشبكة Application Layer: APDU (Application Protocol Data Unit)الـ Presentation Layer: PPDUالـ Session Layer: SPDUالـ Transport Layer: Segment/TPDUالـ Network Layer: Packetالـ Data Link Layer: Frameالـ Physical Layer: Bitالـ .كل طبقة ليها وظيفة محددة وبتستخدم بروتوكولات قياسية .الشبكة تبقى متوافقة وسهلة التوسيع مع إضافة بروتوكولات أو خدمات جديدة النموذج يسهل تحديد الأعطال ومعالجتها لأنه بيفصل الوظائف ويخلي كل طبقة مسئولة عن جزئية .معينة .يسمح بأنظمة وأجهزة من شركات مختلفة تشتغل مع بعض بسهولة .يبسط الصيانة والتطوير، ويخلي الشبكات قابلة للنمو مع الاحتياج لأي تحديث مستقبلي :لما تبعت ملف أو رسالة عبر الإيميل ،)Presentation Layer( )، البيانات تتحول وتصير مفهومة للجهازينApplication Layer( يبدأ من البرنامج )، البيانات تتقسم وترتب وتضمن وصولهاSession Layer( يتم تأسيس جلسة والاتفاق على الحوار )، تتغلف ببيانات جهاز الإرسالNetwork Layer( )، يتحدد مسارها على الشبكةTransport Layer( .)Data Link & Physical Layers( والاستقبال وتمرر عبر كابلات أو هواء Physical: Hub، NIC طبقة Data Link: Switch، NIC طبقة Network: Router طبقة BY : Ahmed M Elsayyad"
+    "explanation": "ICMP is essential for diagnostics and error communication."
   },
   {
     "id": "cn-atwan-ch5-133",
@@ -8745,7 +8745,7 @@
       "It uses dial-up phone lines for security.",
       "It allows secure remote access to a company's network as if the user were local.",
       "It is only used for voice communication.",
-      "It replaces all local area networks. BY : Ahmed M Elsayyad"
+      "It replaces all local area networks."
     ],
     "answer": 1,
     "explanation": "It allows secure remote access to a company's network as if the user were local."
@@ -10025,7 +10025,7 @@
       "Segment",
       "Packet",
       "Frame",
-      "Bit BY : Ahmed M Elsayyad"
+      "Bit"
     ],
     "answer": 2,
     "explanation": "Frame"
@@ -10665,7 +10665,7 @@
       "Data Link Layer",
       "Physical Layer",
       "Network Layer",
-      "Transport Layer BY : Ahmed M Elsayyad"
+      "Transport Layer"
     ],
     "answer": 1,
     "explanation": "Physical Layer"
@@ -12645,10 +12645,10 @@
       "Transmission order of requested objects based on client-specified object priority",
       "The server responds in order (FCFS) to GET Requests",
       "The connection is persistent",
-      "It adds security per object error and congestion control(more pipelining) over UDP BY : Ahmed M Elsayyad"
+      "It adds security per object error and congestion control(more pipelining) over UDP"
     ],
     "answer": 3,
-    "explanation": "It adds security per object error and congestion control(more pipelining) over UDP BY : Ahmed M Elsayyad"
+    "explanation": "It adds security per object error and congestion control(more pipelining) over UDP"
   },
   {
     "id": "cn-mahfouz-ch2-559",

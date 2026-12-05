@@ -37,7 +37,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          cp index.html robots.txt .nojekyll _site/
+          cp index.html robots.txt .nojekyll sw.js manifest.webmanifest _site/
           cp -r assets data files downloads _site/
           du -sh _site
           find _site -maxdepth 2 -type d | sort

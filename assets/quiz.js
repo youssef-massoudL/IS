@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   "use strict";
 
   var ICONS = {
@@ -32,7 +32,35 @@
   };
 
   var store = {
+    get: function (key, fallback) {
+      if (fallback === undefined) fallback = null;
+      if (window.HubStorage) return window.HubStorage.get(key, fallback);
+      try {
+        var val = localStorage.getItem(key);
+        return val === null ? fallback : val;
+      } catch (error) {
+        return fallback;
+      }
+    },
+    set: function (key, value) {
+      if (window.HubStorage) return window.HubStorage.set(key, String(value));
+      try {
+        localStorage.setItem(key, String(value));
+        return true;
+      } catch (error) {
+        return false;
+      }
+    },
+    has: function (key) {
+      if (window.HubStorage) return window.HubStorage.get(key, null) !== null;
+      try {
+        return localStorage.getItem(key) !== null;
+      } catch (error) {
+        return false;
+      }
+    },
     getJson: function (key, fallback) {
+      if (window.HubStorage) return window.HubStorage.getJson(key, fallback);
       try {
         var raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
@@ -41,6 +69,10 @@
       }
     },
     setJson: function (key, value) {
+      if (window.HubStorage) {
+        window.HubStorage.setJson(key, value);
+        return true;
+      }
       try {
         localStorage.setItem(key, JSON.stringify(value));
         return true;
@@ -49,6 +81,10 @@
       }
     },
     remove: function (key) {
+      if (window.HubStorage) {
+        window.HubStorage.remove(key);
+        return;
+      }
       try {
         localStorage.removeItem(key);
       } catch (error) {
@@ -63,12 +99,20 @@
   var HISTORY_KEY = "hub:quizHistory";
   var MAX_HISTORY = 40;
   var MAX_SYNC_HISTORY = 15;
+  var MAX_SYNC_FLASHCARDS = 40;
+  var FLASHCARDS_KEY = "hub:flashcards";
+  var FLASHCARDS_CUSTOM_KEY = "hub:flashcardsCustom";
+  var FOCUS_LOG_KEY = "hub:focusLog";
+  var SECTION_KEY = "hub:mySection";
+  var SECTION_PICKED_KEY = "hub:sectionPicked";
   var MAX_LECTURE = 7;
   var PASS_MARK = 50;
 
   var banks = {};
   var subjects = [];
   var questionById = {};
+  var examStats = { subjects: {}, questions: {} };
+  var ensureBankHook = null;
   var ui = {
     container: null,
     kind: null,
@@ -82,10 +126,24 @@
     mistakesSubject: "all",
     mistakesExamType: "all",
     mistakesLecture: "all",
+    mistakesSort: "recent",
     retryingId: null,
     retryFeedback: null,
+    finishConfirm: false,
+    resultFilter: "wrong",
   };
   var timerId = null;
+  var examKeysBound = false;
+  var beforeUnloadBound = false;
+
+  function hasActiveSession() {
+    return Boolean(
+      ui.screen === "exam" &&
+        ui.session &&
+        !ui.session.finished &&
+        Object.keys(ui.session.answers || {}).length >= 0,
+    );
+  }
 
   var DIFFICULTY_LABELS = { all: "كل المستويات", easy: "سهل", medium: "متوسط", hard: "صعب" };
   var MODE_LABELS = {
@@ -106,26 +164,60 @@
       count: 20,
       shuffle: true,
       lectures: [],
+      examsOnly: false,
     };
   }
 
-  function init(options) {
-    banks = (options && options.banks) || {};
-    subjects = ((options && options.subjects) || []).filter(function (subject) {
-      return subject.id !== "midterm-revision";
-    });
-    questionById = {};
-    Object.keys(banks).forEach(function (subjectId) {
-      var bank = banks[subjectId];
-      var list = Array.isArray(bank) ? bank : Array.isArray(bank && bank.questions) ? bank.questions : [];
-      list.forEach(function (question) {
-        questionById[question.id] = question;
+  function updateData(options) {
+    if (options && options.banks) {
+      banks = options.banks;
+      questionById = {};
+      Object.keys(banks).forEach(function (subjectId) {
+        var bank = banks[subjectId];
+        var list = Array.isArray(bank) ? bank : Array.isArray(bank && bank.questions) ? bank.questions : [];
+        list.forEach(function (question) {
+          questionById[question.id] = question;
+        });
       });
+    }
+    if (options && options.examStats !== undefined) {
+      var stats = options.examStats;
+      examStats =
+        stats && typeof stats === "object"
+          ? {
+              subjects: stats.subjects && typeof stats.subjects === "object" ? stats.subjects : {},
+              questions: stats.questions && typeof stats.questions === "object" ? stats.questions : {},
+            }
+          : { subjects: {}, questions: {} };
+    }
+  }
+
+  function init(options) {
+    ensureBankHook =
+      options && typeof options.ensureBank === "function" ? options.ensureBank : ensureBankHook;
+    subjects = ((options && options.subjects) || []).filter(function (subject) {
+      if (window.HubData && typeof window.HubData.isStudySubject === "function") {
+        return window.HubData.isStudySubject(subject);
+      }
+      return Boolean(subject && subject.id && !subject.isVirtual && !subject.excludeFromStudy);
+    });
+    updateData({
+      banks: (options && options.banks) || {},
+      examStats: options && options.examStats,
     });
     ui.config = store.getJson(CONFIG_KEY, defaultConfig());
     if (!ui.config || typeof ui.config !== "object") ui.config = defaultConfig();
     ui.config = Object.assign(defaultConfig(), ui.config);
     seedHistoryFromExamStates();
+    if (!beforeUnloadBound) {
+      beforeUnloadBound = true;
+      window.addEventListener("beforeunload", function (event) {
+        if (hasActiveSession()) {
+          event.preventDefault();
+          event.returnValue = "";
+        }
+      });
+    }
   }
 
   function subjectById(id) {
@@ -162,14 +254,36 @@
       });
   }
 
+  function questionExamStat(id) {
+    return (id && examStats.questions && examStats.questions[id]) || null;
+  }
+
+  function subjectExamStat(subjectId) {
+    return (subjectId && examStats.subjects && examStats.subjects[subjectId]) || null;
+  }
+
   function poolFor(subjectId, config) {
     var source = subjectId === "all" ? allQuestions() : bankFor(subjectId);
     var lectures = Array.isArray(config.lectures) ? config.lectures : [];
-    return source.filter(function (question) {
+    var matches = source.filter(function (question) {
       if (!question || !question.id) return false;
       if (lectures.length && lectures.indexOf(Number(question.lecture)) === -1) return false;
       if (config.difficulty !== "all" && question.difficulty !== config.difficulty) return false;
+      if (config.examsOnly) {
+        var stat = questionExamStat(question.id);
+        if (!stat || !(stat.examCount > 0)) return false;
+      }
       return true;
+    });
+    if (!config.examsOnly) return matches;
+    return matches.sort(function (a, b) {
+      var aStat = questionExamStat(a.id) || {};
+      var bStat = questionExamStat(b.id) || {};
+      return (
+        (bStat.questionExamPct || 0) - (aStat.questionExamPct || 0) ||
+        (bStat.topicExamPct || 0) - (aStat.topicExamPct || 0) ||
+        String(a.id).localeCompare(String(b.id))
+      );
     });
   }
 
@@ -291,11 +405,7 @@
   }
 
   function seedHistoryFromExamStates() {
-    try {
-      if (localStorage.getItem(HISTORY_KEY) !== null) return;
-    } catch (error) {
-      return;
-    }
+    if (store.has(HISTORY_KEY)) return;
     var examIds = ["all"].concat(
       subjects.map(function (subject) {
         return subject.id;
@@ -519,6 +629,13 @@
     return questionById[id] || null;
   }
 
+  function isHardMistake(entry, question) {
+    return (
+      (Number(entry && entry.wrongCount) || 1) >= 2 ||
+      Boolean(question && question.difficulty === "hard")
+    );
+  }
+
   function mistakeEntries() {
     var mistakes = getMistakes();
     return Object.keys(mistakes)
@@ -529,6 +646,7 @@
         return {
           id: id,
           wrongCount: Number(entry.wrongCount) || 1,
+          correctStreak: Math.max(0, Number(entry.correctStreak) || 0),
           selectedAnswer:
             entry.selectedAnswer === undefined ? undefined : Number(entry.selectedAnswer),
           correctAnswer:
@@ -594,6 +712,7 @@
       1;
     mistakes[question.id] = {
       wrongCount: wrongCount,
+      correctStreak: 0,
       selectedAnswer: selectedAnswer,
       correctAnswer: question.answer,
       examType: examType,
@@ -611,7 +730,15 @@
     var mistakes = getMistakes();
     var corrected = getCorrected();
     var existing = mistakes[question.id];
-    if (!existing) return false;
+    if (!existing) return { moved: false, streak: 0, needed: 1 };
+    var needed = isHardMistake(existing, question) ? 2 : 1;
+    var nextStreak = Math.max(0, Number(existing.correctStreak) || 0) + 1;
+    if (nextStreak < needed) {
+      existing.correctStreak = nextStreak;
+      mistakes[question.id] = existing;
+      saveMistakes(mistakes);
+      return { moved: false, streak: nextStreak, needed: needed };
+    }
     var now = new Date().toISOString();
     corrected[question.id] = {
       wrongCount: Number(existing.wrongCount) || 1,
@@ -626,7 +753,7 @@
     delete mistakes[question.id];
     saveMistakes(mistakes);
     saveCorrected(corrected);
-    return true;
+    return { moved: true, streak: nextStreak, needed: needed };
   }
 
   function formatTime(milliseconds) {
@@ -656,6 +783,46 @@
     container.__quizBound = true;
     container.addEventListener("click", onClick);
     container.addEventListener("change", onChange);
+    if (!examKeysBound) {
+      examKeysBound = true;
+      document.addEventListener("keydown", onExamKeydown);
+    }
+  }
+
+  function onExamKeydown(event) {
+    if (ui.screen !== "exam" || !ui.session || ui.session.finished) return;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    var appEl = document.querySelector(".app");
+    if (appEl && appEl.inert) return;
+    var modalEl = document.getElementById("modal");
+    if (modalEl && !modalEl.hidden) return;
+    var uploadEl = document.getElementById("upload");
+    if (uploadEl && !uploadEl.hidden) return;
+    if (window.HubPomodoro && window.HubPomodoro.isPanelOpen()) return;
+    var tag = (document.activeElement && document.activeElement.tagName) || "";
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+
+    var question = currentQuestion();
+    if (!question || !Array.isArray(question.options)) return;
+    var key = String(event.key || "").toLowerCase();
+    var optionIdx =
+      key === "1" || key === "a" ? 0
+      : key === "2" || key === "b" ? 1
+      : key === "3" || key === "c" ? 2
+      : key === "4" || key === "d" ? 3
+      : -1;
+    if (optionIdx >= 0 && optionIdx < question.options.length && !ui.session.revealed[question.id]) {
+      event.preventDefault();
+      answer(optionIdx);
+      return;
+    }
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      nextQuestion();
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      prevQuestion();
+    }
   }
 
   function rerender() {
@@ -739,8 +906,37 @@
     var session = store.getJson(examKey(ui.subjectId), null);
     var canResume = session && !session.finished && Array.isArray(session.ids) && session.ids.length;
     var subjectName = ui.subjectId === "all" ? "كل المواد" : (subjectById(ui.subjectId) || {}).nameAr || "";
+    var totalForSubject = (ui.subjectId === "all" ? allQuestions() : bankFor(ui.subjectId)).length;
+    var matchingMistakes = mistakeEntries().filter(function (entry) {
+      return ui.subjectId === "all" || entry.subjectId === ui.subjectId;
+    }).length;
+    var presetsHtml =
+      '<section class="quiz-panel quiz-presets-panel">' +
+      "<h3>ابدأ بسرعة</h3>" +
+      '<div class="quiz-presets">' +
+      '<button type="button" class="quiz-preset-btn" data-quiz-action="preset-quick"' +
+      (totalForSubject ? "" : " disabled") +
+      ">" +
+      '<span class="quiz-preset-icon" aria-hidden="true">' + ICONS.play + "</span>" +
+      '<span class="quiz-preset-text"><strong>تدريب سريع</strong><span>10 أسئلة · تصحيح فوري</span></span>' +
+      "</button>" +
+      '<button type="button" class="quiz-preset-btn" data-quiz-action="preset-midterm"' +
+      (totalForSubject ? "" : " disabled") +
+      ">" +
+      '<span class="quiz-preset-icon" aria-hidden="true">' + ICONS.clock + "</span>" +
+      '<span class="quiz-preset-text"><strong>محاكاة امتحان</strong><span>30 سؤال · 30 دقيقة</span></span>' +
+      "</button>" +
+      (matchingMistakes > 0
+        ? '<button type="button" class="quiz-preset-btn is-mistakes" data-quiz-action="preset-mistakes">' +
+          '<span class="quiz-preset-icon" aria-hidden="true">' + ICONS.bolt + "</span>" +
+          '<span class="quiz-preset-text"><strong>راجع أخطائي</strong><span>' +
+          matchingMistakes +
+          " سؤال للمراجعة</span></span></button>"
+        : "") +
+      "</div></section>";
     return (
       '<div class="quiz-builder">' +
+      presetsHtml +
       '<section class="quiz-panel">' +
       "<h3>1. اختر المادة</h3>" +
       '<div class="qchips">' +
@@ -753,6 +949,17 @@
       lectureChips() +
       "</div>" +
       "</section>" +
+      '<section class="quiz-panel">' +
+      "<h3>نطاق المصادر</h3>" +
+      '<div class="qchips">' +
+      '<button type="button" class="qchip' +
+      (!ui.config.examsOnly ? " is-active" : "") +
+      '" data-quiz-action="exams-only" data-value="all">كل الأسئلة</button>' +
+      '<button type="button" class="qchip' +
+      (ui.config.examsOnly ? " is-active" : "") +
+      '" data-quiz-action="exams-only" data-value="exams">' +
+      "أسئلة الامتحانات السابقة فقط</button>" +
+      "</div></section>" +
       '<section class="quiz-panel quiz-two-col">' +
       "<div><h3>3. مستوى الصعوبة</h3><div class=\"qchips\">" +
       configChips(
@@ -763,7 +970,18 @@
         "difficulty",
       ) +
       "</div></div>" +
-      "<div><h3>4. نمط الاختبار</h3><div class=\"qchips\">" +
+      "<div><h3>4. عدد الأسئلة</h3><div class=\"qchips\">" +
+      configChips(
+        Object.keys(COUNT_LABELS).map(function (value) {
+          return { value: value, label: COUNT_LABELS[value] };
+        }),
+        String(ui.config.count),
+        "count",
+      ) +
+      "</div></div>" +
+      "</section>" +
+      '<section class="quiz-panel quiz-two-col">' +
+      "<div><h3>5. نمط الاختبار</h3><div class=\"qchips\">" +
       configChips(
         Object.keys(MODE_LABELS).map(function (value) {
           return { value: value, label: MODE_LABELS[value] };
@@ -772,9 +990,7 @@
         "mode",
       ) +
       "</div></div>" +
-      "</section>" +
-      '<section class="quiz-panel">' +
-      "<h3>إظهار الإجابات</h3><div class=\"qchips\">" +
+      "<div><h3>6. إظهار الإجابات</h3><div class=\"qchips\">" +
       configChips(
         Object.keys(REVEAL_LABELS).map(function (value) {
           return {
@@ -785,24 +1001,13 @@
         ui.config.revealMode,
         "reveal-mode",
       ) +
-      "</div>" +
-      "</section>" +
-      '<section class="quiz-panel quiz-two-col">' +
-      "<div><h3>5. عدد الأسئلة</h3><div class=\"qchips\">" +
-      configChips(
-        Object.keys(COUNT_LABELS).map(function (value) {
-          return { value: value, label: COUNT_LABELS[value] };
-        }),
-        String(ui.config.count),
-        "count",
-      ) +
       "</div></div>" +
-      "<div><h3>6. الترتيب</h3>" +
+      "</section>" +
+      '<div class="quiz-shuffle-row">' +
       '<label class="quiz-switch"><input type="checkbox" data-quiz-shuffle ' +
       (ui.config.shuffle ? "checked" : "") +
       "><span>خلط الأسئلة عشوائيًا</span></label>" +
       "</div>" +
-      "</section>" +
       '<div class="quiz-summary">' +
       "<div><strong>" +
       pool.length +
@@ -820,6 +1025,9 @@
         : "") +
       "</div>" +
       "</div>" +
+      (ui.config.examsOnly && !pool.length
+        ? '<div class="quiz-note">لا توجد أسئلة امتحانات سابقة مسجلة لهذه المادة حالياً</div>'
+        : "") +
       (ui.message ? '<div class="quiz-note">' + ui.message + "</div>" : "") +
       '<div class="quiz-tools">' +
       '<button type="button" class="btn btn-sm" data-quiz-action="export">' +
@@ -907,33 +1115,9 @@
       renderResult(container);
       return;
     }
-    var subject = subjectId === "all" ? null : subjectById(subjectId);
-    var backId = subjectId === "all" ? (subjects[0] || {}).id || "" : subjectId;
     container.innerHTML =
       '<div class="feature-page quiz-page">' +
-      '<div class="feature-hero" style="--accent:' +
-      (subject ? subject.accent : "#4e8d9c") +
-      '">' +
-      '<span class="eyebrow">' +
-      ICONS.question +
-      " بنك الأسئلة والامتحانات التفاعلية</span>" +
-      "<h2>اختبر نفسك — " +
-      esc(subject ? subject.nameAr : "كل المواد") +
-      "</h2>" +
-      '<p class="feature-sub">' +
-      (subject ? "أسئلة من بنك " + esc(subject.nameAr) + " فقط." : "أسئلة من كل المواد المتاحة.") +
-      " اختر المحاضرات والمستوى، ثم ابدأ التدريب الفوري أو محاكاة الميدترم (30 دقيقة).</p>" +
-      '<div class="feature-actions">' +
-      '<a class="btn btn-primary" href="#' +
-      esc(backId) +
-      '">' +
-      ICONS.back +
-      "<span>العودة للمادة</span></a>" +
-      '<a class="btn" href="#mistakes">' +
-      ICONS.bolt +
-      "<span>بنك أخطائي</span></a>" +
-      "</div>" +
-      "</div>" +
+      '<h2 class="sr-only">بنك الأسئلة والامتحانات التفاعلية</h2>' +
       performanceStrip() +
       builderCard() +
       "</div>";
@@ -960,7 +1144,7 @@
   }
 
   function currentMistakeViewEntries() {
-    return rawMistakeEntries().filter(function (entry) {
+    var entries = rawMistakeEntries().filter(function (entry) {
       if (ui.mistakesSubject !== "all" && entry.subjectId !== ui.mistakesSubject) return false;
       if (ui.mistakesExamType !== "all" && entry.examType !== ui.mistakesExamType) return false;
       if (ui.mistakesLecture !== "all" && String(entry.lecture) !== String(ui.mistakesLecture)) {
@@ -968,6 +1152,19 @@
       }
       return true;
     });
+    if (ui.mistakesSort === "exam-freq") {
+      entries.sort(function (a, b) {
+        var aStat = questionExamStat(a.id) || {};
+        var bStat = questionExamStat(b.id) || {};
+        return (
+          (bStat.questionExamPct || 0) - (aStat.questionExamPct || 0) ||
+          (bStat.topicExamPct || 0) - (aStat.topicExamPct || 0) ||
+          (Number(b.wrongCount) || 0) - (Number(a.wrongCount) || 0) ||
+          String(b.lastAt).localeCompare(String(a.lastAt))
+        );
+      });
+    }
+    return entries;
   }
 
   function filterChips(entries, key, action, labelPrefix) {
@@ -1036,9 +1233,35 @@
     );
   }
 
+  function examBadges(entry) {
+    var stat = questionExamStat(entry.id);
+    if (!stat || !(stat.totalExams > 0)) return "";
+    var questionPct = Number(stat.questionExamPct) || 0;
+    var topicPct = Number(stat.topicExamPct) || 0;
+    if (!(questionPct > 0) && topicPct < 15) return "";
+    var badges = "";
+    if (questionPct > 0) {
+      badges +=
+        '<span class="chip chip-exam-freq">تكرر في ' +
+        esc(stat.examCount || 0) +
+        "/" +
+        esc(stat.totalExams) +
+        " امتحانات (" +
+        esc(questionPct) +
+        "%)</span>";
+    }
+    if (topicPct >= 15) {
+      badges +=
+        '<span class="chip chip-exam-topic">موضوعه ' + esc(topicPct) + "% من الامتحان</span>";
+    }
+    return badges;
+  }
+
   function renderMistakeCard(entry) {
     var question = entry.question;
     var feedback = ui.retryFeedback && ui.retryFeedback.id === entry.id ? ui.retryFeedback : null;
+    var hard = isHardMistake(entry, question);
+    var streak = Math.max(0, Number(entry.correctStreak) || 0);
     return (
       '<article class="mistake-card" data-mistake-id="' +
       esc(entry.id) +
@@ -1058,6 +1281,10 @@
       '<span class="chip is-wrong">أخطأت ' +
       entry.wrongCount +
       " مرة</span>" +
+      (hard && streak > 0
+        ? '<span class="chip is-streak">' + streak + "/2 نحو التصحيح</span>"
+        : "") +
+      examBadges(entry) +
       "</div>" +
       '<p class="mistake-question" dir="auto">' +
       esc(question.q) +
@@ -1066,7 +1293,7 @@
       '<div class="mistake-answer is-wrong"><span>اختيارك</span><p dir="auto">' +
       esc(optionText(question, entry.selectedAnswer)) +
       "</p></div>" +
-      '<div class="mistake-answer is-correct"><span>الصحيح (الغلط كان فين)</span><p dir="auto">' +
+      '<div class="mistake-answer is-correct"><span>الإجابة الصحيحة</span><p dir="auto">' +
       esc(optionText(question, entry.correctAnswer === undefined ? question.answer : entry.correctAnswer)) +
       "</p></div>" +
       "</div>" +
@@ -1078,15 +1305,21 @@
           (feedback.correct ? "is-correct" : "is-wrong") +
           '">' +
           (feedback.correct
-            ? "أحسنت! تم نقل السؤال إلى تبويب تصحيح."
-            : "لسه غلط — راجع الشرح وحاول تاني.") +
+            ? feedback.movedToCorrected
+              ? "أحسنت! تم نقل السؤال إلى تبويب تصحيح."
+              : "إجابة صحيحة (" +
+                (feedback.streak || 1) +
+                "/" +
+                (feedback.needed || 2) +
+                ") — أجب صحيحًا مرة أخرى لنقله إلى تصحيح."
+            : "إجابة غير صحيحة — راجع الشرح وحاول مجددًا.") +
           "</div>"
         : "") +
       '<div class="mistake-actions">' +
       '<button type="button" class="btn btn-sm" data-quiz-action="retry-single" data-value="' +
       esc(entry.id) +
       '">' +
-      (ui.retryingId === entry.id ? "إغلاق المحاولة" : "حل السؤال تاني") +
+      (ui.retryingId === entry.id ? "إغلاق المحاولة" : "أعد حل السؤال") +
       "</button>" +
       "</div>" +
       (ui.retryingId === entry.id ? retryForm(entry, feedback) : "") +
@@ -1113,6 +1346,7 @@
       '<span class="chip is-correct">تم التصحيح ' +
       esc(formatDate(entry.correctedAt)) +
       "</span>" +
+      examBadges(entry) +
       "</div>" +
       '<p class="mistake-question" dir="auto">' +
       esc(question.q) +
@@ -1195,9 +1429,13 @@
       .join("");
   }
 
-  function renderMistakes(container) {
+  function renderMistakes(container, options) {
     bind(container);
     ui.container = container;
+    if (options && options.subjectId) ui.mistakesSubject = options.subjectId;
+    if (options && options.sort) {
+      ui.mistakesSort = options.sort === "exam-freq" ? "exam-freq" : "recent";
+    }
     if (ui.kind !== "mistakes") {
       ui.kind = "mistakes";
       ui.subjectId = "mistakes";
@@ -1289,28 +1527,23 @@
     var isEmpty = !viewEntries.length;
     container.innerHTML =
       '<div class="feature-page quiz-page">' +
-      '<div class="feature-hero" style="--accent:#b84a42">' +
-      '<span class="eyebrow">' +
-      ICONS.bolt +
-      " بنك أخطائي</span>" +
-      "<h2>راجع أخطاءك وثبّت الصح</h2>" +
-      '<p class="feature-sub">كل سؤال تخطئ فيه يُسجَّل هنا باختيارك والإجابة الصحيحة والشرح. حلّه صحيحًا مرة واحدة لينتقل إلى تبويب تصحيح.</p>' +
-      '<div class="feature-meta"><span class="chip">' +
-      activeEntries.length +
-      " في الأخطاء</span><span class=\"chip\">" +
-      corrected.length +
-      " في التصحيح</span><span class=\"chip\">" +
-      Object.keys(subjectCounts).length +
-      " مواد</span></div>" +
-      "</div>" +
+      '<h2 class="sr-only">بنك أخطائي</h2>' +
       '<div class="mistakes-toolbar">' +
       '<div class="mistakes-view-tabs" role="tablist" aria-label="عرض بنك الأخطاء">' +
-      '<button type="button" class="qchip' +
+      '<button type="button" role="tab" aria-selected="' +
+      (ui.mistakesView === "active") +
+      '" tabindex="' +
+      (ui.mistakesView === "active" ? "0" : "-1") +
+      '" class="qchip' +
       (ui.mistakesView === "active" ? " is-active" : "") +
       '" data-quiz-action="mistakes-view" data-value="active">أخطائي (' +
       activeEntries.length +
       ")</button>" +
-      '<button type="button" class="qchip' +
+      '<button type="button" role="tab" aria-selected="' +
+      (ui.mistakesView === "corrected") +
+      '" tabindex="' +
+      (ui.mistakesView === "corrected" ? "0" : "-1") +
+      '" class="qchip' +
       (ui.mistakesView === "corrected" ? " is-active" : "") +
       '" data-quiz-action="mistakes-view" data-value="corrected">تصحيح (' +
       corrected.length +
@@ -1319,6 +1552,16 @@
       '<div class="qchips mistakes-subject-tabs">' +
       subjectTabs +
       "</div>" +
+      (ui.mistakesView === "active"
+        ? '<div class="mistakes-sort-row"><span>ترتيب</span><div class="qchips">' +
+          '<button type="button" class="qchip' +
+          (ui.mistakesSort === "recent" ? " is-active" : "") +
+          '" data-quiz-action="mistakes-sort" data-value="recent">الأحدث</button>' +
+          '<button type="button" class="qchip' +
+          (ui.mistakesSort === "exam-freq" ? " is-active" : "") +
+          '" data-quiz-action="mistakes-sort" data-value="exam-freq">الأكثر تكراراً في الامتحانات</button>' +
+          "</div></div>"
+        : "") +
       toolsTop +
       filters +
       '<div class="mistakes-actions">' +
@@ -1355,19 +1598,26 @@
       .filter(Boolean);
   }
 
-  function startSession(kind, subjectId, config, mistakeIds) {
+  function startSession(kind, subjectId, config, explicitIds) {
     var pool;
-    if (kind === "mistakes") {
-      pool = (mistakeIds || []).map(function (id) {
-        return questionById[id];
-      });
-      pool = pool.filter(Boolean);
+    var hasExplicit = Array.isArray(explicitIds);
+    if (hasExplicit) {
+      pool = explicitIds
+        .map(function (id) {
+          return questionById[id];
+        })
+        .filter(Boolean);
       if (!pool.length) {
-        ui.message = "لا توجد أسئلة في بنك الأخطاء ضمن هذا النطاق.";
+        ui.message =
+          kind === "mistakes"
+            ? "لا توجد أسئلة في بنك الأخطاء ضمن هذا النطاق."
+            : "لا توجد أسئلة مطابقة لهذا النطاق.";
         rerender();
         return;
       }
-      config = Object.assign({}, config, { count: "all", mode: "practice" });
+      if (kind === "mistakes") {
+        config = Object.assign({}, config, { count: "all", mode: "practice" });
+      }
     } else {
       pool = poolFor(subjectId, config);
     }
@@ -1381,7 +1631,9 @@
     var chosen = pool.slice(0, limit);
     var revealMode = config.revealMode || "after";
     var examTypeLabel;
-    if (kind === "mistakes") {
+    if (config.examTypeLabel) {
+      examTypeLabel = String(config.examTypeLabel);
+    } else if (kind === "mistakes") {
       examTypeLabel = "اختبار أخطائي";
     } else if (config.mode === "timed") {
       examTypeLabel =
@@ -1400,6 +1652,11 @@
       ids: chosen.map(function (question) {
         return question.id;
       }),
+      customIds: hasExplicit && kind !== "mistakes"
+        ? chosen.map(function (question) {
+            return question.id;
+          })
+        : null,
       index: 0,
       answers: {},
       revealed: {},
@@ -1413,9 +1670,46 @@
     ui.screen = "exam";
     ui.mastered = 0;
     ui.message = "";
+    ui.finishConfirm = false;
     store.setJson(examKey(subjectId), session);
     rerender();
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function startCustomQuiz(options) {
+    options = options || {};
+    var subjectId = options.subjectId || "all";
+    var rawIds = Array.isArray(options.questionIds) ? options.questionIds : [];
+    var seen = {};
+    var validIds = [];
+    rawIds.forEach(function (id) {
+      if (!id || seen[id] || !questionById[id]) return;
+      seen[id] = true;
+      validIds.push(id);
+    });
+    ui.kind = "practice";
+    ui.subjectId = subjectId;
+    if (!validIds.length) {
+      ui.screen = "builder";
+      ui.session = null;
+      ui.message = "لا توجد أسئلة متاحة لهذا الجزء حالياً.";
+      rerender();
+      return false;
+    }
+    startSession(
+      "practice",
+      subjectId,
+      {
+        count: "all",
+        mode: options.mode === "timed" ? "timed" : "practice",
+        revealMode: options.revealMode === "after" ? "after" : "instant",
+        shuffle: options.shuffle !== false,
+        examTypeLabel: options.title || "اختبار الملخص",
+      },
+      validIds,
+    );
+    startTimer();
+    return true;
   }
 
   function startFromMistakes() {
@@ -1427,8 +1721,28 @@
       {
         count: "all",
         mode: "practice",
-        shuffle: true,
+        shuffle: ui.mistakesSort !== "exam-freq",
         revealMode: ui.config.revealMode || "after",
+      },
+      entries.map(function (entry) {
+        return entry.id;
+      }),
+    );
+  }
+
+  function startMistakesForSubject(subjectId) {
+    var entries = mistakeEntries().filter(function (entry) {
+      return !subjectId || subjectId === "all" || entry.subjectId === subjectId;
+    });
+    if (!entries.length) return;
+    startSession(
+      "mistakes",
+      !subjectId || subjectId === "all" ? "mistakes:all" : "mistakes:" + subjectId,
+      {
+        count: "all",
+        mode: "practice",
+        shuffle: true,
+        revealMode: "instant",
       },
       entries.map(function (entry) {
         return entry.id;
@@ -1444,13 +1758,15 @@
         return item.id === id;
       }) || {};
     if (selected === question.answer) {
-      var moved = recordCorrect(question);
-      if (moved) ui.mastered += 1;
+      var result = recordCorrect(question);
+      if (result.moved) ui.mastered += 1;
       ui.retryFeedback = {
         id: id,
         selected: selected,
         correct: true,
-        movedToCorrected: moved,
+        movedToCorrected: result.moved,
+        streak: result.streak,
+        needed: result.needed,
       };
       ui.retryingId = null;
       ui.message = "";
@@ -1577,6 +1893,17 @@
     var instant = session.revealMode === "instant";
     var isLast = session.index === total - 1;
     var answered = selected !== undefined;
+    var unanswered = total - answeredCount(session);
+    var finishControl = ui.finishConfirm
+      ? '<div class="quiz-finish-confirm" role="group" aria-label="تأكيد إنهاء الاختبار">' +
+        '<button type="button" class="btn btn-danger is-confirm" data-quiz-action="finish-confirm">' +
+        (unanswered > 0
+          ? "تأكيد الإنهاء (متبقي " + unanswered + " بدون إجابة)"
+          : "تأكيد إنهاء الاختبار وعرض النتيجة") +
+        "</button>" +
+        '<button type="button" class="btn btn-ghost" data-quiz-action="finish-cancel">إلغاء</button>' +
+        "</div>"
+      : '<button type="button" class="btn btn-danger" data-quiz-action="finish">إنهاء الاختبار</button>';
     var explanation =
       revealed && question.explanation
         ? '<div class="quiz-explanation"><strong>التفسير</strong><p dir="auto">' +
@@ -1632,7 +1959,7 @@
             (isLast ? "مراجعة وإنهاء" : "التالي") +
             "</button>") +
       "</div>" +
-      '<button type="button" class="btn btn-danger" data-quiz-action="finish">إنهاء الاختبار</button>' +
+      finishControl +
       "</div>" +
       '<div class="quiz-dots">' +
       session.ids
@@ -1648,13 +1975,18 @@
             (index === session.index ? " is-current" : "") +
             '" data-quiz-action="jump" data-value="' +
             index +
-            '" aria-label="السؤال ' +
+            '"' +
+            (index === session.index ? ' aria-current="step"' : "") +
+            ' aria-label="السؤال ' +
             (index + 1) +
-            '"></button>'
+            '">' +
+            (index + 1) +
+            "</button>"
           );
         })
         .join("") +
       "</div>" +
+      '<p class="quiz-kbd-hint">اختصارات لوحة المفاتيح: <kbd>1</kbd>–<kbd>4</kbd> للاختيار · <kbd>→</kbd> <kbd>←</kbd> للتنقل</p>' +
       "</div>" +
       "</div>";
     startTimer();
@@ -1663,6 +1995,8 @@
   function finishSession(auto) {
     var session = ui.session;
     if (!session || session.finished) return;
+    ui.finishConfirm = false;
+    ui.resultFilter = "wrong";
     session.finished = true;
     session.finishedAt = new Date().toISOString();
     session.score = { correct: correctCount(session), total: session.ids.length, auto: Boolean(auto) };
@@ -1673,7 +2007,7 @@
         var answer = session.answers[id];
         if (answer === undefined) return;
         if (answer === question.answer) {
-          if (recordCorrect(question)) ui.mastered += 1;
+          if (recordCorrect(question).moved) ui.mastered += 1;
         } else {
           recordWrong(question, {
             selectedAnswer: answer,
@@ -1698,36 +2032,49 @@
     var unanswered = total - answeredCount(session);
     var score = percent(correct, total);
     var passed = score >= PASS_MARK;
+    var allItems = [];
     var wrong = [];
     session.ids.forEach(function (id) {
       var question = questionById[id];
       if (!question) return;
-      var answer = session.answers[id];
-      if (answer === question.answer) return;
-      wrong.push({ question: question, answer: answer });
+      var ans = session.answers[id];
+      var isCorrect = ans === question.answer;
+      var item = { question: question, answer: ans, isCorrect: isCorrect };
+      allItems.push(item);
+      if (!isCorrect) wrong.push(item);
     });
-    var wrongList = wrong
+    var activeFilter = wrong.length === 0 ? "all" : ui.resultFilter === "all" ? "all" : "wrong";
+    var shownItems = activeFilter === "all" ? allItems : wrong;
+    var reviewListHtml = shownItems
       .map(function (item) {
         var question = item.question;
         return (
-          '<div class="quiz-review-item">' +
+          '<div class="quiz-review-item' +
+          (item.isCorrect ? " is-correct" : "") +
+          '">' +
           '<div class="quiz-review-q"><span class="chip">محاضرة ' +
           esc(question.lecture) +
           "</span><p dir=\"auto\">" +
           esc(question.q) +
           "</p></div>" +
-          '<div class="quiz-review-answer"><span class="quiz-mark is-correct">' +
-          ICONS.check +
-          " الصحيحة</span><p dir=\"auto\">" +
-          esc(question.options[question.answer]) +
-          "</p></div>" +
-          (item.answer === undefined
-            ? '<div class="quiz-review-answer"><span class="quiz-mark">لم تُجب</span></div>'
-            : '<div class="quiz-review-answer"><span class="quiz-mark is-wrong">' +
-              ICONS.close +
-              " إجابتك</span><p dir=\"auto\">" +
-              esc(question.options[item.answer]) +
-              "</p></div>") +
+          (item.isCorrect
+            ? '<div class="quiz-review-answer"><span class="quiz-mark is-correct">' +
+              ICONS.check +
+              ' إجابتك صحيحة</span><p dir="auto">' +
+              esc(question.options[question.answer]) +
+              "</p></div>"
+            : '<div class="quiz-review-answer"><span class="quiz-mark is-correct">' +
+              ICONS.check +
+              ' الصحيحة</span><p dir="auto">' +
+              esc(question.options[question.answer]) +
+              "</p></div>" +
+              (item.answer === undefined
+                ? '<div class="quiz-review-answer"><span class="quiz-mark">لم تُجب</span></div>'
+                : '<div class="quiz-review-answer"><span class="quiz-mark is-wrong">' +
+                  ICONS.close +
+                  ' إجابتك</span><p dir="auto">' +
+                  esc(question.options[item.answer]) +
+                  "</p></div>")) +
           (question.explanation
             ? '<div class="quiz-explanation"><strong>التفسير</strong><p dir="auto">' +
               esc(question.explanation) +
@@ -1788,9 +2135,22 @@
       "<span>تصدير التقدم</span></button>" +
       '<input type="file" accept="application/json,.json" data-quiz-import hidden>' +
       "</div>" +
-      (wrong.length
-        ? '<section class="quiz-review"><h2>أسئلة تحتاج مراجعة</h2>' + wrongList + "</section>"
-        : '<div class="empty">' + ICONS.trophy + "<strong>كل الإجابات صحيحة</strong><span>لا توجد أسئلة في قائمة المراجعة.</span></div>") +
+      '<section class="quiz-review">' +
+      '<div class="quiz-review-head">' +
+      "<h2>مراجعة الأسئلة</h2>" +
+      '<div class="qchips" role="tablist" aria-label="تصفية مراجعة الأسئلة">' +
+      '<button type="button" role="tab" class="qchip' + (activeFilter === "wrong" ? " is-active" : "") +
+      '" aria-selected="' + (activeFilter === "wrong") + '" tabindex="' + (activeFilter === "wrong" ? "0" : "-1") +
+      '" data-quiz-action="result-filter" data-value="wrong">الأخطاء فقط (' + wrong.length + ")</button>" +
+      '<button type="button" role="tab" class="qchip' + (activeFilter === "all" ? " is-active" : "") +
+      '" aria-selected="' + (activeFilter === "all") + '" tabindex="' + (activeFilter === "all" ? "0" : "-1") +
+      '" data-quiz-action="result-filter" data-value="all">كل الأسئلة (' + allItems.length + ")</button>" +
+      "</div></div>" +
+      (shownItems.length
+        ? reviewListHtml
+        : '<div class="empty">' + ICONS.trophy +
+          "<strong>كل الإجابات صحيحة</strong><span>يمكنك الضغط على «كل الأسئلة» لمراجعة التفسيرات.</span></div>") +
+      "</section>" +
       "</div>";
     startTimer();
   }
@@ -1829,11 +2189,12 @@
     var question = currentQuestion();
     if (!session || !question) return;
     if (session.revealed[question.id]) return;
+    ui.finishConfirm = false;
     session.answers[question.id] = index;
     if (session.revealMode === "instant") {
       session.revealed[question.id] = true;
       if (index === question.answer) {
-        if (recordCorrect(question)) ui.mastered += 1;
+        if (recordCorrect(question).moved) ui.mastered += 1;
       } else {
         recordWrong(question, {
           selectedAnswer: index,
@@ -1848,6 +2209,7 @@
   function nextQuestion() {
     var session = ui.session;
     if (!session) return;
+    ui.finishConfirm = false;
     if (session.index < session.ids.length - 1) {
       session.index += 1;
       store.setJson(examKey(session.subjectId), session);
@@ -1860,6 +2222,7 @@
   function prevQuestion() {
     var session = ui.session;
     if (!session || session.index === 0) return;
+    ui.finishConfirm = false;
     session.index -= 1;
     store.setJson(examKey(session.subjectId), session);
     rerender();
@@ -1870,6 +2233,7 @@
     if (!session) return;
     var value = Number(index);
     if (!Number.isInteger(value) || value < 0 || value >= session.ids.length) return;
+    ui.finishConfirm = false;
     session.index = value;
     store.setJson(examKey(session.subjectId), session);
     rerender();
@@ -1895,14 +2259,201 @@
     rerender();
     if (session.kind === "mistakes") {
       startFromMistakes("all");
+    } else if (Array.isArray(session.customIds) && session.customIds.length) {
+      startCustomQuiz({
+        subjectId: subjectId,
+        questionIds: session.customIds,
+        title: session.examTypeLabel,
+        mode: session.mode,
+        revealMode: session.revealMode,
+        shuffle: true,
+      });
     } else {
       startSession("practice", subjectId, ui.config);
     }
   }
 
-  function buildSyncPayload() {
+  function compactFlashcards() {
+    var reviews = store.getJson(FLASHCARDS_KEY, {});
+    if (!reviews || typeof reviews !== "object" || Array.isArray(reviews)) return {};
+    var ids = Object.keys(reviews)
+      .sort(function (a, b) {
+        var ra = Number(reviews[a] && (reviews[a].lastRatedAt || reviews[a].t)) || 0;
+        var rb = Number(reviews[b] && (reviews[b].lastRatedAt || reviews[b].t)) || 0;
+        return rb - ra;
+      })
+      .slice(0, MAX_SYNC_FLASHCARDS);
+    var compact = {};
+    ids.forEach(function (id) {
+      var raw = reviews[id] || {};
+      compact[id] = {
+        d: Number(raw.dueAt != null ? raw.dueAt : raw.d) || 0,
+        i: Number(raw.intervalDays != null ? raw.intervalDays : raw.i) || 0,
+        e: Number(raw.ease != null ? raw.ease : raw.e) || 2.5,
+        r: Number(raw.reps != null ? raw.reps : raw.r) || 0,
+        l: Number(raw.lapses != null ? raw.lapses : raw.l) || 0,
+        t: Number(raw.lastRatedAt != null ? raw.lastRatedAt : raw.t) || 0,
+      };
+    });
+    return compact;
+  }
+
+  function todayKey() {
+    var d = new Date();
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+
+  function validSectionId(value) {
+    var s = String(value == null ? "" : value).trim();
+    if (!s) return null;
+    if (window.HubData && typeof window.HubData.getSections === "function") {
+      var list = window.HubData.getSections(window.__SITE_DATA__, window.__SITE_SCHEDULE__);
+      return list.indexOf(s) !== -1 ? s : null;
+    }
+    var n = Number(s);
+    if (!Number.isInteger(n) || n < 1) return null;
+    var schedule = window.__SITE_SCHEDULE__;
+    if (schedule && Array.isArray(schedule.sections) && schedule.sections.length) {
+      return schedule.sections.map(String).indexOf(s) !== -1 ? s : null;
+    }
+    return n <= 11 ? String(n) : null;
+  }
+
+  function cleanSubjectMinutes(raw) {
+    var out = {};
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+    Object.keys(raw).forEach(function (k) {
+      if (!k) return;
+      var val = Math.max(0, Math.round(Number(raw[k]) || 0));
+      if (val > 0) out[k] = val;
+    });
+    return out;
+  }
+
+  function normalizeFocusLog(raw) {
+    if (window.HubPomodoro && typeof window.HubPomodoro.normalizeLog === "function") {
+      return window.HubPomodoro.normalizeLog(raw, { prune: true });
+    }
+    var src = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+    var today = todayKey();
+    var daily = {};
+    if (src.daily && typeof src.daily === "object" && !Array.isArray(src.daily)) {
+      Object.keys(src.daily).forEach(function (k) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+        var entry = src.daily[k];
+        if (typeof entry === "number") {
+          var t = Math.max(0, Math.round(entry) || 0);
+          if (t > 0) daily[k] = { total: t, bySubject: {} };
+          return;
+        }
+        if (!entry || typeof entry !== "object" || Array.isArray(entry)) return;
+        var subs = cleanSubjectMinutes(entry.bySubject);
+        var sum = Object.keys(subs).reduce(function (acc, key) {
+          return acc + subs[key];
+        }, 0);
+        var total = Math.max(0, Math.round(Number(entry.total) || 0), sum);
+        if (total > 0) daily[k] = { total: total, bySubject: subs };
+      });
+    }
+    var log = {
+      totalMinutes: Math.max(0, Math.round(Number(src.totalMinutes) || 0)),
+      todayDate: typeof src.todayDate === "string" ? src.todayDate : today,
+      todayMinutes: Math.max(0, Math.round(Number(src.todayMinutes) || 0)),
+      sessionsCount: Math.max(0, Math.round(Number(src.sessionsCount) || 0)),
+      bySubject: cleanSubjectMinutes(src.bySubject),
+      daily: daily,
+    };
+    if (log.todayDate !== today) {
+      log.todayDate = today;
+      log.todayMinutes = daily[today] ? daily[today].total : 0;
+    }
+    return log;
+  }
+
+  function compactFocusLog() {
+    var raw = store.getJson(FOCUS_LOG_KEY, null);
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+    var log = normalizeFocusLog(raw);
+    var dailyKeys = Object.keys(log.daily || {}).sort().reverse().slice(0, 30);
+    var compactDaily = {};
+    dailyKeys.forEach(function (k) {
+      compactDaily[k] = log.daily[k];
+    });
+    if (
+      !log.totalMinutes &&
+      !log.sessionsCount &&
+      !Object.keys(log.bySubject).length &&
+      !dailyKeys.length
+    ) {
+      return null;
+    }
     return {
+      totalMinutes: log.totalMinutes,
+      todayDate: log.todayDate,
+      todayMinutes: log.todayMinutes,
+      sessionsCount: log.sessionsCount,
+      bySubject: log.bySubject,
+      daily: compactDaily,
+    };
+  }
+
+  function mergeFocusLog(currentRaw, incomingRaw) {
+    var curr = normalizeFocusLog(currentRaw);
+    var inc = normalizeFocusLog(incomingRaw);
+    var today = todayKey();
+
+    var mergedBySubject = {};
+    Object.keys(curr.bySubject).forEach(function (k) {
+      mergedBySubject[k] = curr.bySubject[k];
+    });
+    Object.keys(inc.bySubject).forEach(function (k) {
+      mergedBySubject[k] = Math.max(mergedBySubject[k] || 0, inc.bySubject[k] || 0);
+    });
+
+    var mergedDaily = {};
+    var allDates = Object.assign({}, curr.daily, inc.daily);
+    Object.keys(allDates).forEach(function (dateKey) {
+      var a = curr.daily[dateKey] || { total: 0, bySubject: {} };
+      var b = inc.daily[dateKey] || { total: 0, bySubject: {} };
+      var subs = {};
+      Object.keys(a.bySubject || {}).forEach(function (s) {
+        subs[s] = a.bySubject[s];
+      });
+      Object.keys(b.bySubject || {}).forEach(function (s) {
+        subs[s] = Math.max(subs[s] || 0, b.bySubject[s] || 0);
+      });
+      var sum = Object.keys(subs).reduce(function (acc, s) {
+        return acc + subs[s];
+      }, 0);
+      var total = Math.max(Number(a.total) || 0, Number(b.total) || 0, sum);
+      if (total > 0) mergedDaily[dateKey] = { total: total, bySubject: subs };
+    });
+
+    var currToday = curr.todayDate === today ? curr.todayMinutes : 0;
+    var incToday = inc.todayDate === today ? inc.todayMinutes : 0;
+    var mergedToday = Math.max(
+      currToday,
+      incToday,
+      mergedDaily[today] ? mergedDaily[today].total : 0,
+    );
+
+    return normalizeFocusLog({
+      totalMinutes: Math.max(curr.totalMinutes, inc.totalMinutes),
+      todayDate: today,
+      todayMinutes: mergedToday,
+      sessionsCount: Math.max(curr.sessionsCount, inc.sessionsCount),
+      bySubject: mergedBySubject,
+      daily: mergedDaily,
+    });
+  }
+
+  function buildSyncPayload() {
+    var payload = {
       v: 3,
+      hubId: window.HubStorage ? window.HubStorage.getHubId() : "fcis-is-y3-t1-2026",
       ts: Date.now(),
       mistakes: getMistakes(),
       corrected: getCorrected(),
@@ -1910,7 +2461,16 @@
       studied: store.getJson("hub:studied", {}),
       bookmarks: store.getJson("hub:bookmarks", {}),
       history: getHistory().slice(0, MAX_SYNC_HISTORY),
+      flashcards: compactFlashcards(),
+      focusGoal: window.HubPomodoro?.getFocusGoal?.() || 60,
     };
+    var focusLog = compactFocusLog();
+    if (focusLog) payload.focusLog = focusLog;
+    var mySection = validSectionId(store.get(SECTION_KEY, null));
+    if (mySection && store.get(SECTION_PICKED_KEY, null) === "1") {
+      payload.mySection = mySection;
+    }
+    return payload;
   }
 
   function bytesToBase64Url(bytes) {
@@ -2005,13 +2565,18 @@
         result[id] = after;
         return;
       }
-      var newest =
-        String(after.lastAt || "") >= String(before.lastAt || "") ? after : before;
+      var beforeLast = String(before.lastAt || "");
+      var afterLast = String(after.lastAt || "");
+      var newest = afterLast >= beforeLast ? after : before;
       var merged = Object.assign({}, before, after, newest);
       merged.wrongCount = Math.max(
         Number(before.wrongCount) || 1,
         Number(after.wrongCount) || 1,
       );
+      merged.correctStreak =
+        afterLast === beforeLast
+          ? Math.max(Number(before.correctStreak) || 0, Number(after.correctStreak) || 0)
+          : Math.max(0, Number(newest.correctStreak) || 0);
       merged.lastAt = newest.lastAt || before.lastAt || after.lastAt || "";
       result[id] = merged;
     });
@@ -2067,6 +2632,18 @@
     });
   }
 
+  function expandFlashcardRecord(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    return {
+      dueAt: Number(raw.dueAt != null ? raw.dueAt : raw.d) || 0,
+      intervalDays: Number(raw.intervalDays != null ? raw.intervalDays : raw.i) || 0,
+      ease: Number(raw.ease != null ? raw.ease : raw.e) || 2.5,
+      reps: Number(raw.reps != null ? raw.reps : raw.r) || 0,
+      lapses: Number(raw.lapses != null ? raw.lapses : raw.l) || 0,
+      lastRatedAt: Number(raw.lastRatedAt != null ? raw.lastRatedAt : raw.t) || 0,
+    };
+  }
+
   function applySyncData(data, mode) {
     var incomingMistakes =
       data.mistakes && typeof data.mistakes === "object" && !Array.isArray(data.mistakes)
@@ -2088,6 +2665,10 @@
       data.bookmarks && typeof data.bookmarks === "object" && !Array.isArray(data.bookmarks),
     );
     var hasHistory = Array.isArray(data.history);
+    var incomingFlashcards =
+      data.flashcards && typeof data.flashcards === "object" && !Array.isArray(data.flashcards)
+        ? data.flashcards
+        : null;
     var mistakes;
     var corrected;
     var studied;
@@ -2120,13 +2701,65 @@
       ui.config = Object.assign(defaultConfig(), mode === "replace" ? data.config : ui.config, data.config);
       store.setJson(CONFIG_KEY, ui.config);
     }
+    if (incomingFlashcards) {
+      var currentCards = mode === "replace" ? {} : store.getJson(FLASHCARDS_KEY, {});
+      var mergedCards = currentCards && typeof currentCards === "object" ? currentCards : {};
+      Object.keys(incomingFlashcards).forEach(function (id) {
+        var incoming = expandFlashcardRecord(incomingFlashcards[id]);
+        if (!incoming) return;
+        var existing = expandFlashcardRecord(mergedCards[id]);
+        if (!existing || incoming.lastRatedAt >= existing.lastRatedAt) mergedCards[id] = incoming;
+      });
+      store.setJson(FLASHCARDS_KEY, mergedCards);
+      window.dispatchEvent(new CustomEvent("hub:flashcards-updated", { detail: { source: "sync" } }));
+    }
+    var incomingFocus =
+      data.focusLog && typeof data.focusLog === "object" && !Array.isArray(data.focusLog)
+        ? data.focusLog
+        : null;
+    if (incomingFocus) {
+      var nextFocus =
+        mode === "replace"
+          ? normalizeFocusLog(incomingFocus)
+          : mergeFocusLog(store.getJson(FOCUS_LOG_KEY, null), incomingFocus);
+      store.setJson(FOCUS_LOG_KEY, nextFocus);
+      window.dispatchEvent(new CustomEvent("hub:focus-updated", { detail: { external: true } }));
+    }
+    var incomingGoal = Number(data.focusGoal);
+    if (Number.isFinite(incomingGoal) && incomingGoal >= 5) {
+      incomingGoal = Math.min(600, Math.round(incomingGoal));
+      if (window.HubPomodoro?.setFocusGoal) {
+        window.HubPomodoro.setFocusGoal(incomingGoal);
+      } else {
+        store.set("hub:focusGoal", String(incomingGoal));
+        window.dispatchEvent(
+          new CustomEvent("hub:focus-goal-updated", { detail: { goalMin: incomingGoal } }),
+        );
+      }
+    }
+    var incomingSection = validSectionId(data.mySection);
+    if (incomingSection) {
+      store.set(SECTION_KEY, incomingSection);
+      store.set(SECTION_PICKED_KEY, "1");
+      window.dispatchEvent(
+        new CustomEvent("hub:section-updated", { detail: { section: incomingSection } }),
+      );
+    }
     return {
       mistakes: Object.keys(mistakes).length,
       corrected: Object.keys(corrected).length,
       studied: Object.keys(studied).length,
       bookmarks: Object.keys(bookmarks).length,
       history: getHistory().length,
+      flashcards: getFlashcardCount(),
+      focusMinutes: incomingFocus ? normalizeFocusLog(store.getJson(FOCUS_LOG_KEY, null)).totalMinutes : 0,
+      mySection: incomingSection || null,
     };
+  }
+
+  function getFlashcardCount() {
+    var cards = store.getJson(FLASHCARDS_KEY, {});
+    return cards && typeof cards === "object" && !Array.isArray(cards) ? Object.keys(cards).length : 0;
   }
 
   function syncSummary(data) {
@@ -2135,18 +2768,23 @@
     var studied = data && data.studied && typeof data.studied === "object" ? data.studied : {};
     var bookmarks = data && data.bookmarks && typeof data.bookmarks === "object" ? data.bookmarks : {};
     var history = data && Array.isArray(data.history) ? data.history : [];
-    return (
-      Object.keys(mistakes).length +
-      " خطأ · " +
-      Object.keys(corrected).length +
-      " مصحح · " +
-      Object.keys(studied).length +
-      " عنصر مذاكرة · " +
-      Object.keys(bookmarks).length +
-      " في المفضلة · " +
-      history.length +
-      " نتيجة"
-    );
+    var flashcards =
+      data && data.flashcards && typeof data.flashcards === "object" ? data.flashcards : {};
+    var parts = [
+      Object.keys(mistakes).length + " خطأ",
+      Object.keys(corrected).length + " مصحح",
+      Object.keys(studied).length + " عنصر مذاكرة",
+      Object.keys(bookmarks).length + " في المفضلة",
+      Object.keys(flashcards).length + " بطاقة",
+      history.length + " نتيجة",
+    ];
+    if (data && data.focusLog && typeof data.focusLog === "object" && !Array.isArray(data.focusLog)) {
+      var mins = Math.max(0, Math.round(Number(data.focusLog.totalMinutes) || 0));
+      if (mins > 0) parts.push(mins + " د تركيز");
+    }
+    var sec = validSectionId(data && data.mySection);
+    if (sec) parts.push("سكشن " + sec);
+    return parts.join(" · ");
   }
 
   function syncStatus(overlay, message, isError) {
@@ -2235,23 +2873,63 @@
 
   async function openSync(options) {
     options = options || {};
+    var returnFocusEl = document.activeElement;
     var overlay = ensureSyncModal();
     var data = buildSyncPayload();
     var code;
+    var url;
+    var svg = "";
     try {
       code = await encodeSyncPayload(data);
+      url = buildSyncUrl(code);
+      svg = url && url.length <= 2200 ? qrSvg(url) : "";
+      if (url && !svg) {
+        var trimmed = Object.assign({}, data);
+        if (trimmed.flashcards) {
+          delete trimmed.flashcards;
+          var code1 = await encodeSyncPayload(trimmed);
+          var url1 = buildSyncUrl(code1);
+          var svg1 = url1 && url1.length <= 2200 ? qrSvg(url1) : "";
+          if (svg1) {
+            code = code1;
+            url = url1;
+            svg = svg1;
+          } else if (trimmed.focusLog && trimmed.focusLog.daily) {
+            trimmed.focusLog = Object.assign({}, trimmed.focusLog);
+            delete trimmed.focusLog.daily;
+            var code2 = await encodeSyncPayload(trimmed);
+            var url2 = buildSyncUrl(code2);
+            var svg2 = url2 && url2.length <= 2200 ? qrSvg(url2) : "";
+            if (svg2) {
+              code = code2;
+              url = url2;
+              svg = svg2;
+            }
+          }
+        } else if (trimmed.focusLog && trimmed.focusLog.daily) {
+          trimmed.focusLog = Object.assign({}, trimmed.focusLog);
+          delete trimmed.focusLog.daily;
+          var code3 = await encodeSyncPayload(trimmed);
+          var url3 = buildSyncUrl(code3);
+          var svg3 = url3 && url3.length <= 2200 ? qrSvg(url3) : "";
+          if (svg3) {
+            code = code3;
+            url = url3;
+            svg = svg3;
+          }
+        }
+      }
     } catch (error) {
       ui.message = "تعذّر تجهيز كود النقل.";
       rerender();
       return;
     }
-    var url = buildSyncUrl(code);
-    var svg = url && url.length <= 2200 ? qrSvg(url) : "";
     overlay.innerHTML = syncMarkup(code, url, svg);
     overlay.hidden = false;
     document.documentElement.style.overflow = "hidden";
+    var input = null;
     if (options.importCode) {
-      var input = overlay.querySelector("[data-sync-input]");
+      input = overlay.querySelector("[data-sync-input]");
       input.value = options.importCode;
       try {
         var incoming = await decodeSyncPayload(options.importCode);
@@ -2259,15 +2937,17 @@
       } catch (error) {
         syncStatus(overlay, "تعذّر قراءة كود النقل. تأكد من نسخه كاملًا.", true);
       }
-      input.focus();
-    } else {
-      overlay.querySelector("[data-sync-close]")?.focus();
     }
+    window.HubDialog?.open(overlay.querySelector(".sync-dialog"), {
+      initialFocusEl: options.importCode ? input : overlay.querySelector("[data-sync-close]"),
+      returnFocusEl: returnFocusEl,
+    });
   }
 
   function closeSync() {
     var overlay = document.getElementById("hub-sync-modal");
     if (!overlay) return;
+    window.HubDialog?.close(overlay.querySelector(".sync-dialog"));
     overlay.hidden = true;
     overlay.innerHTML = "";
     document.documentElement.style.overflow = "";
@@ -2381,27 +3061,42 @@
   }
 
   function onSyncKeydown(event) {
-    if (event.key === "Escape") closeSync();
+    if (event.key === "Escape") {
+      event.stopPropagation();
+      closeSync();
+    }
   }
 
   function exportProgress() {
     var data = {
       version: 1,
+      hubId: window.HubStorage ? window.HubStorage.getHubId() : "fcis-is-y3-t1-2026",
       exportedAt: new Date().toISOString(),
       mistakes: getMistakes(),
       corrected: getCorrected(),
       exams: {},
     };
     try {
-      for (var index = 0; index < localStorage.length; index += 1) {
-        var key = localStorage.key(index);
-        if (key && key.indexOf("hub:examState:") === 0) {
-          data.exams[key] = store.getJson(key, null);
+      if (window.HubStorage) {
+        window.HubStorage.keysWithPrefix("hub:examState:").forEach(function (match) {
+          data.exams[match.logicalKey] = store.getJson(match.logicalKey, null);
+        });
+      } else {
+        for (var index = 0; index < localStorage.length; index += 1) {
+          var key = localStorage.key(index);
+          if (key && key.indexOf("hub:examState:") === 0) {
+            data.exams[key] = store.getJson(key, null);
+          }
         }
       }
       data.studied = store.getJson("hub:studied", {});
       data.bookmarks = store.getJson("hub:bookmarks", {});
       data.history = getHistory();
+      data.flashcards = store.getJson(FLASHCARDS_KEY, {});
+      data.flashcardsCustom = store.getJson(FLASHCARDS_CUSTOM_KEY, []);
+      data.focusLog = store.getJson(FOCUS_LOG_KEY, null);
+      data.focusGoal = window.HubPomodoro?.getFocusGoal?.() || 60;
+      data.mySection = store.get(SECTION_KEY, null);
     } catch (error) {
       ui.message = "تعذّر الوصول إلى التخزين المحلي في هذا المتصفح.";
       rerender();
@@ -2434,12 +3129,39 @@
         var bookmarks =
           data.bookmarks && typeof data.bookmarks === "object" ? data.bookmarks : null;
         var history = Array.isArray(data.history) ? data.history : null;
-        if (!mistakes && !corrected && !data.exams && !data.studied && !bookmarks && !history) {
+        var flashcards =
+          data.flashcards && typeof data.flashcards === "object" && !Array.isArray(data.flashcards)
+            ? data.flashcards
+            : null;
+        var flashcardsCustom = Array.isArray(data.flashcardsCustom) ? data.flashcardsCustom : null;
+        var focusLog =
+          data.focusLog && typeof data.focusLog === "object" && !Array.isArray(data.focusLog)
+            ? data.focusLog
+            : null;
+        var focusGoal = Number(data.focusGoal);
+        focusGoal =
+          Number.isFinite(focusGoal) && focusGoal >= 5
+            ? Math.min(600, Math.round(focusGoal))
+            : null;
+        var mySection = validSectionId(data.mySection);
+        if (
+          !mistakes &&
+          !corrected &&
+          !data.exams &&
+          !data.studied &&
+          !bookmarks &&
+          !history &&
+          !flashcards &&
+          !flashcardsCustom &&
+          !focusLog &&
+          !focusGoal &&
+          !mySection
+        ) {
           throw new Error("invalid");
         }
         if (
           !window.confirm(
-            "سيتم استبدال بنك الأخطاء وقائمة التصحيح وجلسات الاختبار المحفوظة وعناصر المذاكرة والملفات المحفوظة وسجل نتائج الاختبارات بالبيانات الموجودة في الملف. هل تريد المتابعة؟",
+            "سيتم استبدال بنك الأخطاء وقائمة التصحيح وجلسات الاختبار المحفوظة وعناصر المذاكرة والملفات المحفوظة وسجل نتائج الاختبارات وسجل التركيز بالبيانات الموجودة في الملف. هل تريد المتابعة؟",
           )
         ) {
           return;
@@ -2449,13 +3171,41 @@
         if (history) saveHistory(mergeHistory([], history));
         if (data.exams && typeof data.exams === "object") {
           Object.keys(data.exams).forEach(function (key) {
-            if (key.indexOf("hub:examState:") !== 0) return;
-            if (data.exams[key]) store.setJson(key, data.exams[key]);
+            var idx = key.indexOf("examState:");
+            if (idx === -1) return;
+            var subjectKey = "hub:examState:" + key.slice(idx + "examState:".length);
+            if (data.exams[key]) store.setJson(subjectKey, data.exams[key]);
           });
         }
         if (data.studied && typeof data.studied === "object") store.setJson("hub:studied", data.studied);
         if (bookmarks) store.setJson("hub:bookmarks", bookmarks);
+        if (flashcards) store.setJson(FLASHCARDS_KEY, flashcards);
+        if (flashcardsCustom) store.setJson(FLASHCARDS_CUSTOM_KEY, flashcardsCustom);
+        if (focusLog) {
+          store.setJson(FOCUS_LOG_KEY, normalizeFocusLog(focusLog));
+          window.dispatchEvent(new CustomEvent("hub:focus-updated", { detail: { external: true } }));
+        }
+        if (focusGoal) {
+          if (window.HubPomodoro?.setFocusGoal) {
+            window.HubPomodoro.setFocusGoal(focusGoal);
+          } else {
+            store.set("hub:focusGoal", String(focusGoal));
+            window.dispatchEvent(
+              new CustomEvent("hub:focus-goal-updated", { detail: { goalMin: focusGoal } }),
+            );
+          }
+        }
+        if (mySection) {
+          store.set(SECTION_KEY, mySection);
+          store.set(SECTION_PICKED_KEY, "1");
+          window.dispatchEvent(
+            new CustomEvent("hub:section-updated", { detail: { section: mySection } }),
+          );
+        }
         window.dispatchEvent(new CustomEvent("hub:bookmarks-updated"));
+        if (flashcards || flashcardsCustom) {
+          window.dispatchEvent(new CustomEvent("hub:flashcards-updated", { detail: { source: "import" } }));
+        }
         ui.message = "تم استيراد التقدم بنجاح.";
         ui.screen = "builder";
         ui.session = null;
@@ -2492,6 +3242,11 @@
       setConfig({ lectures: [] });
       ui.message = "";
       rerender();
+      if (ensureBankHook && ((value === "all") || !banks[value])) {
+        Promise.resolve(ensureBankHook(value === "all" ? null : value)).then(function () {
+          if (ui.screen === "builder" && ui.subjectId === value) rerender();
+        });
+      }
       return;
     }
     if (action === "lecture") {
@@ -2523,8 +3278,40 @@
       rerender();
       return;
     }
+    if (action === "exams-only") {
+      setConfig({ examsOnly: value === "exams" });
+      ui.message = "";
+      rerender();
+      return;
+    }
     if (action === "start") {
       startSession(ui.kind === "mistakes" ? "mistakes" : "practice", ui.subjectId, ui.config);
+      return;
+    }
+    if (action === "preset-quick") {
+      startSession("practice", ui.subjectId, {
+        difficulty: "all",
+        mode: "practice",
+        revealMode: "instant",
+        count: 10,
+        shuffle: true,
+        lectures: [],
+      });
+      return;
+    }
+    if (action === "preset-midterm") {
+      startSession("practice", ui.subjectId, {
+        difficulty: "all",
+        mode: "timed",
+        revealMode: "after",
+        count: 30,
+        shuffle: true,
+        lectures: [],
+      });
+      return;
+    }
+    if (action === "preset-mistakes") {
+      startMistakesForSubject(ui.subjectId);
       return;
     }
     if (action === "resume") {
@@ -2538,6 +3325,7 @@
       ui.session = session;
       ui.screen = session.finished ? "result" : "exam";
       ui.mastered = 0;
+      ui.finishConfirm = false;
       rerender();
       return;
     }
@@ -2558,20 +3346,36 @@
       return;
     }
     if (action === "finish") {
-      if (window.confirm("هل تريد إنهاء الاختبار وعرض النتيجة؟")) finishSession();
+      ui.finishConfirm = true;
+      rerender();
+      ui.container?.querySelector('[data-quiz-action="finish-cancel"]')?.focus();
+      return;
+    }
+    if (action === "finish-confirm") {
+      ui.finishConfirm = false;
+      finishSession();
+      return;
+    }
+    if (action === "finish-cancel") {
+      ui.finishConfirm = false;
+      rerender();
+      ui.container?.querySelector('[data-quiz-action="finish"]')?.focus();
       return;
     }
     if (action === "restart") {
+      ui.finishConfirm = false;
       restart();
       return;
     }
     if (action === "new") {
+      ui.finishConfirm = false;
       ui.screen = "builder";
       ui.session = null;
       rerender();
       return;
     }
     if (action === "go-mistakes") {
+      ui.finishConfirm = false;
       ui.screen = "builder";
       ui.session = null;
       ui.message = "";
@@ -2584,11 +3388,13 @@
       retryWrong();
       return;
     }
+    if (action === "result-filter") {
+      ui.resultFilter = value === "all" ? "all" : "wrong";
+      rerender();
+      return;
+    }
     if (action === "exit") {
-      if (ui.session && !ui.session.finished && !window.confirm("سيتم حفظ تقدمك. هل تريد الخروج؟")) {
-        event.preventDefault();
-        return;
-      }
+      ui.finishConfirm = false;
       ui.screen = "builder";
       ui.session = null;
       rerender();
@@ -2609,6 +3415,13 @@
     }
     if (action === "start-mistakes") {
       startFromMistakes(value || ui.mistakesSubject || "all");
+      return;
+    }
+    if (action === "mistakes-sort") {
+      ui.mistakesSort = value === "exam-freq" ? "exam-freq" : "recent";
+      ui.retryingId = null;
+      ui.retryFeedback = null;
+      rerender();
       return;
     }
     if (action === "mistakes-view") {
@@ -2666,6 +3479,7 @@
 
   window.HubQuiz = {
     init: init,
+    updateData: updateData,
     reset: function () {
       closeSync();
       ui.screen = "builder";
@@ -2676,7 +3490,9 @@
     },
     renderPractice: renderPractice,
     renderMistakes: renderMistakes,
+    startCustomQuiz: startCustomQuiz,
     getSummary: getSummary,
+    hasActiveSession: hasActiveSession,
     exportProgress: exportProgress,
     openSync: openSync,
     closeSync: closeSync,
@@ -2685,3 +3501,4 @@
     },
   };
 })();
+

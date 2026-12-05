@@ -1,0 +1,2 @@
+window.__SITE_OCR__ = window.__SITE_OCR__ || {};
+window.__SITE_OCR__["lecture-7"] = {"id":"lecture-7","mode":"merge","pageCount":26,"ocrPages":{"9":"66\nYour most unhappy customers are\nyour greatest source of learning\n99\nBill Gates, Microsoft\nInterviews\n66\nGet closer than ever to your customers. So close, in\nfact, that you tell them what they need well before\nthey realize it themselves.\n99\n— Steve Jobs, Apple"}};

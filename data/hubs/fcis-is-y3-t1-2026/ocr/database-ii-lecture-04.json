@@ -1,0 +1,9 @@
+{
+  "id": "database-ii-lecture-04",
+  "mode": "merge",
+  "pageCount": 27,
+  "ocrPages": {
+    "13": "EXAMPLE\nread_item(A)\nread_item(D)\nwrite_item(D)\nread\nwrite\nread\nwrite\nitem(B)\nitem (B)\nitem (D)\nitem (D)\nread\nwrite\nread\nwrite\nitem (C)\nitem (B)\nitem (A)\nitem (A)",
+    "15": "READ(C) WRITE(B)\nBEGIN\nREAD(B)\nBEGIN\nREAD(A)\nWRITE(D)\nWRITE(B)\nREAD(A)\nBEGIN\nREAD(D)\nREAD(D)\nWRITE(D)\nTime\nSystem crash"
+  }
+}

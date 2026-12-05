@@ -1,0 +1,14 @@
+{
+  "defaultHub": "fcis-is-y3-t1-2026",
+  "hubs": [
+    {
+      "id": "fcis-is-y3-t1-2026",
+      "title": "سنة تالتة — الترم الأول",
+      "subtitle": "نظم المعلومات · ملازم ومحاضرات ومراجعات",
+      "year": "2026",
+      "term": "1",
+      "archived": false,
+      "path": "data/hubs/fcis-is-y3-t1-2026"
+    }
+  ]
+}

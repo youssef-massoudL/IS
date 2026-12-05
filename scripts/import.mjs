@@ -1,11 +1,12 @@
 ﻿import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { resolveHubPaths } from "./hub-config.mjs";
 
 const SITE = path.resolve(import.meta.dirname, "..");
 const SOURCE = path.resolve(SITE, "..");
 const FILES = path.join(SITE, "files");
-const OUT = path.join(SITE, "data", "subjects.json");
+const { manifestPath: OUT } = resolveHubPaths(SITE);
 
 const SUBJECTS = [
   { id: "computer-networks", name: "Computer Networks", nameAr: "شبكات الحاسب", accent: "#2563eb", icon: "lan", source: "Computer Networks" },

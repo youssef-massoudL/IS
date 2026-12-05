@@ -1,7 +1,7 @@
 {
   "title": "سنة تالتة — الترم الأول",
   "subtitle": "نظم المعلومات · ملازم ومحاضرات ومراجعات",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "subjects": [
     {
       "id": "computer-networks",
@@ -1715,6 +1715,160 @@
                 "and"
               ]
             }
+          ],
+          "isReview": true,
+          "icon": "revision"
+        }
+      ],
+      "synonyms": [
+        "شبكات الحاسب",
+        "شبكات",
+        "computer networks",
+        "networks",
+        "network"
+      ],
+      "layout": "units",
+      "unitNoun": "فصل",
+      "tracks": [
+        {
+          "id": "net-atwan",
+          "sectionId": "atwan-chapters",
+          "bookSectionId": "atwan-book",
+          "spyId": "atwan",
+          "spyLabel": "د. أحمد عطوان",
+          "icon": "lecture",
+          "title": "1. د. أحمد عطوان — الفصول 1 إلى 7",
+          "sub": "Dr. Ahmed Atwan · Chapters 1–7",
+          "colLabels": [
+            "الفصل / المحاضرة",
+            "الكتاب (PDF)",
+            "الملخص (.md / Lec)",
+            "الأسئلة والحل (Q&A)"
+          ],
+          "units": [
+            {
+              "id": "atwan-ch1",
+              "badge": "Ch1",
+              "shortLabel": "Ch 1",
+              "title": "Ch 01: Introduction to Networks",
+              "sub": "pp. 3–21 · مراجعة",
+              "studyLabel": "الفصل 1: مقدمة في الشبكات",
+              "inExam": true,
+              "trackStudy": true
+            },
+            {
+              "id": "atwan-ch2",
+              "badge": "Ch2",
+              "shortLabel": "Ch 2",
+              "title": "Ch 02: Data Communication",
+              "sub": "pp. 22–47 · مراجعة",
+              "studyLabel": "الفصل 2: نقل البيانات",
+              "inExam": true,
+              "trackStudy": true
+            },
+            {
+              "id": "atwan-ch3",
+              "badge": "Ch3",
+              "shortLabel": "Ch 3",
+              "title": "Ch 03: Network Hardware & LAN",
+              "sub": "pp. 48–79 · مراجعة",
+              "studyLabel": "الفصل 3: أجهزة الشبكة والشبكات المحلية",
+              "inExam": true,
+              "trackStudy": true
+            },
+            {
+              "id": "atwan-ch4",
+              "badge": "Ch4",
+              "shortLabel": "Ch 4",
+              "title": "Ch 04: OSI Model",
+              "sub": "pp. 80–102 · مراجعة",
+              "studyLabel": "الفصل 4: نموذج OSI",
+              "inExam": true,
+              "trackStudy": true
+            },
+            {
+              "id": "atwan-ch5",
+              "badge": "Ch5",
+              "shortLabel": "Ch 5",
+              "title": "Ch 05: Protocols",
+              "sub": "pp. 103–162 · مشروحة",
+              "studyLabel": "الفصل 5: البروتوكولات",
+              "inExam": true,
+              "trackStudy": true
+            },
+            {
+              "id": "atwan-ch6",
+              "badge": "Ch6",
+              "shortLabel": "Ch 6",
+              "title": "Ch 06: Wide Area Networks",
+              "sub": "pp. 163–176 · مشروحة",
+              "studyLabel": "الفصل 6: الشبكات واسعة النطاق",
+              "inExam": true,
+              "trackStudy": true
+            },
+            {
+              "id": "atwan-ch7",
+              "badge": "Ch7",
+              "shortLabel": "Ch 7",
+              "title": "Ch 07: Addressing",
+              "sub": "pp. 177–205 · مشروحة",
+              "studyLabel": "الفصل 7: العنونة",
+              "inExam": true,
+              "trackStudy": true
+            },
+            {
+              "id": "atwan-lec1-3",
+              "badge": "Lec",
+              "title": "ملخصات وأسئلة المحاضرات 1–3",
+              "sub": "Lec 01–03",
+              "inExam": false,
+              "trackStudy": false
+            },
+            {
+              "id": "atwan-lec4-5",
+              "badge": "Lec",
+              "title": "محاضرات 4–5 و IPv4 Structure",
+              "sub": "Lec 04–05 + IPv4",
+              "inExam": false,
+              "trackStudy": false
+            }
+          ]
+        },
+        {
+          "id": "net-mahfouz",
+          "sectionId": "mahfouz",
+          "spyId": "mahfouz",
+          "spyLabel": "د. محمد محفوظ",
+          "icon": "slides",
+          "title": "2. د. محمد محفوظ — Kurose & Ross",
+          "sub": "Dr. Mahfouz · Ch. 1 (Full) + Ch. 2 (Slides 1–42)",
+          "colLabels": [
+            "الفصل",
+            "السلايدز (PDF)",
+            "الملخص (.md)",
+            "الأسئلة والحل (Q&A)"
+          ],
+          "units": [
+            {
+              "id": "mahfouz-ch1",
+              "badge": "Ch1",
+              "shortLabel": "Ch 1",
+              "title": "Ch 01: Introduction (Full)",
+              "sub": "84 Slides · Full",
+              "studyLabel": "شابتر 1: مقدمة (كامل)",
+              "inExam": true,
+              "trackStudy": true
+            },
+            {
+              "id": "mahfouz-ch2",
+              "badge": "Ch2",
+              "shortLabel": "Ch 2",
+              "title": "Ch 02: Application Layer",
+              "sub": "Slides 1–42 (حتى Web Caches)",
+              "studyLabel": "شابتر 2: طبقة التطبيقات",
+              "inExam": true,
+              "trackStudy": true
+            }
           ]
         }
       ]
@@ -2430,7 +2584,9 @@
                 "First",
                 "Lectures",
                 "Youssef"
-              ]
+              ],
+              "isPastExam": true,
+              "examLabel": "Database II — Previous Exams (Midterm)"
             },
             {
               "id": "مراجعة-الأسئلة-المتكررة-is313p-database-system-ii-3",
@@ -2465,7 +2621,9 @@
                 "Database",
                 "System",
                 "II"
-              ]
+              ],
+              "isPastExam": true,
+              "examLabel": "Database II — Frequent Questions IS313P"
             },
             {
               "id": "database-system-ii-exam-questions-youssef-nageh",
@@ -2545,10 +2703,23 @@
                 "الجزء",
                 "المقرر",
                 "علينا"
-              ]
+              ],
+              "isPastExam": true,
+              "examLabel": "Database II — Past Years Exams (Assigned Part)"
             }
-          ]
+          ],
+          "isReview": true,
+          "icon": "revision"
         }
+      ],
+      "synonyms": [
+        "قواعد بيانات 2",
+        "قواعد البيانات",
+        "قواعد بيانات",
+        "database 2",
+        "database",
+        "db2",
+        "db"
       ]
     },
     {
@@ -3514,15 +3685,22 @@
                 "Nageh"
               ]
             }
-          ]
+          ],
+          "isReview": true,
+          "icon": "revision"
         }
+      ],
+      "synonyms": [
+        "نظرية المعلومات",
+        "نظريه المعلومات",
+        "information theory"
       ]
     },
     {
       "id": "research-methods",
       "name": "Research Methods",
       "nameAr": "مناهج البحث",
-      "accent": "#6f9e7e",
+      "accent": "var(--research-accent)",
       "icon": "science",
       "youtube": "",
       "sections": [
@@ -4136,7 +4314,9 @@
                 "Youssef",
                 "Nageh"
               ],
-              "docTag": "أسئلة"
+              "docTag": "أسئلة",
+              "isPastExam": true,
+              "examLabel": "Research Methods — Previous Exams (Midterm)"
             },
             {
               "id": "research-1-to-4-exam-questions-byamr-hesmam",
@@ -4171,7 +4351,9 @@
                 "Hesmam",
                 "byAmr"
               ],
-              "docTag": "أسئلة"
+              "docTag": "أسئلة",
+              "isPastExam": true,
+              "examLabel": "Research Methods — Exam Questions 1–4"
             },
             {
               "id": "research-methods-question-bank-translated-explained-1-to-4",
@@ -4214,8 +4396,16 @@
                 "to"
               ]
             }
-          ]
+          ],
+          "isReview": true,
+          "icon": "revision"
         }
+      ],
+      "synonyms": [
+        "اساليب البحث",
+        "مناهج البحث",
+        "طرق البحث",
+        "research methods"
       ]
     },
     {
@@ -5114,7 +5304,9 @@
                 "Solved",
                 "Exams"
               ],
-              "midtermReview": true
+              "midtermReview": true,
+              "isPastExam": true,
+              "examLabel": "System Analysis — Solved Exams IS312P"
             },
             {
               "id": "midterm-summary-5-lectures-youssef-nageh",
@@ -5179,7 +5371,9 @@
                 "Youssef",
                 "Nageh"
               ],
-              "midtermReview": true
+              "midtermReview": true,
+              "isPastExam": true,
+              "examLabel": "System Analysis — Previous Exams (Midterm)"
             },
             {
               "id": "mid-and-oral-solved-system-analysis",
@@ -5212,7 +5406,9 @@
                 "System",
                 "Analysis"
               ],
-              "midtermReview": true
+              "midtermReview": true,
+              "isPastExam": true,
+              "examLabel": "System Analysis — Mid & Oral Solved"
             },
             {
               "id": "mid-and-oral-unsolved-system-analysis",
@@ -5248,9 +5444,38 @@
               "midtermReview": true
             }
           ],
-          "important": true
+          "important": true,
+          "isReview": true,
+          "icon": "revision"
         }
+      ],
+      "synonyms": [
+        "تحليل النظم",
+        "تحليل نظم",
+        "system analysis",
+        "systems analysis"
       ]
+    }
+  ],
+  "sectionsCount": 11,
+  "communityLinks": [
+    {
+      "id": "telegram",
+      "kind": "telegram",
+      "label": "تليجرام",
+      "url": "https://t.me/Materials_IS_2027"
+    },
+    {
+      "id": "whatsapp-is",
+      "kind": "whatsapp",
+      "label": "واتساب IS",
+      "url": "https://chat.whatsapp.com/Lo9Mw7ck8VOGmLm3aj0slp"
+    },
+    {
+      "id": "whatsapp-cis",
+      "kind": "whatsapp",
+      "label": "واتساب CIS",
+      "url": "https://chat.whatsapp.com/LwuhcrKpEwJ6XfvAQ7Vdk3"
     }
   ]
 }

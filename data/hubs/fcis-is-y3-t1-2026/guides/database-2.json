@@ -1,0 +1,2689 @@
+{
+  "version": 1,
+  "subjectId": "database-2",
+  "updatedAt": "2026-12-05",
+  "ignoredSourceIds": [
+    "database-previous-exam-questions-first-6-lectures-midterm-youssef",
+    "مراجعة-الأسئلة-المتكررة-is313p-database-system-ii-3",
+    "database-system-ii-exam-questions-youssef-nageh",
+    "الاسئلة-اللي-جات-ف-امتحانات-السنين-اللي-فاتت-على-الجزء-المقرر-علينا"
+  ],
+  "presets": [
+    {
+      "id": "midterm-1-6",
+      "label": "مراجعة الميدترم (المحاضرات 1–6)",
+      "labelEn": "Midterm Review (Lectures 1–6)",
+      "unitIds": [
+        "lec-01",
+        "lec-02",
+        "lec-03",
+        "lec-04",
+        "lec-05",
+        "lec-06"
+      ]
+    },
+    {
+      "id": "transactions-concurrency",
+      "label": "المعاملات والتحكم في التزامن (Lec 2–3)",
+      "labelEn": "Transactions & Concurrency Control (Lec 2–3)",
+      "unitIds": [
+        "lec-02",
+        "lec-03"
+      ]
+    },
+    {
+      "id": "recovery-security-integrity",
+      "label": "الاسترداد والأمان وسلامة البيانات (Lec 4–6)",
+      "labelEn": "Recovery, Security & Data Integrity (Lec 4–6)",
+      "unitIds": [
+        "lec-04",
+        "lec-05",
+        "lec-06"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "lec-01",
+      "order": 1,
+      "track": null,
+      "lectureNumbers": [
+        1
+      ],
+      "questionIdPrefixes": [
+        "db-l1-"
+      ],
+      "label": "Lec 01 — Introduction & Purpose of Database Systems",
+      "labelAr": "المحاضرة الأولى: مقدمة وأهمية أنظمة قواعد البيانات",
+      "sources": [
+        {
+          "fileId": "database-ii-lecture-01",
+          "kind": "lecture",
+          "sha256": "ccc8ec32ed6944f65a99bba804a7d38d2283106880ad4c57805e67173a09ee0a"
+        },
+        {
+          "fileId": "database-midterm-summary-6-lectures-youssef-nageh",
+          "kind": "review",
+          "sha256": "dd82dd933b7bc8de56a28c3abfac5aaf77f12ba937527429c53defab5e3298c2"
+        }
+      ],
+      "overviewAr": "تبدأ المحاضرة الأولى بمراجعة سريعة لسبب احتياجنا لأنظمة إدارة قواعد البيانات (DBMS) من خلال استعراض العيوب السبعة لأنظمة الملفات التقليدية (File Systems) مثل تكرار البيانات وعدم اتساقها وعزلها وصعوبة الوصول إليها ومشاكل السلامة والذرية والتزامن والأمان. كما تستعرض خريطة موضوعات الكورس المتقدمة والمراجع المعتمدة.",
+      "overviewEn": "Lecture 1 begins with a concise review of why Database Management Systems (DBMS) are needed by examining the seven drawbacks of traditional File Systems—such as data redundancy and inconsistency, data isolation, difficulty accessing data, integrity problems, lack of atomicity, concurrency anomalies, and security issues. It also outlines the advanced course roadmap and core textbooks.",
+      "sections": [
+        {
+          "id": "file-systems-drawbacks-redundancy-isolation",
+          "heading": "Drawbacks of File Systems: Redundancy, Isolation & Access",
+          "headingAr": "عيوب أنظمة الملفات: التكرار وعزل البيانات وصعوبة الوصول",
+          "pages": "4",
+          "sourceFileId": "database-ii-lecture-01",
+          "summaryAr": "في البداية كانت التطبيقات بتتبني فوق File Systems عادية، وده كان بيسبب تكرار نفس البيانات في ملفات متعددة بصيغ مختلفة (Data Redundancy & Inconsistency)، وبالتالي زيادة مساحة التخزين واحتمال تضارب القيم. كمان كان لازم تكتب برنامج جديد لكل مهمة وصول للبيانات، مع صعوبة دمج البيانات المشتتة في ملفات وصيغ مختلفة (Data Isolation).",
+          "summaryEn": "Early applications were built directly on top of ordinary File Systems, causing the same data to be duplicated across multiple files in different formats (Data Redundancy & Inconsistency), which increased storage consumption and risked conflicting values. Additionally, a new program had to be written for every data-access task, and combining data scattered across disparate files and formats was difficult (Data Isolation).",
+          "points": [
+            "Data Redundancy and Inconsistency: تخزين نفس المعلومة في أكتر من ملف وبصيغ مختلفة يستهلك مساحة تخزين إضافية ويؤدي لتعارض البيانات عند تحديث نسخة ونسيان أخرى.",
+            "الحل الأساسي للتخلص من تكرار البيانات (Eliminating Data Redundancy) هو تنظيم الجداول عبر Normalizing the database.",
+            "Difficulty in Accessing Data: أي استعلام أو مهمة جديدة في نظام الملفات تحتاج لكتابة برنامج مخصص، بينما يوفر الـ DBMS مستودعًا مركزيًا موحدًا (Centralized repository) يسهل الوصول إليه.",
+            "Data Isolation: تشتت البيانات في ملفات وصيغ متباينة يصعّب استخلاصها معًا، ويُحل بدمج البيانات من مصادرها المختلفة (Integrating data) في قاعدة بيانات واحدة متكاملة (Integrated)."
+          ],
+          "pointsEn": [
+            "Data Redundancy and Inconsistency: Storing the same information in multiple files and formats wastes storage space and leads to conflicting data when one copy is updated while another is overlooked.",
+            "The primary solution for eliminating data redundancy is organizing tables by normalizing the database.",
+            "Difficulty in Accessing Data: Any new query or task in a file system requires writing a custom program, whereas a DBMS provides a unified centralized repository that is easy to access.",
+            "Data Isolation: Data scattered across different files and formats is hard to retrieve together; this is solved by integrating data from different sources into a single integrated database."
+          ],
+          "examTrap": "الامتحان بيفرّق بين حلّين مهمين: تقليل تكرار البيانات (Data Redundancy) علاجه الأساسي هو Normalizing the database، أما حل مشكلة عزل البيانات وتشتتها (Data Isolation) فهو Integrating data from different sources. كمان جملة 'Data is integrated' من المزايا الأساسية للـ DBMS.",
+          "examTrapEn": "Exams distinguish between two key solutions: reducing Data Redundancy is primarily achieved by normalizing the database, whereas solving Data Isolation is achieved by integrating data from different sources. Also remember that 'Data is integrated' is one of the core advantages of a DBMS.",
+          "linkedQuestionIds": [
+            "db-l1-015",
+            "db-l1-018",
+            "db-l1-001",
+            "db-l1-002",
+            "db-l1-003",
+            "db-l1-004",
+            "db-l1-005",
+            "db-l1-006",
+            "db-l1-019",
+            "db-l1-021",
+            "db-l1-023"
+          ]
+        },
+        {
+          "id": "integrity-atomicity-concurrency-security",
+          "heading": "Integrity, Atomicity, Concurrency & Security Challenges",
+          "headingAr": "تحديات السلامة والذرية والتزامن والأمان",
+          "pages": "4–5",
+          "sourceFileId": "database-ii-lecture-01",
+          "summaryAr": "بالإضافة للتكرار والعزل (Data Redundancy & Isolation)، تعاني أنظمة الملفات من أربع مشاكل خطيرة تحلها أنظمة قواعد البيانات (DBMS): قيود السلامة المدفونة في الكود (Integrity Constraints)، غياب ذرية التحديثات عند الأعطال (Atomicity of Updates)، تضارب الوصول المتزامن لأكثر من مستخدم (Concurrent Access Anomalies)، وصعوبة منح صلاحيات جزئية على البيانات (Security Problems / Partial Access).",
+          "summaryEn": "Beyond redundancy and isolation, file systems suffer from four serious problems solved by a DBMS: integrity constraints buried in application code, lack of update atomicity during failures, concurrent access anomalies across multiple users, and difficulty granting partial access permissions (Security Problems).",
+          "points": [
+            "Integrity Problems: في الـ File System بتكون القيود (مثل account balance > 0) مكتوبة ومدفونة جوه كود البرنامج (Buried in program code) فصعب إضافة قيود جديدة أو تعديلها، عكس الـ DBMS اللي فيه قيود صريحة (Foreign key, Unique, Check) يسهل تعديلها.",
+            "Atomicity of Updates: عند حدوث عطل أثناء عملية مثل تحويل أموال بين حسابين، يجب أن تتم العملية بالكامل أو لا تتم إطلاقًا (All or nothing)، ويضمن الـ DBMS ذلك عبر Transaction log وآليات Recovery و Commit protocols.",
+            "Concurrent Access by Multiple Users: دخول مستخدمين في نفس اللحظة بدون تحكم يسبب Data inconsistency (مثال: شخصان يقرآن رصيد 100 ويسحب كل منهما 50 في نفس الوقت)، ويعالجه الـ DBMS عبر Concurrency Control (Locking, Timestamping, Optimistic) كما يعالج ظهور صفوف جديدة أثناء المعاملة (Phantom problem).",
+            "Security Problems: في أنظمة الملفات صعب تدي المستخدم صلاحية لجزء من البيانات دون الباقي؛ أما الـ DBMS فيوفر Access controls و Encryption و Multilevel security."
+          ],
+          "pointsEn": [
+            "Integrity Problems: In a file system, constraints (such as account balance > 0) are buried in program code, making it hard to add new constraints or modify existing ones; in contrast, a DBMS provides explicit constraints (Foreign Key, Unique, Check) that are easy to alter.",
+            "Atomicity of Updates: When a failure occurs during an operation such as transferring funds between two accounts, the operation must execute completely or not at all (All or Nothing); a DBMS guarantees this through a transaction log, recovery mechanisms, and commit protocols.",
+            "Concurrent Access by Multiple Users: Uncontrolled simultaneous access by multiple users causes data inconsistency (for example, two users reading a balance of 100 and each withdrawing 50 at the same time); a DBMS handles this via Concurrency Control (Locking, Timestamping, Optimistic) and also addresses the Phantom problem when new rows appear during a transaction.",
+            "Security Problems: In file systems, it is difficult to grant a user access to only part of the data without exposing the rest; a DBMS provides access controls, encryption, and multilevel security."
+          ],
+          "examTrap": "انتبه لعبارة متكررة في الصح والغلط والاختياري: في الـ File system بتكون الـ Integrity constraints مكتوبة جوه كود البرنامج بدل ما تتكتب بشكل صريح (True)، بينما في الـ Database system يسهل إضافة أو تغيير القيود. وكمان من مزايا الـ DBMS الأساسية في الأسئلة: Multilevel security.",
+          "examTrapEn": "Watch out for a recurring True/False and MCQ statement: in a file system, integrity constraints are buried in program code rather than stated explicitly (True), whereas in a database system constraints are easy to add or change. Also note that Multilevel security frequently appears in exam questions as a key DBMS advantage.",
+          "linkedQuestionIds": [
+            "db-l1-016",
+            "db-l1-022",
+            "db-l1-007",
+            "db-l1-008",
+            "db-l1-009",
+            "db-l1-010",
+            "db-l1-011",
+            "db-l1-012",
+            "db-l1-013",
+            "db-l1-014",
+            "db-l1-017",
+            "db-l1-020",
+            "db-l1-024",
+            "db-l1-025",
+            "db-l1-026",
+            "db-l1-027",
+            "db-l1-349",
+            "db-l1-360"
+          ]
+        },
+        {
+          "id": "course-scope-prerequisites-topics",
+          "heading": "Course Scope, Prerequisites & Core Topics",
+          "headingAr": "نطاق الكورس والمتطلبات السابقة والموضوعات الرئيسية",
+          "pages": "6–10",
+          "sourceFileId": "database-ii-lecture-01",
+          "summaryAr": "مادة Database System II (IS313P) كورس متقدم بيكمّل على مفاهيم قواعد البيانات الأساسية، وبيركز في الجزء الأول (موضوعات الميدترم) على إدارة المعاملات، التحكم في التزامن، استرداد البيانات، الأمان ومنح الصلاحيات، وسلامة البيانات.",
+          "summaryEn": "Database System II (IS313P) is an advanced course that builds upon fundamental database concepts. Its first part (midterm topics) focuses on transaction processing, concurrency control, database recovery, database security and authorization, and data integrity.",
+          "points": [
+            "المتطلبات السابقة للمراجعة: معمارية أنظمة قواعد البيانات، Relational Data Model & Constraints، نمذجة ER، Functional Dependencies & Normalization، وأساسيات SQL.",
+            "الموضوعات الستة الأساسية في الميدترم: Transaction Processing، Concurrency Control، Database Recovery، Database Security، و Database Integrity.",
+            "موضوعات الجزء المتقدم لاحقًا: Relational Algebra & Calculus، Query Processing & Optimization، و OODBMS و Distributed & NoSQL Databases.",
+            "المراجع الرئيسية: Elmasri & Navathe (6th ed.)، و Date (8th ed.)، و Connolly & Begg (4th ed.)."
+          ],
+          "pointsEn": [
+            "Prerequisites to review: Database System Architecture, Relational Data Model & Constraints, ER Modeling, Functional Dependencies & Normalization, and SQL fundamentals.",
+            "Core midterm topics: Transaction Processing, Concurrency Control, Database Recovery, Database Security, and Database Integrity.",
+            "Advanced topics covered later: Relational Algebra & Calculus, Query Processing & Optimization, OODBMS, and Distributed & NoSQL Databases.",
+            "Core textbooks: Elmasri & Navathe (6th ed.), Date (8th ed.), and Connolly & Begg (4th ed.)."
+          ],
+          "examTrap": "افتكر دايمًا إن وظيفة الـ Concurrency Control في الـ DBMS هي السماح بالوصول المشترك المتزامن (Shared access) بأمان مع الحفاظ على اتساق البيانات، وإن الـ Normalization هو حجر الأساس اللي بتراجعه قبل دراسة المعاملات.",
+          "examTrapEn": "Always remember that the role of Concurrency Control in a DBMS is to allow safe shared concurrent access while preserving data consistency, and that Normalization is the foundational topic reviewed prior to studying transactions.",
+          "linkedQuestionIds": [
+            "db-l1-002",
+            "db-l1-016",
+            "db-l1-018"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Data Redundancy & Inconsistency",
+          "ar": "تكرار البيانات وعدم اتساقها",
+          "meaning": "تخزين نسخ مكررة من نفس البيانات في عدة ملفات وبصيغ مختلفة، مما يزيد استهلاك التخزين ويعرض القيم للتضارب عند تحديث ملف دون آخر.",
+          "meaningEn": "Storing duplicate copies of the same data across multiple files and in different formats, which increases storage overhead and exposes values to inconsistency when one file is updated without updating the others.",
+          "examNote": "يُعالج التكرار أساسًا عبر Normalization.",
+          "examNoteEn": "Redundancy is primarily addressed through Normalization.",
+          "page": 4
+        },
+        {
+          "term": "Data Isolation",
+          "ar": "عزل البيانات",
+          "meaning": "تبعثر البيانات في ملفات متعددة وبصيغ متباينة مما يصعّب كتابة برامج تسترجع بيانات مشتركة من أكثر من مصدر.",
+          "meaningEn": "Scattering of data across multiple files and varying formats, making it difficult to write programs that retrieve combined data from multiple sources.",
+          "examNote": "الحل هو دمج البيانات (Integrating data) في قاعدة بيانات موحدة.",
+          "examNoteEn": "Solved by integrating data into a unified database.",
+          "page": 4
+        },
+        {
+          "term": "Integrity Problems",
+          "ar": "مشاكل سلامة البيانات",
+          "meaning": "دفن قيود التحقق من صحة البيانات داخل كود البرامج في أنظمة الملفات بدلًا من تعريفها صراحةً، مما يصعّب تعديلها أو إضافة قيود جديدة.",
+          "meaningEn": "Burying data validation constraints inside application program code in file systems rather than defining them explicitly, making it difficult to modify or add new constraints.",
+          "examNote": "من أمثلة القيود: Foreign key, Unique, Check.",
+          "examNoteEn": "Examples of explicit constraints include Foreign Key, Unique, and Check.",
+          "page": 4
+        },
+        {
+          "term": "Atomicity of Updates",
+          "ar": "ذرية التحديثات",
+          "meaning": "ضرورة تنفيذ كل عمليات المعاملة الواحدة بالكامل أو عدم تنفيذ أي منها إطلاقًا (All or Nothing) حتى لا تترك الأعطال قاعدة البيانات في حالة غير متسقة.",
+          "meaningEn": "The requirement that all operations of a single transaction execute completely or none execute at all (All or Nothing) so that failures never leave the database in an inconsistent state.",
+          "examNote": "مثال المحاضرة الكلاسيكي: تحويل أموال من حساب لآخر.",
+          "examNoteEn": "Classic lecture example: transferring funds from one account to another.",
+          "page": 5
+        },
+        {
+          "term": "Concurrent Access Anomaly",
+          "ar": "مشكلة الوصول المتزامن غير المنضبط",
+          "meaning": "وصول عدة مستخدمين وتعديلهم لنفس البيانات في وقت واحد دون تحكم، مما يؤدي لتضارب النتائج النهائية.",
+          "meaningEn": "Multiple users accessing and modifying the same data simultaneously without control, resulting in conflicting and corrupted final values.",
+          "examNote": "مثال المحاضرة: شخصان يقرآن الرصيد 100 ويسحب كل منهما 50 في الوقت نفسه.",
+          "examNoteEn": "Lecture example: two users read a balance of 100 and each withdraws 50 at the same time.",
+          "page": 5
+        },
+        {
+          "term": "Multilevel Security",
+          "ar": "الأمان متعدد المستويات",
+          "meaning": "ميزة في أنظمة قواعد البيانات تتيح منح المستخدمين صلاحيات وصول آمنة لمستويات وجزئيات محددة من البيانات دون كشف باقي قاعدة البيانات.",
+          "meaningEn": "A DBMS feature that allows granting users secure access permissions to specific security levels and subsets of data without exposing the rest of the database.",
+          "examNote": "تأتي بصيغة مباشرة في أسئلة مزايا الـ DBMS.",
+          "examNoteEn": "Appears directly in questions about DBMS advantages.",
+          "page": 5
+        },
+        {
+          "term": "Phantom Problem",
+          "ar": "مشكلة الصفوف الشبحية",
+          "meaning": "مشكلة تزامن تحدث عندما تُدرج معاملة أخرى صفوفًا (Tuples) جديدة تطابق شرط استعلام معاملة جارية لم تنتهِ بعد.",
+          "meaningEn": "A concurrency anomaly that occurs when another transaction inserts new tuples matching the query condition of an ongoing transaction that has not yet finished.",
+          "examNote": "ترتبط بإدراج صفوف جديدة بواسطة معاملات متزامنة.",
+          "examNoteEn": "Associated with the insertion of new rows by concurrent transactions.",
+          "page": 5
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Mapping File System Drawbacks to DBMS Solutions",
+          "expression": "Redundancy -> Normalization | Isolation -> Data Integration | Integrity -> Explicit Schema Constraints | Partial Updates -> Log & Recovery (Atomicity) | Multiuser Conflict -> Concurrency Control | Partial Access -> Multilevel Security",
+          "variables": "كل عيب من عيوب أنظمة الملفات يقابله آلية حل مباشرة داخل الـ DBMS.",
+          "variablesEn": "Each file system drawback maps directly to a corresponding DBMS solution mechanism.",
+          "whenToUse": "عند الإجابة على أسئلة تحديد سبب المشكلة أو أفضل آلية DBMS لعلاجها.",
+          "whenToUseEn": "Use when answering questions that ask to identify the cause of a problem or the best DBMS mechanism to resolve it.",
+          "page": 4
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "File Systems vs. Database Management Systems (DBMS)",
+          "columns": [
+            "وجه المقارنة",
+            "أنظمة الملفات (File Systems)",
+            "أنظمة قواعد البيانات (DBMS)"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "File Systems",
+            "Database Management Systems (DBMS)"
+          ],
+          "rows": [
+            [
+              "تكرار واتساق البيانات",
+              "تكرار عالٍ في ملفات وصيغ متعددة يسبب عدم اتساق (Data Redundancy & Inconsistency)",
+              "بيانات متكاملة (Integrated) وتقليل التكرار عبر Normalization"
+            ],
+            [
+              "الوصول للبيانات",
+              "صعب ويتطلب كتابة برنامج جديد لكل مهمة (Data Isolation / Difficulty Accessing Data)",
+              "مستودع مركزي موحد مع لغة استعلام (SQL)"
+            ],
+            [
+              "قيود السلامة (Integrity)",
+              "مدفونة في كود البرامج ويصعب تعديلها (Hard-Coded Integrity Constraints)",
+              "معرّفة صراحةً في المخطط (Schema) ويسهل إضافتها وتعديلها"
+            ],
+            [
+              "الذرية (Atomicity)",
+              "الأعطال قد تترك تحديثات جزئية غير متسقة (No Atomicity — Partial Updates)",
+              "تُضمن عبر System Log وبروتوكولات Recovery و Commit"
+            ],
+            [
+              "التزامن (Concurrency)",
+              "الوصول المتزامن غير المنضبط يتلف البيانات (Concurrent Access Anomalies)",
+              "يتحكم به عبر Locking أو Timestamping أو Optimistic"
+            ],
+            [
+              "الأمان (Security)",
+              "صعوبة منح صلاحيات على جزء محدد من البيانات (No Partial Access / Multilevel Security)",
+              "Access Controls وتشفير و Multilevel Security"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Data Redundancy & Consistency",
+              "High duplication across multiple files and formats causing inconsistency (Data Redundancy & Inconsistency)",
+              "Integrated data with reduced redundancy via Normalization"
+            ],
+            [
+              "Data Access",
+              "Difficult; requires writing a new program for each task (Data Isolation / Difficulty Accessing Data)",
+              "Unified centralized repository with a query language (SQL)"
+            ],
+            [
+              "Integrity Constraints",
+              "Hard-coded inside application programs and difficult to modify (Hard-Coded Integrity Constraints)",
+              "Explicitly defined in the Schema and easy to add or modify"
+            ],
+            [
+              "Atomicity",
+              "Failures can leave partial inconsistent updates (No Atomicity — Partial Updates)",
+              "Guaranteed via System Log and Recovery and Commit protocols"
+            ],
+            [
+              "Concurrency",
+              "Uncontrolled concurrent access corrupts data (Concurrent Access Anomalies)",
+              "Controlled via Locking, Timestamping, or Optimistic techniques"
+            ],
+            [
+              "Security",
+              "Difficult to grant permissions on a specific subset of data (No Partial Access / Multilevel Security)",
+              "Access Controls, Encryption, and Multilevel Security"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lec-02",
+      "order": 2,
+      "track": null,
+      "lectureNumbers": [
+        2
+      ],
+      "questionIdPrefixes": [
+        "db-l2-"
+      ],
+      "label": "Lec 02 — Transaction Processing Concepts",
+      "labelAr": "المحاضرة الثانية: مفاهيم معالجة المعاملات (Transaction Processing)",
+      "sources": [
+        {
+          "fileId": "database-ii-lecture-02",
+          "kind": "lecture",
+          "sha256": "fc2564e0a7dc7507610fbe9113ccf7def80dbdf3f55da4a74e801a763892dcc8"
+        },
+        {
+          "fileId": "database-midterm-summary-6-lectures-youssef-nageh",
+          "kind": "review",
+          "sha256": "dd82dd933b7bc8de56a28c3abfac5aaf77f12ba937527429c53defab5e3298c2"
+        }
+      ],
+      "overviewAr": "تغطي المحاضرة الثانية العمود الفقري لمفهوم الـ Transaction: تعريفها وعملياتها الأساسية والفرق بين التنفيذ المتداخل (Interleaved) والمتوازي (Parallel)، ثم تشرح المشاكل الأربعة التي يسببها غياب التحكم في التزامن، وحالات المعاملة الخمس، وسجل النظام (System Log)، وخصائص ACID، وتصنيف الجداول (Schedules) بناءً على Recoverability و Serializability واختبارها بالـ Precedence Graph.",
+      "overviewEn": "Lecture 2 covers the backbone of transaction processing: defining a transaction, its basic operations, and the distinction between interleaved and parallel execution; explaining the four concurrency problems; examining the five transaction states, the System Log, ACID properties, and classifying schedules by Recoverability and Serializability using the Precedence Graph.",
+      "sections": [
+        {
+          "id": "transactions-and-execution-models",
+          "heading": "Transactions, Basic Operations & Execution Models",
+          "headingAr": "تعريف المعاملة والعمليات الأساسية ونماذج التنفيذ",
+          "pages": "3–6",
+          "sourceFileId": "database-ii-lecture-02",
+          "summaryAr": "الـ Transaction هي وحدة منطقية ذرية لمعالجة قاعدة البيانات بتضم عملية وصول أو أكتر (قراءة أو كتابة)، وبتتحدد ببداية ونهاية (begin transaction و end transaction) وممكن البرنامج الواحد يحتوي على أكتر من معاملة. كما تفرق المحاضرة بين أنظمة المستخدم الواحد ومتعددة المستخدمين (مثل Client-Server و File-Server و Teleprocessing) وبين التنفيذ المتداخل والمتوازي.",
+          "summaryEn": "A Transaction is an atomic logical unit of database processing that includes one or more database access operations (read or write), bounded by begin transaction and end transaction, and a single program may contain multiple transactions. The lecture also distinguishes single-user from multiuser systems (Client-Server, File-Server, Teleprocessing) and interleaved versus parallel execution.",
+          "points": [
+            "Single-user System: يُثبّت على جهاز واحد ولا يستخدمه إلا مستخدم واحد في المرة، بينما Multiuser System (مثل Client-Server) يخدم عدة مستخدمين في نفس الوقت.",
+            "Interleaved Processing: معالج واحد (One CPU) يبدّل بين أجزاء المعاملات المتزامنة؛ يتيح التعددية لكنه قد يسبب أوقات انتظار طويلة (Long wait times).",
+            "Parallel Processing: عدة معالجات (Multiple CPUs) تنفذ مهام متفرعة في اللحظة نفسها؛ يرفع الأداء لكنه أصعب في التنسيق (Coordination).",
+            "العمليات الأساسية على العناصر: read_item(X) تقرأ العنصر من قاعدة البيانات إلى متغير في البرنامج، و write_item(X) تكتب قيمة المتغير داخل قاعدة البيانات."
+          ],
+          "pointsEn": [
+            "Single-user System: Installed on a single machine and used by only one user at a time, whereas a Multiuser System (such as Client-Server) serves multiple users simultaneously.",
+            "Interleaved Processing: A single CPU switches back and forth among concurrent transactions; it enables multiprogramming but can cause long wait times.",
+            "Parallel Processing: Multiple CPUs execute separate tasks at the exact same instant; it boosts performance but is harder to coordinate.",
+            "Basic item operations: read_item(X) reads data item X from the database into a program variable, and write_item(X) writes the variable value back into the database."
+          ],
+          "examTrap": "سؤال مضمون في الامتحان: Transaction is a ______ unit of database processing -> الإجابة: logical (أو atomic unit of work). وكمان فرّق في الصح والغلط بين Interleaved (معالج واحد يبدّل بين العمليات) و Parallel (معالجات متعددة تعمل فعليًا في نفس اللحظة).",
+          "examTrapEn": "Guaranteed exam question: Transaction is a ______ unit of database processing -> Answer: logical (or atomic unit of work). Also distinguish in True/False between Interleaved (one CPU switching between operations) and Parallel (multiple CPUs executing simultaneously).",
+          "linkedQuestionIds": [
+            "db-l2-096",
+            "db-l2-028",
+            "db-l2-030",
+            "db-l2-031",
+            "db-l2-032",
+            "db-l2-033",
+            "db-l2-044",
+            "db-l2-045",
+            "db-l2-046",
+            "db-l2-047",
+            "db-l2-048",
+            "db-l2-049",
+            "db-l2-050",
+            "db-l2-051"
+          ]
+        },
+        {
+          "id": "concurrency-problems",
+          "heading": "Why Concurrency Control Is Needed: The 4 Problems",
+          "headingAr": "مشاكل التزامن الأربعة: Lost Update و Dirty Read و Incorrect Summary و Unrepeatable Read",
+          "pages": "7–11",
+          "sourceFileId": "database-ii-lecture-02",
+          "summaryAr": "لما تتداخل معاملات شغالة على نفس العناصر من غير تحكم، بتظهر أربع مشاكل كلاسيكية: ضياع التحديث (Lost Update)، القراءة المتسخة/المؤقتة (Dirty Read / Temporary Update)، الملخص غير الصحيح (Incorrect Summary)، والقراءة غير القابلة للتكرار (Unrepeatable Read).",
+          "summaryEn": "When concurrent transactions interleave on the same data items without concurrency control, four classic problems arise: Lost Update, Temporary Update (Dirty Read), Incorrect Summary, and Unrepeatable Read.",
+          "points": [
+            "Lost Update Problem: معاملتان تقرآن نفس العنصر X وتعدلانه بشكل متداخل فتُكتب قيمة فوق الأخرى ويضيع أحد التعديلات (Data corruption).",
+            "Temporary Update (Dirty Read) Problem: معاملة T1 تعدّل عنصرًا X وتقرأه معاملة أخرى T2 قبل أن تتراجع T1 وتفشل (Abort)، فتكون T2 قد بنت عملها على قيمة لم تُعتمد أصلًا.",
+            "Incorrect Summary Problem: معاملة تحسب دالة تجميعية (مثل SUM) على مجموعة عناصر بينما معاملة أخرى تعدّل بعضها، فتقرأ الدالة قيمًا قبل التحديث وأخرى بعده.",
+            "Unrepeatable Read Problem: معاملة T تقرأ نفس العنصر X مرتين، وتقوم معاملة أخرى بتعديله بين القراءتين فتستلم T قيمتين مختلفتين لنفس العنصر."
+          ],
+          "pointsEn": [
+            "Lost Update Problem: Two transactions read the same item X and modify it in an interleaved manner so that one write overwrites the other, losing an update (Data corruption).",
+            "Temporary Update (Dirty Read) Problem: Transaction T1 modifies item X and another transaction T2 reads X before T1 fails and aborts, leaving T2 relying on an uncommitted value that was rolled back.",
+            "Incorrect Summary Problem: One transaction computes an aggregate function (such as SUM) over a set of items while another transaction updates some of them, causing the aggregate to read some values before the update and others after.",
+            "Unrepeatable Read Problem: Transaction T reads the same item X twice, and another transaction modifies X between the two reads so T receives two different values for the same item."
+          ],
+          "examTrap": "تدريب عملي بيتكرر في الامتحان بالنص: الجدول S: r1(x), w1(x), r2(x), w2(x), A1, C2 (أو حتى C2, A1) يسبب مشكلة Dirty Read لأن T2 قرأت x اللي كتبتها T1 وبعدها T1 عملت Abort (A1). أما r1(x), w1(y), r2(x), w2(x), r1(x), C1, C2 فهو Unrepeatable Read لأن T1 قرأت x مرتين وبينهم T2 غيرته. أما r1(x), r2(x), w1(x), w2(x) فهو Lost Update.",
+          "examTrapEn": "A practical schedule drill repeated verbatim in exams: Schedule S: r1(x), w1(x), r2(x), w2(x), A1, C2 (or even C2, A1) causes a Dirty Read because T2 read x written by T1 and then T1 aborted (A1). In contrast, r1(x), w1(y), r2(x), w2(x), r1(x), C1, C2 is an Unrepeatable Read because T1 reads x twice while T2 modifies it in between. Meanwhile, r1(x), r2(x), w1(x), w2(x) is a Lost Update.",
+          "linkedQuestionIds": [
+            "db-l2-079",
+            "db-l3-363",
+            "db-l2-034",
+            "db-l2-035",
+            "db-l2-036",
+            "db-l2-037",
+            "db-l2-038",
+            "db-l2-039",
+            "db-l2-040",
+            "db-l2-042",
+            "db-l2-043",
+            "db-l2-052",
+            "db-l2-053",
+            "db-l2-054",
+            "db-l2-055",
+            "db-l2-073",
+            "db-l2-074",
+            "db-l2-075",
+            "db-l2-076",
+            "db-l2-077",
+            "db-l2-078",
+            "db-l2-080",
+            "db-l3-356"
+          ]
+        },
+        {
+          "id": "failures-states-and-system-log",
+          "heading": "Transaction Failures, States, System Log & Commit Point",
+          "headingAr": "أسباب الفشل، حالات المعاملة، سجل النظام ونقطة الاعتماد",
+          "pages": "12–19",
+          "sourceFileId": "database-ii-lecture-02",
+          "summaryAr": "عشان النظام يضمن إن المعاملة إما تكتمل نهائيًا (Committed) أو ما تسيبش أي أثر (Aborted)، بيتتبع 6 أسباب للفشل، ومراحل حياة المعاملة الخمس، وبيرصد كل تغييراتها في سجل النظام (System Log / Journal) المحفوظ على الديسك والمُنسوخ احتياطيًا على أشرطة الأرشفة.",
+          "summaryEn": "To ensure that every transaction either completes permanently (Committed) or leaves no trace (Aborted), the system tracks six causes of failure, the five transaction lifecycle states, and records all modifications in a System Log (Journal) stored on disk and periodically backed up to archival tapes.",
+          "points": [
+            "أسباب الفشل الستة: (1) Computer failure / system crash (فقدان الذاكرة الداخلية)، (2) Transaction/system error (قسمة على صفر، overflow، خطأ منطقي أو مقاطعة)، (3) Local errors/exceptions (بيانات غير موجودة أو abort مبرمج)، (4) Concurrency control enforcement (إلغاء معاملة لإعادة تشغيلها)، (5) Disk failure، (6) Physical catastrophes (انقطاع كهرباء، حريق، تخريب).",
+            "حالات المعاملة الخمس (Transaction States): Active -> Partially committed -> Committed -> Terminated، أو عند الفشل: Failed -> Terminated.",
+            "عمليات Recovery Manager: begin_transaction، read/write، end_transaction (فحص إمكانية التثبيت الدائم أو الإلغاء)، commit_transaction، و rollback/abort.",
+            "أنواع سجلات الـ Log: [start_transaction, T] و [write_item, T, X, old_value, new_value] و [read_item, T, X] و [commit, T] و [abort, T].",
+            "Commit Point: تُبلغه المعاملة عند إتمام كل عملياتها بنجاح وتسجيل آثارها في الـ Log؛ أما الـ Rollback فيُطلب لأي معاملة لها [start_transaction, T] دون [commit, T]."
+          ],
+          "pointsEn": [
+            "Six causes of failure: (1) Computer failure / system crash (loss of main memory), (2) Transaction/system error (division by zero, overflow, logical error, or interrupt), (3) Local errors/exceptions (data not found or programmed abort), (4) Concurrency control enforcement (aborting a transaction to restart it), (5) Disk failure, (6) Physical catastrophes (power outage, fire, sabotage).",
+            "Five Transaction States: Active -> Partially committed -> Committed -> Terminated, or upon failure: Failed -> Terminated.",
+            "Recovery Manager operations: begin_transaction, read/write, end_transaction (checking whether changes can be permanently committed or must be aborted), commit_transaction, and rollback/abort.",
+            "Log record types: [start_transaction, T], [write_item, T, X, old_value, new_value], [read_item, T, X], [commit, T], and [abort, T].",
+            "Commit Point: Reached when a transaction completes all its operations successfully and records their effects in the Log; rollback is required for any transaction that has [start_transaction, T] without [commit, T]."
+          ],
+          "examTrap": "احذر في الأسئلة من حالتين: (1) كلمة Locked ليست من الحالات الخمس للـ Transaction؛ الحالات هي Active, Partially committed, Committed, Failed, Terminated. (2) في أسباب الفشل، فرق بين Local errors (مثل عدم العثور على البيانات: data not found) و Transaction/system error (مثل المعاملات الخاطئة أو الخطأ المنطقي/البرمجي).",
+          "examTrapEn": "Watch out for two traps in questions: (1) 'Locked' is NOT one of the five transaction states; the five states are Active, Partially committed, Committed, Failed, and Terminated. (2) Among failure causes, distinguish Local errors (such as data not found) from Transaction/system errors (such as invalid operations or logical/programming errors).",
+          "linkedQuestionIds": [
+            "db-l2-056",
+            "db-l2-057",
+            "db-l2-058",
+            "db-l2-059",
+            "db-l2-060",
+            "db-l2-061",
+            "db-l2-062",
+            "db-l2-095",
+            "db-l2-097",
+            "db-l2-104",
+            "db-l2-114",
+            "db-l2-115",
+            "db-l2-116",
+            "db-l2-117"
+          ]
+        },
+        {
+          "id": "acid-and-schedule-recoverability",
+          "heading": "ACID Properties & Schedule Recoverability",
+          "headingAr": "خصائص ACID وتصنيف الجداول حسب قابلية الاسترداد",
+          "pages": "20–23",
+          "sourceFileId": "database-ii-lecture-02",
+          "summaryAr": "أي معاملة سليمة لازم تحقق خصائص ACID الأربع: Atomicity و Consistency preservation و Isolation و Durability. وعند تداخل المعاملات في جدول تنفيذ (Schedule)، بنصنّف الجداول حسب أمانها وقت التراجع إلى Recoverable و Cascadeless و Strict.",
+          "summaryEn": "Every valid transaction must satisfy the four ACID properties: Atomicity, Consistency preservation, Isolation, and Durability. When transactions interleave in a schedule, schedules are classified by their rollback safety into Recoverable, Cascadeless, and Strict.",
+          "points": [
+            "Atomicity (الذرية): المعاملة وحدة لا تتجزأ (تُنفذ بالكامل أو لا تُنفذ). Consistency: تنقل القاعدة من حالة متسقة لحالة متسقة أخرى.",
+            "Isolation (العزل): لا تظهر تعديلات المعاملة للآخرين قبل الـ Commit (يحل الـ Dirty Read ويمنع الـ Cascading Rollback). Durability (الدوام): التعديلات المعتمدة لا تضيع أبدًا بأي عطل لاحق.",
+            "Recoverable Schedule: لا تعمل أي معاملة Commit قبل أن تعمل جميع المعاملات التي قرأت منها Commit (فلا نحتاج للتراجع عن معاملة سبق اعتمادها).",
+            "Cascadeless Schedule: كل معاملة تقرأ فقط العناصر التي كتبتها معاملات سبق لها الـ Commit (يمنع الـ Cascading Rollback).",
+            "Strict Schedule: لا تستطيع أي معاملة قراءة أو كتابة العنصر X إلا بعد أن تعمل آخر معاملة كتبت X عملية Commit (الأكثر أمانًا)."
+          ],
+          "pointsEn": [
+            "Atomicity: A transaction is an indivisible unit (executed completely or not at all). Consistency: Preserves database consistency from one consistent state to another.",
+            "Isolation: Updates of a transaction are hidden from other transactions until commit (prevents Dirty Read and Cascading Rollback). Durability: Committed changes are never lost due to any subsequent failure.",
+            "Recoverable Schedule: No transaction T commits until all transactions from which T read have committed (so an already-committed transaction never needs to be rolled back).",
+            "Cascadeless Schedule: Every transaction reads only items written by transactions that have already committed (prevents Cascading Rollback).",
+            "Strict Schedule: No transaction may read or write an item X until the last transaction that wrote X has committed (the safest class)."
+          ],
+          "examTrap": "أسئلة ACID مليانة أفخاخ سهلة لو مركزتش: (1) كلمة Integrity (أو Dependency) مش ضمن حروف ACID! وكمان جملة 'Automated, Correct, Integrated, Defined' خطأ تمامًا (False). (2) في الجداول: في S: r1(x), r2(y), w1(x), r2(y), r2(x), w2(y), C2, C1 عملت T2 C2 قبل C1 مع إنها قرأت x من T1 -> إذن الجدول Unrecoverable (وليس Cascadeless)! ولو كان C1 قبل C2 (... C1, C2) فبيكون Recoverable لكنه requiring cascaded rollback لأن القراءة تمت قبل C1.",
+          "examTrapEn": "ACID questions contain easy traps if you lose focus: (1) Integrity (or Dependency) is NOT part of ACID, and 'Automated, Correct, Integrated, Defined' is completely False. (2) For schedules: in S: r1(x), r2(y), w1(x), r2(y), r2(x), w2(y), C2, C1, T2 commits (C2) before C1 even though it read x from T1 -> therefore the schedule is Unrecoverable (not Cascadeless). If C1 appeared before C2 (... C1, C2), it would be Recoverable but requiring cascaded rollback because the read occurred before C1.",
+          "linkedQuestionIds": [
+            "db-l2-098",
+            "db-l2-102",
+            "db-l2-063",
+            "db-l2-064",
+            "db-l2-065",
+            "db-l2-066",
+            "db-l2-067",
+            "db-l2-068",
+            "db-l2-069",
+            "db-l2-083",
+            "db-l2-084",
+            "db-l2-085",
+            "db-l2-087",
+            "db-l2-089",
+            "db-l2-091",
+            "db-l2-099",
+            "db-l2-100",
+            "db-l2-101",
+            "db-l2-103",
+            "db-l2-105",
+            "db-l2-355",
+            "db-l3-184"
+          ]
+        },
+        {
+          "id": "serializability-precedence-graph-and-view",
+          "heading": "Serializability: Conflict vs. View & Precedence Graph",
+          "headingAr": "قابلية التسلسل: Conflict و View ومخطط الأسبقية (Precedence Graph)",
+          "pages": "24–41",
+          "sourceFileId": "database-ii-lecture-02",
+          "summaryAr": "الجدول التسلسلي (Serial) ينفذ عمليات كل معاملة ورا بعض بدون تداخل، والجدول المتداخل بيكون صحيح لو كان Serializable يعني مكافئ لجدول تسلسلي. بنختبر الـ Conflict Serializability عمليًا ببناء Precedence Graph: لو خالي من الدورات (Acyclic) يبقى الجدول Conflict Serializable، أما الـ View Serializability فأقل تقييدًا ويسمح بـ Blind Writes.",
+          "summaryEn": "A Serial schedule executes each transaction consecutively without interleaving, and an interleaved schedule is considered correct if it is Serializable (equivalent to some serial schedule). Conflict Serializability is tested practically using a Precedence Graph: if acyclic, the schedule is Conflict Serializable. View Serializability is less restrictive and allows Blind Writes.",
+          "points": [
+            "تتعارض عمليتان (Conflict) فقط عند تحقق 3 شروط معًا: تنتميان لمعاملتين مختلفتين + على نفس العنصر X + إحداهما على الأقل write_item(X).",
+            "بناء Precedence (Serialization) Graph: نضيف سهمًا Ti -> Tj إذا ظهرت عملية في Ti قبل عملية متعارضة معها في Tj. الجدول Conflict Serializable إذا وفقط إذا لم توجد أي دورة (No cycles) في المخطط، وبترتيب طوبولوجي نجد الجدول التسلسلي المكافئ (مثل T2 - T3 - T1).",
+            "View Equivalence: نفس المعاملات والعمليات، كل قراءة تقرأ من نفس الكاتب (أو القيمة الأولية) في الجدولين، وآخر كتابة لكل عنصر تتم بنفس المعاملة في الجدولين.",
+            "العلاقة بينهما: كل جدول Conflict Serializable هو View Serializable والعكس غير صحيح (مثل وجود Blind writes: كتابة بدون قراءة العنصر أولًا في Sa: r1(X); w2(X); w1(X); w3(X)). ويتساوى المفهومان تحت فرضية Constrained write (new X = f(old X))."
+          ],
+          "pointsEn": [
+            "Two operations conflict only when all 3 conditions hold simultaneously: they belong to different transactions + they access the same data item X + at least one of them is write_item(X).",
+            "Constructing a Precedence (Serialization) Graph: Add a directed edge Ti -> Tj if an operation in Ti precedes a conflicting operation in Tj. A schedule is Conflict Serializable if and only if the graph contains no cycles, and topological sorting yields an equivalent serial schedule (such as T2 - T3 - T1).",
+            "View Equivalence: Both schedules have the same transactions and operations, every read reads from the same writer (or initial value) in both schedules, and the final write for each item is performed by the same transaction in both schedules.",
+            "Relationship: Every Conflict Serializable schedule is View Serializable, but the converse is false (for example, with Blind writes—writing an item without reading it first, as in Sa: r1(X); w2(X); w1(X); w3(X)). Both notions coincide under the Constrained Write assumption (new X = f(old X))."
+          ],
+          "examTrap": "خد بالك من تلات نقاط ذهبية في مسائل الجداول: (1) r1(X) و r2(X) لا يتعارضان (قراءتان)، و r1(X) و w1(X) لا يتعارضان (نفس المعاملة)، و w2(X) و w1(Y) لا يتعارضان (عنصران مختلفان). (2) لو طلع في الـ Precedence Graph دورة زي T1 -> T2 -> T3 -> T1 فالحكم القطعي إنه Not conflict serializable حتى لو كل التعارضات على نفس العنصر X! (3) في الاختبار العملي: r1(x), r1(y), w1(x), r2(x), r2(z), w2(z) ده Serial لأن عمليات T1 كلها خلصت قبل T2.",
+          "examTrapEn": "Keep three golden rules in mind for schedule problems: (1) r1(X) and r2(X) do not conflict (two reads), r1(X) and w1(X) do not conflict (same transaction), and w2(X) and w1(Y) do not conflict (different items). (2) If the Precedence Graph contains a cycle such as T1 -> T2 -> T3 -> T1, the schedule is definitely Not conflict serializable even if all conflicts involve the same item X. (3) In practical checks: r1(x), r1(y), w1(x), r2(x), r2(z), w2(z) is Serial because all operations of T1 finish before T2 begins.",
+          "linkedQuestionIds": [
+            "db-l2-081",
+            "db-l2-090",
+            "db-l2-092",
+            "db-l3-359",
+            "db-l2-070",
+            "db-l2-071",
+            "db-l2-072",
+            "db-l2-082",
+            "db-l2-086",
+            "db-l2-088",
+            "db-l2-093",
+            "db-l2-094",
+            "db-l2-106",
+            "db-l2-107",
+            "db-l2-108",
+            "db-l2-109",
+            "db-l2-110",
+            "db-l2-111",
+            "db-l2-112",
+            "db-l2-113",
+            "db-l3-183",
+            "db-l3-188"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Transaction",
+          "ar": "المعاملة",
+          "meaning": "وحدة منطقية وذرية لمعالجة قاعدة البيانات تتضمن عملية وصول أو أكثر (قراءة أو كتابة)، ويجب أن تكتمل بالكامل أو تُلغى بالكامل.",
+          "meaningEn": "An atomic logical unit of database processing that includes one or more access operations (read or write) and must either complete in full or be aborted completely.",
+          "examNote": "تمتد بين begin transaction و end transaction.",
+          "examNoteEn": "Bounded between begin transaction and end transaction.",
+          "page": 5
+        },
+        {
+          "term": "Lost Update Problem",
+          "ar": "مشكلة التحديث المفقود",
+          "meaning": "تداخل عمليات معاملتين على نفس العنصر بحيث تطغى كتابة إحداهما على تحديث الأخرى وتصبح القيمة النهائية خاطئة.",
+          "meaningEn": "An interleaving of two transactions on the same data item where one transaction’s write overwrites the other’s update, leaving an incorrect final value.",
+          "examNote": "تحدث عند التعديل المتزامن لنفس العنصر دون تزامن أو أقفال.",
+          "examNoteEn": "Occurs during concurrent modification of the same item without concurrency control or locks.",
+          "page": 7
+        },
+        {
+          "term": "Temporary Update (Dirty Read)",
+          "ar": "مشكلة التحديث المؤقت (القراءة المتسخة)",
+          "meaning": "تعديل معاملة لعنصر ثم فشلها وتراجعها، بينما تكون معاملة أخرى قد قرأت القيمة المعدلة المؤقتة قبل إرجاعها لأصلها.",
+          "meaningEn": "A problem where one transaction updates an item and subsequently fails and aborts, while another transaction has already read the temporary modified value before it was restored.",
+          "examNote": "وجود A1 بعد قراءة T2 لقيمة كتبتها T1 علامة واضحة عليها.",
+          "examNoteEn": "Seeing A1 after T2 reads a value written by T1 is a clear indicator.",
+          "page": 8
+        },
+        {
+          "term": "Incorrect Summary Problem",
+          "ar": "مشكلة الملخص غير الصحيح",
+          "meaning": "حساب دالة تجميعية (مثل المجموع) على عناصر معينة أثناء تحديث معاملة أخرى لبعضها، فتُقرأ قيم قبل التحديث وأخرى بعده.",
+          "meaningEn": "Computing an aggregate function (such as SUM) over several data items while another transaction updates some of them, resulting in reading a mix of pre-update and post-update values.",
+          "examNote": "ترتبط بدوال الـ Aggregate (مثل SUM).",
+          "examNoteEn": "Associated with aggregate functions such as SUM.",
+          "page": 9
+        },
+        {
+          "term": "Unrepeatable Read Problem",
+          "ar": "مشكلة القراءة غير القابلة للتكرار",
+          "meaning": "قراءة معاملة لنفس العنصر مرتين والحصول على قيمتين مختلفتين لأن معاملة أخرى عدّلته بين القراءتين.",
+          "meaningEn": "A transaction reading the same data item twice and obtaining two different values because another transaction modified the item between the two reads.",
+          "examNote": "ابحث عن r1(x) ... w2(x) ... r1(x).",
+          "examNoteEn": "Look for the pattern r1(x) ... w2(x) ... r1(x).",
+          "page": 10
+        },
+        {
+          "term": "System Log (Journal)",
+          "ar": "سجل النظام",
+          "meaning": "ملف على القرص يُنسخ دوريًا للأرشيف، يتتبع كل عمليات المعاملات المؤثرة على قيم عناصر قاعدة البيانات لدعم الاسترداد.",
+          "meaningEn": "A disk-resident file periodically backed up to archive storage that tracks all transaction operations affecting database item values to support recovery.",
+          "examNote": "يحفظ old_value و new_value في سجلات [write_item,T,X,old,new].",
+          "examNoteEn": "Stores old_value and new_value in [write_item, T, X, old, new] records.",
+          "page": 17
+        },
+        {
+          "term": "Commit Point",
+          "ar": "نقطة الاعتماد",
+          "meaning": "اللحظة التي تنفذ فيها المعاملة كل عمليات الوصول للبيانات بنجاح وتُسجّل آثارها في الـ System Log، بعدها يُكتب [commit, T] وتصبح تغييراتها دائمة.",
+          "meaningEn": "The point at which a transaction has successfully executed all its database access operations and recorded their effects in the System Log, after which [commit, T] is written and its changes become permanent.",
+          "examNote": "المعاملة التي لها start وليس لها commit تحتاج Rollback.",
+          "examNoteEn": "Any transaction with a start record but no commit record requires rollback.",
+          "page": 19
+        },
+        {
+          "term": "ACID Properties",
+          "ar": "خصائص المعاملات الأربع",
+          "meaning": "أربع خصائص أساسية للمعاملات: Atomicity (الذرية)، Consistency preservation (حفظ الاتساق)، Isolation (العزل)، Durability (الدوام).",
+          "meaningEn": "The four fundamental transaction properties: Atomicity, Consistency preservation, Isolation, and Durability.",
+          "examNote": "Integrity ليست ضمن خصائص ACID.",
+          "examNoteEn": "Integrity is NOT one of the ACID properties.",
+          "page": 20
+        },
+        {
+          "term": "Recoverable vs. Cascadeless vs. Strict Schedule",
+          "ar": "تصنيف الجداول حسب الاسترداد",
+          "meaning": "Recoverable يمنع الـ Commit قبل التزام من قُرئ منه؛ Cascadeless لا يقرأ إلا من معاملات Committed؛ Strict لا يقرأ ولا يكتب X حتى يلتزم آخر من كتبه.",
+          "meaningEn": "Recoverable prevents committing before the writer of a read item commits; Cascadeless reads only from committed transactions; Strict neither reads nor writes X until the last writer of X commits.",
+          "examNote": "كل Strict هو Cascadeless، وكل Cascadeless هو Recoverable.",
+          "examNoteEn": "Every Strict schedule is Cascadeless, and every Cascadeless schedule is Recoverable.",
+          "page": 23
+        },
+        {
+          "term": "Conflict Serializable Schedule",
+          "ar": "جدول قابل للتسلسل التعارضي",
+          "meaning": "جدول متداخل يكافئ تعارضيًا (Conflict equivalent) جدولًا تسلسليًا، بحيث يكون ترتيب أي عمليتين متعارضتين متطابقًا في الجدولين.",
+          "meaningEn": "An interleaved schedule that is conflict equivalent to a serial schedule, meaning the relative order of every pair of conflicting operations is identical in both schedules.",
+          "examNote": "يُختبر عبر خلو الـ Precedence Graph من أي دورة (Acyclic).",
+          "examNoteEn": "Tested by checking that the Precedence Graph is acyclic (has no cycles).",
+          "page": 26
+        },
+        {
+          "term": "Precedence (Serialization) Graph",
+          "ar": "مخطط الأسبقية",
+          "meaning": "رسم بياني موجّه عُقده المعاملات، وفيه سهم Ti -> Tj إذا سبقت عملية في Ti عملية متعارضة معها في Tj.",
+          "meaningEn": "A directed graph whose nodes are transactions, with an edge Ti -> Tj whenever an operation in Ti precedes a conflicting operation in Tj.",
+          "examNote": "وجود أي Cycle يعني أن الجدول غير Conflict Serializable.",
+          "examNoteEn": "Any cycle means the schedule is not Conflict Serializable.",
+          "page": 29
+        },
+        {
+          "term": "View Serializability & Blind Write",
+          "ar": "قابلية التسلسل المنظوري والكتابة العمياء",
+          "meaning": "تكافؤ يعتمد على قراءة كل عملية لنفس القيمة وتطابق آخر كاتب لكل عنصر؛ والـ Blind Write هي كتابة عنصر دون قراءته مسبقًا.",
+          "meaningEn": "Equivalence based on every read obtaining the same value and the same final writer for each item; a Blind Write is writing an item without reading it first.",
+          "examNote": "أعم من Conflict Serializability عند وجود Blind writes.",
+          "examNoteEn": "More general than Conflict Serializability when Blind writes exist.",
+          "page": 33
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Conflict Condition & Precedence Graph Rule",
+          "expression": "Conflict(op_i, op_j) <=> (T_i != T_j) AND (item_i == item_j == X) AND (write in {op_i, op_j}); Edge T_i -> T_j iff op_i precedes op_j; Conflict Serializable <=> Graph is Acyclic (No Cycles)",
+          "variables": "op_i, op_j عمليات قراءة/كتابة؛ T_i, T_j معاملات مختلفة؛ X عنصر بيانات مشترك.",
+          "variablesEn": "op_i, op_j are read/write operations; T_i, T_j are distinct transactions; X is a shared data item.",
+          "whenToUse": "لتحديد هل الجدول Conflict Serializable واستخراج الجدول التسلسلي المكافئ عبر Topological Sort.",
+          "whenToUseEn": "Use to determine whether a schedule is Conflict Serializable and to derive an equivalent serial schedule via topological sort.",
+          "page": 29
+        },
+        {
+          "name": "View Equivalence Conditions (S ~ S')",
+          "expression": "(1) Same transactions & operations; (2) For each R_i(X), it reads the value written by the exact same W_j(X) (or initial value) in S and S'; (3) The final W_k(Y) of each item Y is by the same T_k in S and S'.",
+          "variables": "S جدول متداخل، S' جدول تسلسلي مرشح للمقارنة.",
+          "variablesEn": "S is an interleaved schedule; S' is a candidate serial schedule for comparison.",
+          "whenToUse": "لإثبات أن جدولًا يحتوي على Blind writes ما زال View Serializable رغم وجود دورة في Precedence Graph.",
+          "whenToUseEn": "Use to prove that a schedule containing Blind writes is still View Serializable despite a cycle in its Precedence Graph.",
+          "page": 34
+        },
+        {
+          "name": "Schedule Containment Hierarchy",
+          "expression": "Serial ⊂ Strict ⊂ Cascadeless ⊂ Recoverable; and Conflict Serializable ⊂ View Serializable",
+          "variables": "كل فئة داخلية تحقق شروط الفئات الأوسع منها تلقائيًا.",
+          "variablesEn": "Each inner class automatically satisfies the conditions of all enclosing outer classes.",
+          "whenToUse": "للإجابة السريعة على أسئلة الاستنتاج والعلاقات بين أنواع الجداول.",
+          "whenToUseEn": "Use for quick reasoning on implication and hierarchy questions across schedule types.",
+          "page": 23
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Concurrency Problems (Lost Update vs. Dirty Read vs. Incorrect Summary vs. Unrepeatable Read)",
+          "columns": [
+            "المشكلة",
+            "آلية الحدوث",
+            "الأثر على البيانات",
+            "نمط الجدول في الامتحان"
+          ],
+          "columnsEn": [
+            "Problem",
+            "Mechanism",
+            "Effect on Data",
+            "Exam Schedule Pattern"
+          ],
+          "rows": [
+            [
+              "Lost Update",
+              "معاملتان تقرآن نفس العنصر X وتكتب كل منهما تحديثها فوق الأخرى",
+              "ضياع تحديث إحدى المعاملتين وفساد القيمة (Data corruption)",
+              "r1(x), r2(x), w1(x), w2(x)"
+            ],
+            [
+              "Temporary Update (Dirty Read)",
+              "T1 تكتب X ثم تفشل (Abort)، و T2 تقرأ X قبل إرجاعها",
+              "اعتماد T2 على قيمة غير معتمدة وملغاة",
+              "r1(x), w1(x), r2(x), w2(x), A1, C2"
+            ],
+            [
+              "Incorrect Summary",
+              "معاملة تحسب Aggregate (مثل Sum) أثناء تعديل معاملة أخرى لبعض العناصر",
+              "مزيج غير متسق من قيم قبل التحديث وبعده (Inconsistent Aggregate Summary)",
+              "r1(A), sum+=A, w2(X), r1(X), sum+=X"
+            ],
+            [
+              "Unrepeatable Read",
+              "معاملة تقرأ العنصر X مرتين وتعدّله معاملة أخرى بين القراءتين",
+              "الحصول على قيمتين مختلفتين لنفس العنصر داخل نفس المعاملة (Different Reads in Same Transaction)",
+              "r1(x), w2(x), r1(x)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Lost Update",
+              "Two transactions read the same item X and each overwrites the other’s update",
+              "One transaction’s update is lost, causing data corruption",
+              "r1(x), r2(x), w1(x), w2(x)"
+            ],
+            [
+              "Temporary Update (Dirty Read)",
+              "T1 writes X and later aborts, while T2 reads X before it is restored",
+              "T2 relies on an uncommitted and aborted value",
+              "r1(x), w1(x), r2(x), w2(x), A1, C2"
+            ],
+            [
+              "Incorrect Summary",
+              "A transaction computes an aggregate (e.g., Sum) while another modifies some of the items",
+              "Inconsistent aggregate summary mixing pre-update and post-update values",
+              "r1(A), sum+=A, w2(X), r1(X), sum+=X"
+            ],
+            [
+              "Unrepeatable Read",
+              "A transaction reads item X twice while another modifies X between the two reads",
+              "Different reads for the same item within the same transaction",
+              "r1(x), w2(x), r1(x)"
+            ]
+          ]
+        },
+        {
+          "title": "Schedule Types Based on Recoverability",
+          "columns": [
+            "نوع الجدول",
+            "الشرط الأساسي",
+            "هل يقع فيه Cascading Rollback؟",
+            "مثال / فحص سريع"
+          ],
+          "columnsEn": [
+            "Schedule Type",
+            "Core Condition",
+            "Can Cascading Rollback Occur?",
+            "Example / Quick Check"
+          ],
+          "rows": [
+            [
+              "Recoverable",
+              "لا تعمل Ti عملية Commit قبل التزام كل Tj كتبت عنصرًا قرأته Ti",
+              "نعم ممكن (إذا قرأت Ti قبل Commit لـ Tj)",
+              "C_j يسبق C_i عند وجود w_j(x) ... r_i(x)"
+            ],
+            [
+              "Cascadeless",
+              "كل معاملة تقرأ فقط العناصر التي كتبتها معاملات سبق لها الـ Commit",
+              "لا (Prevents Cascading Rollback)",
+              "C_j يسبق r_i(x)"
+            ],
+            [
+              "Strict",
+              "لا تقرأ Ti ولا تكتب X حتى تعمل آخر معاملة كتبت X عملية Commit",
+              "لا (Prevents Dirty Reads & Dirty Writes — Strict)",
+              "C_j يسبق r_i(x) و w_i(x)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Recoverable",
+              "Ti does not commit until every Tj from which Ti read has committed",
+              "Yes, possible (if Ti read before Tj committed)",
+              "C_j precedes C_i when w_j(x) ... r_i(x) exists"
+            ],
+            [
+              "Cascadeless",
+              "Every transaction reads only items written by already-committed transactions",
+              "No (Prevents Cascading Rollback)",
+              "C_j precedes r_i(x)"
+            ],
+            [
+              "Strict",
+              "Ti neither reads nor writes X until the last transaction that wrote X commits",
+              "No (Prevents Dirty Reads & Dirty Writes — Strict)",
+              "C_j precedes both r_i(x) and w_i(x)"
+            ]
+          ]
+        },
+        {
+          "title": "Conflict Serializability vs. View Serializability",
+          "columns": [
+            "وجه المقارنة",
+            "Conflict Serializability",
+            "View Serializability"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "Conflict Serializability",
+            "View Serializability"
+          ],
+          "rows": [
+            [
+              "درجة التقييد",
+              "أشد تقييدًا (Stricter)",
+              "أقل تقييدًا (Less restrictive)"
+            ],
+            [
+              "طريقة الاختبار",
+              "Precedence Graph (خلوّه من الدورات)",
+              "تطابق مصدر كل قراءة وآخر كتابة لكل عنصر (Reads-From + Final Writes Equivalence)"
+            ],
+            [
+              "الـ Blind Writes",
+              "قد تسبب دورة فتجعله غير Conflict Serializable",
+              "يقبلها وقد يكون View Serializable رغم الدورة"
+            ],
+            [
+              "العلاقة المتبادلة",
+              "كل Conflict Serializable هو View Serializable",
+              "تتساوى معه فقط تحت فرضية Constrained Write"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Restrictiveness",
+              "Stricter",
+              "Less restrictive"
+            ],
+            [
+              "Testing Method",
+              "Precedence Graph (must be acyclic)",
+              "Reads-From and Final Writes equivalence across all items"
+            ],
+            [
+              "Blind Writes",
+              "May introduce a cycle, making it non-Conflict Serializable",
+              "Allowed; a schedule can remain View Serializable despite a cycle"
+            ],
+            [
+              "Mutual Relationship",
+              "Every Conflict Serializable schedule is View Serializable",
+              "Coincides with Conflict Serializability only under the Constrained Write assumption"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lec-03",
+      "order": 3,
+      "track": null,
+      "lectureNumbers": [
+        3
+      ],
+      "questionIdPrefixes": [
+        "db-l3-"
+      ],
+      "label": "Lec 03 — Concurrency Control Techniques",
+      "labelAr": "المحاضرة الثالثة: تقنيات التحكم في التزامن (Concurrency Control)",
+      "sources": [
+        {
+          "fileId": "database-ii-lecture-03",
+          "kind": "lecture",
+          "sha256": "c10fdaaf30bebbf82bdb1a232a3d498fbf19e51d1ba08de4e6d68667c2809029"
+        },
+        {
+          "fileId": "database-midterm-summary-6-lectures-youssef-nageh",
+          "kind": "review",
+          "sha256": "dd82dd933b7bc8de56a28c3abfac5aaf77f12ba937527429c53defab5e3298c2"
+        }
+      ],
+      "overviewAr": "تتناول المحاضرة الثالثة التقنيات العملية لضمان العزل وحل تعارضات القراءة والكتابة في الـ DBMS: المقارنة بين التحكم المتشائم (Locking) والمتفائل (Optimistic)، وأنواع الأقفال (Binary و Shared/Exclusive وتحويل الأقفال)، وبروتوكول القفل ثنائي الطور (2PL بأنواعه Basic و Strict و Rigorous و Conservative)، والتعامل مع الـ Deadlock والـ Starvation (Wait-Die و Wound-Wait و Wait-For Graph)، وأخيرًا بروتوكولات Timestamp Ordering.",
+      "overviewEn": "Lecture 3 covers practical techniques for enforcing isolation and resolving read/write conflicts in a DBMS: comparing Pessimistic (Locking) versus Optimistic concurrency control, lock types (Binary and Shared/Exclusive with lock conversion), Two-Phase Locking (Basic, Strict, Rigorous, and Conservative 2PL), handling Deadlock and Starvation (Wait-Die, Wound-Wait, and Wait-For Graph), and Timestamp Ordering protocols.",
+      "sections": [
+        {
+          "id": "pessimistic-vs-optimistic-and-lock-types",
+          "heading": "Pessimistic vs. Optimistic Control & Lock Types",
+          "headingAr": "التحكم المتشائم والمتفائل وأنواع الأقفال (Binary و Shared/Exclusive)",
+          "pages": "4–12",
+          "sourceFileId": "database-ii-lecture-03",
+          "summaryAr": "تنقسم تقنيات التزامن إلى Pessimistic (تفترض حدوث تعارضات وتكتشفها فورًا وتعالجها بالأقفال) و Optimistic (تفترض ندرة التعارضات وتنفذ المعاملة دون قيود ثم تفحص قبل الـ Commit). وتُدار الأقفال بواسطة Lock Manager عبر Lock Table على شكل Hash file.",
+          "summaryEn": "Concurrency control techniques are divided into Pessimistic (assuming conflicts will occur, detecting them immediately, and preventing them using locks) and Optimistic (assuming conflicts are rare, executing freely, and validating before commit). Locks are managed by the Lock Manager through a hash-based Lock Table.",
+          "points": [
+            "Binary Lock: له حالتان فقط (locked = 1 / unlocked = 0)؛ سجل القفل في الـ Lock table يحوي 3 حقول (Data_item_name, LOCK, Locking_transaction) + طابور انتظار، وأي عنصر غير موجود في الجدول يُعتبر Unlocked.",
+            "قواعد Binary Lock: يجب طلب lock_item(X) قبل أي قراءة أو كتابة، و unlock_item(X) بعد الانتهاء؛ ولا يُسمح بالتزامن إطلاقًا على نفس العنصر (لو مقفول، المعاملة الطالبة تنتظر).",
+            "Shared / Exclusive (Read/Write) Locks: ثلاث حالات (read-locked, write-locked, unlocked) وثلاث عمليات (read_lock(X), write_lock(X), unlock(X)).",
+            "Shared (Read) Lock يسمح لعدة معاملات بالقراءة معًا، أما Exclusive (Write) Lock فيسمح لمعاملة واحدة فقط بالقراءة والكتابة ويمنع الباقي.",
+            "Lock Conversion: ترقية القفل (Upgrade) من read_lock(X) إلى write_lock(X) مسموحة فورًا إذا كانت T هي القارئة الوحيدة وإلا تنتظر؛ أما التخفيض (Downgrade) فمن write_lock(X) إلى read_lock(X)."
+          ],
+          "pointsEn": [
+            "Binary Lock: Has only two states (locked = 1 / unlocked = 0); each lock table entry contains three fields (Data_item_name, LOCK, Locking_transaction) plus a waiting queue, and any item absent from the table is considered unlocked.",
+            "Binary Lock rules: A transaction must issue lock_item(X) before any read or write and unlock_item(X) afterward; no concurrency is allowed on the same item (if locked, the requesting transaction waits).",
+            "Shared / Exclusive (Read/Write) Locks: Three states (read-locked, write-locked, unlocked) and three operations (read_lock(X), write_lock(X), unlock(X)).",
+            "A Shared (Read) Lock allows multiple transactions to read concurrently, whereas an Exclusive (Write) Lock grants read and write access to only a single transaction and blocks all others.",
+            "Lock Conversion: Upgrading from read_lock(X) to write_lock(X) succeeds immediately if T is the sole reader, otherwise T waits; downgrading transitions from write_lock(X) to read_lock(X)."
+          ],
+          "examTrap": "فخ مهم في الامتحان: لو معاملة طلبت read_lock على عنصر عليه بالفعل read_lock هتاخد القفل (T will hold the lock) لأن القفل مشترك! لكن لو طلبت read_lock على عنصر عليه write_lock، أو طلبت ترقية read_lock لـ write_lock وفيه معاملة تانية ماسكة read_lock، أو طلبت Binary lock على عنصر مقفول ففي كل الحالات دي T will wait. كمان في الـ Binary lock مفيش عمليات read_lock/write_lock!",
+          "examTrapEn": "Important exam trap: if a transaction requests a read_lock on an item that already holds a read_lock, T will hold the lock because read locks are shared. However, if it requests a read_lock on a write-locked item, or requests an upgrade to write_lock while another transaction holds a read_lock, or requests a Binary lock on a locked item, T will wait. Also, Binary locks do not have read_lock/write_lock operations.",
+          "linkedQuestionIds": [
+            "db-l3-123",
+            "db-l3-153",
+            "db-l3-157",
+            "db-l3-171",
+            "db-l3-118",
+            "db-l3-119",
+            "db-l3-120",
+            "db-l3-121",
+            "db-l3-122",
+            "db-l3-124",
+            "db-l3-125",
+            "db-l3-126",
+            "db-l3-127",
+            "db-l3-128",
+            "db-l3-129",
+            "db-l3-130",
+            "db-l3-131",
+            "db-l3-132",
+            "db-l3-133",
+            "db-l3-134",
+            "db-l3-135",
+            "db-l3-136",
+            "db-l3-137",
+            "db-l3-138",
+            "db-l3-139",
+            "db-l3-140",
+            "db-l3-141",
+            "db-l3-142",
+            "db-l3-154",
+            "db-l3-155",
+            "db-l3-156",
+            "db-l3-159",
+            "db-l3-172",
+            "db-l3-173",
+            "db-l3-189",
+            "db-l2-029"
+          ]
+        },
+        {
+          "id": "two-phase-locking-protocols",
+          "heading": "Two-Phase Locking (2PL): Basic, Strict, Rigorous & Conservative",
+          "headingAr": "بروتوكول القفل ثنائي الطور (2PL) ومتغيراته الأربعة",
+          "pages": "13–17",
+          "sourceFileId": "database-ii-lecture-03",
+          "summaryAr": "الأقفال وحدها لا تكفي لضمان الـ Serializability؛ لذلك يفرض بروتوكول Two-Phase Locking (2PL) تقسيم حياة المعاملة لمرحلتين متنافيتين: مرحلة الحجز (Locking / Growing) ثم مرحلة التحرير (Unlocking / Shrinking)، بحيث بمجرد فك أول قفل يُمنع طلب أي قفل جديد.",
+          "summaryEn": "Locks alone do not guarantee serializability; therefore, Two-Phase Locking (2PL) divides a transaction’s execution into two disjoint phases: a locking (Growing) phase followed by an unlocking (Shrinking) phase, such that once the first lock is released, no new locks may be requested.",
+          "points": [
+            "قاعدة 2PL الأساسية: مرحلة Growing (طلب أقفال فقط) تسبق مرحلة Shrinking (فك أقفال فقط) ولا يتداخلان، وأي جدول يتبع 2PL يكون Conflict Serializable.",
+            "Basic 2PL: تحجز المعاملة الأقفال تدريجيًا وتفكها بمجرد انتهائها من كل عنصر، مما قد يسبب Deadlock أو Cascading Rollback.",
+            "Strict 2PL: أكثر الخوارزميات استخدامًا عمليًا؛ تحتفظ المعاملة بأقفال الكتابة (Exclusive locks) حتى تنهي المعاملة (Commit أو Abort) فتضمن جداول Strict.",
+            "Rigorous 2PL: نسخة أشد من Strict تحتفظ فيها المعاملة بـ جميع أقفالها (Exclusive و Shared معًا) حتى الـ Commit أو الـ Abort.",
+            "Conservative (Static) 2PL: تمنع الـ Deadlock تمامًا بأن تحجز المعاملة كل العناصر المطلوبة قبل بدء التنفيذ."
+          ],
+          "pointsEn": [
+            "Core 2PL rule: The Growing phase (acquiring locks only) precedes the Shrinking phase (releasing locks only) without overlap, and any schedule following 2PL is guaranteed to be Conflict Serializable.",
+            "Basic 2PL: Acquires locks gradually and releases each lock as soon as the transaction finishes with that item, which can still permit Deadlocks or Cascading Rollback.",
+            "Strict 2PL: The most widely used variant in practice; a transaction holds all its write (Exclusive) locks until it terminates (Commit or Abort), guaranteeing Strict schedules.",
+            "Rigorous 2PL: A stricter variant in which a transaction holds ALL of its locks (both Exclusive and Shared) until Commit or Abort.",
+            "Conservative (Static) 2PL: Prevents Deadlocks completely by requiring a transaction to lock all needed items before execution begins."
+          ],
+          "examTrap": "أشهر لخبطة في امتحان Database II: فرّق في صيغة السؤال بين Strict و Rigorous! إذا قال السؤال: 'does not release any of its locks (exclusive or shared) until after it commits or aborts' فالإجابة Rigorous، وإذا سأل عن 'releasing (exclusive) locks at the end' أو 'most commonly used 2PL' فالإجابة Strict، وإذا سأل عن 'deadlocks are not allowed to happen' أو 'locks all data items before execution' فالإجابة Conservative.",
+          "examTrapEn": "Most common mix-up in Database II exams: carefully distinguish Strict from Rigorous in question wording. If the question states 'does not release any of its locks (exclusive or shared) until after it commits or aborts', the answer is Rigorous; if it asks about 'releasing (exclusive) locks at the end' or 'most commonly used 2PL', the answer is Strict; if it says 'deadlocks are not allowed to happen' or 'locks all data items before execution', the answer is Conservative.",
+          "linkedQuestionIds": [
+            "db-l3-168",
+            "db-l3-166",
+            "db-l3-169",
+            "db-l5-351",
+            "db-l3-143",
+            "db-l3-144",
+            "db-l3-145",
+            "db-l3-146",
+            "db-l3-147",
+            "db-l3-148",
+            "db-l3-170",
+            "db-l3-187",
+            "db-l3-191",
+            "db-l5-352",
+            "db-l5-361",
+            "db-l3-167",
+            "db-l2-041"
+          ]
+        },
+        {
+          "id": "deadlock-and-starvation",
+          "heading": "Deadlock Prevention, Detection & Avoidance and Starvation",
+          "headingAr": "الجمود (Deadlock): المنع والاكتشاف والتجنب ومشكلة المجاعة (Starvation)",
+          "pages": "18–23",
+          "sourceFileId": "database-ii-lecture-03",
+          "summaryAr": "بيحصل الـ Deadlock لما كل معاملة في مجموعة معاملات تستنى عنصر ماسكاه معاملة تانية في نفس المجموعة. بنتعامل معاه بـ 3 طرق: المنع (Prevention)، الاكتشاف والحل (Detection & Resolution)، والتجنب (Avoidance)، مع الانتباه لمشكلة الـ Starvation.",
+          "summaryEn": "Deadlock occurs when every transaction in a set waits for a data item locked by another transaction in the same set. It is handled via three approaches: Prevention, Detection & Resolution, and Avoidance, while guarding against Starvation.",
+          "points": [
+            "Deadlock Prevention: حجز كل العناصر المطلوبة قبل بدء التنفيذ (Conservative 2PL) فلا تنتظر المعاملة أبدًا؛ لاحظ أن الحجز بعد البدء خطأ.",
+            "Deadlock Detection & Resolution: نترك الـ Deadlock يحدث ونبني Wait-For Graph؛ وجود دورة (Cycle) يعني Deadlock، فنختار ضحية (Victim) ونعمل لها Rollback.",
+            "Deadlock Avoidance (Wait-Die & Wound-Wait): تستخدم الطوابع الزمنية TS لمنع اكتمال الدورة؛ والمعاملة الملغاة تُعاد لاحقًا بنفس الـ Timestamp الأصلي.",
+            "Wait-Die: إذا كانت Ti أقدم (TS(Ti) < TS(Tj)) تنتظر Ti؛ وإذا كانت أحدث تموت (Rollback). (Older waits, Younger dies).",
+            "Wound-Wait: إذا كانت Ti أقدم (TS(Ti) < TS(Tj)) تجرح Tj فتتراجع Tj؛ وإذا كانت أحدث تنتظر Ti. (Older wounds younger, Younger waits).",
+            "Starvation: معاملة تنتظر أو تُلغى باستمرار ولا تتقدم أبدًا (يحدث في اختيار نفس الضحية أو في Wound-Wait مع معاملة قديمة طويلة)، وحله طابور انتظار عادل (First-Come-First-Served queue)."
+          ],
+          "pointsEn": [
+            "Deadlock Prevention: Locking all required items before execution starts (Conservative 2PL) so a transaction never waits; note that locking after execution begins is incorrect.",
+            "Deadlock Detection & Resolution: Allow deadlocks to occur and construct a Wait-For Graph; a cycle indicates deadlock, so a victim transaction is chosen and rolled back.",
+            "Deadlock Avoidance (Wait-Die & Wound-Wait): Uses timestamps TS to prevent cycles from forming; an aborted transaction is restarted later with its original timestamp.",
+            "Wait-Die: If Ti is older (TS(Ti) < TS(Tj)), Ti waits; if Ti is younger, Ti dies (Rollback). (Older waits, Younger dies).",
+            "Wound-Wait: If Ti is older (TS(Ti) < TS(Tj)), Ti wounds Tj so Tj aborts (Rollback); if Ti is younger, Ti waits. (Older wounds younger, Younger waits).",
+            "Starvation: A transaction repeatedly waits or gets aborted without ever progressing (can occur when the same victim is repeatedly chosen or in Wound-Wait with long-running older transactions); solved using a fair First-Come-First-Served queue."
+          ],
+          "examTrap": "احفظ المعادلة السحرية للـ Wait-Die و Wound-Wait عشان ما تتلخبطش في الـ Older و Younger: TS(Ti) < TS(Tj) يعني Ti أقدم (خدت رقم زمني أصغر بدري) و Tj أحدث! في Wait-Die: الأقدم ينتظر والأحدث يموت (Rollback). في Wound-Wait: الأقدم يطرد/يجرح الأحدث (Tj تعمل Rollback) والأحدث ينتظر. وخد بالك: Wait-For Graph لاكتشاف الـ Deadlock، بينما Precedence Graph لاختبار الـ Conflict Serializability!",
+          "examTrapEn": "Memorize the key rule for Wait-Die and Wound-Wait so you never confuse Older vs. Younger: TS(Ti) < TS(Tj) means Ti is older (received a smaller timestamp earlier) and Tj is younger. In Wait-Die, Older waits and Younger dies (Rollback). In Wound-Wait, Older wounds/aborts Younger (Tj rolls back) and Younger waits. Also note: Wait-For Graph detects Deadlock, whereas Precedence Graph tests Conflict Serializability.",
+          "linkedQuestionIds": [
+            "db-l3-164",
+            "db-l3-151",
+            "db-l3-160",
+            "db-l3-161",
+            "db-l3-162",
+            "db-l3-149",
+            "db-l3-150",
+            "db-l3-158",
+            "db-l3-163",
+            "db-l3-165",
+            "db-l3-174",
+            "db-l3-182",
+            "db-l3-185",
+            "db-l3-186"
+          ]
+        },
+        {
+          "id": "timestamp-ordering-and-thomas-write-rule",
+          "heading": "Timestamp Ordering (Basic TO, Strict TO & Thomas Write Rule)",
+          "headingAr": "ترتيب الطوابع الزمنية (Basic TO و Strict TO و Thomas Write Rule)",
+          "pages": "24–28",
+          "sourceFileId": "database-ii-lecture-03",
+          "summaryAr": "بروتوكول Timestamp Ordering (TO) بيفرض ترتيب تسلسلي مكافئ لترتيب وصول المعاملات باستخدام طابع زمني فريد TS(T) (من عداد أو ساعة النظام)، دون الحاجة لأقفال في النسخة الأساسية وبالتالي لا يحدث Deadlock أبدًا.",
+          "summaryEn": "The Timestamp Ordering (TO) protocol enforces a serial order equivalent to transaction submission order using a unique timestamp TS(T) (from a counter or system clock), without requiring locks in Basic TO and therefore never experiencing deadlocks.",
+          "points": [
+            "read_TS(X): أكبر طابع زمني لمعاملة قرأت X بنجاح (أحدث قارئ). write_TS(X): أكبر طابع زمني لمعاملة كتبت X بنجاح (أحدث كاتب).",
+            "Basic TO لعملية write_item(X) من T: لو read_TS(X) > TS(T) أو write_TS(X) > TS(T) تُرفض العملية وتعمل T تراجع (Rollback)؛ وإلا تنفذ الكتابة ونحدث write_TS(X) = TS(T).",
+            "Basic TO لعملية read_item(X) من T: لو write_TS(X) > TS(T) تعمل T تراجع (Rollback)؛ وإلا (write_TS(X) <= TS(T)) تقرأ ونحدث read_TS(X) = max(TS(T), read_TS(X)).",
+            "Thomas Write Rule (تحسين على Basic TO): عند كتابة T على X، إذا كان read_TS(X) <= TS(T) ولكن write_TS(X) > TS(T)، فبدل إلغاء T يمكن تجاهل كتابتها القديمة (Obsolete write) والمتابعة بأمان، مما يحقق View Serializability.",
+            "Strict TO: يضمن جداول Strict بتأخير T حتى تنتهي المعاملة T' صاحبة أحدث قراءة أو كتابة (commit أو abort) عندما يكون TS(T) > read_TS(X) في الكتابة أو TS(T) > write_TS(X) في القراءة."
+          ],
+          "pointsEn": [
+            "read_TS(X): The largest timestamp of any transaction that has successfully read X (latest reader). write_TS(X): The largest timestamp of any transaction that has successfully written X (latest writer).",
+            "Basic TO for write_item(X) by T: If read_TS(X) > TS(T) or write_TS(X) > TS(T), the operation is rejected and T is rolled back; otherwise, the write executes and write_TS(X) = TS(T).",
+            "Basic TO for read_item(X) by T: If write_TS(X) > TS(T), T is rolled back; otherwise (write_TS(X) <= TS(T)), T reads X and read_TS(X) = max(TS(T), read_TS(X)).",
+            "Thomas Write Rule (optimization over Basic TO): On write_item(X) by T, if read_TS(X) <= TS(T) but write_TS(X) > TS(T), instead of aborting T, the obsolete write can be safely ignored and T continues, achieving View Serializability.",
+            "Strict TO: Guarantees Strict schedules by delaying T until the holder transaction T' of the latest read or write terminates (commits or aborts) whenever TS(T) > read_TS(X) on a write or TS(T) > write_TS(X) on a read."
+          ],
+          "examTrap": "اتأكد من المقارنة في أسئلة TO الخمسة المشهورة: (1) read(X) و write_TS(X) > TS(T) -> Rollback. (2) write(X) و read_TS(X) > TS(T) -> Rollback (ملاحظة: في سؤال بنك db-l2-350 المطبوع بنص غير مكتمل تم تعليمه T will wait، بينما في القاعدة الصحيحة وبنك db-l3-177 و db-l5-357 لما read_TS(X) > TS(T) النتيجة T will rollback). (3) write(X) و write_TS(X) > TS(T) -> في Basic TO النتيجة T will rollback (إلا لو استخدمنا Thomas Write Rule فبتتجاهل الكتابة). (4) write(X) و write_TS(X) < TS(T) مع عدم وجود قارئ أحدث (read_TS(X) <= TS(T)) -> T will write the item.",
+          "examTrapEn": "Verify the five classic TO comparisons carefully: (1) read(X) with write_TS(X) > TS(T) -> Rollback. (2) write(X) with read_TS(X) > TS(T) -> Rollback (note: in question db-l2-350 printed with incomplete wording, the keyed answer was T will wait, whereas in the standard rule and questions db-l3-177 and db-l5-357, when read_TS(X) > TS(T), T will rollback). (3) write(X) with write_TS(X) > TS(T) -> in Basic TO, T will rollback (unless Thomas Write Rule is used, which ignores the write). (4) write(X) with write_TS(X) < TS(T) and no newer reader (read_TS(X) <= TS(T)) -> T will write the item.",
+          "linkedQuestionIds": [
+            "db-l3-176",
+            "db-l3-177",
+            "db-l3-178",
+            "db-l3-179",
+            "db-l3-180",
+            "db-l3-152",
+            "db-l3-175",
+            "db-l3-181",
+            "db-l3-190",
+            "db-l5-357",
+            "db-l5-362",
+            "db-l2-350",
+            "db-l2-353"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Pessimistic vs. Optimistic Concurrency Control",
+          "ar": "التحكم المتشائم مقابل المتفائل",
+          "meaning": "المتشائم يفترض وقوع التعارضات فيمنعها مبكرًا بالأقفال؛ والمتفائل يفترض ندرتها فينفذ المعاملة بحرية ويفحص التعارض قبل الـ Commit فقط.",
+          "meaningEn": "Pessimistic control assumes conflicts will happen and prevents them early using locks; Optimistic control assumes conflicts are rare, executes transactions freely, and checks for conflicts only before commit.",
+          "examNote": "التحكم بالأقفال ينتمي للأسلوب المتشائم.",
+          "examNoteEn": "Lock-based concurrency control belongs to the Pessimistic approach.",
+          "page": 5
+        },
+        {
+          "term": "Binary Lock",
+          "ar": "القفل الثنائي",
+          "meaning": "قفل له حالتان فقط (locked = 1 / unlocked = 0) يقصر استخدام العنصر على معاملة واحدة فقط في كل وقت.",
+          "meaningEn": "A lock with only two states (locked = 1 / unlocked = 0) that restricts access to a data item to at most one transaction at any time.",
+          "examNote": "يُخزن في Hash Lock Table من 3 حقول: item, LOCK, locking_transaction.",
+          "examNoteEn": "Stored in a hash Lock Table with three fields: item, LOCK, and locking_transaction.",
+          "page": 7
+        },
+        {
+          "term": "Shared / Exclusive Locks",
+          "ar": "الأقفال المشتركة والحصرية",
+          "meaning": "نظام قفل بثلاث حالات (read-locked, write-locked, unlocked) يسمح بعدة قراء متزامنين (Shared) أو كاتب واحد حصري (Exclusive).",
+          "meaningEn": "A locking scheme with three states (read-locked, write-locked, unlocked) allowing multiple concurrent readers (Shared) or a single exclusive writer (Exclusive).",
+          "examNote": "حامل الـ Exclusive Lock يمكنه القراءة والكتابة معًا.",
+          "examNoteEn": "The holder of an Exclusive Lock can both read and write the item.",
+          "page": 10
+        },
+        {
+          "term": "Lock Conversion (Upgrade / Downgrade)",
+          "ar": "تحويل القفل",
+          "meaning": "ترقية القفل من قراءة لكتابة (Upgrade) إذا كانت المعاملة هي القارئة الوحيدة، أو تخفيضه من كتابة لقراءة (Downgrade).",
+          "meaningEn": "Upgrading a lock from read to write if the transaction is the sole reader, or downgrading a lock from write to read.",
+          "examNote": "يتطلب تخزين معرفات كل المعاملات الحاملة للقفل في Lock Table.",
+          "examNoteEn": "Requires storing the identifiers of all lock-holding transactions in the Lock Table.",
+          "page": 12
+        },
+        {
+          "term": "Two-Phase Locking (2PL)",
+          "ar": "بروتوكول القفل ثنائي الطور",
+          "meaning": "بروتوكول يقسم المعاملة لطور حجز الأقفال (Growing) يليه طور تحريرها (Shrinking) دون تداخل؛ أي بمجرد التحرير يُمنع أي طلب قفل جديد.",
+          "meaningEn": "A protocol dividing a transaction into a lock-acquisition phase (Growing) followed by a lock-release phase (Shrinking) with no overlap; once any lock is released, no new lock may be acquired.",
+          "examNote": "يضمن الـ Conflict Serializability لأي جدول يلتزم به.",
+          "examNoteEn": "Guarantees Conflict Serializability for any compliant schedule.",
+          "page": 15
+        },
+        {
+          "term": "Deadlock & Wait-For Graph",
+          "ar": "الجمود ومخطط الانتظار",
+          "meaning": "حالة توقف دائري تنتظر فيها كل معاملة موردًا محجوزًا بأخرى؛ ويُكتشف بوجود دورة (Cycle) في الـ Wait-For Graph.",
+          "meaningEn": "A circular waiting state in which each transaction waits for a resource held by another; detected by finding a cycle in the Wait-For Graph.",
+          "examNote": "عند اكتشاف دورة يُختار Victim ويُعاد تشغيله (Rollback).",
+          "examNoteEn": "When a cycle is detected, a victim transaction is chosen and rolled back.",
+          "page": 18
+        },
+        {
+          "term": "Starvation",
+          "ar": "المجاعة",
+          "meaning": "تعطيل معاملة معينة أو إلغاؤها وإعادة تشغيلها باستمرار دون أن تتمكن من الإكمال أبدًا.",
+          "meaningEn": "A condition in which a specific transaction is continuously delayed or aborted and restarted without ever being able to complete.",
+          "examNote": "يُحل بطابور عادل مثل First-Come-First-Served.",
+          "examNoteEn": "Resolved using a fair scheduling policy such as a First-Come-First-Served queue.",
+          "page": 23
+        },
+        {
+          "term": "Timestamp (TS) & read_TS / write_TS",
+          "ar": "الطابع الزمني",
+          "meaning": "مُعرّف فريد يُعطى للمعاملة عند تقديمها (عداد أو ساعة النظام)، مع تسجيل أكبر طابع لأحدث قارئ read_TS(X) وأحدث كاتب write_TS(X).",
+          "meaningEn": "A unique identifier assigned to a transaction upon submission (via counter or system clock), alongside tracking the largest timestamp of the latest reader read_TS(X) and latest writer write_TS(X).",
+          "examNote": "القيمة الأصغر في TS تعني المعاملة الأقدم.",
+          "examNoteEn": "A smaller TS value indicates an older transaction.",
+          "page": 24
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Wait-Die vs. Wound-Wait Avoidance Rules (Given Ti requests item held by Tj)",
+          "expression": "Wait-Die: if TS(Ti) < TS(Tj) [Ti older] -> Ti WAITS; else [Ti younger] -> Ti ABORTS (Dies). | Wound-Wait: if TS(Ti) < TS(Tj) [Ti older] -> Tj ABORTS (Wounded); else [Ti younger] -> Ti WAITS.",
+          "variables": "TS(Ti) < TS(Tj) تعني أن Ti هي المعاملة الأقدم و Tj هي الأحدث؛ المعاملة المُلغاة تُعاد بنفس TS الأصلي.",
+          "variablesEn": "TS(Ti) < TS(Tj) means Ti is the older transaction and Tj is the younger; aborted transactions restart with their original TS.",
+          "whenToUse": "لتحديد أي معاملة تنتظر وأيها تتراجع عند تعارض الأقفال في أنظمة تجنب الـ Deadlock.",
+          "whenToUseEn": "Use to determine which transaction waits and which aborts upon lock conflicts in deadlock avoidance schemes.",
+          "page": 22
+        },
+        {
+          "name": "Basic Timestamp Ordering (TO) Algorithm",
+          "expression": "Write(X) by T: if read_TS(X) > TS(T) OR write_TS(X) > TS(T) -> Abort & Rollback T; else execute & write_TS(X) = TS(T). | Read(X) by T: if write_TS(X) > TS(T) -> Abort & Rollback T; else execute & read_TS(X) = max(TS(T), read_TS(X)).",
+          "variables": "TS(T) الطابع الزمني للمعاملة؛ read_TS(X) و write_TS(X) أحدث طابعي قراءة وكتابة للعنصر X.",
+          "variablesEn": "TS(T) is the transaction timestamp; read_TS(X) and write_TS(X) are the latest read and write timestamps of item X.",
+          "whenToUse": "في حل مسائل تتبع تنفيذ المعاملات ببروتوكول Basic TO.",
+          "whenToUseEn": "Use when tracing transaction execution under the Basic TO protocol.",
+          "page": 26
+        },
+        {
+          "name": "Thomas Write Rule (View-Serializable TO Optimization)",
+          "expression": "On Write(X) by T: if read_TS(X) > TS(T) -> Rollback T; else if write_TS(X) > TS(T) -> Ignore Write(X) & continue T; else execute & write_TS(X) = TS(T).",
+          "variables": "تُتجاهل الكتابة القديمة بدل إلغاء المعاملة T عندما لا يوجد قارئ أحدث من T.",
+          "variablesEn": "The obsolete write is ignored rather than aborting transaction T whenever no newer reader exists.",
+          "whenToUse": "عند السؤال عن كيفية قبول كتابة متأخرة دون إلغاء المعاملة مع الحفاظ على View Serializability.",
+          "whenToUseEn": "Use when asked how a late write can be accepted without aborting the transaction while preserving View Serializability.",
+          "page": 26
+        },
+        {
+          "name": "Strict Timestamp Ordering Delay Rules",
+          "expression": "Write(X) by T: if TS(T) > read_TS(X) -> delay T until holder T' terminates. | Read(X) by T: if TS(T) > write_TS(X) -> delay T until writer T' terminates.",
+          "variables": "يؤخر العملية حتى ينهي الطرف الآخر (Commit أو Abort) لضمان جداول Strict.",
+          "variablesEn": "Delays the operation until the other transaction terminates (commits or aborts) to guarantee Strict schedules.",
+          "whenToUse": "لضمان عدم قراءة أو تعديل قيم غير معتمدة مع الحفاظ على ترتيب الطوابع الزمنية.",
+          "whenToUseEn": "Use to prevent reading or overwriting uncommitted values while preserving timestamp ordering.",
+          "page": 28
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Locking Protocols (Basic, Conservative, Strict, Rigorous 2PL) vs. Timestamp Ordering",
+          "columns": [
+            "البروتوكول",
+            "آلية القفل / الجدولة",
+            "هل يمنع Cascading Rollback؟",
+            "هل يحدث فيه Deadlock؟",
+            "ملاحظة الامتحان"
+          ],
+          "columnsEn": [
+            "Protocol",
+            "Locking / Scheduling Mechanism",
+            "Prevents Cascading Rollback?",
+            "Can Deadlock Occur?",
+            "Exam Note"
+          ],
+          "rows": [
+            [
+              "Basic 2PL",
+              "يحجز تدريجيًا ويفك بعد انتهاء العنصر (Growing ثم Shrinking)",
+              "لا (قد يقع Cascading Rollback)",
+              "نعم، ممكن (Deadlock Possible)",
+              "يضمن Conflict Serializability فقط"
+            ],
+            [
+              "Conservative 2PL",
+              "يحجز كل العناصر المطلوبة قبل بدء تنفيذ المعاملة (Pre-declaring All Locks)",
+              "لا (إلا لو أُمسكت الأقفال حتى Commit)",
+              "لا (يمنع Deadlock تمامًا)",
+              "صعب عمليًا لتخمين كل العناصر مسبقًا (Impractical to Predeclare All Items)"
+            ],
+            [
+              "Strict 2PL",
+              "يُبقي أقفال الكتابة (Exclusive) حتى Commit أو Abort",
+              "نعم (يضمن جداول Strict)",
+              "نعم، ممكن (Deadlock Possible)",
+              "الأكثر استخدامًا في أنظمة DBMS"
+            ],
+            [
+              "Rigorous 2PL",
+              "يُبقي كل الأقفال (Exclusive و Shared) حتى Commit أو Abort",
+              "نعم (Strict وأكثر تشددًا)",
+              "نعم، ممكن (Deadlock Possible)",
+              "أشد صيغ 2PL؛ يحجز كل الأقفال للنهاية"
+            ],
+            [
+              "Timestamp Ordering (Basic TO)",
+              "لا يستخدم أقفالًا؛ يرتب التنفيذ حسب TS(T) و read_TS/write_TS",
+              "لا (إلا في Strict TO)",
+              "لا (لا انتظار = لا Deadlock)",
+              "قد يسبب Starvation لإعادة المعاملات الملغاة"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Basic 2PL",
+              "Acquires locks gradually and releases after finishing each item (Growing then Shrinking)",
+              "No (Cascading Rollback possible)",
+              "Yes (Deadlock Possible)",
+              "Guarantees Conflict Serializability only"
+            ],
+            [
+              "Conservative 2PL",
+              "Locks all required items before transaction execution begins (Pre-declaring All Locks)",
+              "No (unless locks are held until Commit)",
+              "No (Completely prevents Deadlock)",
+              "Impractical to predeclare all required items in advance"
+            ],
+            [
+              "Strict 2PL",
+              "Holds write (Exclusive) locks until Commit or Abort",
+              "Yes (Guarantees Strict schedules)",
+              "Yes (Deadlock Possible)",
+              "Most widely used in commercial DBMSs"
+            ],
+            [
+              "Rigorous 2PL",
+              "Holds all locks (Exclusive and Shared) until Commit or Abort",
+              "Yes (Strict and even more restrictive)",
+              "Yes (Deadlock Possible)",
+              "Strictest 2PL variant; holds all locks until the end"
+            ],
+            [
+              "Timestamp Ordering (Basic TO)",
+              "Lock-free; orders execution by TS(T) and read_TS/write_TS",
+              "No (unless using Strict TO)",
+              "No (No waiting = No Deadlock)",
+              "Can cause Starvation when aborted transactions restart"
+            ]
+          ]
+        },
+        {
+          "title": "Deadlock Avoidance: Wait-Die vs. Wound-Wait",
+          "columns": [
+            "السيناريو",
+            "Wait-Die (Non-preemptive)",
+            "Wound-Wait (Preemptive)",
+            "التفسير السريع"
+          ],
+          "columnsEn": [
+            "Scenario",
+            "Wait-Die (Non-preemptive)",
+            "Wound-Wait (Preemptive)",
+            "Quick Intuition"
+          ],
+          "rows": [
+            [
+              "معاملة أقدم Ti تطلب عنصرًا لدى أحدث Tj (TS(Ti) < TS(Tj))",
+              "Ti تنتظر (Wait)",
+              "Tj تُلغى/تُجرح (Rollback) وتُعاد بنفس TS",
+              "الأقدم في Wait-Die يصبر؛ وفي Wound-Wait يطرد الأحدث"
+            ],
+            [
+              "معاملة أحدث Ti تطلب عنصرًا لدى أقدم Tj (TS(Ti) > TS(Tj))",
+              "Ti تموت/تُلغى (Rollback) وتُعاد بنفس TS",
+              "Ti تنتظر (Wait)",
+              "الأحدث في Wait-Die يموت؛ وفي Wound-Wait ينتظر"
+            ],
+            [
+              "احتمال Starvation",
+              "أقل نسبيًا من Wound-Wait",
+              "ممكن للمعاملة الأحدث إذا أُلغيت مرارًا بواسطة معاملات أقدم (Starvation Possible for Younger Ti)",
+              "إعادة التفعيل بنفس TS الأصلي تضمن نضج المعاملة مع الوقت"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Older Ti requests item held by younger Tj (TS(Ti) < TS(Tj))",
+              "Ti waits",
+              "Tj is aborted/wounded (Rollback) and restarted with the same TS",
+              "Older waits in Wait-Die; forces younger out in Wound-Wait"
+            ],
+            [
+              "Younger Ti requests item held by older Tj (TS(Ti) > TS(Tj))",
+              "Ti dies/aborts (Rollback) and restarts with the same TS",
+              "Ti waits",
+              "Younger dies in Wait-Die; waits in Wound-Wait"
+            ],
+            [
+              "Starvation Possibility",
+              "Relatively lower than Wound-Wait",
+              "Starvation possible for younger Ti if repeatedly aborted by older transactions",
+              "Restarting with the original TS ensures the transaction eventually becomes the oldest"
+            ]
+          ]
+        },
+        {
+          "title": "Pessimistic (Locking) vs. Optimistic Concurrency Control",
+          "columns": [
+            "وجه المقارنة",
+            "Pessimistic (Locking)",
+            "Optimistic (No-Lock)"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "Pessimistic (Locking)",
+            "Optimistic (No-Lock)"
+          ],
+          "rows": [
+            [
+              "الافتراض الأساسي",
+              "يفترض أن التعارضات ستحدث حتمًا (Conflicts Expected)",
+              "يفترض أن التعارضات نادرة الحدوث (Conflicts Rare)"
+            ],
+            [
+              "توقيت اكتشاف التعارض",
+              "فور حدوثه أثناء التنفيذ (At Access / Execution Time)",
+              "قبل الـ Commit مباشرةً (Validation phase)"
+            ],
+            [
+              "استخدام الأقفال",
+              "يستخدم Locks ويُجبر المتعارض على الانتظار",
+              "لا يستخدم أقفالًا (No Locks — Validates Before Commit)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Core Assumption",
+              "Assumes conflicts are expected to occur",
+              "Assumes conflicts are rare"
+            ],
+            [
+              "Conflict Detection Timing",
+              "Immediately during execution (At Access / Execution Time)",
+              "Right before Commit (Validation phase)"
+            ],
+            [
+              "Use of Locks",
+              "Uses Locks and forces conflicting transactions to wait",
+              "No Locks — Validates Before Commit"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lec-04",
+      "order": 4,
+      "track": null,
+      "lectureNumbers": [
+        4
+      ],
+      "questionIdPrefixes": [
+        "db-l4-"
+      ],
+      "label": "Lec 04 — Database Recovery Techniques",
+      "labelAr": "المحاضرة الرابعة: تقنيات استرداد قاعدة البيانات (Database Recovery)",
+      "sources": [
+        {
+          "fileId": "database-ii-lecture-04",
+          "kind": "lecture",
+          "sha256": "9393d8b2a66cc2ee594c1664145004264a5216035439f7073795fdc01bdf1265"
+        },
+        {
+          "fileId": "database-midterm-summary-6-lectures-youssef-nageh",
+          "kind": "review",
+          "sha256": "dd82dd933b7bc8de56a28c3abfac5aaf77f12ba937527429c53defab5e3298c2"
+        }
+      ],
+      "overviewAr": "تشرح المحاضرة الرابعة كيفية إعادة قاعدة البيانات لأحدث حالة متسقة قبل العطل (Recovery): التعامل مع التخزين المؤقت (Cache Manager و Dirty/Pin bits)، والتمييز بين التحديث الفوري والمؤجل، والتحديث في نفس المكان مقابل Shadow Update، وبروتوكول Write-Ahead Logging (WAL)، ومصفوفة Steal/Force، ونقاط الفحص (Checkpoints)، ثم خوارزميات الاسترداد الكاملة: Deferred Update (NO-UNDO/REDO) و Immediate Update (UNDO/NO-REDO و UNDO/REDO).",
+      "overviewEn": "Lecture 4 explains how to restore a database to the most recent consistent state prior to a failure (Recovery): managing buffer caching (Cache Manager, Dirty bit, Pin-Unpin bit), distinguishing immediate from deferred updates and in-place versus shadow updates, Write-Ahead Logging (WAL), the Steal/Force policy matrix, Checkpoints, and full recovery algorithms: Deferred Update (NO-UNDO/REDO) and Immediate Update (UNDO/NO-REDO and UNDO/REDO).",
+      "sections": [
+        {
+          "id": "recovery-concepts-caching-and-update-types",
+          "heading": "Recovery Concepts, Disk Caching & Types of Data Update",
+          "headingAr": "مفاهيم الاسترداد وتخزين الكتل المؤقت وأنواع التحديث",
+          "pages": "5–7",
+          "sourceFileId": "database-ii-lecture-04",
+          "summaryAr": "الاسترداد من الأعطال المادية (Physical damage كـ Disk crash) يعتمد على النسخ الاحتياطي (Backup)، بينما الأعطال غير المادية بتعالجها تقنيات Recovery باستخدام الـ System Log. وتتحكم وحدة Cache Manager (CM) في نقل الصفحات بين الـ Database Cache والديسك عبر بتّين: Modified (dirty bit) و Pin-Unpin bit.",
+          "summaryEn": "Recovery from physical damage (such as a disk crash) relies on backups, whereas non-physical failures are handled by recovery techniques using the System Log. The Cache Manager (CM) controls page transfers between the Database Cache and disk using two bits: the Modified (dirty) bit and the Pin-Unpin bit.",
+          "points": [
+            "Modified (Dirty) Bit: بت يوضح هل صفحة الذاكرة المؤقتة (Buffer) تم تعديلها أم لا. Pin-Unpin Bit: عندما قيمته 1 (Pinned) يمنع نظام التشغيل من كتابة الصفحة للديسك حاليًا حتى تلتزم المعاملة.",
+            "حسب توقيت التحديث: Immediate Update يحدّث نسخة الديسك فور تعديل العنصر في الـ Cache؛ بينما Deferred Update يؤخر الكتابة للديسك حتى انتهاء المعاملة (أو مجموعة معاملات).",
+            "حسب النسخة المُحدّثة: In-place Update يكتب التعديل فوق النسخة القديمة على الديسك؛ بينما Shadow Update يكتب النسخة المعدّلة في موقع منفصل على الديسك دون المساس بالأصل.",
+            "في Shadow Update (Shadow Paging) يتم الاسترداد بإهمال جدول الصفحات الحالي والرجوع لـ Shadow page table، ولذلك لا نحتاج لـ System log file ولا لحفظ BFIM أو AFIM."
+          ],
+          "pointsEn": [
+            "Modified (Dirty) Bit: Indicates whether a buffer page in memory has been modified. Pin-Unpin Bit: When set to 1 (Pinned), prevents the operating system from flushing the page to disk until the transaction commits.",
+            "By update timing: Immediate Update writes modifications to disk as soon as an item is updated in the cache; Deferred Update delays disk writes until the transaction (or batch of transactions) finishes.",
+            "By target location: In-place Update overwrites the old version on disk; Shadow Update writes the modified page to a separate disk location without altering the original.",
+            "In Shadow Update (Shadow Paging), recovery simply discards the current page table and reverts to the Shadow page table, so neither a System log file nor BFIM/AFIM storage is needed."
+          ],
+          "examTrap": "سؤال مضمون بيتكرر حرفيًا: If ______ update is used, there is no need for the system log file -> الإجابة Shadow! وكمان لو سأل: If we use shadow update, we will need to save ______ -> neither AFIM nor BFIM. أما أي نوع In-place (Immediate أو Deferred) فلازم له System Log.",
+          "examTrapEn": "A guaranteed verbatim exam question: If ______ update is used, there is no need for the system log file -> Answer: Shadow! And if asked: If we use shadow update, we will need to save ______ -> neither AFIM nor BFIM. Conversely, any In-place update (Immediate or Deferred) requires a System Log.",
+          "linkedQuestionIds": [
+            "db-l4-192",
+            "db-l4-200",
+            "db-l4-215",
+            "db-l4-202",
+            "db-l4-213",
+            "db-l4-220",
+            "db-l4-230",
+            "db-l4-231",
+            "db-l4-364",
+            "db-l4-228"
+          ]
+        },
+        {
+          "id": "wal-steal-force-and-checkpoints",
+          "heading": "WAL Protocol, Steal/Force Policies & Checkpoints",
+          "headingAr": "بروتوكول WAL وسياسات Steal/Force ونقاط الفحص (Checkpoints)",
+          "pages": "8–11",
+          "sourceFileId": "database-ii-lecture-04",
+          "summaryAr": "عشان الـ In-place update يكون قابل للاسترداد، لازم يلتزم ببروتوكول Write-Ahead Logging (WAL) قبل أي تعديل على الديسك أو اعتماد للمعاملة. وتحدد سياسات Steal/No-Steal و Force/No-Force هل نحتاج Undo أم Redo، بينما تقلل الـ Checkpoints زمن الفحص عند الاسترداد.",
+          "summaryEn": "For In-place update to be recoverable, it must follow the Write-Ahead Logging (WAL) protocol before modifying disk pages or committing a transaction. Steal/No-Steal and Force/No-Force policies determine whether Undo or Redo is required, while Checkpoints reduce log scanning overhead during recovery.",
+          "points": [
+            "Write-Ahead Logging (WAL): للـ Undo يجب كتابة الـ BFIM (القيمة القديمة) وحفظ الـ Log على تخزين مستقر قبل أن تغطي AFIM عليها في الديسك؛ وللـ Redo يجب تسجيل كل الـ AFIMs وحفظ الـ Log قبل تنفيذ Commit.",
+            "Steal: يُسمح بكتابة Cache إلى الديسك قبل الـ Commit (يتطلب Undo). No-Steal: ممنوع الكتابة للديسك قبل الـ Commit (No-Undo).",
+            "Force: تُفرض كتابة Cache للديسك فورًا عند الـ Commit (No-Redo). No-Force: تؤجّل الكتابة للديسك بعد الـ Commit (يتطلب Redo).",
+            "الأسلوبان العمليان والأكثر أهمية: Steal / Force = Undo / No-Redo، و Steal / No-Force = Undo / Redo، و No-Steal / No-Force = No-Undo / Redo، و No-Steal / Force = No-Undo / No-Redo.",
+            "Checkpoint: (1) إيقاف المعاملات مؤقتًا، (2) كتابة كل الـ Buffers المعدّلة للديسك إجباريًا، (3) كتابة سجل [checkpoint] للـ Log وحفظه على الديسك، (4) استئناف التنفيذ. وقت الاسترداد، المعاملات التي بدأت وعملت Commit قبل الـ [checkpoint] يتم تجاهلها (Ignored)."
+          ],
+          "pointsEn": [
+            "Write-Ahead Logging (WAL): For Undo, the BFIM (old value) must be written and flushed to stable storage in the log before the AFIM overwrites it on disk; for Redo, all AFIMs must be logged and flushed before executing Commit.",
+            "Steal: Allows writing dirty cache buffers to disk before Commit (requires Undo). No-Steal: Prohibits writing to disk before Commit (No-Undo).",
+            "Force: Forces all updated cache pages to disk immediately at Commit (No-Redo). No-Force: Delays disk writes until after Commit (requires Redo).",
+            "The four combinations: Steal / Force = Undo / No-Redo; Steal / No-Force = Undo / Redo; No-Steal / No-Force = No-Undo / Redo; No-Steal / Force = No-Undo / No-Redo.",
+            "Checkpoint: (1) Temporarily suspend transactions, (2) Force-write all modified buffers to disk, (3) Write a [checkpoint] record to the log and flush it to disk, (4) Resume execution. During recovery, transactions that started and committed before the [checkpoint] are ignored."
+          ],
+          "examTrap": "فخّان متكرران في الميدترم: (1) لو سأل عن Steal/Force فده Undo/No-Redo (وليس Undo/Redo)، أما Steal/No-Force فهو Undo/Redo. اربطها بقاعدة بسيطة: Steal = محتاج Undo، و No-Force = محتاج Redo. (2) أي معاملة عندها Start و Commit قبل الـ [checkpoint] في الـ Log بتُتجاهل (Ignored) في جميع الخوارزميات لأن الـ Checkpoint ضمن بالفعل كتابة تعديلاتها للديسك! (3) WAL اختصار Write-Ahead Logging وليس Language.",
+          "examTrapEn": "Two frequent midterm traps: (1) Steal/Force maps to Undo/No-Redo (not Undo/Redo), whereas Steal/No-Force maps to Undo/Redo. Remember the simple rule: Steal = needs Undo, and No-Force = needs Redo. (2) Any transaction with both Start and Commit before [checkpoint] in the log is Ignored across all algorithms because the checkpoint already flushed its updates to disk. (3) WAL stands for Write-Ahead Logging, not Write-Ahead Language.",
+          "linkedQuestionIds": [
+            "db-l4-196",
+            "db-l4-205",
+            "db-l4-212",
+            "db-l4-195",
+            "db-l4-201",
+            "db-l4-206",
+            "db-l4-207",
+            "db-l4-208",
+            "db-l4-209",
+            "db-l4-210",
+            "db-l4-216",
+            "db-l4-221",
+            "db-l4-229",
+            "db-l4-232"
+          ]
+        },
+        {
+          "id": "deferred-update-no-undo-redo",
+          "heading": "Deferred Update Recovery (NO-UNDO / REDO)",
+          "headingAr": "الاسترداد بالتحديث المؤجل (NO-UNDO / REDO)",
+          "pages": "16–20",
+          "sourceFileId": "database-ii-lecture-04",
+          "summaryAr": "في التحديث المؤجل (Deferred Update)، لا يُسمح لأي معاملة بتغيير قاعدة البيانات على الديسك قبل الوصول لنقطة الـ Commit، ولا تصل للـ Commit إلا بعد تسجيل كل قيود الـ REDO وإجبار كتابة الـ Log Buffer على الديسك. وبالتالي لا نحتاج Undo أبدًا لأن القيم غير المعتمدة لم تصل للديسك أصلًا.",
+          "summaryEn": "In Deferred Update, no transaction is permitted to modify the database on disk before reaching its Commit Point, and a transaction cannot commit until all its REDO log entries are recorded and the log buffer is forced to disk. Therefore, Undo is never needed because uncommitted values never reach disk.",
+          "points": [
+            "متطلبات الـ Log: في NO-UNDO/REDO يجب أن يحتوي الـ Log على الـ AFIM (new_value) لإعادة تطبيق عمليات الكتابة بعد العطل.",
+            "عند حدوث Crash في بيئة المستخدم الواحد أو المتعدد (RDU_M مع Checkpoints): يحتفظ النظام بقائمتين: Commit list (المعاملات التي عملت Commit بعد آخر Checkpoint) و Active list (التي لم تلتزم).",
+            "المعاملات في Commit list تُعاد عمليات كتابتها (REDO) بنفس ترتيب كتابتها في الـ Log (REDO(WRITE_OP) يضع X على new_value / AFIM).",
+            "المعاملات في Active list (أو بدون [commit, T]) يتم تجاهلها (Ignored) وإلغاؤها لتُعاد لاحقًا، ولا تُطبق عليها Undo لأن شيئًا لم يُكتب للديسك."
+          ],
+          "pointsEn": [
+            "Log requirement: In NO-UNDO/REDO, the log must record the AFIM (new_value) so write operations can be reapplied after a crash.",
+            "On crash in single-user or multiuser environments (RDU_M with Checkpoints): The system maintains two lists: the Commit list (transactions committed since the last checkpoint) and the Active list (uncommitted transactions).",
+            "Transactions in the Commit list have their write operations redone (REDO) in the exact order logged (REDO(WRITE_OP) sets X to new_value / AFIM).",
+            "Transactions in the Active list (or lacking [commit, T]) are ignored and aborted to be restarted later; no Undo is applied since nothing was written to disk."
+          ],
+          "examTrap": "قارن بذكاء في أسئلة الـ Active list: لو البروتوكول هو Deferred Update فالمعاملة اللي في الـ Active list (ما عملتش Commit) بيتم تجاهلها (Ignored)، بينما لو البروتوكول Immediate Update فالمعاملة اللي في الـ Active list بيتم التراجع عنها (Rolled back / Undone)! ومفيش Undo في Deferred Update نهائيًا.",
+          "examTrapEn": "Compare Active list handling carefully: under Deferred Update, transactions in the Active list (uncommitted) are Ignored, whereas under Immediate Update, transactions in the Active list are Rolled back / Undone! There is never any Undo in Deferred Update.",
+          "linkedQuestionIds": [
+            "db-l4-218",
+            "db-l4-219",
+            "db-l4-214",
+            "db-l4-222",
+            "db-l4-223",
+            "db-l4-224",
+            "db-l4-348"
+          ]
+        },
+        {
+          "id": "immediate-update-undo-redo-and-rollback",
+          "heading": "Immediate Update Recovery (UNDO/NO-REDO & UNDO/REDO) & Cascading Rollback",
+          "headingAr": "الاسترداد بالتحديث الفوري (UNDO/NO-REDO و UNDO/REDO) والتراجع المتسلسل",
+          "pages": "12–15, 21–26",
+          "sourceFileId": "database-ii-lecture-04",
+          "summaryAr": "في التحديث الفوري (Immediate Update) يمكن كتابة الـ AFIM على الديسك قبل التزام المعاملة تحت حماية WAL، لذلك لو فشلت المعاملة لازم نعملها Undo باستخدام BFIM. وينقسم لخوارزميتين: UNDO/NO-REDO (كل التحديثات تكتب للديسك قبل Commit فلا نحتاج Redo) و UNDO/REDO (الـ Active تُلغى بالـ Undo والـ Commit بعد الـ Checkpoint تُعاد بالـ Redo).",
+          "summaryEn": "In Immediate Update, AFIM values may be written to disk before the transaction commits under WAL protection; thus, if a transaction fails, it must be undone using BFIM. It has two variants: UNDO/NO-REDO (all updates are written to disk before Commit, so Redo is unnecessary) and UNDO/REDO (Active transactions are undone and post-checkpoint Committed transactions are redone).",
+          "points": [
+            "Cascading Rollback: إذا تراجعت المعاملة T (لم تصل للـ Commit)، يجب التراجع عن كل معاملة S قرأت عنصرًا كتبته T، ثم كل معاملة R قرأت عنصرًا كتبته S وهكذا (باستخدام BFIM من قيود Undo).",
+            "UNDO / NO-REDO: تُدفع كل الـ AFIMs إلى الديسك قبل أن تلتزم المعاملة (تحت WAL)؛ لذلك عند الاسترداد تُتجاهل المعاملات التي وصلت للـ Commit (مثل T1 و T4) ويُعمل Undo لكل المعاملات غير الملتزمة (مثل T2 و T3 حتى لو كانت جاهزة للـ Commit ولم تنفذه).",
+            "UNDO / REDO (أحادية ومتزامنة مع Checkpoints): تحتفظ بـ Commit table و Active table، وتعمل Undo للمعاملات الموجودة في الـ Active table (لها start فقط بدون commit)، وتعمل Redo للمعاملات الموجودة في الـ Commit table بعد آخر Checkpoint."
+          ],
+          "pointsEn": [
+            "Cascading Rollback: If transaction T aborts (before committing), every transaction S that read an item written by T must also be rolled back, followed by every transaction R that read from S, and so on (using BFIM from Undo log entries).",
+            "UNDO / NO-REDO: All AFIMs are flushed to disk before a transaction commits (under WAL); therefore, during recovery, committed transactions (such as T1 and T4) are ignored, while all uncommitted transactions (such as T2 and T3, even if ready to commit) are undone.",
+            "UNDO / REDO (single-user and concurrent with Checkpoints): Maintains a Commit table and an Active table, performing Undo on transactions in the Active table (start without commit) and Redo on transactions in the Commit table after the last checkpoint."
+          ],
+          "examTrap": "نقطة مهمة في صح وغلط الامتحان (db-l4-204): جملة 'In immediate update, AFIM must be flushed to the disk before a transaction commits' إجابتها المعتمدة في البنك هي True (وفق تعريف UNDO/NO-REDO وصياغة اختبار المحاضرة)، مع تذكّر أن خوارزمية UNDO/REDO لا تشترط رفع كل AFIM قبل الـ Commit ولذلك تحتاج لكلٍ من Undo و Redo. كمان لو سجل الـ Log فيه <Ti start> بس، فالمعاملة تتعملها Undone؛ ولو فيه <Ti start> و<Ti commit> قبل الـ Checkpoint فبتتعملها Ignored، ولو بعد الـ Checkpoint فبتتعملها Redone (في UNDO/REDO) أو Ignored (في UNDO/NO-REDO).",
+          "examTrapEn": "Important True/False point from the exam bank (db-l4-204): the statement 'In immediate update, AFIM must be flushed to the disk before a transaction commits' is keyed True (matching the UNDO/NO-REDO definition and lecture wording), while keeping in mind that UNDO/REDO does not require flushing every AFIM before Commit and therefore requires both Undo and Redo. Also, in log tracing: a transaction with only <Ti start> is Undone; one with <Ti start> and <Ti commit> before the checkpoint is Ignored; and one committed after the checkpoint is Redone (in UNDO/REDO) or Ignored (in UNDO/NO-REDO).",
+          "linkedQuestionIds": [
+            "db-l4-204",
+            "db-l4-217",
+            "db-l4-193",
+            "db-l4-194",
+            "db-l4-197",
+            "db-l4-198",
+            "db-l4-199",
+            "db-l4-203",
+            "db-l4-211",
+            "db-l4-225",
+            "db-l4-226",
+            "db-l4-227",
+            "db-l4-347",
+            "db-l4-358"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Database Recovery",
+          "ar": "استرداد قاعدة البيانات",
+          "meaning": "إعادة قاعدة البيانات إلى أحدث حالة متسقة قبل وقت العطل مباشرةً باستخدام الـ Backup للأعطال المادية والـ System Log للأعطال غير المادية.",
+          "meaningEn": "Restoring the database to the most recent consistent state just before a failure, using backups for physical failures and the System Log for non-physical failures.",
+          "examNote": "يعتمد على BFIM للـ Undo و AFIM للـ Redo.",
+          "examNoteEn": "Relies on BFIM for Undo and AFIM for Redo.",
+          "page": 5
+        },
+        {
+          "term": "Modified (Dirty) Bit & Pin-Unpin Bit",
+          "ar": "بت التعديل وبت التثبيت",
+          "meaning": "Modified bit يشير لتعديل صفحة الـ Buffer؛ و Pin-Unpin bit (= 1) يمنع نظام التشغيل من تفريغ الصفحة للديسك حتى تنتهي المعاملة.",
+          "meaningEn": "The Modified bit indicates whether a buffer page has been altered; the Pin-Unpin bit (= 1) prevents the operating system from writing the page to disk until the transaction completes.",
+          "examNote": "يديرهما Cache Manager (CM).",
+          "examNoteEn": "Managed by the Cache Manager (CM).",
+          "page": 6
+        },
+        {
+          "term": "Write-Ahead Logging (WAL)",
+          "ar": "التسجيل المسبق للكتابة",
+          "meaning": "بروتوكول يلزم بتسجيل وحفظ BFIM في الـ Log قبل الكتابة فوقه في الديسك (للـ Undo)، وتسجيل وحفظ كل AFIMs قبل الـ Commit (للـ Redo).",
+          "meaningEn": "A protocol requiring BFIM to be logged and flushed before overwriting it on disk (for Undo), and all AFIMs to be logged and flushed before committing (for Redo).",
+          "examNote": "لا تنسَ معناه: Write-Ahead Logging.",
+          "examNoteEn": "Remember the exact expansion: Write-Ahead Logging.",
+          "page": 8
+        },
+        {
+          "term": "BFIM vs. AFIM",
+          "ar": "الصورة قبل التعديل وبعد التعديل",
+          "meaning": "BFIM (Before Image) هي القيمة القديمة قبل التعديل وتلزم للـ Undo؛ و AFIM (After Image) هي القيمة الجديدة وتلزم للـ Redo.",
+          "meaningEn": "BFIM (Before Image) is the old value prior to modification needed for Undo; AFIM (After Image) is the new value needed for Redo.",
+          "examNote": "تُحفظان في سجلات الـ Log عند التحديث في نفس المكان (In-place).",
+          "examNoteEn": "Both are stored in log records when using In-place update.",
+          "page": 8
+        },
+        {
+          "term": "Shadow Update",
+          "ar": "التحديث الظلي",
+          "meaning": "تحديث تُكتب فيه النسخة المعدلة من العنصر في موقع منفصل على الديسك دون الكتابة فوق النسخة الأصلية.",
+          "meaningEn": "An update method in which the modified version of an item is written to a separate disk location without overwriting the original version.",
+          "examNote": "لا يحتاج System log file ولا BFIM ولا AFIM.",
+          "examNoteEn": "Requires neither a System log file nor BFIM/AFIM.",
+          "page": 7
+        },
+        {
+          "term": "Checkpoint",
+          "ar": "نقطة الفحص",
+          "meaning": "عملية دورية توقف المعاملات مؤقتًا وتفرغ الـ Buffers المعدّلة للديسك وتكتب سجل [checkpoint] لتقليص نطاق الفحص أثناء الاسترداد.",
+          "meaningEn": "A periodic operation that temporarily halts transactions, flushes all modified buffers to disk, and writes a [checkpoint] record to narrow the log scan during recovery.",
+          "examNote": "أي معاملة بدأت والتزمت قبل الـ Checkpoint تُتجاهل وقت الاسترداد.",
+          "examNoteEn": "Any transaction that started and committed before the Checkpoint is ignored during recovery.",
+          "page": 11
+        },
+        {
+          "term": "Deferred Update (NO-UNDO / REDO)",
+          "ar": "التحديث المؤجل",
+          "meaning": "أسلوب لا تُعدّل فيه قاعدة البيانات على الديسك قبل الـ Commit Point، لذا تُتجاهل المعاملات النشطة وتُعاد الملتزمة فقط (REDO).",
+          "meaningEn": "A recovery technique in which the database on disk is never modified before the Commit Point, so active transactions are ignored and only committed ones are redone (REDO).",
+          "examNote": "يحتاج AFIM فقط في الـ Log؛ وإجراءاته مع التعددية تُعرف بـ RDU_M.",
+          "examNoteEn": "Requires only AFIM in the log; its concurrent multiuser procedure is known as RDU_M.",
+          "page": 16
+        },
+        {
+          "term": "Immediate Update",
+          "ar": "التحديث الفوري",
+          "meaning": "أسلوب يسمح بكتابة التعديلات على الديسك قبل الـ Commit تحت WAL، وله صورتان: UNDO/NO-REDO و UNDO/REDO.",
+          "meaningEn": "A recovery technique that allows updates to be written to disk before Commit under WAL, with two variants: UNDO/NO-REDO and UNDO/REDO.",
+          "examNote": "يتطلب Undo للمعاملات في Active list.",
+          "examNoteEn": "Requires Undo for transactions in the Active list.",
+          "page": 21
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Write-Ahead Logging (WAL) Protocol Rules",
+          "expression": "Undo Rule: write BFIM to log & flush log to stable storage BEFORE AFIM overwrites BFIM on disk. | Redo Rule: write all AFIMs to log & flush log to stable storage BEFORE executing Commit.",
+          "variables": "BFIM = القيمة القديمة قبل التعديل، AFIM = القيمة الجديدة بعد التعديل.",
+          "variablesEn": "BFIM = old value before modification; AFIM = new value after modification.",
+          "whenToUse": "لضمان إمكانية التراجع وإعادة التنفيذ بأمان عند استخدام In-place update.",
+          "whenToUseEn": "Use to ensure safe rollback and redo capability when performing In-place updates.",
+          "page": 8
+        },
+        {
+          "name": "Recovery Action Decision Rules (With Checkpoint)",
+          "expression": "Before [checkpoint] & Committed -> IGNORED (all algorithms). | Deferred (NO-UNDO/REDO): Active -> IGNORED; Committed after checkpoint -> REDO. | Immediate (UNDO/NO-REDO): Active -> UNDO; Committed -> IGNORED. | Immediate (UNDO/REDO): Active -> UNDO; Committed after checkpoint -> REDO.",
+          "variables": "Active = لديها <start> دون <commit> قبل العطل؛ Committed after checkpoint = لديها <commit> بعد آخر [checkpoint].",
+          "variablesEn": "Active = has <start> without <commit> before crash; Committed after checkpoint = has <commit> after the last [checkpoint].",
+          "whenToUse": "لتحديد مصير كل معاملة (Ignored / Undone / Redone) في مسائل تتبع الـ System Log.",
+          "whenToUseEn": "Use to determine the fate of each transaction (Ignored / Undone / Redone) in System Log tracing problems.",
+          "page": 19
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Deferred Update vs. Immediate Update (UNDO/NO-REDO & UNDO/REDO)",
+          "columns": [
+            "وجه المقارنة",
+            "Deferred Update (NO-UNDO/REDO)",
+            "Immediate Update (UNDO/NO-REDO)",
+            "Immediate Update (UNDO/REDO)"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "Deferred Update (NO-UNDO/REDO)",
+            "Immediate Update (UNDO/NO-REDO)",
+            "Immediate Update (UNDO/REDO)"
+          ],
+          "rows": [
+            [
+              "متى تصل AFIM للديسك؟",
+              "بعد الـ Commit Point فقط",
+              "قبل الـ Commit Point بالكامل (تحت WAL)",
+              "يمكن أن تصل قبل أو بعد الـ Commit"
+            ],
+            [
+              "مصير المعاملة في Active List (بدون Commit)",
+              "Ignored (لا شيء كُتب للديسك)",
+              "Undone (تراجع باستخدام BFIM)",
+              "Undone (تراجع باستخدام BFIM)"
+            ],
+            [
+              "مصير المعاملة في Commit List (بعد Checkpoint)",
+              "Redone (باستخدام AFIM)",
+              "Ignored (كل تحديثاتها بالفعل على الديسك)",
+              "Redone (باستخدام AFIM)"
+            ],
+            [
+              "مصير Committed قبل Checkpoint",
+              "Ignored",
+              "Ignored",
+              "Ignored"
+            ],
+            [
+              "ما يلزم حفظه في الـ Log",
+              "AFIM فقط",
+              "BFIM (و AFIM لأمان المعاملة)",
+              "BFIM و AFIM معًا"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "When does AFIM reach disk?",
+              "Only after the Commit Point",
+              "Completely before the Commit Point (under WAL)",
+              "Can reach disk either before or after Commit"
+            ],
+            [
+              "Fate of transaction in Active List (no Commit)",
+              "Ignored (nothing was written to disk)",
+              "Undone (rolled back using BFIM)",
+              "Undone (rolled back using BFIM)"
+            ],
+            [
+              "Fate of transaction in Commit List (after Checkpoint)",
+              "Redone (using AFIM)",
+              "Ignored (all its updates are already on disk)",
+              "Redone (using AFIM)"
+            ],
+            [
+              "Fate of Committed before Checkpoint",
+              "Ignored",
+              "Ignored",
+              "Ignored"
+            ],
+            [
+              "What must be saved in the Log",
+              "AFIM only",
+              "BFIM (and AFIM for transaction safety)",
+              "Both BFIM and AFIM"
+            ]
+          ]
+        },
+        {
+          "title": "Buffer Flushing Policies: Steal / No-Steal × Force / No-Force",
+          "columns": [
+            "السياسة (Policy)",
+            "سلوك التفريغ للديسك",
+            "خوارزمية الاسترداد الناتجة",
+            "بيانات الـ Log المطلوبة"
+          ],
+          "columnsEn": [
+            "Policy",
+            "Disk Flushing Behavior",
+            "Resulting Recovery Algorithm",
+            "Required Log Data"
+          ],
+          "rows": [
+            [
+              "Steal / No-Force",
+              "يُفرّغ قبل Commit وقد يتأخر بعد Commit",
+              "Undo / Redo",
+              "BFIM و AFIM"
+            ],
+            [
+              "Steal / Force",
+              "يُفرّغ قبل Commit ويُجبر بالكامل قبل/عند Commit",
+              "Undo / No-Redo",
+              "BFIM"
+            ],
+            [
+              "No-Steal / No-Force",
+              "لا يُفرّغ قبل Commit وتؤجل الكتابة بعد Commit",
+              "No-Undo / Redo",
+              "AFIM"
+            ],
+            [
+              "No-Steal / Force",
+              "لا يُفرّغ قبل Commit ويُجبر فورًا عند Commit",
+              "No-Undo / No-Redo",
+              "لا يحتاج Undo أو Redo (إلا للأعطال المادية)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Steal / No-Force",
+              "Flushed before Commit and may be delayed after Commit",
+              "Undo / Redo",
+              "BFIM and AFIM"
+            ],
+            [
+              "Steal / Force",
+              "Flushed before Commit and forced completely before/at Commit",
+              "Undo / No-Redo",
+              "BFIM"
+            ],
+            [
+              "No-Steal / No-Force",
+              "Not flushed before Commit and disk writes delayed after Commit",
+              "No-Undo / Redo",
+              "AFIM"
+            ],
+            [
+              "No-Steal / Force",
+              "Not flushed before Commit and forced immediately at Commit",
+              "No-Undo / No-Redo",
+              "Needs neither Undo nor Redo (except for physical failures)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lec-05",
+      "order": 5,
+      "track": null,
+      "lectureNumbers": [
+        5
+      ],
+      "questionIdPrefixes": [
+        "db-l5-"
+      ],
+      "label": "Lec 05 — Database Security and Authorization",
+      "labelAr": "المحاضرة الخامسة: أمان قواعد البيانات ومنح الصلاحيات (Security & Authorization)",
+      "sources": [
+        {
+          "fileId": "database-ii-lecture-05",
+          "kind": "lecture",
+          "sha256": "d04b6620e2d98678d65d75e7662d6402eabe7a5001e6885df518a9f6da8709ea"
+        },
+        {
+          "fileId": "database-midterm-summary-6-lectures-youssef-nageh",
+          "kind": "review",
+          "sha256": "dd82dd933b7bc8de56a28c3abfac5aaf77f12ba937527429c53defab5e3298c2"
+        }
+      ],
+      "overviewAr": "تركز المحاضرة الخامسة على حماية قاعدة البيانات من الوصول أو التعديل أو التدمير غير المصرح به: أركان الأمان الخمسة (Authentication و Authorization و Confidentiality و Integrity و Availability)، سياسات الأمان وضوابطها الثلاث، دور الـ DBA وسجل المراجعة (Audit Trail)، ثم تشرح بالتفصيل نماذج التحكم في الوصول الثلاثة: Discretionary (DAC) بأوامر GRANT/REVOKE و Views، و Mandatory (MAC) بنموذج Bell-LaPadula، و Role-Based (RBAC).",
+      "overviewEn": "Lecture 5 focuses on protecting databases from unauthorized access, modification, or destruction: the five security pillars (Authentication, Authorization, Confidentiality, Integrity, and Availability), security policies and the three categories of security controls, the DBA role and Audit Trail, followed by detailed coverage of the three access control models: Discretionary (DAC) with GRANT/REVOKE and Views, Mandatory (MAC) with the Bell-LaPadula model, and Role-Based (RBAC).",
+      "sections": [
+        {
+          "id": "security-pillars-and-controls",
+          "heading": "Security Pillars, Security Policy, Controls & DBA Role",
+          "headingAr": "أركان الأمان، السياسات، الضوابط الثلاثة، ودور الـ DBA",
+          "pages": "4–11",
+          "sourceFileId": "database-ii-lecture-05",
+          "summaryAr": "يقوم أمان قواعد البيانات على أركان متكاملة تبدأ بالتحقق من الهوية (Authentication) وتحديد الصلاحيات (Authorization)، مع الحفاظ على السرية (Confidentiality) وسلامة البيانات (Integrity) وإتاحتها للمصرح لهم (Availability). وتنفذ المؤسسة سياساتها الأمنية عبر ثلاث فئات من الضوابط تحت إشراف الـ DBA.",
+          "summaryEn": "Database security rests on integrated pillars starting with verifying user identity (Authentication) and determining permissions (Authorization), while maintaining Confidentiality, Integrity, and Availability for authorized users. Organizations enforce their security policies through three categories of controls supervised by the DBA.",
+          "points": [
+            "Authentication: التحقق من هوية المستخدم (Passwords, Tokens, Smart Cards, Biometrics) ويحدث عند تسجيل الدخول الأول وعند أول استخدام للقاعدة في الـ Session.",
+            "Authorization: تحديد ما يمكن للمستخدم فعله (عبر Access Controls) ويحدث عند كل محاولة لتنفيذ عملية داخل قاعدة البيانات.",
+            "Confidentiality vs. Privacy: السرية (Confidentiality) تحمي بيانات المؤسسة من الإفشاء غير المصرح به (بالتشفير Encryption و Flow control)؛ بينما Privacy تحمي بيانات الأفراد.",
+            "Integrity (منع التعديل غير المصرح به أو غير السليم) و Availability (إتاحة البيانات للمصرح لهم وقت الحاجة عبر Backup, Recovery, Replication).",
+            "أنواع الضوابط الأمنية الثلاثة (3 Security Controls): Administrative (سياسات إدارة المؤسسة)، Technical (أدوات وبرامج/عتاد التحكم في الوصول)، Physical (حماية المكان والأجهزة ماديًا).",
+            "الـ DBA (صاحب حساب System / Superuser): يتولى إنشاء الحسابات، منح وسحب الصلاحيات، وتعيين مستويات الأمان؛ وسجل العمليات الأمني يُعرف بـ Audit Trail."
+          ],
+          "pointsEn": [
+            "Authentication: Verifying user identity (Passwords, Tokens, Smart Cards, Biometrics), occurring at initial login and upon first use of the database in a session.",
+            "Authorization: Determining what a user is permitted to do (via Access Controls), occurring on every attempt to execute an operation inside the database.",
+            "Confidentiality vs. Privacy: Confidentiality protects organizational data from unauthorized disclosure (via Encryption and Flow control), whereas Privacy protects personal information of individuals.",
+            "Integrity (preventing unauthorized or improper modification) and Availability (ensuring data is accessible to authorized users when needed via Backup, Recovery, and Replication).",
+            "Three Security Control types: Administrative (organizational management policies), Technical (software/hardware access control mechanisms), and Physical (physical protection of facilities and hardware).",
+            "The DBA (holding the System / Superuser account): Responsible for account creation, granting and revoking privileges, and assigning security levels; the security log of operations is known as the Audit Trail."
+          ],
+          "examTrap": "ركز في سؤال الاستثناء المتكرر جدًا (ec=2): أنواع الـ Security Controls هم 3 فقط: Administrative و Technical و Physical! أي خيار تاني زي Access control أو Concurrency control بيكون هو الإجابة الصحيحة لما يسأل EXCEPT! كمان فرّق بين توقيت Authentication (عند الدخول وأول مرة في الجلسة) وتوقيت Authorization (في كل عملية).",
+          "examTrapEn": "Pay close attention to a very frequent exception question (ec=2): there are only 3 types of Security Controls—Administrative, Technical, and Physical! Any other option such as Access control or Concurrency control is the correct answer when asked EXCEPT. Also distinguish when Authentication occurs (at login and first session access) from when Authorization occurs (on every database operation).",
+          "linkedQuestionIds": [
+            "db-l5-287",
+            "db-l5-244",
+            "db-l5-245",
+            "db-l5-251",
+            "db-l5-289",
+            "db-l5-291",
+            "db-l5-294",
+            "db-l5-243",
+            "db-l5-246",
+            "db-l5-247",
+            "db-l5-248",
+            "db-l5-249",
+            "db-l5-250",
+            "db-l5-252",
+            "db-l5-253",
+            "db-l5-254",
+            "db-l5-255",
+            "db-l5-256",
+            "db-l5-257",
+            "db-l5-258",
+            "db-l5-259",
+            "db-l5-260",
+            "db-l5-261",
+            "db-l5-262",
+            "db-l5-263",
+            "db-l5-288",
+            "db-l5-290",
+            "db-l5-292",
+            "db-l5-293",
+            "db-l5-300",
+            "db-l5-302"
+          ]
+        },
+        {
+          "id": "access-control-and-dac",
+          "heading": "Access Control & Discretionary Access Control (DAC)",
+          "headingAr": "التحكم في الوصول ونموذج DAC ومنح وسحب الصلاحيات",
+          "pages": "12–28",
+          "sourceFileId": "database-ii-lecture-05",
+          "summaryAr": "الـ Access Control هو الآلية الأهم لتطبيق الـ Authorization: تحدد هل الـ Subject مسموح له بتنفيذ عملية على Object أم لا، والقاعدة الافتراضية إن أي طلب غير مصرح به يُرفض. ويعتمد نموذج DAC على منح وسحب الصلاحيات على مستوى الحساب أو الجدول وفق مصفوفة الوصول (Access Matrix).",
+          "summaryEn": "Access Control is the primary mechanism for enforcing Authorization: it decides whether a Subject is permitted to perform an operation on an Object, with the default rule that any unauthorized request is denied. The DAC model grants and revokes privileges at the account or relation level using an Access Matrix.",
+          "points": [
+            "مستويا DAC: Account Level (صلاحيات مستقلة عن الجداول مثل CREATE SCHEMA/TABLE, CREATE VIEW, ALTER, DROP, MODIFY, SELECT)، و Relation/Table Level (صلاحيات على جدول أو View محدد).",
+            "Access Matrix Model: الصفوف تمثل Subjects (مستخدمين/حسابات/برامج) والأعمدة تمثل Objects (جداول/سجلات/أعمدة/Views/عمليات)، والخلية M(i,j) تحفظ صلاحيات i على j.",
+            "صلاحيات SQL على الجداول: SELECT، و MODIFY (تنقسم لـ INSERT, UPDATE, DELETE)، و REFERENCES (للإشارة في قيود السلامة). التقييد على أعمدة محددة ممكن في UPDATE و INSERT فقط (مثل GRANT UPDATE ON EMPLOYEE (SALARY) TO A4).",
+            "Views كآلية أمان: لإنشاء View يجب أن يملك الحساب SELECT على كل الجداول الداخلة في تعريفه، ويمكن استخدامه لحجب أعمدة أو صفوف معينة عن الآخرين.",
+            "GRANT OPTION و REVOKE: إذا منح A صلاحية لـ B مع WITH GRANT OPTION ومنحها B لـ C، فعندما ينفذ A أمر REVOKE من B يتسحب النظام الصلاحية تلقائيًا من C أيضًا (Cascading revoke)."
+          ],
+          "pointsEn": [
+            "Two levels of DAC: Account Level (table-independent privileges such as CREATE SCHEMA/TABLE, CREATE VIEW, ALTER, DROP, MODIFY, SELECT) and Relation/Table Level (privileges on a specific table or view).",
+            "Access Matrix Model: Rows represent Subjects (users/accounts/programs) and columns represent Objects (tables/records/columns/views/operations), with cell M(i,j) storing the privileges of i on j.",
+            "SQL table privileges: SELECT, MODIFY (split into INSERT, UPDATE, DELETE), and REFERENCES (for referencing in integrity constraints). Column-level restriction applies to UPDATE and INSERT only (e.g., GRANT UPDATE ON EMPLOYEE (SALARY) TO A4).",
+            "Views as a security mechanism: To create a view, an account must hold SELECT privilege on all underlying base tables, allowing sensitive columns or rows to be hidden from other users.",
+            "GRANT OPTION and REVOKE: If A grants a privilege to B WITH GRANT OPTION and B grants it to C, then when A executes REVOKE from B, the system automatically revokes the privilege from C as well (Cascading revoke)."
+          ],
+          "examTrap": "خدع لغوية في أسئلة الصح والغلط على DAC: (1) الجملة الصحيحة هي 'any request which is NOT authorized is denied' — لو شال كلمة not وقال 'authorized is denied' تبقى False! (2) أمر إلغاء الصلاحيات في SQL هو REVOKE مش GRANT. (3) لو A سحب الصلاحية من B (اللي أخدها بـ WITH GRANT OPTION وأداها لـ C)، فالسحب يمتد تلقائيًا لـ C (cascades to B/C).",
+          "examTrapEn": "Linguistic traps in True/False questions on DAC: (1) The true statement is 'any request which is NOT authorized is denied'—if 'not' is dropped ('authorized is denied'), it becomes False. (2) The SQL command to remove privileges is REVOKE, not GRANT. (3) If A revokes a privilege from B (who received it WITH GRANT OPTION and passed it to C), the revocation automatically cascades to C (cascades to B/C).",
+          "linkedQuestionIds": [
+            "db-l5-281",
+            "db-l5-286",
+            "db-l5-296",
+            "db-l5-264",
+            "db-l5-265",
+            "db-l5-266",
+            "db-l5-267",
+            "db-l5-268",
+            "db-l5-269",
+            "db-l5-270",
+            "db-l5-271",
+            "db-l5-272",
+            "db-l5-273",
+            "db-l5-274",
+            "db-l5-275",
+            "db-l5-276",
+            "db-l5-277",
+            "db-l5-297"
+          ]
+        },
+        {
+          "id": "mandatory-access-control-bell-lapadula",
+          "heading": "Mandatory Access Control (MAC) & Bell-LaPadula Model",
+          "headingAr": "التحكم الإلزامي (MAC) ونموذج Bell-LaPadula متعدد المستويات",
+          "pages": "29–35",
+          "sourceFileId": "database-ii-lecture-05",
+          "summaryAr": "لأن DAC أسلوب 'الكل أو لا شيء' ومعرض لهجمات مثل Trojan horses، بتضيف التطبيقات الحساسة سياسة Mandatory Access Control (MAC) اللي بتصنّف كل Subject وكل Object في مستويات أمان ثابتة، وأشهر نماذجها هو Bell-LaPadula Model.",
+          "summaryEn": "Because DAC is an all-or-nothing approach vulnerable to attacks like Trojan horses, sensitive applications add Mandatory Access Control (MAC), which assigns fixed security classifications to every Subject and Object, most famously implemented by the Bell-LaPadula Model.",
+          "points": [
+            "مستويات التصنيف الأربعة بالترتيب التنازلي: Top Secret (TS) ≥ Secret (S) ≥ Confidential (C) ≥ Unclassified (U).",
+            "Simple Security Property (قاعدة القراءة — No Read Up): لا يُسمح للفاعل S بقراءة الكائن O إلا إذا كان class(S) ≥ class(O).",
+            "Star (*) Property (قاعدة الكتابة — No Write Down): لا يُسمح للفاعل S بالكتابة في الكائن O إلا إذا كان class(S) ≤ class(O) (لمنع تسريب بيانات سرية لمستوى أدنى).",
+            "Multilevel Relation R(A1, C1, A2, C2, ..., An, Cn, TC): كل قيمة سمة لها تصنيف Ci، ويوجد تصنيف إجمالي للصف TC يساوي أعلى تصنيف بين سمات الصف؛ و Apparent Key هو ما كان سيكون Primary key في الجدول العادي.",
+            "المفاضلة العملية: MAC يمنع أي تدفق غير قانوني للمعلومات لكنه جامد (Rigid) ومناسب لبيئات محدودة (عسكرية/حكومية)، بينما DAC مرن فيُفضّل في أغلب التطبيقات العملية كحل وسط أفضل."
+          ],
+          "pointsEn": [
+            "Four classification levels in descending order: Top Secret (TS) >= Secret (S) >= Confidential (C) >= Unclassified (U).",
+            "Simple Security Property (Read Rule — No Read Up): Subject S is allowed to read Object O only if class(S) >= class(O).",
+            "Star (*) Property (Write Rule — No Write Down): Subject S is allowed to write Object O only if class(S) <= class(O) (preventing confidential data from leaking to a lower classification).",
+            "Multilevel Relation R(A1, C1, A2, C2, ..., An, Cn, TC): Each attribute value has a classification Ci, and the tuple carries an overall classification TC equal to the highest attribute classification in that row; the Apparent Key is what would be the Primary key in an ordinary relation.",
+            "Practical trade-off: MAC prevents illegal information flow but is rigid and suited mainly to restricted environments (military/government), whereas DAC is flexible and preferred in most practical applications as a better compromise."
+          ],
+          "examTrap": "مسائل Bell-LaPadula مضمونة بنسبة 100% في الامتحان (ec=2 لكل حالة): (1) S(C) يقرأ O(C) -> Accept؛ (2) S(C) يقرأ O(TS) -> Rejected (لا تقرأ فوق مستواك!)؛ (3) S(TS) يقرأ O(TS) -> Accept؛ (4) S(TS) يكتب في O(C) -> Rejected (لا تكتب تحت مستواك!). وكمان لو شفت في صح وغلط ترتيب TS ≥ S ≥ U ≥ C الإجابة False لأن C أعلى من U (TS ≥ S ≥ C ≥ U).",
+          "examTrapEn": "Bell-LaPadula problems are 100% guaranteed on the exam (ec=2 per case): (1) S(C) reads O(C) -> Accept; (2) S(C) reads O(TS) -> Rejected (do not read above your level); (3) S(TS) reads O(TS) -> Accept; (4) S(TS) writes O(C) -> Rejected (do not write below your level). Also, if a True/False question writes TS >= S >= U >= C, it is False because C is higher than U (TS >= S >= C >= U).",
+          "linkedQuestionIds": [
+            "db-l5-282",
+            "db-l5-283",
+            "db-l5-284",
+            "db-l5-285",
+            "db-l5-233",
+            "db-l5-234",
+            "db-l5-278",
+            "db-l5-279",
+            "db-l5-280",
+            "db-l5-298",
+            "db-l5-299",
+            "db-l5-301"
+          ]
+        },
+        {
+          "id": "role-based-access-control-rbac",
+          "heading": "Role-Based Access Control (RBAC)",
+          "headingAr": "التحكم في الوصول المبني على الأدوار (RBAC)",
+          "pages": "36–38",
+          "sourceFileId": "database-ii-lecture-05",
+          "summaryAr": "ظهر نموذج Role-Based Access Control (RBAC) في التسعينيات كبديل عملي قوي لـ DAC و MAC في أنظمة المؤسسات الكبرى وتطبيقات الويب، حيث ترتبط الصلاحيات بالأدوار الوظيفية (Roles) بدلًا من الأفراد مباشرةً، ثم يُعيّن المستخدمون على الأدوار المناسبة.",
+          "summaryEn": "Role-Based Access Control (RBAC) emerged in the 1990s as a strong practical alternative to DAC and MAC for large enterprises and Web-based applications, associating permissions with job roles rather than directly with individual users, and then assigning users to appropriate roles.",
+          "points": [
+            "فكرة RBAC الجوهرية: الصلاحيات مرتبطة بالأدوار (Permissions -> Roles)، والمستخدمون يُعيّنون للأدوار (Users -> Roles)، ويمكن أن توجد الأدوار قبل وجود المستخدمين أنفسهم.",
+            "أوامر SQL للأدوار: إنشاء وإلغاء الدور عبر CREATE ROLE و DESTROY ROLE، ثم منح وسحب الصلاحيات للأدوار عبر GRANT و REVOKE نفسها.",
+            "Role Hierarchy: تنظيم الأدوار هرميًا بما يعكس خطوط السلطة والمسؤولية في المؤسسة.",
+            "Temporal Constraints: دعم قيود زمنية على الأدوار مثل وقت ومدة تفعيل الدور أو تشغيل دور زمنيًا عند تفعيل دور آخر.",
+            "RBAC هو الأنسب لتطبيقات الويب (Web-based applications) والمؤسسات الناشئة حيث يفتقر كل من DAC و MAC لهذه القدرات."
+          ],
+          "pointsEn": [
+            "Core RBAC concept: Permissions are associated with roles (Permissions -> Roles) and users are assigned to roles (Users -> Roles); roles can exist even before users are created.",
+            "SQL commands for roles: Create and delete roles using CREATE ROLE and DESTROY ROLE, then grant and revoke permissions to roles using the same GRANT and REVOKE statements.",
+            "Role Hierarchy: Organizes roles hierarchically to reflect lines of authority and responsibility within the organization.",
+            "Temporal Constraints: Supports time-based constraints on roles, such as when and how long a role is active or activating one role based on another.",
+            "RBAC is best suited for Web-based applications and emerging enterprise environments where both DAC and MAC lack these capabilities."
+          ],
+          "examTrap": "فخ التبديل بين النماذج في الـ True/False: (1) 'In DAC, permissions are associated with roles...' -> False (ده RBAC!). (2) 'Using a DAC model is a highly desirable goal for Web-based applications' -> False (المرغوب للويب هو RBAC، لأن DAC و MAC تنقصهما هذه القدرات!).",
+          "examTrapEn": "Model-swapping traps in True/False questions: (1) 'In DAC, permissions are associated with roles...' -> False (that is RBAC). (2) 'Using a DAC model is a highly desirable goal for Web-based applications' -> False (the desirable model for Web-based applications is RBAC, as DAC and MAC lack these capabilities).",
+          "linkedQuestionIds": [
+            "db-l5-235",
+            "db-l5-236",
+            "db-l5-237",
+            "db-l5-238",
+            "db-l5-239",
+            "db-l5-240",
+            "db-l5-241",
+            "db-l5-242",
+            "db-l5-295"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Database Security",
+          "ar": "أمان قاعدة البيانات",
+          "meaning": "حماية قاعدة البيانات من الوصول أو التعديل أو التدمير غير المصرح به.",
+          "meaningEn": "Protecting the database against unauthorized access, modification, or destruction.",
+          "examNote": "يقوم على 5 أركان: Authentication, Authorization, Confidentiality, Integrity, Availability.",
+          "examNoteEn": "Built on 5 pillars: Authentication, Authorization, Confidentiality, Integrity, and Availability.",
+          "page": 4
+        },
+        {
+          "term": "Authentication vs. Authorization",
+          "ar": "التحقق من الهوية مقابل التفويض",
+          "meaning": "Authentication تتعرف على هوية المستخدم عند الدخول؛ و Authorization تحدد العمليات المسموح له بها عند كل عملية في القاعدة.",
+          "meaningEn": "Authentication verifies a user’s identity upon login; Authorization determines which operations the user is permitted to perform on each database access.",
+          "examNote": "تستخدم الأولى Passwords/Biometrics/Tokens، والثانية Access Controls.",
+          "examNoteEn": "The former uses Passwords/Biometrics/Tokens, while the latter uses Access Controls.",
+          "page": 5
+        },
+        {
+          "term": "Confidentiality vs. Privacy",
+          "ar": "السرية مقابل الخصوصية",
+          "meaning": "Confidentiality هي الحفاظ على سرية بيانات المؤسسة وحمايتها من الإفشاء غير المصرح به (بالتشفير)، بينما Privacy تحمي البيانات الشخصية للأفراد.",
+          "meaningEn": "Confidentiality keeps organizational data secret and protected from unauthorized disclosure (using Encryption), whereas Privacy protects personal information of individuals.",
+          "examNote": "التشفير (Encryption) آلية أساسية للسرية.",
+          "examNoteEn": "Encryption is a core mechanism for Confidentiality.",
+          "page": 6
+        },
+        {
+          "term": "Security Controls (Administrative, Technical, Physical)",
+          "ar": "الضوابط الأمنية الثلاثة",
+          "meaning": "ضوابط إدارية (سياسات المؤسسة)، وتقنية (برامج وعتاد التحكم في الوصول)، ومادية (حماية بيئة العمل والأجهزة).",
+          "meaningEn": "Administrative controls (organizational policies), Technical controls (software/hardware access control tools), and Physical controls (protecting facilities and devices).",
+          "examNote": "هي 3 أنواع فقط؛ Access Control و Concurrency Control ليستا منها.",
+          "examNoteEn": "Only these 3 types exist; Access Control and Concurrency Control are not among them.",
+          "page": 8
+        },
+        {
+          "term": "Audit Trail",
+          "ar": "سجل المراجعة الأمني",
+          "meaning": "سجل قاعدة بيانات (Log file) يُستخدم أساسًا لأغراض الأمان لتتبع جميع العمليات التي نفذها كل مستخدم خلال جلسة الدخول.",
+          "meaningEn": "A database log file used primarily for security purposes to track all operations executed by each user during a login session.",
+          "examNote": "يساعد في كشف ومراجعة الخروقات الأمنية.",
+          "examNoteEn": "Helps detect and investigate security breaches.",
+          "page": 10
+        },
+        {
+          "term": "Access Matrix Model",
+          "ar": "نموذج مصفوفة الوصول",
+          "meaning": "نموذج يمثل فيه كل صف Subject وكل عمود Object، وتحدد الخلية M(i,j) الصلاحيات الممنوحة للفاعل i على الكائن j.",
+          "meaningEn": "A model where each row represents a Subject and each column represents an Object, and cell M(i,j) specifies the privileges granted to subject i on object j.",
+          "examNote": "الأساس النظري لتطبيق DAC.",
+          "examNoteEn": "Serves as the theoretical foundation for implementing DAC.",
+          "page": 15
+        },
+        {
+          "term": "GRANT OPTION",
+          "ar": "خيار إعادة المنح",
+          "meaning": "إضافة في أمر GRANT تسمح للمستلم بتمرير الصلاحية لحسابات أخرى؛ وعند سحبها بالـ REVOKE تُسحب تلقائيًا من كل من مرّرهم.",
+          "meaningEn": "A clause in GRANT allowing the recipient to propagate a privilege to other accounts; when revoked via REVOKE, the privilege is automatically revoked from all downstream recipients.",
+          "examNote": "الانسحاب المتسلسل (Cascading revoke) تلقائي في الـ DBMS.",
+          "examNoteEn": "Cascading revoke is performed automatically by the DBMS.",
+          "page": 21
+        },
+        {
+          "term": "Bell-LaPadula Model (MAC)",
+          "ar": "نموذج بيل لابادولا للأمان متعدد المستويات",
+          "meaning": "نموذج يخصص مستويات سرية (TS ≥ S ≥ C ≥ U) للفاعلين والكائنات ويفرض قاعدتي Simple Security (لا قراءة لأعلى) و Star Property (لا كتابة لأسفل).",
+          "meaningEn": "A multilevel security model assigning clearance/classification levels (TS >= S >= C >= U) to subjects and objects and enforcing the Simple Security (no read up) and Star (no write down) properties.",
+          "examNote": "يمنع التسريب غير القانوني للمعلومات لكنه صارم وقليل المرونة.",
+          "examNoteEn": "Prevents unauthorized information leakage, though it is rigid and less flexible.",
+          "page": 30
+        },
+        {
+          "term": "Multilevel Relation & Apparent Key",
+          "ar": "العلاقة متعددة المستويات والمفتاح الظاهري",
+          "meaning": "علاقة R(A1,C1,...,An,Cn,TC) لكل سمة فيها تصنيف Ci وتصنيف للصف TC يساوي أعلى تصنيف، والمفتاح الظاهري هو ما كان ليكون PK في علاقة أحادية المستوى.",
+          "meaningEn": "A relation R(A1,C1,...,An,Cn,TC) where each attribute has classification Ci and each tuple has overall classification TC equal to the maximum attribute classification; the Apparent Key is what would serve as the PK in a single-level relation.",
+          "examNote": "TC = max(C1, C2, ..., Cn) في الصف.",
+          "examNoteEn": "TC = max(C1, C2, ..., Cn) within the tuple.",
+          "page": 32
+        },
+        {
+          "term": "Role-Based Access Control (RBAC)",
+          "ar": "التحكم المبني على الأدوار",
+          "meaning": "نموذج تُربط فيه الصلاحيات بالأدوار الوظيفية (Roles) ويُعيّن المستخدمون عليها عبر CREATE ROLE / DESTROY ROLE مع دعم التسلسل الهرمي والقيود الزمنية.",
+          "meaningEn": "An access control model that binds permissions to organizational roles and assigns users to roles via CREATE ROLE / DESTROY ROLE while supporting role hierarchies and temporal constraints.",
+          "examNote": "الأنسب لتطبيقات الويب والمؤسسات الكبرى.",
+          "examNoteEn": "Best suited for Web-based applications and large enterprises.",
+          "page": 36
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Bell-LaPadula Simple Security Property (Read Rule)",
+          "expression": "Subject S can READ Object O  <=>  class(S) >= class(O)   [No Read Up]",
+          "variables": "TS (4) >= S (3) >= C (2) >= U (1).",
+          "variablesEn": "TS (4) >= S (3) >= C (2) >= U (1).",
+          "whenToUse": "لتقييم قبول أو رفض أي عملية Read في نموذج MAC.",
+          "whenToUseEn": "Use to evaluate whether any Read operation is accepted or rejected in the MAC model.",
+          "page": 31
+        },
+        {
+          "name": "Bell-LaPadula Star (*) Property (Write Rule)",
+          "expression": "Subject S can WRITE Object O  <=>  class(S) <= class(O)   [No Write Down]",
+          "variables": "يمنع مستخدمًا ذو صلاحية عالية (مثل TS) من الكتابة في كائن ذو تصنيف أقل (مثل C) لتجنب تسريب الأسرار.",
+          "variablesEn": "Prevents a high-clearance subject (such as TS) from writing into a lower-classification object (such as C) to avoid leaking secrets.",
+          "whenToUse": "لتقييم قبول أو رفض أي عملية Write في نموذج MAC.",
+          "whenToUseEn": "Use to evaluate whether any Write operation is accepted or rejected in the MAC model.",
+          "page": 31
+        },
+        {
+          "name": "Multilevel Relation Tuple Classification (TC)",
+          "expression": "R(A1, C1, A2, C2, ..., An, Cn, TC)  where  TC = max(C1, C2, ..., Cn)",
+          "variables": "Ci تصنيف القيمة Ai؛ و TC التصنيف الإجمالي للصف t.",
+          "variablesEn": "Ci is the classification of value Ai; TC is the overall classification of tuple t.",
+          "whenToUse": "عند تمثيل الجداول متعددة مستويات الأمان في MAC.",
+          "whenToUseEn": "Use when representing multilevel security tables in MAC.",
+          "page": 32
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Access Control Models: DAC vs. MAC vs. RBAC",
+          "columns": [
+            "وجه المقارنة",
+            "Discretionary (DAC)",
+            "Mandatory (MAC)",
+            "Role-Based (RBAC)"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "Discretionary (DAC)",
+            "Mandatory (MAC)",
+            "Role-Based (RBAC)"
+          ],
+          "rows": [
+            [
+              "الفكرة الأساسية",
+              "منح وسحب الصلاحيات للمستخدمين/الحسابات عبر المالك/DBA",
+              "تصنيف إجباري للفاعلين والكائنات (TS, S, C, U) وقواعد تدفق صارمة",
+              "ربط الصلاحيات بالأدوار (Roles) وتعيين المستخدمين عليها"
+            ],
+            [
+              "أدوات وأوامر التنفيذ",
+              "Access Matrix، Views، GRANT / REVOKE / GRANT OPTION",
+              "Bell-LaPadula (Simple Security & * Property)",
+              "CREATE ROLE / DESTROY ROLE، GRANT / REVOKE، Role Hierarchy"
+            ],
+            [
+              "المرونة مقابل الحماية",
+              "مرن جدًا؛ حل وسط عملي لكنه ضعيف أمام Trojan horses",
+              "حماية قصوى ومنع للتدفق غير القانوني لكنه جامد (Rigid)",
+              "مرن ومنظم مع قيود زمنية وتسلسل هرمي للسلطة (Role Hierarchy & Constraints)"
+            ],
+            [
+              "أبرز بيئات الاستخدام",
+              "معظم أنظمة قواعد البيانات العلائقية العامة (Commercial RDBMS)",
+              "البيئات العسكرية والحكومية المحدودة عالية السرية (Military & Government High-Security)",
+              "المؤسسات الكبرى وتطبيقات الويب (Web-based apps)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Core Idea",
+              "Granting and revoking privileges to users/accounts by owner/DBA",
+              "Mandatory classification of subjects and objects (TS, S, C, U) with strict information-flow rules",
+              "Binding permissions to Roles and assigning users to roles"
+            ],
+            [
+              "Tools & Commands",
+              "Access Matrix, Views, GRANT / REVOKE / GRANT OPTION",
+              "Bell-LaPadula (Simple Security & * Property)",
+              "CREATE ROLE / DESTROY ROLE, GRANT / REVOKE, Role Hierarchy"
+            ],
+            [
+              "Flexibility vs. Protection",
+              "Very flexible; practical compromise, though vulnerable to Trojan horses",
+              "Maximum protection preventing illegal flow, but rigid",
+              "Flexible and structured with Role Hierarchy and Temporal Constraints"
+            ],
+            [
+              "Primary Environments",
+              "Most commercial relational DBMSs (Commercial RDBMS)",
+              "Restricted high-security military and government environments",
+              "Large enterprises and Web-based applications"
+            ]
+          ]
+        },
+        {
+          "title": "Authentication vs. Authorization",
+          "columns": [
+            "وجه المقارنة",
+            "Authentication",
+            "Authorization"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "Authentication",
+            "Authorization"
+          ],
+          "rows": [
+            [
+              "الوظيفة",
+              "التحقق من هوية المستخدم (Who Are You?)",
+              "تحديد ما يحق للمستخدم فعله (What Can You Do?)"
+            ],
+            [
+              "توقيت الحدوث",
+              "عند الدخول الأولي وعند أول استخدام للقاعدة في الجلسة (Initial Login / Session Start)",
+              "في كل مرة يحاول فيها المستخدم تنفيذ أي عملية (Every Access Request)"
+            ],
+            [
+              "الآليات المستخدمة",
+              "Passwords, Tokens, Smart Cards, Biometrics",
+              "Access Control Models (DAC, MAC, RBAC)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Purpose",
+              "Verifying user identity (Who Are You?)",
+              "Determining what the user is allowed to do (What Can You Do?)"
+            ],
+            [
+              "Timing",
+              "At initial login and first database use in the session",
+              "Every time the user attempts to execute an operation (Every Access Request)"
+            ],
+            [
+              "Mechanisms Used",
+              "Passwords, Tokens, Smart Cards, Biometrics",
+              "Access Control Models (DAC, MAC, RBAC)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lec-06",
+      "order": 6,
+      "track": null,
+      "lectureNumbers": [
+        6
+      ],
+      "questionIdPrefixes": [
+        "db-l6-"
+      ],
+      "label": "Lec 06 — Data Integrity",
+      "labelAr": "المحاضرة السادسة: سلامة البيانات والقيود (Data Integrity)",
+      "sources": [
+        {
+          "fileId": "database-ii-lecture-06",
+          "kind": "lecture",
+          "sha256": "1dd55915a13461e2ee4f5702be769e4213c5fe79f3dcb68ce9b7d230dc6fb476"
+        },
+        {
+          "fileId": "database-midterm-summary-6-lectures-youssef-nageh",
+          "kind": "review",
+          "sha256": "dd82dd933b7bc8de56a28c3abfac5aaf77f12ba937527429c53defab5e3298c2"
+        }
+      ],
+      "overviewAr": "توضح المحاضرة السادسة الفرق بين السلامة (Integrity) والأمان (Security)، وتعرض تصنيف القيود الثلاثي (ضمنية ومخططية وتطبيقية) وتكامل التصنيف العملي لسلامة البيانات (Physical vs. Logical Integrity). ثم تشرح قيود النطاق والمفاتيح والـ NULL، وسلامة الكيان (Entity Integrity) والسلامة المرجعية (Referential Integrity) والمفاتيح الأجنبية، وأخيرًا كيف تتعامل عمليات Insert و Delete و Update مع انتهاكات القيود.",
+      "overviewEn": "Lecture 6 clarifies the difference between Data Integrity and Security, presents the three-way constraint classification (inherent, schema-based, and application-based) alongside Physical vs. Logical Integrity, and then explains Domain, Key, and NULL constraints, Entity Integrity, Referential Integrity and Foreign Keys, and how Insert, Delete, and Update operations handle constraint violations.",
+      "sections": [
+        {
+          "id": "integrity-concepts-and-constraint-categories",
+          "heading": "Integrity Concepts, Physical vs. Logical Integrity & Constraint Categories",
+          "headingAr": "مفهوم سلامة البيانات وتصنيف القيود (Physical و Logical والفئات الثلاث)",
+          "pages": "4–7",
+          "sourceFileId": "database-ii-lecture-06",
+          "summaryAr": "تشير Data Integrity إلى دقة وصحة البيانات في قاعدة البيانات، وهي تختلف عن Security (رغم أن كلاهما يعتمد على قواعد تُحفظ كـ Metadata في الـ System Catalog ويراقبها الـ DBMS). والـ Integrity Constraint (IC) هو تعبير منطقي (Boolean expression) يجب أن تكون نتيجته دائمًا TRUE.",
+          "summaryEn": "Data Integrity refers to the accuracy and validity of data in a database and differs from Security (although both rely on rules stored as metadata in the System Catalog and monitored by the DBMS). An Integrity Constraint (IC) is a Boolean expression that must always evaluate to TRUE.",
+          "points": [
+            "التوقيت: تُحدّد قيود السلامة (Specified) عند تعريف الـ Schema بواسطة الـ DBA أو المستخدم، وتُفرض (Enforced) وقت تشغيل التطبيقات بحيث لا يُسمح أبدًا بإنشاء حالة مخالفة (Invalid state).",
+            "الفئات الثلاث للقيود: (1) Inherent model-based (ضمنية Implicit في نموذج البيانات)، (2) Schema-based (صريحة Explicit في الـ DDL)، (3) Application-based / Semantic (قواعد عمل Business rules لا يمكن التعبير عنها في الـ Schema فتُطبق في كود البرامج).",
+            "Physical Integrity vs. Logical Integrity: السلامة الفيزيائية تحمي اكتمال ودقة البيانات أثناء تخزينها وصيانتها واسترجاعها (ضد أعطال الهاردوير وانقطاع الكهرباء والكوارث)؛ بينما السلامة المنطقية تحمي البيانات من الأخطاء البشرية والاختراق ولها 4 أنواع: Entity و Referential و Domain و User-defined integrity."
+          ],
+          "pointsEn": [
+            "Timing: Integrity constraints are specified when defining the Schema by the DBA or user, and enforced at application run time so that an invalid state is never permitted.",
+            "Three constraint categories: (1) Inherent model-based (implicit in the data model), (2) Schema-based (explicit in DDL), and (3) Application-based / Semantic (business rules that cannot be expressed in the schema and are enforced in application code).",
+            "Physical Integrity vs. Logical Integrity: Physical integrity protects the wholeness and accuracy of data during storage, maintenance, and retrieval (against hardware failures, power outages, and disasters); Logical integrity protects data from human error and intrusion and has 4 types: Entity, Referential, Domain, and User-defined integrity."
+          ],
+          "examTrap": "ثلاث جمل صح وغلط واختياري مضمونة: (1) قيمة الـ Integrity Constraint لازم تكون دايمًا TRUE (لو قال FALSE تبقى غلط). (2) القيود لا تُحدد وقت التشغيل فقط (only at run time -> False)، بل تُحدد وقت تصميم الـ Schema وتُفرض وقت التشغيل. (3) في أسئلة التصنيف، هناك 4 أنواع للـ Logical Integrity (بينما تذكر User-defined integrity للقواعد التي يضعها المستخدم لتناسب احتياجاته الخاصة).",
+          "examTrapEn": "Three guaranteed True/False and MCQ facts: (1) An Integrity Constraint must always evaluate to TRUE (if it says FALSE, it is wrong). (2) Constraints are NOT specified only at run time (False); they are specified at schema design time and enforced at run time. (3) In classification questions, there are 4 types of Logical Integrity (with User-defined integrity covering custom rules created by users for specific needs).",
+          "linkedQuestionIds": [
+            "db-l6-327",
+            "db-l6-335",
+            "db-l6-303",
+            "db-l6-304",
+            "db-l6-305",
+            "db-l6-306",
+            "db-l6-307",
+            "db-l6-308",
+            "db-l6-309",
+            "db-l6-310",
+            "db-l6-326",
+            "db-l6-334",
+            "db-l6-336",
+            "db-l6-337",
+            "db-l6-338",
+            "db-l6-346"
+          ]
+        },
+        {
+          "id": "domain-key-and-null-constraints",
+          "heading": "Schema-Based Constraints: Domain, Key, NULL & SQL Keywords",
+          "headingAr": "قيود النطاق والمفاتيح والـ NULL وكلمات SQL",
+          "pages": "8–12",
+          "sourceFileId": "database-ii-lecture-06",
+          "summaryAr": "القيود الصريحة داخل الـ Schema تضمن صحة كل قيمة داخل كل صف: بدءًا من قيد النطاق (Domain) الذي يلزم كل سمة بقيمة ذرية من نوعها المحدد، مرورًا بتدرج المفاتيح (Superkey ثم Key / Candidate key ثم Primary key و Unique keys) وقيد NOT NULL، وانتهاءً بتعريف الحالات الصالحة (Valid states) لقاعدة البيانات.",
+          "summaryEn": "Explicit schema-based constraints ensure the validity of every value inside every tuple: starting with the Domain constraint requiring each attribute to hold an atomic value of its declared type, moving through the key hierarchy (Superkey, Key / Candidate key, Primary key, and Unique keys) and NOT NULL, and ending with defining Valid states of a database.",
+          "points": [
+            "Domain Constraint: قيمة كل سمة A في كل صف يجب أن تكون قيمة ذرية (Atomic) من النطاق المسموح dom(A) (أرقام، نصوص، تواريخ، منطقي، مدى فرعي Subrange، أو قائمة Enumerated).",
+            "تدرج المفاتيح: Superkey (مجموعة سمات لا تتكرر قيمتها بين صفين)، Key = Minimal Superkey (حذف أي سمة يفقده التفرد)، Candidate keys (كل المفاتيح المرشحة)، Primary key (أحدها ويوضع تحته خط)، والبقية تُسمى Unique keys.",
+            "قيود SQL الشهيرة في الامتحانات: CHECK (لتقييد القيم بنطاق أو شرط محدد)، NOT NULL (لمنع القيم الفارغة)، UNIQUE (لمنع تكرار القيم في عمود)، و DEFAULT (لتحديد قيمة افتراضية).",
+            "Valid State: حالة قاعدة البيانات DB = {r1, ..., rm} التي تحقق كل القيود في IC؛ وأي حالة تخالف قيدًا واحدًا تُسمى Invalid State."
+          ],
+          "pointsEn": [
+            "Domain Constraint: The value of each attribute A in every tuple must be an atomic value from its permitted domain dom(A) (numbers, strings, dates, booleans, subranges, or enumerated lists).",
+            "Key hierarchy: Superkey (a set of attributes with unique values across tuples), Key = Minimal Superkey (removing any attribute destroys uniqueness), Candidate keys (all minimal keys), Primary key (one chosen and underlined), and the remaining ones are Unique keys.",
+            "Common SQL constraint keywords in exams: CHECK (restricting values to a range or condition), NOT NULL (disallowing null values), UNIQUE (preventing duplicate values in a column), and DEFAULT (specifying a default value).",
+            "Valid State: A database state DB = {r1, ..., rm} that satisfies every constraint in IC; any state violating even a single constraint is an Invalid State."
+          ],
+          "examTrap": "انتبه في أسئلة الاختياري لكلمات SQL الأربعة (CHECK, NOT NULL, UNIQUE, DEFAULT) ولجملة التعريف في الصح والغلط: الـ Domain هو مجموعة القيم المقبولة (allowable/acceptable) اللي ممكن العمود ياخدها—لو كتب unacceptable تبقى False فورًا!",
+          "examTrapEn": "Watch out in MCQs for the four SQL keywords (CHECK, NOT NULL, UNIQUE, DEFAULT) and in True/False for the definition of Domain: a Domain is the set of allowable/acceptable values a column can take—if a statement says 'unacceptable', it is immediately False.",
+          "linkedQuestionIds": [
+            "db-l6-317",
+            "db-l6-315",
+            "db-l6-316",
+            "db-l6-318",
+            "db-l6-319",
+            "db-l6-320",
+            "db-l6-321",
+            "db-l6-330",
+            "db-l6-342",
+            "db-l6-343"
+          ]
+        },
+        {
+          "id": "entity-and-referential-integrity",
+          "heading": "Entity Integrity, Referential Integrity & Other Constraints",
+          "headingAr": "سلامة الكيان والسلامة المرجعية والقيود الدلالية",
+          "pages": "13–16",
+          "sourceFileId": "database-ii-lecture-06",
+          "summaryAr": "تضمن Entity Integrity عدم خلو المفتاح الرئيسي لأي صف من قيمة حقيقية، بينما تحكم Referential Integrity الروابط بين الجداول عبر المفاتيح الأجنبية (Foreign Keys). وتُستكمل المنظومة بالقيود الدلالية (Triggers & Assertions) والاعتماد الوظيفي وقيود الحالة والانتقال.",
+          "summaryEn": "Entity Integrity guarantees that no primary key value in any tuple is missing, while Referential Integrity governs relationships across tables via Foreign Keys (FK). The framework is completed by Semantic constraints (Triggers & Assertions), Functional Dependencies, State constraints, and Transition constraints.",
+          "points": [
+            "Entity Integrity Constraint: لا يجوز أبدًا أن تكون أي قيمة للمفتاح الرئيسي (Primary Key) تساوي NULL.",
+            "Referential Integrity Constraint: يُحدّد بين علاقتين/جدولين (Two relations) للحفاظ على اتساق الصفوف بينهما (يُرسم كسهم موجّه من الـ FK إلى الجدول المشار إليه).",
+            "قواعد Foreign Key (FK): (1) أن يشارك نفس نطاق (Domain) المفتاح الرئيسي المشار إليه (PK)، (2) قيمة FK في أي صف من الجدول التابع إما أن تطابق قيمة PK موجودة فعليًا في الجدول المرجعي أو تكون NULL.",
+            "قيود أخرى: Semantic constraints (تُنفذ بـ Triggers و Assertions أو في كود التطبيق)، Functional Dependency (X -> Y)، State constraints (شروط الحالة الصالحة)، و Transition constraints (شروط تغيّر الحالة)."
+          ],
+          "pointsEn": [
+            "Entity Integrity Constraint: No primary key (PK) value can ever be NULL.",
+            "Referential Integrity Constraint: Specified between two relations/tables to maintain tuple consistency across them (drawn as a directed arc from the FK to the referenced relation).",
+            "Foreign Key (FK) rules: (1) It must share the same domain as the referenced Primary Key (PK), and (2) the FK value in any tuple of the referencing relation must either match an existing PK value in the referenced relation or be NULL.",
+            "Other constraints: Semantic constraints (implemented via Triggers, Assertions, or application code), Functional Dependency (X -> Y), State constraints (valid state conditions), and Transition constraints (valid state-change conditions)."
+          ],
+          "examTrap": "سؤالان بوزن تقيل في الامتحان (ec=3 و ec=2): (1) Referential integrity constraints are specified between two ______ -> الإجابة: relations! (2) No primary key value can be NULL -> ده Entity integrity (بينما الـ Foreign key ممكن ياخد NULL). ولو قيمة FK في الجدول الابن لا تطابق أي PK في الجدول الأب فده خرق لـ Referential integrity.",
+          "examTrapEn": "Two high-weight exam questions (ec=3 and ec=2): (1) Referential integrity constraints are specified between two ______ -> Answer: relations! (2) No primary key value can be NULL -> Entity integrity (whereas a Foreign Key can be NULL). If an FK value in a child table matches no PK in the parent table, it violates Referential integrity.",
+          "linkedQuestionIds": [
+            "db-l6-328",
+            "db-l6-311",
+            "db-l6-312",
+            "db-l6-313",
+            "db-l6-314",
+            "db-l6-329",
+            "db-l6-340",
+            "db-l6-341"
+          ]
+        },
+        {
+          "id": "update-operations-and-constraint-violations",
+          "heading": "Update Operations (Insert, Delete, Update) & Constraint Violations",
+          "headingAr": "عمليات التعديل (Insert و Delete و Update) والتعامل مع الانتهاكات",
+          "pages": "17–23",
+          "sourceFileId": "database-ii-lecture-06",
+          "summaryAr": "تنقسم عمليات النموذج العلائقي إلى استرجاع (Retrievals مثل Select) وعمليات تغيير حالة (Updates: Insert و Delete و Update/Modify). ولكل عملية تأثير مختلف على القيود الأربعة وخيارات محددة للـ DBMS عند حدوث انتهاك.",
+          "summaryEn": "Relational model operations are divided into retrievals (such as Select) and state-changing operations (Updates: Insert, Delete, and Update/Modify). Each update operation has distinct impacts on the four constraints and specific DBMS actions when a violation occurs.",
+          "points": [
+            "Insert Operation: يُدخل صفًا جديدًا وقد ينتهك أيًا من القيود الأربعة (Domain, Key, Entity, Referential)؛ الإجراء الافتراضي عند الانتهاك هو رفض الإدراج (Reject).",
+            "Delete Operation: لا يمكن أن ينتهك إلا Referential Integrity فقط (إذا كان الصف المحذوف مشارًا إليه بمفاتيح أجنبية في صفوف أخرى).",
+            "خيارات الـ DBMS عند انتهاك Delete: إما Restrict (رفض الحذف)، أو Cascade (حذف الصفوف المشيرة إليه أيضًا)، أو Set null / Set default (تعديل قيمة الـ FK المشيرة).",
+            "Update (Modify) Operation: تعديل سمة ليست جزءًا من PK ولا FK لا يسبب مشاكل عادةً؛ أما تعديل PK أو FK فيثير نفس مشاكل Insert و Delete."
+          ],
+          "pointsEn": [
+            "Insert Operation: Adds a new tuple and can violate any of the four constraints (Domain, Key, Entity, Referential); the default action upon violation is to reject the insertion.",
+            "Delete Operation: Can violate only Referential Integrity (if the deleted tuple is referenced by foreign keys in other tuples).",
+            "DBMS options on Delete violation: Restrict (reject the deletion), Cascade (also delete referencing tuples), or Set null / Set default (update referencing FK values).",
+            "Update (Modify) Operation: Modifying an attribute that is neither part of a PK nor an FK usually causes no constraint violations; modifying a PK or FK raises the same issues as Insert and Delete."
+          ],
+          "examTrap": "أشهر أسئلة عملية في Lec 6: (1) العمليات الأساسية التي تغير حالة العلاقة هي Insert, Delete, Update — فـ Select ليست منها! (2) عند حذف صف مرتبط بـ Foreign Keys، الـ DBMS لن يعمل UNDO ولا execute it (خياراته Restrict / Cascade / Set null / Set default فقط). (3) مثال عملي متكرر: INSERT INTO EMPLOYEE (SSN, Fname, Lname, Dno) VALUES (MOHAMED, AHMED, 4, 611215120) -> ترتيب القيم ونوعها يخالف النطاقات والمفاتيح، إذن سيفعل الـ DBMS reject it.",
+          "examTrapEn": "Most common practical questions in Lec 6: (1) The basic operations that change relation state are Insert, Delete, and Update—Select is NOT one of them. (2) When deleting a row referenced by Foreign Keys, the DBMS will NOT perform UNDO and will NOT simply execute it (its only options are Restrict / Cascade / Set null / Set default). (3) Recurring practical example: INSERT INTO EMPLOYEE (SSN, Fname, Lname, Dno) VALUES (MOHAMED, AHMED, 4, 611215120) -> the value order and data types violate domain and key constraints, so the DBMS will reject it.",
+          "linkedQuestionIds": [
+            "db-l6-324",
+            "db-l6-332",
+            "db-l6-322",
+            "db-l6-323",
+            "db-l6-325",
+            "db-l6-331",
+            "db-l6-333",
+            "db-l6-339",
+            "db-l6-344",
+            "db-l6-345",
+            "db-l1-354"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Data Integrity",
+          "ar": "سلامة البيانات",
+          "meaning": "دقة وصحة البيانات المخزنة في قاعدة البيانات والتزامها بالقيود المعرّفة في الـ System Catalog.",
+          "meaningEn": "The accuracy and validity of data stored in a database and its compliance with constraints defined in the System Catalog.",
+          "examNote": "تختلف عن Security لكنها تشترك معها في مراقبة الـ DBMS لالتزام المستخدمين بالقواعد.",
+          "examNoteEn": "Differs from Security, though both involve the DBMS monitoring user compliance with rules.",
+          "page": 4
+        },
+        {
+          "term": "Integrity Constraint (IC)",
+          "ar": "قيد السلامة",
+          "meaning": "تعبير منطقي (Boolean expression) يجب أن يُقيّم دائمًا إلى TRUE لتحديد القيم القانونية المسموح بظهورها.",
+          "meaningEn": "A Boolean expression that must always evaluate to TRUE to define the legal values allowed in the database.",
+          "examNote": "يُحدد عند تعريف الـ Schema ويُفرض عند تشغيل التطبيقات.",
+          "examNoteEn": "Specified when defining the Schema and enforced during application execution.",
+          "page": 5
+        },
+        {
+          "term": "Physical vs. Logical Integrity",
+          "ar": "السلامة الفيزيائية مقابل المنطقية",
+          "meaning": "الفيزيائية تحمي اكتمال البيانات أثناء التخزين والنقل من الأعطال الفيزيائية؛ والمنطقية تحميها من الأخطاء البشرية ولها 4 أنواع (Entity, Referential, Domain, User-defined).",
+          "meaningEn": "Physical integrity protects data wholeness during storage and transfer from physical failures; Logical integrity protects data from human errors and has 4 types (Entity, Referential, Domain, User-defined).",
+          "examNote": "عدد أنواع الـ Logical Integrity في بنك الأسئلة = 4.",
+          "examNoteEn": "Number of Logical Integrity types in the question bank = 4.",
+          "page": 4
+        },
+        {
+          "term": "Domain Constraint",
+          "ar": "قيد النطاق",
+          "meaning": "إلزام قيمة كل سمة A في كل صف بأن تكون قيمة ذرية من النطاق المسموح dom(A).",
+          "meaningEn": "Requires the value of every attribute A in every tuple to be an atomic value from its permitted domain dom(A).",
+          "examNote": "مجموعة القيم المقبولة (Allowable values) للعمود.",
+          "examNoteEn": "Represents the set of allowable values for a column.",
+          "page": 8
+        },
+        {
+          "term": "Superkey, Key, Candidate Key & Primary Key",
+          "ar": "أنواع المفاتيح",
+          "meaning": "Superkey يميز الصفوف؛ و Key هو أصغر Superkey ممكن (Minimal)؛ وكل Candidate key مرشح ليُختار أحدها Primary Key ويُسمى الباقي Unique keys.",
+          "meaningEn": "A Superkey uniquely identifies tuples; a Key is a minimal Superkey; all Candidate keys are eligible, one is chosen as the Primary Key, and the rest are called Unique keys.",
+          "examNote": "حذف أي سمة من الـ Key يفقده صفة الـ Superkey.",
+          "examNoteEn": "Removing any attribute from a Key causes it to lose the Superkey property.",
+          "page": 9
+        },
+        {
+          "term": "Entity Integrity Constraint",
+          "ar": "قيد سلامة الكيان",
+          "meaning": "قاعدة تنص على أنه لا يمكن لأي قيمة في المفتاح الرئيسي (Primary Key) أن تكون NULL.",
+          "meaningEn": "A rule stating that no Primary Key value can be NULL.",
+          "examNote": "يعتمد على وجود Primary Keys.",
+          "examNoteEn": "Depends on the presence of Primary Keys.",
+          "page": 13
+        },
+        {
+          "term": "Referential Integrity Constraint",
+          "ar": "قيد السلامة المرجعية",
+          "meaning": "قيد يُحدّد بين علاقتين (Two relations) لضمان تطابق قيمة Foreign Key في الجدول التابع مع قيمة PK في الجدول المرجعي أو كونها NULL.",
+          "meaningEn": "A constraint specified between two relations to ensure that a Foreign Key value in the referencing table either matches a PK value in the referenced table or is NULL.",
+          "examNote": "يُعرض بسهم موجّه من الـ FK إلى الجدول المشار إليه.",
+          "examNoteEn": "Displayed as a directed arc from the FK to the referenced relation.",
+          "page": 13
+        },
+        {
+          "term": "Semantic / State / Transition Constraints",
+          "ar": "القيود الدلالية وقيد الحالة وقيد الانتقال",
+          "meaning": "القيود الدلالية تُطبق بـ Triggers و Assertions أو كود البرنامج؛ وقيد الحالة يضبط الحالة الصالحة؛ وقيد الانتقال يضبط تغيرات الحالة.",
+          "meaningEn": "Semantic constraints are enforced via Triggers, Assertions, or application code; State constraints govern valid database states; Transition constraints govern valid state changes.",
+          "examNote": "Application-based constraints لا يمكن التعبير عنها مباشرة في الـ Schema.",
+          "examNoteEn": "Application-based constraints cannot be expressed directly in the Schema.",
+          "page": 15
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Entity Integrity & Foreign Key Validity Rules",
+          "expression": "Entity Integrity: PK(t) != NULL for all tuples t. | Referential Integrity: Domain(FK) == Domain(PK) AND (t1[FK] == NULL OR exists t2 in r2(R2) such that t1[FK] == t2[PK]).",
+          "variables": "t1 صف في الجدول التابع r1(R1)، t2 صف في الجدول المرجعي r2(R2).",
+          "variablesEn": "t1 is a tuple in the referencing relation r1(R1); t2 is a tuple in the referenced relation r2(R2).",
+          "whenToUse": "للتحقق من صحة عمليات الإدراج والتعديل بين الجداول المرتبطة بمفتاح أجنبي.",
+          "whenToUseEn": "Use to verify the validity of insert and update operations across tables linked by a Foreign Key.",
+          "page": 13
+        },
+        {
+          "name": "Constraint Evaluation & Valid State Rule",
+          "expression": "Valid State DB = {r1, ..., rm} <=> For all c in IC: evaluate(c, DB) == TRUE",
+          "variables": "IC مجموعة قيود السلامة المخزنة في الـ System Catalog كـ Metadata.",
+          "variablesEn": "IC is the set of integrity constraints stored in the System Catalog as metadata.",
+          "whenToUse": "عند التحقق مما إذا كانت العملية تُنتج حالة صالحة أم تُرفض.",
+          "whenToUseEn": "Use when checking whether an operation produces a valid state or must be rejected.",
+          "page": 5
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Logical Integrity & Constraint Types (Entity, Referential, Domain, User-Defined)",
+          "columns": [
+            "نوع القيد",
+            "الهدف الأساسي",
+            "كلمات SQL / الآليات المرتبطة",
+            "أبرز سبب للانتهاك"
+          ],
+          "columnsEn": [
+            "Constraint Type",
+            "Primary Goal",
+            "Related SQL Keywords / Mechanisms",
+            "Main Cause of Violation"
+          ],
+          "rows": [
+            [
+              "Domain Integrity",
+              "التأكد من كون القيمة ذرية (Atomic) وضمن النوع أو النطاق المسموح (Allowed Domain)",
+              "Data types, CHECK, NOT NULL, DEFAULT",
+              "Insert أو Update بقيمة من نوع أو مدى خاطئ"
+            ],
+            [
+              "Entity Integrity",
+              "منع تكرار الصفوف ومنع كون المفتاح الرئيسي NULL",
+              "PRIMARY KEY, UNIQUE, NOT NULL",
+              "Insert أو Update بمفتاح رئيسي NULL أو مكرر"
+            ],
+            [
+              "Referential Integrity",
+              "الحفاظ على اتساق الروابط بين جدولين عبر FK -> PK",
+              "FOREIGN KEY, Restrict / Cascade / Set Null",
+              "Insert بـ FK غير موجود، أو Delete لـ PK مشار إليه، أو Update لمفتاح"
+            ],
+            [
+              "User-Defined / Semantic",
+              "فرض قواعد العمل الخاصة بالتطبيق (Business rules)",
+              "Triggers, Assertions, Application code",
+              "تغييرات تخالف شروط المنطق أو الانتقال الخاصة بالنظام (Semantic / Transition Constraint Violations)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Domain Integrity",
+              "Ensure every value is atomic and within the allowed data type or domain",
+              "Data types, CHECK, NOT NULL, DEFAULT",
+              "Insert or Update with a value of the wrong type or range"
+            ],
+            [
+              "Entity Integrity",
+              "Prevent duplicate tuples and prevent any Primary Key from being NULL",
+              "PRIMARY KEY, UNIQUE, NOT NULL",
+              "Insert or Update with a NULL or duplicate Primary Key"
+            ],
+            [
+              "Referential Integrity",
+              "Maintain consistent links between two relations via FK -> PK",
+              "FOREIGN KEY, Restrict / Cascade / Set Null",
+              "Inserting a nonexistent FK, deleting a referenced PK, or updating a key"
+            ],
+            [
+              "User-Defined / Semantic",
+              "Enforce application-specific business rules",
+              "Triggers, Assertions, Application code",
+              "Changes violating system-specific semantic or transition constraints"
+            ]
+          ]
+        },
+        {
+          "title": "Update Operations & Constraint Violation Handling",
+          "columns": [
+            "العملية",
+            "القيود التي قد تنتهكها",
+            "الخيارات / الإجراء عند الانتهاك",
+            "ملاحظة الامتحان"
+          ],
+          "columnsEn": [
+            "Operation",
+            "Constraints It Can Violate",
+            "Options / Action on Violation",
+            "Exam Note"
+          ],
+          "rows": [
+            [
+              "Insert",
+              "جميع القيود الأربعة (Domain, Key, Entity, Referential)",
+              "الافتراضي: Reject (رفض الإدراج)",
+              "أي خطأ في الترتيب أو النوع يسبب Reject"
+            ],
+            [
+              "Delete",
+              "Referential Integrity فقط",
+              "Restrict (رفض)، Cascade (حذف التوابع)، Set Null / Set Default",
+              "الـ DBMS لا ينفذ UNDO ولا Execute it عند الانتهاك"
+            ],
+            [
+              "Update (Modify)",
+              "سمة عادية: لا مشاكل عادةً؛ PK أو FK: نفس مشاكل Insert/Delete",
+              "رفض أو تطبيق سياسة المفتاح (Restrict / Cascade / Set Null)",
+              "تتطلب شرطًا (WHERE Clause) لتحديد الصفوف المراد تعديلها"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Insert",
+              "All four constraints (Domain, Key, Entity, Referential)",
+              "Default: Reject the insertion",
+              "Any mismatch in column order or data type causes Reject"
+            ],
+            [
+              "Delete",
+              "Referential Integrity only",
+              "Restrict (reject), Cascade (delete dependents), Set Null / Set Default",
+              "The DBMS neither performs UNDO nor executes it when violated"
+            ],
+            [
+              "Update (Modify)",
+              "Non-key attribute: usually none; PK or FK: same issues as Insert/Delete",
+              "Reject or apply key policy (Restrict / Cascade / Set Null)",
+              "Requires a WHERE clause to specify target rows"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

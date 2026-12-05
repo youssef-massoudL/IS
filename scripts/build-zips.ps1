@@ -18,7 +18,16 @@ Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-$manifestPath = Join-Path (Join-Path $root "data") "subjects.json"
+$registryPath = Join-Path (Join-Path $root "data") "hubs.json"
+if (Test-Path -LiteralPath $registryPath) {
+  $registry = Get-Content -LiteralPath $registryPath -Raw -Encoding UTF8 | ConvertFrom-Json
+  $activeHub = $registry.hubs | Where-Object { $_.id -eq $registry.defaultHub } | Select-Object -First 1
+  if (-not $activeHub) { $activeHub = $registry.hubs | Select-Object -First 1 }
+  $hubRel = ($activeHub.path -replace '/', [string][System.IO.Path]::DirectorySeparatorChar)
+  $manifestPath = Join-Path (Join-Path $root $hubRel) "subjects.json"
+} else {
+  $manifestPath = Join-Path (Join-Path $root "data") "subjects.json"
+}
 $filesRoot = Join-Path $root "files"
 $outRoot = Join-Path $root "downloads"
 

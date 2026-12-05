@@ -1,5 +1,6 @@
 downloads/*.zip
 _site/
+.tmp/
 node_modules/
 Skills/
 .env

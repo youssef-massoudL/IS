@@ -1,15 +1,31 @@
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
+import { listAllHubPaths, resolveHubPaths } from "./hub-config.mjs";
 
 const SITE = path.resolve(import.meta.dirname, "..");
-const MANIFEST = path.join(SITE, "data", "subjects.json");
-const SCHEDULE = path.join(SITE, "data", "schedule.json");
-const QUESTIONS_DIR = path.join(SITE, "data", "questions");
-const FILES = path.join(SITE, "files");
-const EMBED = path.join(SITE, "assets", "data.js");
-const args = new Set(process.argv.slice(2));
+const argv = process.argv.slice(2);
+const args = new Set(argv);
 const checkOnly = args.has("--check");
 const fix = args.has("--fix");
+const hubFlagIdx = argv.indexOf("--hub");
+const requestedHub = hubFlagIdx >= 0 && argv[hubFlagIdx + 1] ? argv[hubFlagIdx + 1] : null;
+
+const {
+  hubId,
+  registry,
+  manifestPath: MANIFEST,
+  schedulePath: SCHEDULE,
+  questionsDir: QUESTIONS_DIR,
+  examStatsPath: EXAM_STATS,
+  glossaryPath: GLOSSARY,
+  ocrDir: OCR_DIR,
+  guidesDir: GUIDES_DIR,
+} = resolveHubPaths(SITE, requestedHub);
+const FILES = path.join(SITE, "files");
+const EMBED = path.join(SITE, "assets", "data.js");
+const INDEX = path.join(SITE, "index.html");
+const SW_MANIFEST = path.join(SITE, "assets", "sw-manifest.json");
 
 if (!fs.existsSync(MANIFEST)) {
   console.error(`missing manifest: ${MANIFEST}`);
@@ -328,6 +344,23 @@ const walk = (dir) => {
 };
 walk(FILES);
 
+// Also mark files referenced by any other hub in data/hubs.json so archived cohorts stay valid.
+for (const otherHub of listAllHubPaths(SITE)) {
+  if (otherHub.hubId === hubId || !fs.existsSync(otherHub.manifestPath)) continue;
+  try {
+    const otherManifest = JSON.parse(fs.readFileSync(otherHub.manifestPath, "utf8"));
+    for (const s of otherManifest.subjects || []) {
+      for (const sec of s.sections || []) {
+        for (const f of sec.files || []) {
+          if (f?.path) referenced.add(path.resolve(path.join(SITE, f.path.replace(/\//g, path.sep))));
+        }
+      }
+    }
+  } catch {
+    // Manifest syntax errors are reported by check-pr.mjs / targeted build --hub runs.
+  }
+}
+
 for (const absolute of onDisk) {
   if (!referenced.has(absolute)) {
     const rel = path.relative(SITE, absolute).replace(/\\/g, "/");
@@ -350,7 +383,8 @@ const readJson = (file, label) => {
   }
 };
 
-const schedule = fs.existsSync(SCHEDULE) ? readJson(SCHEDULE, "data/schedule.json") : null;
+const relSchedule = path.relative(SITE, SCHEDULE).replace(/\\/g, "/");
+const schedule = fs.existsSync(SCHEDULE) ? readJson(SCHEDULE, relSchedule) : null;
 
 const questions = {};
 if (fs.existsSync(QUESTIONS_DIR)) {
@@ -361,23 +395,212 @@ if (fs.existsSync(QUESTIONS_DIR)) {
 
   for (const entry of entries) {
     const key = entry.name.slice(0, -5);
-    const bank = readJson(path.join(QUESTIONS_DIR, entry.name), `data/questions/${entry.name}`);
+    const full = path.join(QUESTIONS_DIR, entry.name);
+    const bank = readJson(full, path.relative(SITE, full).replace(/\\/g, "/"));
     if (bank) questions[key] = bank;
   }
 }
 
-const embed =
-  [
-    `window.__SITE_DATA__ = ${JSON.stringify(manifest, null, 2)};`,
-    `window.__SITE_SCHEDULE__ = ${JSON.stringify(schedule, null, 2)};`,
-    `window.__SITE_QUESTIONS__ = ${JSON.stringify(questions, null, 2)};`,
-    "",
-  ].join("\n");
+const examStats = fs.existsSync(EXAM_STATS) ? readJson(EXAM_STATS, path.relative(SITE, EXAM_STATS)) : null;
+const glossary = fs.existsSync(GLOSSARY) ? readJson(GLOSSARY, path.relative(SITE, GLOSSARY)) : null;
+
+let ocrIndex = null;
+const ocrSidecars = {};
+if (fs.existsSync(OCR_DIR)) {
+  const ocrIndexPath = path.join(OCR_DIR, "index.json");
+  if (fs.existsSync(ocrIndexPath)) {
+    ocrIndex = readJson(ocrIndexPath, path.relative(SITE, ocrIndexPath).replace(/\\/g, "/"));
+  }
+  const ocrEntries = fs
+    .readdirSync(OCR_DIR, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith(".json") && entry.name !== "index.json")
+    .sort((a, b) => a.name.localeCompare(b.name));
+  for (const entry of ocrEntries) {
+    const key = entry.name.slice(0, -5);
+    const full = path.join(OCR_DIR, entry.name);
+    const parsed = readJson(full, path.relative(SITE, full).replace(/\\/g, "/"));
+    if (parsed) ocrSidecars[key] = parsed;
+  }
+}
+
+let guidesIndex = null;
+const guidesMap = {};
+if (GUIDES_DIR && fs.existsSync(GUIDES_DIR)) {
+  const guidesIndexPath = path.join(GUIDES_DIR, "index.json");
+  if (fs.existsSync(guidesIndexPath)) {
+    guidesIndex = readJson(guidesIndexPath, path.relative(SITE, guidesIndexPath).replace(/\\/g, "/"));
+  }
+  const guideEntries = fs
+    .readdirSync(GUIDES_DIR, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith(".json") && entry.name !== "index.json")
+    .sort((a, b) => a.name.localeCompare(b.name));
+  for (const entry of guideEntries) {
+    const key = entry.name.slice(0, -5);
+    const full = path.join(GUIDES_DIR, entry.name);
+    const parsed = readJson(full, path.relative(SITE, full).replace(/\\/g, "/"));
+    if (parsed) guidesMap[key] = parsed;
+  }
+}
+
+const indexHtml = fs.existsSync(INDEX) ? fs.readFileSync(INDEX, "utf8") : "";
+
+const buildVersion = crypto
+  .createHash("sha1")
+  .update(JSON.stringify({ hubId, registry, manifest, schedule, questions, examStats, glossary, ocrIndex, ocrSidecars, guidesIndex, guidesMap, indexHtml }))
+  .digest("hex")
+  .slice(0, 10);
+
+const embedParts = [
+  `window.__SITE_HUB_ID__ = ${JSON.stringify(hubId)};`,
+  `window.__SITE_HUBS__ = ${JSON.stringify(registry)};`,
+  `window.__SITE_BUILD_VERSION__ = ${JSON.stringify(buildVersion)};`,
+  `window.__SITE_DATA__ = ${JSON.stringify(manifest)};`,
+  `window.__SITE_SCHEDULE__ = ${JSON.stringify(schedule)};`,
+];
+embedParts.push("");
+const embed = embedParts.join("\n");
 
 const currentEmbed = fs.existsSync(EMBED) ? fs.readFileSync(EMBED, "utf8") : null;
 if (currentEmbed !== embed) {
   if (checkOnly) problems.push("assets/data.js is out of date");
   else fs.writeFileSync(EMBED, embed, "utf8");
+}
+
+// Emit per-bank .js fallback scripts for offline file:// usage without bloating assets/data.js
+const BANKS_JS_DIR = path.join(SITE, "assets", "banks", hubId);
+const expectedBankScripts = new Map();
+for (const [subjectKey, bank] of Object.entries(questions)) {
+  expectedBankScripts.set(
+    `${subjectKey}.js`,
+    `window.__SITE_QUESTIONS__ = window.__SITE_QUESTIONS__ || {};\nwindow.__SITE_QUESTIONS__[${JSON.stringify(subjectKey)}] = ${JSON.stringify(bank)};\n`,
+  );
+}
+if (examStats) {
+  expectedBankScripts.set(
+    "exam-stats.js",
+    `window.__SITE_EXAM_STATS__ = ${JSON.stringify(examStats)};\n`,
+  );
+}
+if (glossary) {
+  expectedBankScripts.set(
+    "glossary.js",
+    `window.__SITE_GLOSSARY__ = ${JSON.stringify(glossary)};\n`,
+  );
+}
+if (ocrIndex) {
+  expectedBankScripts.set(
+    "ocr-index.js",
+    `window.__SITE_OCR_INDEX__ = ${JSON.stringify(ocrIndex)};\n`,
+  );
+}
+for (const [ocrKey, sidecar] of Object.entries(ocrSidecars)) {
+  expectedBankScripts.set(
+    `ocr/${ocrKey}.js`,
+    `window.__SITE_OCR__ = window.__SITE_OCR__ || {};\nwindow.__SITE_OCR__[${JSON.stringify(ocrKey)}] = ${JSON.stringify(sidecar)};\n`,
+  );
+}
+if (guidesIndex) {
+  expectedBankScripts.set(
+    "guides-index.js",
+    `window.__SITE_GUIDES_INDEX__ = ${JSON.stringify(guidesIndex)};\n`,
+  );
+}
+for (const [guideKey, guideDoc] of Object.entries(guidesMap)) {
+  expectedBankScripts.set(
+    `guides/${guideKey}.js`,
+    `window.__SITE_GUIDES__ = window.__SITE_GUIDES__ || {};\nwindow.__SITE_GUIDES__[${JSON.stringify(guideKey)}] = ${JSON.stringify(guideDoc)};\n`,
+  );
+}
+if (!checkOnly && !fs.existsSync(BANKS_JS_DIR)) {
+  fs.mkdirSync(BANKS_JS_DIR, { recursive: true });
+}
+for (const [filename, content] of expectedBankScripts.entries()) {
+  const full = path.join(BANKS_JS_DIR, filename.replace(/\//g, path.sep));
+  const parent = path.dirname(full);
+  if (!checkOnly && !fs.existsSync(parent)) {
+    fs.mkdirSync(parent, { recursive: true });
+  }
+  const existing = fs.existsSync(full) ? fs.readFileSync(full, "utf8") : null;
+  if (existing !== content) {
+    if (checkOnly) problems.push(`assets/banks/${hubId}/${filename} is out of date`);
+    else fs.writeFileSync(full, content, "utf8");
+  }
+}
+
+const SHELL_ASSETS = new Set([
+  "index.html",
+  "manifest.webmanifest",
+  "assets/logo.png",
+  "assets/favicon.svg",
+  "assets/pdfjs/pdf.min.js",
+  "assets/pdfjs/pdf.worker.min.js",
+]);
+for (const match of indexHtml.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
+  const value = match[1];
+  if (value === "manifest.webmanifest" || (value.startsWith("assets/") && !value.startsWith("assets/banks/"))) {
+    SHELL_ASSETS.add(value);
+  }
+}
+for (const dirName of ["fonts", "icons"]) {
+  const dir = path.join(SITE, "assets", dirName);
+  if (!fs.existsSync(dir)) continue;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isFile()) SHELL_ASSETS.add(`assets/${dirName}/${entry.name}`);
+  }
+}
+if (fs.existsSync(BANKS_JS_DIR)) {
+  for (const entry of fs.readdirSync(BANKS_JS_DIR, { withFileTypes: true })) {
+    if (entry.isFile() && entry.name.endsWith(".js")) {
+      SHELL_ASSETS.add(`assets/banks/${hubId}/${entry.name}`);
+    }
+  }
+}
+
+const SW_DATA = new Set(["data/hubs.json"]);
+const hubDataDir = path.join(SITE, "data", "hubs", hubId);
+if (fs.existsSync(hubDataDir)) {
+  for (const entry of fs.readdirSync(hubDataDir, { withFileTypes: true })) {
+    if (entry.isFile() && entry.name.endsWith(".json")) {
+      SW_DATA.add(`data/hubs/${hubId}/${entry.name}`);
+    }
+  }
+  const questionsJsonDir = path.join(hubDataDir, "questions");
+  if (fs.existsSync(questionsJsonDir)) {
+    for (const entry of fs.readdirSync(questionsJsonDir, { withFileTypes: true })) {
+      if (entry.isFile() && entry.name.endsWith(".json")) {
+        SW_DATA.add(`data/hubs/${hubId}/questions/${entry.name}`);
+      }
+    }
+  }
+  const ocrJsonDir = path.join(hubDataDir, "ocr");
+  if (fs.existsSync(ocrJsonDir)) {
+    for (const entry of fs.readdirSync(ocrJsonDir, { withFileTypes: true })) {
+      if (entry.isFile() && entry.name.endsWith(".json")) {
+        SW_DATA.add(`data/hubs/${hubId}/ocr/${entry.name}`);
+      }
+    }
+  }
+  const guidesJsonDir = path.join(hubDataDir, "guides");
+  if (fs.existsSync(guidesJsonDir)) {
+    for (const entry of fs.readdirSync(guidesJsonDir, { withFileTypes: true })) {
+      if (entry.isFile() && entry.name.endsWith(".json")) {
+        SW_DATA.add(`data/hubs/${hubId}/guides/${entry.name}`);
+      }
+    }
+  }
+}
+
+const swManifest = {
+  buildVersion,
+  hubId,
+  shell: [...SHELL_ASSETS].sort(),
+  data: [...SW_DATA].sort(),
+};
+const swManifestContent = JSON.stringify(swManifest, null, 2) + "\n";
+const currentSwManifest = fs.existsSync(SW_MANIFEST) ? fs.readFileSync(SW_MANIFEST, "utf8") : null;
+if (currentSwManifest !== swManifestContent) {
+  if (checkOnly) problems.push("assets/sw-manifest.json is out of date");
+  else fs.writeFileSync(SW_MANIFEST, swManifestContent, "utf8");
 }
 
 const files = manifest.subjects.reduce((sum, s) => sum + s.sections.reduce((n, sec) => n + sec.files.length, 0), 0);
@@ -392,7 +615,7 @@ const questionCount = Object.values(questions).reduce(
   0,
 );
 
-console.log(`subjects ${manifest.subjects.length} · entries ${files} · ${(bytes / 1048576).toFixed(1)} MB`);
+console.log(`hub ${hubId} · subjects ${manifest.subjects.length} · entries ${files} · ${(bytes / 1048576).toFixed(1)} MB`);
 console.log(`schedule: ${schedule ? "yes" : "no"} · question banks: ${Object.keys(questions).length} (${questionCount} questions)`);
 if (classificationChanged) {
   console.log(
@@ -410,5 +633,9 @@ if (!problems.length) {
 
 console.log(`\n${problems.length} problem(s):`);
 for (const problem of problems) console.log("  - " + problem);
-console.log(checkOnly ? "\nfailing because --check was passed" : "\nrun with --fix to update sizes, or edit data/subjects.json");
+console.log(
+  checkOnly
+    ? "\nfailing because --check was passed"
+    : `\nrun with --fix to update sizes, or edit ${path.relative(SITE, MANIFEST).replace(/\\/g, "/")}`,
+);
 process.exit(checkOnly ? 1 : 0);

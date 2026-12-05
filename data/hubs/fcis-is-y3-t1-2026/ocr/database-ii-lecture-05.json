@@ -1,0 +1,9 @@
+{
+  "id": "database-ii-lecture-05",
+  "mode": "merge",
+  "pageCount": 39,
+  "ocrPages": {
+    "11": "DATABASE SECURITY MECHANISMS\nDatabase Security\nAuthentication\nPasswords\nToken,\nSmart Cards\nBiometrics\nAuthorization\nDiscretionary\nAccess Control\nMandatory\nAccess control\nRole-Based\nAccess Control\nConfidentiality\nEncryption\nControl\nAvailability\nI ntegrity\nFlow Control\nBackup\nRecovery\nReplication",
+    "24": "EMPLOYEE\nName Ssn\nDEPARTMENT\nBdate\nAddress\nMgr_ssn\nSex\nSalary\nDno\nDnumber Dname"
+  }
+}

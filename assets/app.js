@@ -9,6 +9,7 @@ const ICONS = {
   lecture: '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M7.5 9h9M7.5 12h5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
   slides: '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4.5" width="18" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M12 15.5V20M9 20h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m9.5 11 2-2.5 1.6 1.6 1.9-2.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   question: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.7.4-1.2 1-1.2 1.9v.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg>',
+  cards: '<svg viewBox="0 0 24 24" fill="none"><rect x="7.5" y="3.5" width="13" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 6.5v12.8a2.2 2.2 0 0 0 2.2 2.2h9.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M11 8.5h6M11 12h6M11 15.5h3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
   summary: '<svg viewBox="0 0 24 24" fill="none"><path d="M6 2.5h8.5L19 7v14.5H6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2.5V7h5M9 12h7M9 15.5h7M9 8.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
   revision: '<svg viewBox="0 0 24 24" fill="none"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3 4v4.5h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8v4.4l3 1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
   simple: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 14.3 9l5.7.4-4.3 3.7 1.3 5.4-5-3.1-5 3.1 1.3-5.4L4 9.4 9.7 9 12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
@@ -23,6 +24,7 @@ const ICONS = {
   search: '<svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
   calendar: '<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
   clock: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  hourglass: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3.5h11M6.5 20.5h11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8 3.5v3.2c0 1.8 1.6 3.5 4 5.3 2.4-1.8 4-3.5 4-5.3V3.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 20.5v-3.2c0-1.8 1.6-3.5 4-5.3 2.4 1.8 4 3.5 4 5.3v3.2" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.7 7.2h4.6L12 9.7 9.7 7.2Z" fill="currentColor" opacity="0.45"/><path d="M9.6 19.2 12 16.5l2.4 2.7H9.6Z" fill="currentColor" opacity="0.85"/></svg>',
   pin: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 21s6.2-5.4 6.2-10.2a6.2 6.2 0 1 0-12.4 0C5.8 15.6 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10.6" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.4 4.4L19 7.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   info: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 10.5v5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/></svg>',
@@ -36,7 +38,6 @@ const SECTION_ICONS = {
   books: "book",
   questions: "question",
   summaries: "summary",
-  "midterm-revision": "revision",
   "simplified-explanations": "simple",
   general: "folder",
 };
@@ -53,13 +54,18 @@ const state = {
   scheduleAll: false,
   schedule: null,
   questions: null,
+  examStats: null,
+  mistakesSubject: null,
+  mistakesSort: null,
+  flashcardsSubject: null,
+  guidesSubject: null,
+  guidesUnit: null,
   facets: { subject: "all", lecture: "all", kind: "all" },
   searchIndex: null,
   questionIndex: null,
   renderedSubject: null,
   filtersOpen: false,
   searchOpen: false,
-  sidebarOpen: false,
   tabsExpanded: false,
   notifOpen: false,
   sectionPicked: false,
@@ -67,6 +73,11 @@ const state = {
   homeLecturesExpanded: false,
   countdownExpanded: false,
 };
+
+let pendingMistakesSort = null;
+let pendingCustomQuiz = null;
+const loadedGuides = {};
+const guidePromises = {};
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const tabsEl = $("#tabs");
@@ -81,9 +92,6 @@ const notifBadgeEl = $("#notif-badge");
 const notifPanelEl = $("#notif-panel");
 const sectionPickerEl = $("#section-picker");
 const facetsEl = $("#search-facets");
-const sidebarEl = $("#sidebar");
-const sidebarToggleEl = $("#sidebar-toggle");
-const sidebarBackdropEl = $("#sidebar-backdrop");
 const filterToggleEl = $("#filter-toggle");
 const searchPanelEl = $("#search-panel");
 const searchToggleEl = $("#search-toggle");
@@ -100,12 +108,28 @@ const SECTION_PICKED_KEY = "hub:sectionPicked";
 let pendingCalendarScroll = false;
 let lastCountdownSignature = "";
 
-const SECTION_VALUES = Array.from({ length: 11 }, (_, index) => String(index + 1));
 const AR_DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
 const WEEK_DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس"];
 
+function getSectionValues() {
+  if (window.HubData?.getSections) {
+    return window.HubData.getSections(
+      state.data || window.__SITE_DATA__,
+      state.schedule || window.__SITE_SCHEDULE__,
+    );
+  }
+  const schedule = state.schedule || window.__SITE_SCHEDULE__;
+  if (Array.isArray(schedule?.sections) && schedule.sections.length) {
+    return schedule.sections.map(String);
+  }
+  const count = Number(schedule?.sectionsCount || state.data?.sectionsCount || 11);
+  const safeCount = Number.isInteger(count) && count >= 1 ? count : 11;
+  return Array.from({ length: safeCount }, (_, index) => String(index + 1));
+}
+
 const store = {
   get(key, fallback = null) {
+    if (window.HubStorage) return window.HubStorage.get(key, fallback);
     try {
       return localStorage.getItem(key) ?? fallback;
     } catch (error) {
@@ -113,6 +137,10 @@ const store = {
     }
   },
   set(key, value) {
+    if (window.HubStorage) {
+      window.HubStorage.set(key, value);
+      return;
+    }
     try {
       localStorage.setItem(key, value);
     } catch (error) {
@@ -120,6 +148,7 @@ const store = {
     }
   },
   getJson(key, fallback) {
+    if (window.HubStorage) return window.HubStorage.getJson(key, fallback);
     try {
       const raw = localStorage.getItem(key);
       return raw ? JSON.parse(raw) : fallback;
@@ -128,6 +157,10 @@ const store = {
     }
   },
   setJson(key, value) {
+    if (window.HubStorage) {
+      window.HubStorage.setJson(key, value);
+      return;
+    }
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch (error) {
@@ -196,21 +229,21 @@ const KIND_SYNONYMS = {
   books: ["book"],
 };
 
-const SUBJECT_SYNONYMS = {
-  "system-analysis": ["تحليل النظم", "تحليل نظم", "system analysis", "systems analysis"],
-  "database-2": [
-    "قواعد بيانات 2",
-    "قواعد البيانات",
-    "قواعد بيانات",
-    "database 2",
-    "database",
-    "db2",
-    "db",
-  ],
-  "information-theory": ["نظرية المعلومات", "نظريه المعلومات", "information theory"],
-  "research-methods": ["اساليب البحث", "مناهج البحث", "طرق البحث", "research methods"],
-  "computer-networks": ["شبكات الحاسب", "شبكات", "computer networks", "networks", "network"],
-};
+function subjectSynonymsList() {
+  return (state.data?.subjects || [])
+    .map((subject) => {
+      const list = Array.isArray(subject.synonyms) && subject.synonyms.length
+        ? subject.synonyms
+        : [subject.nameAr, subject.name].filter(Boolean);
+      return [subject.id, list];
+    })
+    .filter((entry) => entry[0] && entry[1].length)
+    .sort(
+      (a, b) =>
+        Math.max(...b[1].map((item) => normalizeAr(item).length)) -
+        Math.max(...a[1].map((item) => normalizeAr(item).length)),
+    );
+}
 
 const MAX_QUESTIONS_PER_SUBJECT = 12;
 
@@ -382,11 +415,7 @@ function parseQuery(raw) {
     },
   );
 
-  const subjects = Object.entries(SUBJECT_SYNONYMS).sort(
-    (a, b) =>
-      Math.max(...b[1].map((item) => normalizeAr(item).length)) -
-      Math.max(...a[1].map((item) => normalizeAr(item).length)),
-  );
+  const subjects = subjectSynonymsList();
   for (const [subjectId, synonyms] of subjects) {
     for (const synonym of synonyms) {
       const phrase = normalizeAr(synonym);
@@ -606,9 +635,17 @@ function renderFacets() {
       accent: subject.accent,
     })),
   ];
+  const facetSubjects =
+    state.facets.subject !== "all"
+      ? [subjectById(state.facets.subject)].filter(Boolean)
+      : state.data.subjects;
+  const highestLecture = Math.max(
+    7,
+    ...facetSubjects.map((subject) => maxLecture(subject)),
+  );
   const lectureRow = [
     { value: "all", label: "كل المحاضرات" },
-    ...Array.from({ length: 7 }, (_, index) => ({
+    ...Array.from({ length: highestLecture }, (_, index) => ({
       value: String(index + 1),
       label: `محاضرة ${index + 1}`,
     })),
@@ -646,7 +683,147 @@ const fmtSize = (bytes) => {  if (!bytes) return "0 KB";
 };
 
 const subjectFiles = (subject) => subject.sections.flatMap((section) => section.files);
-const sectionIconKey = (section) => SECTION_ICONS[section.id] || "folder";
+const OFFLINE_FILES_PREFIX = "hub-files-";
+const offlineSupported = () =>
+  "caches" in window && location.protocol !== "file:" && Boolean(navigator.serviceWorker);
+const offlineCacheName = () => OFFLINE_FILES_PREFIX + (window.HubStorage?.getHubId?.() || "hub");
+
+function offlineRequest(file) {
+  return new Request(file.path, { cache: "no-store" });
+}
+
+async function cachedSubjectCount(subject, cache) {
+  const files = subjectFiles(subject).filter((file) => file && file.path);
+  let cached = 0;
+  let bytes = 0;
+  for (const file of files) {
+    const hit = await cache.match(offlineRequest(file), { ignoreSearch: true });
+    if (hit) {
+      cached += 1;
+      bytes += Number(file.size) || 0;
+    }
+  }
+  return { files: files.length, cached, bytes };
+}
+
+function setOfflineButton(button, label, cached) {
+  if (!button) return;
+  const text = button.querySelector("[data-offline-cache-label]");
+  if (text) text.textContent = label;
+  button.classList.toggle("is-cached", Boolean(cached));
+}
+
+async function refreshOfflineButton(subject) {
+  if (!offlineSupported() || !subject) return;
+  const button = viewEl.querySelector(`[data-offline-cache="${subject.id}"]`);
+  if (!button || button.dataset.busy === "1") return;
+  try {
+    const cache = await caches.open(offlineCacheName());
+    const state = await cachedSubjectCount(subject, cache);
+    if (!state.files) {
+      setOfflineButton(button, "لا توجد ملفات", false);
+    } else if (state.cached === state.files) {
+      setOfflineButton(button, `محفوظ ${state.files} ملف · ${fmtSize(state.bytes)}`, true);
+    } else if (state.cached) {
+      setOfflineButton(button, `جزئي ${state.cached}/${state.files} · تحميل الباقي`, true);
+    } else {
+      setOfflineButton(button, "تحميل للعمل دون اتصال", false);
+    }
+  } catch {
+    setOfflineButton(button, "تحميل للعمل دون اتصال", false);
+  }
+}
+
+async function removeSubjectCache(subject, cache) {
+  const targets = new Set(
+    subjectFiles(subject)
+      .filter((file) => file && file.path)
+      .map((file) => new URL(file.path, location.href).pathname),
+  );
+  for (const key of await cache.keys()) {
+    if (targets.has(new URL(key.url).pathname)) await cache.delete(key);
+  }
+}
+
+async function handleOfflineCache(button) {
+  const subject = subjectById(button.dataset.offlineCache);
+  if (!subject) return;
+  if (!offlineSupported()) {
+    setOfflineButton(button, "العمل دون اتصال غير متاح هنا", false);
+    return;
+  }
+  const files = subjectFiles(subject).filter((file) => file && file.path);
+  if (!files.length) {
+    setOfflineButton(button, "لا توجد ملفات", false);
+    return;
+  }
+  button.dataset.busy = "1";
+  button.disabled = true;
+  try {
+    const cache = await caches.open(offlineCacheName());
+    const before = await cachedSubjectCount(subject, cache);
+    if (before.files && before.cached === before.files) {
+      if (window.confirm(`حذف ${before.files} ملف محفوظ لمادة «${subject.nameAr}» من التخزين دون اتصال؟`)) {
+        await removeSubjectCache(subject, cache);
+        setOfflineButton(button, "تحميل للعمل دون اتصال", false);
+      } else {
+        setOfflineButton(button, `محفوظ ${before.files} ملف · ${fmtSize(before.bytes)}`, true);
+      }
+      return;
+    }
+    let done = 0;
+    let failed = 0;
+    let bytes = 0;
+    for (const file of files) {
+      try {
+        const response = await fetch(offlineRequest(file));
+        if (!response.ok) throw new Error(String(response.status));
+        await cache.put(new Request(file.path), response.clone());
+        done += 1;
+        bytes += Number(file.size) || 0;
+      } catch {
+        failed += 1;
+      }
+      setOfflineButton(
+        button,
+        `جارٍ الحفظ ${done + failed}/${files.length} · ${fmtSize(bytes)}`,
+        done > 0,
+      );
+    }
+    if (failed) {
+      setOfflineButton(button, `حُفظ ${done}/${files.length} · تعذر ${failed}`, done > 0);
+    } else {
+      setOfflineButton(button, `محفوظ ${done} ملف · ${fmtSize(bytes)}`, true);
+    }
+    updateOfflineStatus();
+  } catch {
+    setOfflineButton(button, "تعذر حفظ الملفات", false);
+  } finally {
+    button.dataset.busy = "0";
+    button.disabled = false;
+  }
+}
+
+function updateOfflineStatus() {
+  const pill = $("#offline-pill");
+  if (!pill) return;
+  pill.hidden = navigator.onLine !== false;
+  pill.setAttribute("aria-hidden", pill.hidden ? "true" : "false");
+}
+
+const isReviewSection = (section) => Boolean(section && (section.isReview || section.kind === "review"));
+const isStudySubject = (subject) =>
+  window.HubData?.isStudySubject
+    ? window.HubData.isStudySubject(subject)
+    : Boolean(subject && subject.id && !subject.isVirtual && !subject.excludeFromStudy);
+const subjectUnits = (subject) => (window.HubData?.getSubjectUnits ? window.HubData.getSubjectUnits(subject) : []);
+const trackedUnits = (subject) => (window.HubData?.getTrackedUnits ? window.HubData.getTrackedUnits(subject) : []);
+const isUnitsSubject = (subject) => Boolean(subject && subject.layout === "units" && subjectUnits(subject).length);
+const sectionIconKey = (section) =>
+  (section?.icon && ICONS[section.icon] ? section.icon : null) ||
+  (isReviewSection(section) ? "revision" : null) ||
+  SECTION_ICONS[section?.id] ||
+  "folder";
 const subjectById = (id) => state.data?.subjects?.find((subject) => subject.id === id) || null;
 
 function themeInit() {
@@ -679,13 +856,13 @@ $("#theme-toggle").addEventListener("click", () => {
 });
 
 function initSection() {
-  const queryValue = Number(new URLSearchParams(location.search).get("sec"));
-  const querySection =
-    Number.isInteger(queryValue) && queryValue >= 1 && queryValue <= 11 ? String(queryValue) : null;
-  const savedValue = Number(store.get("hub:mySection"));
-  const savedSection =
-    Number.isInteger(savedValue) && savedValue >= 1 && savedValue <= 11 ? String(savedValue) : null;
-  state.section = querySection || savedSection || "1";
+  const sections = getSectionValues();
+  const fallbackSection = sections[0] || "1";
+  const queryRaw = String(new URLSearchParams(location.search).get("sec") || "").trim();
+  const querySection = queryRaw && sections.includes(queryRaw) ? queryRaw : null;
+  const savedRaw = String(store.get("hub:mySection") || "").trim();
+  const savedSection = savedRaw && sections.includes(savedRaw) ? savedRaw : null;
+  state.section = querySection || savedSection || fallbackSection;
   state.sectionPicked =
     Boolean(querySection) || store.get(SECTION_PICKED_KEY) === "1";
   if (querySection) {
@@ -697,9 +874,9 @@ function initSection() {
 
 function renderSectionPicker() {
   if (!sectionPickerEl) return;
-  sectionPickerEl.innerHTML = SECTION_VALUES.map(
-    (value) => `<option value="${value}">سكشن ${value}</option>`,
-  ).join("");
+  sectionPickerEl.innerHTML = getSectionValues()
+    .map((value) => `<option value="${esc(value)}">سكشن ${esc(value)}</option>`)
+    .join("");
   sectionPickerEl.value = state.section;
 }
 
@@ -902,7 +1079,7 @@ function renderExamCountdown() {
     } else {
       const iconHtml = phase.tone.includes("live")
         ? '<span class="ec-pulse" aria-hidden="true"></span>'
-        : ICONS.clock;
+        : ICONS.hourglass;
       ecTopToggleEl.hidden = false;
       ecTopToggleEl.dataset.tone = phase.tone;
       ecTopToggleEl.classList.toggle("is-active", expanded);
@@ -912,8 +1089,10 @@ function renderExamCountdown() {
       ecTopToggleEl.setAttribute("aria-label", label);
       if (ecTopIconEl) ecTopIconEl.innerHTML = iconHtml;
       if (ecTopDaysEl) {
-        ecTopDaysEl.textContent = phase.shortPill || phase.pill;
-        ecTopDaysEl.hidden = false;
+        const badgeText = phase.shortPill || phase.pill || "";
+        ecTopDaysEl.textContent = badgeText;
+        ecTopDaysEl.hidden = !badgeText;
+        ecTopToggleEl.classList.toggle("has-badge", Boolean(badgeText));
       }
     }
   }
@@ -934,7 +1113,7 @@ function renderExamCountdown() {
 
   const indicatorHtml = phase.tone.includes("live")
     ? '<span class="ec-pulse" aria-hidden="true"></span>'
-    : ICONS.clock;
+    : ICONS.hourglass;
 
   examCountdownEl.innerHTML = `<div class="ec-inner">
     <div class="ec-main">
@@ -1232,7 +1411,7 @@ function renderWeeklyTasksCard({
         .join("")}</div>`
     : `<div class="tasks-empty">
         <strong>لا توجد تسليمات أو متطلبات مسجلة لسكشن ${esc(section)} هذا الأسبوع.</strong>
-        <span>أي كويز أو تسليم أو تنبيه جديد من الدكاترة والمعيدين هيظهر هنا تلقائياً.</span>
+        <span>أي كويز أو تسليم أو تنبيه جديد من الدكاترة والمعيدين سيظهر هنا تلقائيًا.</span>
       </div>`;
   return `<div class="smart-card tasks-card${className ? ` ${className}` : ""}" data-tasks-card>
     <div class="smart-head">
@@ -1309,29 +1488,20 @@ function markAllNotifsSeen(items) {
 
 function buildNotifications() {
   const items = [];
-  const networksSubject = subjectById("computer-networks");
-  items.push({
-    id: "announcement-networks-organized",
-    kind: "announcement",
-    priority: 0,
-    title: "كل ماتريال النيتورك .. مترتبة",
-    meta: "شبكات الحاسب · Computer Networks",
-    href: "#computer-networks",
-    ctaLabel: "فتح المادة",
-    accent: networksSubject?.accent || "#4e8d9c",
-  });
-
-  const infoTheorySubject = subjectById("information-theory");
-  items.push({
-    id: "announcement-it-final-blueprint",
-    kind: "announcement",
-    priority: 0,
-    title: "تم تحديد شكل امتحان الفاينل",
-    meta: "نظرية المعلومات · Information Theory",
-    href: "#information-theory",
-    ctaLabel: "فتح المادة",
-    accent: infoTheorySubject?.accent || "#235347",
-  });
+  for (const note of state.schedule?.announcements || []) {
+    if (!note || !note.id || !note.title) continue;
+    const subj = note.subjectId ? subjectById(note.subjectId) : null;
+    items.push({
+      id: note.id,
+      kind: "announcement",
+      priority: 0,
+      title: note.title,
+      meta: note.meta || "",
+      href: note.href || (subj ? `#${subj.id}` : "#home"),
+      ctaLabel: note.ctaLabel || "فتح",
+      accent: subj?.accent || note.accent || "#4e8d9c",
+    });
+  }
 
   const now = new Date();
   const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -1496,95 +1666,59 @@ function renderSmartStrip() {
     ${tasksCard}`;
 }
 
+function syncTabSubjectProgress(subjectId) {
+  if (!tabsEl || !subjectId) return;
+  const subject = subjectById(subjectId);
+  if (!subject) return;
+  const pill = tabsEl.querySelector(`[data-tab-progress="${CSS.escape(subjectId)}"]`);
+  if (!pill) return;
+  const { studied, total } = getSubjectStudyRatio(subject);
+  pill.textContent = total && studied === total ? "✓" : `${studied}/${total}`;
+  pill.classList.toggle("is-done", total > 0 && studied === total);
+}
+
 function renderTabs() {
   const searching = searchActive();
   const featureActive = Boolean(state.feature) && !searching;
   const regularSubjects = state.data.subjects;
-  const collapsed =
-    !searching &&
-    !featureActive &&
-    Boolean(state.subjectId) &&
-    !state.tabsExpanded;
 
-  const isInitialMount = !tabsEl.dataset.mounted;
-  if (isInitialMount) {
+  if (!tabsEl.dataset.mounted) {
     const subjectTabs = regularSubjects
-      .map(
-        (subject, index) => `<button class="tab" type="button" role="tab" aria-selected="false"
-          data-subject="${subject.id}" style="--tab-accent:${subject.accent};--tab-index:${index}">
-          <span class="dot"></span>
+      .map((subject) => {
+        const { studied, total } = getSubjectStudyRatio(subject);
+        const progressHtml = total
+          ? `<span class="tab-progress${studied === total ? " is-done" : ""}" data-tab-progress="${esc(subject.id)}">${studied === total ? "✓" : `${studied}/${total}`}</span>`
+          : "";
+        return `<button class="tab" type="button"
+          data-subject="${subject.id}" style="--tab-accent:${subject.accent}">
+          <span class="dot" aria-hidden="true"></span>
           <span>${esc(subject.nameAr)}</span>
-        </button>`,
-      )
+          ${progressHtml}
+        </button>`;
+      })
       .join("");
-    const collector = `<button class="tab tab-collector" type="button" data-collector="1"
-      aria-expanded="false" aria-label="اعرض كل المواد" title="اعرض كل المواد">
-      <span class="dot"></span>
-      <span class="collector-icon">${ICONS.grid}</span>
-      <span>كل المواد</span>
-      <span class="count">${regularSubjects.length}</span>
-    </button>`;
-    tabsEl.classList.add("is-no-anim");
-    tabsEl.innerHTML = subjectTabs + collector;
+    tabsEl.innerHTML = subjectTabs;
     tabsEl.dataset.mounted = "1";
   }
 
-  if (midtermPinEl && !midtermPinEl.querySelector(".tab-home")) {
-    midtermPinEl.innerHTML = `<button class="tab tab-pinned tab-home" type="button" role="tab"
-      aria-selected="false" data-route="home" style="--tab-accent:var(--home-theme)">
-      <span class="dot"></span>
-      <span class="pinned-icon">${ICONS.home}</span>
-      <span>الرئيسية</span>
-    </button>`;
-  }
-  const homeTab = midtermPinEl?.querySelector(".tab-home");
-  if (homeTab) {
-    homeTab.setAttribute(
-      "aria-selected",
-      !searching && state.feature === "home" ? "true" : "false",
-    );
-  }
+  if (midtermPinEl) midtermPinEl.innerHTML = "";
 
   tabsEl.querySelectorAll(".tab[data-subject]").forEach((btn) => {
     const active = !featureActive && !searching && btn.dataset.subject === state.subjectId;
-    const hidden = collapsed && !active;
-    btn.setAttribute("aria-selected", active ? "true" : "false");
-    if (hidden) {
-      btn.setAttribute("tabindex", "-1");
-      btn.setAttribute("aria-hidden", "true");
-    } else {
-      btn.removeAttribute("tabindex");
-      btn.removeAttribute("aria-hidden");
-    }
+    btn.classList.toggle("is-active", active);
+    if (active) btn.setAttribute("aria-current", "page");
+    else btn.removeAttribute("aria-current");
+    syncTabSubjectProgress(btn.dataset.subject);
   });
 
-  const collectorBtn = tabsEl.querySelector(".tab-collector");
-  if (collectorBtn) {
-    collectorBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
-    if (collapsed) {
-      collectorBtn.removeAttribute("tabindex");
-      collectorBtn.removeAttribute("aria-hidden");
-    } else {
-      collectorBtn.setAttribute("tabindex", "-1");
-      collectorBtn.setAttribute("aria-hidden", "true");
-    }
-  }
-
-  tabsEl.classList.toggle("is-collapsed", collapsed);
-
-  if (isInitialMount) {
-    void tabsEl.offsetWidth;
-    requestAnimationFrame(() => tabsEl.classList.remove("is-no-anim"));
-  }
-
+  tabsEl.classList.remove("is-collapsed", "is-no-anim");
   requestAnimationFrame(updateTabsScrollButtons);
-  clearTimeout(tabsExpandTimer);
-  tabsExpandTimer = setTimeout(updateTabsScrollButtons, 560);
 }
 
 function updateTabsScrollButtons() {
   if (!tabsEl || !tabsPrevEl || !tabsNextEl) return;
   const canScroll = tabsEl.scrollWidth > tabsEl.clientWidth + 4;
+  tabsEl.classList.toggle("is-scrollable", canScroll);
   tabsPrevEl.hidden = !canScroll;
   tabsNextEl.hidden = !canScroll;
 }
@@ -1606,21 +1740,25 @@ function fileRow(file, subject, sectionId, variant = "", options = {}) {
   const bookmarked = isBookmarked(file.path);
   const bookmarkLabel = bookmarked ? "إزالة من المحفوظات" : "حفظ في المفضلة";
   const className = `file${variant ? ` ${variant}` : ""}${options.studyChecked ? " is-studied" : ""}`;
-  return `<div class="${className}" tabindex="0" data-file="${esc(file.path)}" data-subject="${subject.id}" data-section="${esc(sectionId)}" title="معاينة أو تحميل الملف">
-    <span class="file-badge ${badge}">${badge}</span>
-    <div class="file-main">
-      <span class="file-title" title="${esc(file.original || file.title)}">${highlightText(file.title, tokens)}</span>
-      ${file.docTag ? `<span class="doc-tag ${file.docTag === "ملخص" ? "is-summary" : (file.docTag === "نسخة عربية" || file.docTag === "عربي") ? "is-arabic" : "is-questions"}">${esc(file.docTag)}</span>` : ""}
-      ${options.showOriginal && file.original ? `<span class="file-original" dir="ltr">${highlightText(file.original, tokens)}</span>` : ""}
-      <span class="file-sub">
-        ${meta ? `<span class="file-meta">${esc(meta)}</span><span class="sep">·</span>` : ""}
-        <span dir="ltr">${fmtSize(file.size)}</span>
-        <span class="sep">·</span>
-        <span dir="ltr">${badge.toUpperCase()}</span>
-        <span class="sep hint-sep">·</span>
-        <span class="file-hint hint-desktop">اضغط للتحميل</span>
-        <span class="file-hint hint-mobile">اضغط للمعاينة</span>
-      </span>
+  const fileName = esc(file.path.split("/").pop());
+  return `<div class="${className}" data-file="${esc(file.path)}" data-subject="${subject.id}" data-section="${esc(sectionId)}">
+    <div class="file-lead">
+      <button class="file-primary" type="button" data-file-primary title="معاينة الملف">
+        <span class="file-badge ${badge}">${badge}</span>
+        <span class="file-main">
+          <span class="file-title" title="${esc(file.original || file.title)}">${highlightText(file.title, tokens)}</span>
+          ${file.docTag ? `<span class="doc-tag ${file.docTag === "ملخص" ? "is-summary" : (file.docTag === "نسخة عربية" || file.docTag === "عربي") ? "is-arabic" : "is-questions"}">${esc(file.docTag)}</span>` : ""}
+          ${options.showOriginal && file.original ? `<span class="file-original" dir="ltr">${highlightText(file.original, tokens)}</span>` : ""}
+          <span class="file-sub">
+            ${meta ? `<span class="file-meta">${esc(meta)}</span><span class="sep">·</span>` : ""}
+            <span dir="ltr">${fmtSize(file.size)}</span>
+            <span class="sep">·</span>
+            <span dir="ltr">${badge.toUpperCase()}</span>
+            <span class="sep hint-sep">·</span>
+            <span class="file-hint">معاينة</span>
+          </span>
+        </span>
+      </button>
       ${options.studyKey ? `<label class="study-check file-study"><input type="checkbox" data-study="${esc(options.studyKey)}"${options.studyChecked ? " checked" : ""}><span>تمت المذاكرة</span></label>` : ""}
     </div>
     <div class="file-actions">
@@ -1629,23 +1767,9 @@ function fileRow(file, subject, sectionId, variant = "", options = {}) {
       ${yt}
       ${run}
       <button class="act preview" type="button" title="معاينة داخل الموقع" aria-label="معاينة">${ICONS.eye}</button>
-      <span class="dl-pill">${ICONS.download}<span>تحميل</span></span>
+      <a class="dl-pill" href="${esc(file.path)}" download="${fileName}" aria-label="تحميل ${esc(file.title)}">${ICONS.download}<span>تحميل</span></a>
     </div>
   </div>`;
-}
-
-function downloadRow(row) {
-  const subject = state.data.subjects.find((entry) => entry.id === row.dataset.subject);
-  const file = subject && subjectFiles(subject).find((entry) => entry.path === row.dataset.file);
-  if (!file) return;
-  const anchor = document.createElement("a");
-  anchor.href = file.path;
-  anchor.download = file.path.split("/").pop();
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-  row.classList.add("is-downloading");
-  setTimeout(() => row.classList.remove("is-downloading"), 800);
 }
 
 function sectionIdOf(subject, file) {
@@ -1685,26 +1809,14 @@ function getStudied() {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};
 }
 
-const NETWORK_STUDY_ITEMS = [
-  { key: "atwan-ch1", label: "الفصل 1: مقدمة في الشبكات" },
-  { key: "atwan-ch2", label: "الفصل 2: نقل البيانات" },
-  { key: "atwan-ch3", label: "الفصل 3: أجهزة الشبكة والشبكات المحلية" },
-  { key: "atwan-ch4", label: "الفصل 4: نموذج OSI" },
-  { key: "atwan-ch5", label: "الفصل 5: البروتوكولات" },
-  { key: "atwan-ch6", label: "الفصل 6: الشبكات واسعة النطاق" },
-  { key: "atwan-ch7", label: "الفصل 7: العنونة" },
-  { key: "mahfouz-ch1", label: "شابتر 1: مقدمة (كامل)" },
-  { key: "mahfouz-ch2", label: "شابتر 2: طبقة التطبيقات" },
-];
-
 function pomodoroStudyItems(subjectId) {
   const subject = subjectById(subjectId);
   if (!subject) return [];
   const studied = getStudied();
-  if (subjectId === "computer-networks") {
-    return NETWORK_STUDY_ITEMS.map((item) => {
-      const key = `computer-networks:${item.key}`;
-      return { key, label: item.label, studied: Boolean(studied[key]) };
+  if (isUnitsSubject(subject)) {
+    return trackedUnits(subject).map((unit) => {
+      const key = `${subject.id}:${unit.id}`;
+      return { key, label: unit.studyLabel || unit.title, studied: Boolean(studied[key]) };
     });
   }
   const total = lectureTotal(subject);
@@ -1716,6 +1828,8 @@ function pomodoroStudyItems(subjectId) {
 }
 
 function handlePomodoroStudyChanged(subjectId) {
+  syncTabSubjectProgress(subjectId);
+  refreshReadiness();
   if (state.feature || searchActive() || state.subjectId !== subjectId) return;
   const studied = getStudied();
   viewEl.querySelectorAll(`[data-study^="${CSS.escape(subjectId)}:"]`).forEach((box) => {
@@ -1828,11 +1942,12 @@ function sectionNameOf(subject, file) {
 }
 
 function updateStudyProgress(subjectId) {
+  syncTabSubjectProgress(subjectId);
   const subject = subjectById(subjectId);
   if (!subject) return;
   const boxes = viewEl.querySelectorAll(`[data-study^="${CSS.escape(subjectId)}:"]`);
   const lectureCount =
-    subjectId === "computer-networks" && boxes.length ? boxes.length : lectureTotal(subject);
+    isUnitsSubject(subject) && boxes.length ? boxes.length : lectureTotal(subject);
   let studied = 0;
   boxes.forEach((box) => {
     if (box.checked) studied += 1;
@@ -1843,16 +1958,17 @@ function updateStudyProgress(subjectId) {
   const label = progress.querySelector(".progress-head span");
   const value = progress.querySelector(".progress-head strong");
   const bar = progress.querySelector(".progress span");
-  const unitLabel = subjectId === "computer-networks" ? "فصل" : lectureNoun(lectureCount);
+  const unitLabel = isUnitsSubject(subject) ? subject.unitNoun || "فصل" : lectureNoun(lectureCount);
   if (label) label.textContent = `تمت مذاكرة ${studied} من ${lectureCount} ${unitLabel}`;
   if (value) value.textContent = `${percent}%`;
   if (bar) bar.style.width = `${percent}%`;
+  refreshReadiness();
 }
 
 function studyProgressMarkup(subject, studiedCount, totalOverride = null) {
   const lectureCount = totalOverride ?? lectureTotal(subject);
   const percent = lectureCount ? Math.round((studiedCount / lectureCount) * 100) : 0;
-  const unitLabel = subject.id === "computer-networks" ? "فصل" : lectureNoun(lectureCount);
+  const unitLabel = isUnitsSubject(subject) ? subject.unitNoun || "فصل" : lectureNoun(lectureCount);
   return `<div class="matrix-toolbar" data-progress="${esc(subject.id)}">
       <div class="progress-head"><span>تمت مذاكرة ${studiedCount} من ${lectureCount} ${unitLabel}</span><strong>${percent}%</strong></div>
       <div class="progress"><span style="width:${percent}%"></span></div>
@@ -2146,17 +2262,19 @@ function renderFinalBlueprint(subject) {
 
 function renderReviewBlock(subject, files) {
   const practiceHref = `#practice/${esc(subject.id)}`;
-  const midtermSection = subject.sections?.find((section) => section.id === "midterm-revision");
+  const reviewSection = subject.sections?.find(isReviewSection);
   const open = store.get("section:review") !== "closed";
   return `<section class="section review-block" id="sec-review" data-section="review" data-open="${open}" data-spy-section="review" data-spy-label="المراجعات والملفات الشاملة">
-    <div class="section-head review-head" role="button" tabindex="0" aria-expanded="${open}">
-      <span class="section-icon">${ICONS.revision}</span>
-      <span class="section-titles">
-        <h3>المراجعات والملفات الشاملة</h3>
-        <span class="en">${midtermSection?.nameEn ? `${esc(midtermSection.nameEn)} · ` : ""}${files.length} ملف</span>
-      </span>
+    <div class="section-head review-head">
+      <button class="review-head-toggle" type="button" aria-expanded="${open}">
+        <span class="section-icon">${ICONS.revision}</span>
+        <span class="section-titles">
+          <h3>المراجعات والملفات الشاملة</h3>
+          <span class="en">${reviewSection?.nameEn ? `${esc(reviewSection.nameEn)} · ` : ""}${files.length} ملف</span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
       <a class="btn btn-sm" href="${practiceHref}">${ICONS.question}<span>اختبر نفسك</span></a>
-      <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
     <div class="section-body review-body">
       ${
@@ -2234,10 +2352,10 @@ function renderLectureCard({
 function renderMatrix(subject) {
   const files = subjectFiles(subject);
   const lectureCount = lectureTotal(subject);
-  const midtermSection = subject.sections.find((section) => section.id === "midterm-revision");
+  const reviewSection = subject.sections.find(isReviewSection);
   const reviewFiles = [];
   const seenReview = new Set();
-  for (const file of midtermSection?.files || []) {
+  for (const file of reviewSection?.files || []) {
     if (seenReview.has(file.path)) continue;
     seenReview.add(file.path);
     reviewFiles.push(file);
@@ -2402,14 +2520,11 @@ function renderNetworksUnitTable(subject, section, units, colLabels, studiedMap,
   return `<div class="lec-list net-lec-list">${cards}</div>`;
 }
 
-function renderNetworksHub(subject) {
+function renderUnitsHub(subject) {
   const byId = new Map((subject.sections || []).map((sec) => [sec.id, sec]));
-  const atwanBook = byId.get("atwan-book");
-  const atwanChapters = byId.get("atwan-chapters");
-  const mahfouz = byId.get("mahfouz");
-  const midtermSec = byId.get("midterm-revision");
-
-  const reviewFiles = midtermSec?.files || [];
+  const tracks = Array.isArray(subject.tracks) ? subject.tracks : [];
+  const reviewSec = subject.sections?.find(isReviewSection);
+  const reviewFiles = reviewSec?.files || [];
 
   const studiedMap = getStudied();
   let studiedCount = 0;
@@ -2417,85 +2532,63 @@ function renderNetworksHub(subject) {
     studiedCount += 1;
   };
 
-  const atwanUnits = [
-    { id: "atwan-ch1", badge: "Ch1", title: "Ch 01: Introduction to Networks", sub: "pp. 3–21 · مراجعة", inExam: true, trackStudy: true },
-    { id: "atwan-ch2", badge: "Ch2", title: "Ch 02: Data Communication", sub: "pp. 22–47 · مراجعة", inExam: true, trackStudy: true },
-    { id: "atwan-ch3", badge: "Ch3", title: "Ch 03: Network Hardware & LAN", sub: "pp. 48–79 · مراجعة", inExam: true, trackStudy: true },
-    { id: "atwan-ch4", badge: "Ch4", title: "Ch 04: OSI Model", sub: "pp. 80–102 · مراجعة", inExam: true, trackStudy: true },
-    { id: "atwan-ch5", badge: "Ch5", title: "Ch 05: Protocols", sub: "pp. 103–162 · مشروحة", inExam: true, trackStudy: true },
-    { id: "atwan-ch6", badge: "Ch6", title: "Ch 06: Wide Area Networks", sub: "pp. 163–176 · مشروحة", inExam: true, trackStudy: true },
-    { id: "atwan-ch7", badge: "Ch7", title: "Ch 07: Addressing", sub: "pp. 177–205 · مشروحة", inExam: true, trackStudy: true },
-    { id: "atwan-lec1-3", badge: "Lec", title: "ملخصات وأسئلة المحاضرات 1–3", sub: "Lec 01–03", inExam: false, trackStudy: false },
-    { id: "atwan-lec4-5", badge: "Lec", title: "محاضرات 4–5 و IPv4 Structure", sub: "Lec 04–05 + IPv4", inExam: false, trackStudy: false },
-  ];
-  const mahfouzUnits = [
-    { id: "mahfouz-ch1", badge: "Ch1", title: "Ch 01: Introduction (Full)", sub: "84 Slides · Full", inExam: true, trackStudy: true },
-    { id: "mahfouz-ch2", badge: "Ch2", title: "Ch 02: Application Layer", sub: "Slides 1–42 (حتى Web Caches)", inExam: true, trackStudy: true },
-  ];
-  const allUnitKeys = [...atwanUnits, ...mahfouzUnits].map((unit) => `${subject.id}:${unit.id}`);
-  const trackedUnitKeys = [...atwanUnits, ...mahfouzUnits]
+  const allUnits = tracks.flatMap((track) => (Array.isArray(track.units) ? track.units : []));
+  const allUnitKeys = allUnits.map((unit) => `${subject.id}:${unit.id}`);
+  const trackedUnitKeys = allUnits
     .filter((unit) => unit.trackStudy)
     .map((unit) => `${subject.id}:${unit.id}`);
   const openSet = resolveInitialLecOpen(subject.id, allUnitKeys, studiedMap, trackedUnitKeys);
 
-  const atwanChaptersTable = renderNetworksUnitTable(
-    subject,
-    atwanChapters,
-    atwanUnits,
-    ["الفصل / المحاضرة", "الكتاب (PDF)", "الملخص (.md / Lec)", "الأسئلة والحل (Q&A)"],
-    studiedMap,
-    countStudied,
-    openSet,
-  );
+  const tracksHtml = tracks
+    .map((track) => {
+      const trackSection = byId.get(track.sectionId);
+      const bookSection = track.bookSectionId ? byId.get(track.bookSectionId) : null;
+      const units = Array.isArray(track.units) ? track.units : [];
+      const colLabels = Array.isArray(track.colLabels) && track.colLabels.length >= 4
+        ? track.colLabels
+        : ["الوحدة", "المرجع", "الملخص", "الأسئلة والحل"];
+      const tableHtml = renderNetworksUnitTable(
+        subject,
+        trackSection,
+        units,
+        colLabels,
+        studiedMap,
+        countStudied,
+        openSet,
+      );
+      const trackOpen = store.get(`section:${track.id}`) !== "closed";
+      const iconHtml = ICONS[track.icon] || ICONS.lecture;
+      return `<section class="section net-track" id="sec-${esc(track.spyId || track.id)}" data-section="${esc(track.id)}" data-open="${trackOpen}" data-spy-section="${esc(track.spyId || track.id)}" data-spy-label="${esc(track.spyLabel || track.title)}">
+        <button class="section-head" type="button" aria-expanded="${trackOpen}">
+          <span class="section-icon">${iconHtml}</span>
+          <span class="section-titles">
+            <h3>${esc(track.title)}</h3>
+            ${track.sub ? `<span class="en">${esc(track.sub)}</span>` : ""}
+          </span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="section-body net-track-body">
+          ${
+            bookSection?.files?.length
+              ? `<div class="net-book-strip">${bookSection.files
+                  .map((f) => fileRow(f, subject, bookSection.id, "file-compact"))
+                  .join("")}</div>`
+              : ""
+          }
+          ${tableHtml}
+        </div>
+      </section>`;
+    })
+    .join("");
 
-  const mahfouzTable = renderNetworksUnitTable(
-    subject,
-    mahfouz,
-    mahfouzUnits,
-    ["الفصل", "السلايدز (PDF)", "الملخص (.md)", "الأسئلة والحل (Q&A)"],
-    studiedMap,
-    countStudied,
-    openSet,
-  );
-
-  const atwanOpen = store.get("section:net-atwan") !== "closed";
-  const mahfouzOpen = store.get("section:net-mahfouz") !== "closed";
-
-  return `${studyProgressMarkup(subject, studiedCount, 9)}
-    <section class="section net-track" id="sec-atwan" data-section="net-atwan" data-open="${atwanOpen}" data-spy-section="atwan" data-spy-label="د. أحمد عطوان">
-      <button class="section-head" type="button" aria-expanded="${atwanOpen}">
-        <span class="section-icon">${ICONS.lecture}</span>
-        <span class="section-titles">
-          <h3>1. د. أحمد عطوان — الفصول 1 إلى 7</h3>
-          <span class="en">Dr. Ahmed Atwan · Chapters 1–7</span>
-        </span>
-        <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <div class="section-body net-track-body">
-        ${
-          atwanBook?.files?.length
-            ? `<div class="net-book-strip">${atwanBook.files
-                .map((f) => fileRow(f, subject, atwanBook.id, "file-compact"))
-                .join("")}</div>`
-            : ""
-        }
-        ${atwanChaptersTable}
-      </div>
-    </section>
-    <section class="section net-track" id="sec-mahfouz" data-section="net-mahfouz" data-open="${mahfouzOpen}" data-spy-section="mahfouz" data-spy-label="د. محمد محفوظ">
-      <button class="section-head" type="button" aria-expanded="${mahfouzOpen}">
-        <span class="section-icon">${ICONS.slides}</span>
-        <span class="section-titles">
-          <h3>2. د. محمد محفوظ — Kurose & Ross</h3>
-          <span class="en">Dr. Mahfouz · Ch. 1 (Full) + Ch. 2 (Slides 1–42)</span>
-        </span>
-        <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <div class="section-body net-track-body">
-        ${mahfouzTable}
-      </div>
-    </section>
+  return `${studyProgressMarkup(subject, studiedCount, trackedUnitKeys.length)}
+    ${tracksHtml}
     ${renderReviewBlock(subject, reviewFiles)}`;
+}
+
+function readinessCardMarkup(subject) {
+  if (!window.HubReadiness || !subject) return "";
+  return window.HubReadiness.renderSubjectCard(subject, state.schedule, state.examStats, state.questions);
 }
 
 function renderSubject(subject) {
@@ -2513,8 +2606,8 @@ function renderSubject(subject) {
         ${bulkToggle}
       </div>`;
   const body = useMatrix
-    ? subject.id === "computer-networks"
-      ? renderNetworksHub(subject)
+    ? isUnitsSubject(subject)
+      ? renderUnitsHub(subject)
       : renderMatrix(subject)
     : renderClassicSections(subject);
 
@@ -2525,17 +2618,26 @@ function renderSubject(subject) {
         <h2>${esc(subject.nameAr)}</h2>
       </div>
       <div class="subject-actions">
+        <button class="btn btn-summarize-highlight" type="button" data-summarize-subject="${esc(subject.id)}">
+          ${ICONS.summary}
+          <span>ملخص مخصص</span>
+        </button>
+        <button class="btn offline-cache-btn" type="button" data-offline-cache="${esc(subject.id)}">
+          ${ICONS.download}<span data-offline-cache-label>تحميل للعمل دون اتصال</span>
+        </button>
         <a class="btn" href="downloads/${subject.id}.zip" download>${ICONS.download}<span>تحميل المادة</span></a>
       </div>
     </div>
     ${renderCourseInfo(subject)}
     ${renderFinalBlueprint(subject)}
+    ${readinessCardMarkup(subject)}
     ${toggle}
     ${bookmarksSlotMarkup(subject)}
     ${body}
   </div>`;
 
   syncBulkLecturesButton();
+  refreshOfflineButton(subject);
 }
 
 function renderSearch(query) {
@@ -2596,16 +2698,29 @@ function renderSearch(query) {
     <span class="muted">${fileCount} ملف · ${questionCount} سؤال · ${label}</span>
   </div>`;
 
+  const questionSectionLoading =
+    parsed.tokens.length && !allQuestionsAttempted
+      ? `<div class="search-section"><p class="muted">جاري تحميل بنوك الأسئلة للبحث…</p></div>`
+      : "";
+
   if (!fileCount && !questionCount) {
     viewEl.innerHTML = `<div class="search-results">
       ${head}
-      <div class="empty">
-        ${ICONS.search}
-        <strong>لا توجد نتائج</strong>
-        <span>جرّب كلمة أخرى مثل «محاضرة 3» أو «Database» أو «DFD»، أو امسح الفلاتر.</span>
-        ${searchActive() ? '<button class="btn btn-sm" type="button" data-facet="reset" style="margin-top:12px">مسح البحث والفلاتر</button>' : ""}
-      </div>
+      ${
+        questionSectionLoading ||
+        `<div class="empty">
+          ${ICONS.search}
+          <strong>لا توجد نتائج</strong>
+          <span>جرّب كلمة أخرى مثل «محاضرة 3» أو «Database» أو «DFD»، أو امسح الفلاتر.</span>
+          ${searchActive() ? '<button class="btn btn-sm" type="button" data-facet="reset" style="margin-top:12px">مسح البحث والفلاتر</button>' : ""}
+        </div>`
+      }
     </div>`;
+    if (parsed.tokens.length && !allQuestionsAttempted) {
+      ensureQuestionsLoaded().then(() => {
+        if (searchActive()) renderSearch(state.query);
+      });
+    }
     return;
   }
 
@@ -2647,13 +2762,18 @@ function renderSearch(query) {
         <h3 class="search-section-title">${ICONS.question}<span>الأسئلة المطابقة من بنك الامتحانات</span><span class="muted">${questionCount}</span></h3>
         ${questionsHtml}
       </div>`
-    : "";
+    : questionSectionLoading;
 
   viewEl.innerHTML = `<div class="search-results">
     ${head}
     ${filesHtml}
     ${questionsSection}
   </div>`;
+  if (parsed.tokens.length && !allQuestionsAttempted) {
+    ensureQuestionsLoaded().then(() => {
+      if (searchActive()) renderSearch(state.query);
+    });
+  }
 }
 
 function scheduleEventCard(entry, showSectionLabel) {
@@ -2791,26 +2911,37 @@ function renderSchedule() {
   </div>`;
 }
 
+function flashcardsDueCount() {
+  return window.HubFlashcards?.getDueCount?.() || 0;
+}
+
 function examSubtabsHtml(activeTab) {
   const mistakesObj = store.getJson("hub:mistakes", {});
   const mistakesCount =
     mistakesObj && typeof mistakesObj === "object" ? Object.keys(mistakesObj).length : 0;
-  return `<div class="exam-subtabs" role="tablist" aria-label="أقسام الامتحانات">
-    <a class="exam-subtab${activeTab === "practice" ? " is-active" : ""}" href="#practice" role="tab" aria-selected="${activeTab === "practice"}">
-      ${ICONS.question}<span>بنك الأسئلة</span>
+  const dueCards = flashcardsDueCount();
+  return `<div class="exam-subtabs" role="tablist" aria-label="أقسام المذاكرة والامتحانات">
+    <a class="exam-subtab${activeTab === "practice" ? " is-active" : ""}" href="#practice" role="tab" aria-selected="${activeTab === "practice"}" tabindex="${activeTab === "practice" ? "0" : "-1"}">
+      ${ICONS.question}<span>امتحني</span>
     </a>
-    <a class="exam-subtab${activeTab === "mistakes" ? " is-active" : ""}" href="#mistakes" role="tab" aria-selected="${activeTab === "mistakes"}">
+    <a class="exam-subtab${activeTab === "guides" ? " is-active" : ""}" href="#guides" role="tab" aria-selected="${activeTab === "guides"}" tabindex="${activeTab === "guides" ? "0" : "-1"}">
+      ${ICONS.summary}<span>الملخصات</span>
+    </a>
+    <a class="exam-subtab${activeTab === "flashcards" ? " is-active" : ""}" href="#flashcards" role="tab" aria-selected="${activeTab === "flashcards"}" tabindex="${activeTab === "flashcards" ? "0" : "-1"}">
+      ${ICONS.cards}<span>البطاقات</span>${dueCards > 0 ? `<span class="exam-subtab-badge" data-flashcards-badge>${dueCards}</span>` : ""}
+    </a>
+    <a class="exam-subtab${activeTab === "mistakes" ? " is-active" : ""}" href="#mistakes" role="tab" aria-selected="${activeTab === "mistakes"}" tabindex="${activeTab === "mistakes" ? "0" : "-1"}">
       ${ICONS.bolt}<span>أخطائي</span>${mistakesCount > 0 ? `<span class="exam-subtab-badge">${mistakesCount}</span>` : ""}
     </a>
   </div><div id="quiz-mount"></div>`;
 }
 
 function syncMistakesBadge() {
-  const link = document.querySelector('.exam-subtab[href="#mistakes"]');
-  if (!link) return;
   const mistakesObj = store.getJson("hub:mistakes", {});
   const count =
     mistakesObj && typeof mistakesObj === "object" ? Object.keys(mistakesObj).length : 0;
+  const link = document.querySelector('.exam-subtab[href="#mistakes"]');
+  if (!link) return;
   let badge = link.querySelector(".exam-subtab-badge");
   if (!count) {
     badge?.remove();
@@ -2824,19 +2955,62 @@ function syncMistakesBadge() {
   badge.textContent = String(count);
 }
 
+function syncFlashcardsBadge() {
+  const count = flashcardsDueCount();
+  const link = document.querySelector('.exam-subtab[href="#flashcards"]');
+  if (!link) return;
+  let badge = link.querySelector("[data-flashcards-badge]");
+  if (!count) {
+    badge?.remove();
+    return;
+  }
+  if (!badge) {
+    badge = document.createElement("span");
+    badge.className = "exam-subtab-badge";
+    badge.dataset.flashcardsBadge = "";
+    link.appendChild(badge);
+  }
+  badge.textContent = String(count);
+}
+
+function renderQuizLoadingMount(activeTab, title, subtitle) {
+  viewEl.innerHTML = examSubtabsHtml(activeTab);
+  const mount = $("#quiz-mount", viewEl);
+  if (mount) {
+    mount.innerHTML = `<div class="feature-page"><div class="empty">${ICONS.question}<strong>${esc(title)}</strong><span>${esc(subtitle)}</span></div></div>`;
+  }
+}
+
 function renderPractice() {
+  const targetSubject =
+    state.practiceSubject && subjectById(state.practiceSubject) ? state.practiceSubject : null;
+  const needsLoad = targetSubject
+    ? !attemptedQuestionSubjects.has(targetSubject) && !state.questions?.[targetSubject]
+    : !allQuestionsAttempted;
+  if (needsLoad) {
+    renderQuizLoadingMount("practice", "جاري تحميل بنك الأسئلة…", "يتم تجهيز الأسئلة الآن.");
+    ensureQuestionsLoaded(targetSubject).then(() => {
+      if (state.feature === "practice" && !searchActive()) renderPractice();
+    });
+    return;
+  }
   if (window.HubQuiz) {
     viewEl.innerHTML = examSubtabsHtml("practice");
     window.HubQuiz.renderPractice($("#quiz-mount", viewEl), {
       subjectId: state.practiceSubject || "all",
     });
+    if (pendingCustomQuiz && window.HubQuiz.startCustomQuiz) {
+      const req = pendingCustomQuiz;
+      pendingCustomQuiz = null;
+      window.HubQuiz.startCustomQuiz(req);
+    }
     return;
   }
   const subject = state.practiceSubject ? subjectById(state.practiceSubject) : null;
   const title = subject ? subject.nameAr : "كل المواد";
   const backId = subject ? subject.id : state.subjectId || defaultSubjectId();
   const chips = state.data.subjects
-    .filter((entry) => entry.id !== "midterm-revision")
+    .filter(isStudySubject)
     .map(
       (entry) =>
         `<a class="chip" href="#practice/${entry.id}" style="--accent:${entry.accent}"><span class="dot" style="background:${entry.accent}"></span>${esc(entry.nameAr)}</a>`,
@@ -2857,9 +3031,19 @@ function renderPractice() {
 }
 
 function renderMistakes() {
+  if (!allQuestionsAttempted) {
+    renderQuizLoadingMount("mistakes", "جاري تحميل بنك الأخطاء…", "يتم تجهيز الأسئلة والمراجعات الآن.");
+    ensureQuestionsLoaded(null).then(() => {
+      if (state.feature === "mistakes" && !searchActive()) renderMistakes();
+    });
+    return;
+  }
   if (window.HubQuiz) {
     viewEl.innerHTML = examSubtabsHtml("mistakes");
-    window.HubQuiz.renderMistakes($("#quiz-mount", viewEl), {});
+    window.HubQuiz.renderMistakes($("#quiz-mount", viewEl), {
+      subjectId: state.mistakesSubject || "all",
+      sort: state.mistakesSort || "recent",
+    });
     return;
   }
   viewEl.innerHTML = `<div class="feature-page">
@@ -2872,110 +3056,149 @@ function renderMistakes() {
   </div>`;
 }
 
-let spyObserver = null;
-
-function setActiveSpy(id) {
-  if (!sidebarEl) return;
-  sidebarEl.querySelectorAll("[data-spy-target]").forEach((link) => {
-    link.classList.toggle("is-active", link.dataset.spyTarget === id);
-  });
-}
-
-function setupScrollSpy() {
-  if (spyObserver) {
-    spyObserver.disconnect();
-    spyObserver = null;
+function renderFlashcards() {
+  const targetSubject =
+    state.flashcardsSubject && subjectById(state.flashcardsSubject) ? state.flashcardsSubject : null;
+  const needsLoad = targetSubject
+    ? !attemptedQuestionSubjects.has(targetSubject) && !state.questions?.[targetSubject]
+    : !allQuestionsAttempted;
+  if (needsLoad) {
+    renderQuizLoadingMount("flashcards", "جاري تحميل بطاقات المراجعة…", "يتم تجهيز البطاقات الآن.");
+    ensureQuestionsLoaded(targetSubject).then(() => {
+      if (state.feature === "flashcards" && !searchActive()) renderFlashcards();
+    });
+    return;
   }
-  const sections = [...viewEl.querySelectorAll("[data-spy-section]")];
-  if (!sections.length) return;
-  setActiveSpy(sections[0].dataset.spySection);
-  if (typeof IntersectionObserver !== "function") return;
-  spyObserver = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-      if (visible.length) {
-        setActiveSpy(visible[0].target.dataset.spySection);
-      }
-    },
-    { rootMargin: "-120px 0px -55% 0px", threshold: 0.01 },
-  );
-  sections.forEach((section) => spyObserver.observe(section));
-}
-
-function renderSidebar() {
-  if (!sidebarEl || !state.data) return;
-  const searching = searchActive() || state.filtersOpen;
-  const featureActive = Boolean(state.feature) && !searching;
-
-  const spySections = [...viewEl.querySelectorAll("[data-spy-section]")];
-  const currentSubject = !featureActive && !searching ? subjectById(state.subjectId) : null;
-  const contextLabel = searching
-    ? "البحث والفلاتر"
-    : state.feature === "home"
-      ? "الصفحة الرئيسية"
-      : state.feature === "schedule"
-      ? "الجدول الدراسي"
-      : state.feature === "practice"
-        ? "بنك الأسئلة"
-        : state.feature === "mistakes"
-          ? "بنك أخطائي"
-          : currentSubject
-            ? currentSubject.nameAr
-            : "الصفحة الحالية";
-
-  const tocHtml = spySections.length
-    ? `<nav class="sidebar-toc" aria-label="أقسام الصفحة">
-        ${spySections
-          .map(
-            (sec, idx) =>
-              `<button type="button" class="sidebar-toc-link${idx === 0 ? " is-active" : ""}" data-spy-target="${esc(sec.dataset.spySection)}">
-                <span class="toc-indicator"></span>
-                <span>${esc(sec.dataset.spyLabel || sec.dataset.spySection)}</span>
-              </button>`,
-          )
-          .join("")}
-      </nav>`
-    : `<div class="sidebar-context">${esc(contextLabel)}</div>`;
-
-  sidebarEl.innerHTML = `
-    <div class="sidebar-top">
-      <div class="sidebar-top-brand">
-        <img src="assets/logo.png" alt="" width="34" height="34">
-        <div class="sidebar-top-text">
-          <strong>محتويات الصفحة</strong>
-          <span>${esc(contextLabel)}</span>
-        </div>
-      </div>
-      <button class="icon-btn sidebar-close" type="button" data-sidebar-close aria-label="إغلاق المحتويات">
-        <svg viewBox="0 0 24 24" fill="none"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      </button>
+  if (window.HubFlashcards) {
+    viewEl.innerHTML = examSubtabsHtml("flashcards");
+    window.HubFlashcards.render($("#quiz-mount", viewEl), {
+      subjectId: state.flashcardsSubject || "all",
+    });
+    return;
+  }
+  viewEl.innerHTML = `<div class="feature-page">
+    <div class="feature-hero" style="--accent:#4e8d9c">
+      <span class="eyebrow">${ICONS.cards} المراجعة المتباعدة</span>
+      <h2>بطاقات المراجعة</h2>
+      <p class="feature-sub">وضع البطاقات قيد التجهيز.</p>
     </div>
-    <div class="sidebar-group">
-      <div class="sidebar-heading">${spySections.length ? "في هذه الصفحة" : "الصفحة الحالية"}</div>
-      ${tocHtml}
-    </div>`;
+  </div>`;
 }
 
-const sidebarQuery = window.matchMedia("(min-width: 961px)");
+async function ensureGuideLoaded(subjectId) {
+  if (!subjectId) return null;
+  if (Object.prototype.hasOwnProperty.call(loadedGuides, subjectId)) {
+    return loadedGuides[subjectId];
+  }
+  if (guidePromises[subjectId]) return guidePromises[subjectId];
+  guidePromises[subjectId] = (async () => {
+    try {
+      const doc = window.HubData?.loadSubjectGuide
+        ? await window.HubData.loadSubjectGuide(undefined, subjectId)
+        : (window.__SITE_GUIDES__?.[subjectId] || null);
+      loadedGuides[subjectId] = doc || null;
+      return loadedGuides[subjectId];
+    } finally {
+      delete guidePromises[subjectId];
+    }
+  })();
+  return guidePromises[subjectId];
+}
 
-function setSidebarOpen(open, { focus = false } = {}) {
-  const persistent = sidebarQuery.matches;
-  state.sidebarOpen = persistent ? false : Boolean(open);
-  if (sidebarEl) sidebarEl.hidden = persistent ? false : !state.sidebarOpen;
-  if (sidebarBackdropEl) sidebarBackdropEl.hidden = persistent ? true : !state.sidebarOpen;
-  sidebarToggleEl?.setAttribute("aria-expanded", String(persistent || state.sidebarOpen));
-  document.documentElement.classList.toggle("sidebar-open", !persistent && state.sidebarOpen);
-  if (!focus || persistent) return;
-  if (state.sidebarOpen) sidebarEl?.querySelector("[data-sidebar-close]")?.focus();
-  else sidebarToggleEl?.focus();
+function renderGuides() {
+  const studySubjects = (state.data?.subjects || []).filter(isStudySubject);
+  const storedSubject = store.get("hub:lastGuideSubject", null);
+  const validId = (id) => id && studySubjects.some((s) => s.id === id);
+  const targetSubject = validId(state.guidesSubject)
+    ? state.guidesSubject
+    : validId(storedSubject)
+      ? storedSubject
+      : validId(state.lastSubject)
+        ? state.lastSubject
+        : studySubjects[0]?.id || null;
+
+  const subject = targetSubject ? subjectById(targetSubject) : null;
+  document.title = subject
+    ? `الملخصات — ${subject.nameAr} — ${state.data.title}`
+    : `الملخصات — ${state.data.title}`;
+
+  if (!targetSubject) {
+    viewEl.innerHTML = examSubtabsHtml("guides");
+    const mount = $("#quiz-mount", viewEl);
+    if (mount) {
+      mount.innerHTML = `<div class="feature-page"><div class="empty">${ICONS.summary}<strong>لا توجد مواد دراسية متاحة</strong><span>سيتم عرض الملخصات فور إضافة المواد.</span></div></div>`;
+    }
+    return;
+  }
+
+  state.guidesSubject = targetSubject;
+  store.set("hub:lastGuideSubject", targetSubject);
+
+  const needsQuestions =
+    !attemptedQuestionSubjects.has(targetSubject) && !state.questions?.[targetSubject];
+  const needsGuide = !Object.prototype.hasOwnProperty.call(loadedGuides, targetSubject);
+  if (needsQuestions || needsGuide) {
+    renderQuizLoadingMount("guides", "جاري تحميل الملخص…", "يتم تجهيز الملخص وبنك الأسئلة الآن.");
+    Promise.all([ensureQuestionsLoaded(targetSubject), ensureGuideLoaded(targetSubject)]).then(() => {
+      if (state.feature === "guides" && !searchActive()) renderGuides();
+    });
+    return;
+  }
+
+  viewEl.innerHTML = examSubtabsHtml("guides");
+  if (window.HubGuides) {
+    window.HubGuides.render($("#quiz-mount", viewEl), {
+      subjectId: targetSubject,
+      unitId: state.guidesUnit,
+      guide: loadedGuides[targetSubject],
+      subjects: studySubjects,
+      questions: state.questions?.[targetSubject] || [],
+      examStats: state.examStats,
+      onSelectSubject: (nextSubjectId) => {
+        state.guidesSubject = nextSubjectId;
+        state.guidesUnit = null;
+        navigate(`guides/${nextSubjectId}`);
+      },
+      onUnitChange: (nextUnitId) => {
+        state.guidesUnit = nextUnitId || null;
+        const nextHash = `#guides/${targetSubject}${nextUnitId ? `/${nextUnitId}` : ""}`;
+        if (location.hash !== nextHash) {
+          history.replaceState(null, "", location.pathname + location.search + nextHash);
+          lastConfirmedHash = nextHash;
+        }
+      },
+      onLaunchQuiz: (req) => {
+        pendingCustomQuiz = req;
+        const nextHash = `practice/${req?.subjectId || "all"}`;
+        if (location.hash === `#${nextHash}`) route();
+        else navigate(nextHash);
+      },
+      onOpenFile: (fileId, sid) => {
+        const subj = subjectById(sid || targetSubject);
+        const matches = subj ? subjectFiles(subj).filter((entry) => entry.id === fileId) : [];
+        const file =
+          matches.find((entry) => {
+            const ext = String(entry.ext || "").toLowerCase();
+            return ext === "pdf" || ext === "md";
+          }) || matches[0];
+        if (file) openPreview(file, { subject: subj });
+      },
+    });
+  }
 }
 
 function activeTopMode() {
   const searching = searchActive() || state.filtersOpen;
-  if (!searching && state.feature === "schedule") return "schedule";
-  if (!searching && (state.feature === "practice" || state.feature === "mistakes")) return "exam";
+  if (searching) return null;
+  if (state.feature === "home") return "home";
+  if (state.feature === "schedule") return "schedule";
+  if (
+    state.feature === "practice" ||
+    state.feature === "guides" ||
+    state.feature === "mistakes" ||
+    state.feature === "flashcards"
+  )
+    return "exam";
   return "lectures";
 }
 
@@ -2986,7 +3209,8 @@ function renderModeSwitcher() {
   modeSwitcherEl.querySelectorAll("[data-mode]").forEach((btn) => {
     const active = btn.dataset.mode === mode;
     btn.classList.toggle("is-active", active);
-    btn.setAttribute("aria-selected", String(active));
+    if (active) btn.setAttribute("aria-current", "page");
+    else btn.removeAttribute("aria-current");
   });
 }
 
@@ -2994,28 +3218,6 @@ function renderModeSwitcher() {
 
 const HOME_RECENT_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 const HOME_MAX_LECTURES = 6;
-const HOME_NETWORK_UNITS = [
-  "mahfouz-ch2",
-  "mahfouz-ch1",
-  "atwan-ch7",
-  "atwan-ch6",
-  "atwan-ch5",
-  "atwan-ch4",
-  "atwan-ch3",
-  "atwan-ch2",
-  "atwan-ch1",
-];
-const HOME_NETWORK_TRACKED = [
-  "atwan-ch1",
-  "atwan-ch2",
-  "atwan-ch3",
-  "atwan-ch4",
-  "atwan-ch5",
-  "atwan-ch6",
-  "atwan-ch7",
-  "mahfouz-ch1",
-  "mahfouz-ch2",
-];
 
 function homeTimeMinutes(time) {
   const [hours, minutes] = String(time || "00:00").split(":").map(Number);
@@ -3084,15 +3286,33 @@ function resolveHomeSchedule(section, now = getCountdownNow()) {
   };
 }
 
+function getSubjectStudyRatio(subject) {
+  const studiedMap = getStudied();
+  if (isUnitsSubject(subject)) {
+    const units = trackedUnits(subject);
+    const total = units.length;
+    const studied = units.filter((unit) => Boolean(studiedMap[`${subject.id}:${unit.id}`])).length;
+    return { studied, total };
+  }
+  const total = lectureTotal(subject);
+  let studied = 0;
+  for (let lec = 1; lec <= total; lec += 1) {
+    if (studiedMap[`${subject.id}:${lec}`]) studied += 1;
+  }
+  return { studied, total };
+}
+
 function getSemesterStudySummary() {
   const studiedMap = getStudied();
   let studied = 0;
   let total = 0;
   for (const subject of state.data?.subjects || []) {
-    if (subject.id === "computer-networks") {
-      total += HOME_NETWORK_TRACKED.length;
-      for (const unitId of HOME_NETWORK_TRACKED) {
-        if (studiedMap[`${subject.id}:${unitId}`]) studied += 1;
+    if (!isStudySubject(subject)) continue;
+    if (isUnitsSubject(subject)) {
+      const units = trackedUnits(subject);
+      total += units.length;
+      for (const unit of units) {
+        if (studiedMap[`${subject.id}:${unit.id}`]) studied += 1;
       }
       continue;
     }
@@ -3150,7 +3370,7 @@ function collectHomeLectures(focusSubjectIds, now = getCountdownNow()) {
 
   for (const subject of state.data?.subjects || []) {
     for (const section of subject.sections || []) {
-      if (section.id === "midterm-revision") continue;
+      if (isReviewSection(section)) continue;
       for (const file of section.files || []) {
         if (!file.addedAt) continue;
         if (file.kind === "review" || file.kind === "book" || file.slot === "book") continue;
@@ -3189,24 +3409,24 @@ function collectHomeLectures(focusSubjectIds, now = getCountdownNow()) {
   const buildLatestItem = (subjectId) => {
     const subject = subjectById(subjectId);
     if (!subject) return null;
-    if (subject.id === "computer-networks") {
-      const unitId = HOME_NETWORK_UNITS.find((id) =>
-        subjectFiles(subject).some((file) => file.unit === id),
+    if (isUnitsSubject(subject)) {
+      const unitsReversed = [...trackedUnits(subject)].reverse();
+      const unit = unitsReversed.find((entry) =>
+        subjectFiles(subject).some((file) => file.unit === entry.id),
       );
-      if (!unitId) return null;
-      const files = subjectFiles(subject).filter((file) => file.unit === unitId);
+      if (!unit) return null;
+      const files = subjectFiles(subject).filter((file) => file.unit === unit.id);
       const file = files.find((entry) => entry.slot === "book") || files[0];
       if (!file) return null;
-      const chapter = /-ch(\d+)$/.exec(unitId);
       return {
         kind: "latest",
         subject,
         file,
-        label: chapter ? `Ch ${chapter[1]}` : "آخر فصل",
+        label: unit.shortLabel || unit.badge || "آخر فصل",
         extraCount: 0,
         timeLabel: "",
-        href: `#${subject.id}/unit-${unitId}`,
-        studied: Boolean(studiedMap[`${subject.id}:${unitId}`]),
+        href: `#${subject.id}/unit-${unit.id}`,
+        studied: Boolean(studiedMap[`${subject.id}:${unit.id}`]),
       };
     }
 
@@ -3271,15 +3491,17 @@ function renderSectionOnboarding() {
         <img src="assets/logo.png" alt="" width="46" height="46">
       </div>
       <span class="home-onboard-kicker">الرئيسية</span>
-      <h2>اختار سكشنك عشان نظبطلك يومك</h2>
-      <p>الصفحة الرئيسية هتفتكر سكشنك وتعرضلك جدول النهاردة وبكرا، وآخر المحاضرات، والمطلوب من الدكاترة والمعيدين تلقائياً.</p>
+      <h2>اختر سكشنك لتخصيص صفحتك</h2>
+      <p>ستحفظ الصفحة الرئيسية سكشنك وتعرض لك جدول اليوم وغدًا، وأحدث المحاضرات، ومتطلبات الأسبوع تلقائيًا.</p>
       <div class="onboard-grid">
-        ${SECTION_VALUES.map(
-          (value) =>
-            `<button class="onboard-sec-btn" type="button" data-pick-section="${value}">سكشن ${value}</button>`,
-        ).join("")}
+        ${getSectionValues()
+          .map(
+            (value) =>
+              `<button class="onboard-sec-btn" type="button" data-pick-section="${esc(value)}">سكشن ${esc(value)}</button>`,
+          )
+          .join("")}
       </div>
-      <button class="onboard-skip" type="button" data-pick-section="1">متابعة مؤقتاً بسكشن 1</button>
+      <button class="onboard-skip" type="button" data-pick-section="${esc(getSectionValues()[0] || "1")}">متابعة مؤقتاً بسكشن ${esc(getSectionValues()[0] || "1")}</button>
     </section>
   </div>`;
 }
@@ -3327,20 +3549,20 @@ function renderHomeDayGroup(label, date, entries, withStatus = false) {
 function renderHomeScheduleCard(sched) {
   const bothEmpty = !sched.today.entries.length && !sched.tomorrow.entries.length;
   const fallback = bothEmpty && sched.nextDay;
-  return `<section class="home-card home-schedule-card" id="sec-home-schedule" data-spy-section="home-schedule" data-spy-label="جدول اليوم وبكرا">
+  return `<section class="home-card home-schedule-card" id="sec-home-schedule" data-spy-section="home-schedule" data-spy-label="جدول اليوم وغدًا">
     <div class="home-card-head">
       <div>
         <span class="smart-kicker">جدولك الدراسي</span>
-        <h3>اليوم وبكرا · سكشن ${esc(state.section)}</h3>
+        <h3>اليوم وغدًا · سكشن ${esc(state.section)}</h3>
       </div>
       <a class="home-card-link" href="#schedule">الجدول الكامل</a>
     </div>
     ${
       fallback
-        ? `<p class="home-free-note">اليوم وبكرا إجازة — أقرب يوم دراسي: ${esc(sched.nextDay.dayName)}</p>
+        ? `<p class="home-free-note">اليوم وغدًا إجازة — أقرب يوم دراسي: ${esc(sched.nextDay.dayName)}</p>
            ${renderHomeDayGroup(`أقرب يوم دراسي · ${sched.nextDay.dayName}`, sched.nextDay.date, sched.nextDay.entries)}`
         : `${renderHomeDayGroup(`اليوم · ${sched.today.dayName}`, sched.today.date, sched.today.entries, true)}
-           ${renderHomeDayGroup(`بكرا · ${sched.tomorrow.dayName}`, sched.tomorrow.date, sched.tomorrow.entries)}`
+           ${renderHomeDayGroup(`غدًا · ${sched.tomorrow.dayName}`, sched.tomorrow.date, sched.tomorrow.entries)}`
     }
   </section>`;
 }
@@ -3348,7 +3570,7 @@ function renderHomeScheduleCard(sched) {
 function homeTasksMarkup(focusSubjectIds) {
   return renderWeeklyTasksCard({
     section: state.section,
-    kicker: "المطلوب الأسبوع ده",
+    kicker: "متطلبات هذا الأسبوع",
     heading: "متطلبات الدكاترة والمعيدين",
     highlightSubjectIds: new Set(focusSubjectIds || []),
     className: "home-card",
@@ -3356,7 +3578,7 @@ function homeTasksMarkup(focusSubjectIds) {
 }
 
 function renderHomeTasksSlot(focusSubjectIds) {
-  return `<div class="home-tasks-slot" data-home-tasks-slot id="sec-home-tasks" data-spy-section="home-tasks" data-spy-label="المطلوب الأسبوع ده">${homeTasksMarkup(focusSubjectIds)}</div>`;
+  return `<div class="home-tasks-slot" data-home-tasks-slot id="sec-home-tasks" data-spy-section="home-tasks" data-spy-label="متطلبات هذا الأسبوع">${homeTasksMarkup(focusSubjectIds)}</div>`;
 }
 
 function formatExtraFilesBadge(count) {
@@ -3368,7 +3590,7 @@ function formatExtraFilesBadge(count) {
 
 function renderHomeLecturesCard(items, focusSubjectIds) {
   const heading = focusSubjectIds.length
-    ? "آخر المحاضرات لمواد اليوم وبكرا"
+    ? "أحدث المحاضرات لمواد اليوم وغدًا"
     : "أحدث المحاضرات المتاحة";
   const hasMore = items.length > HOME_VISIBLE_LECTURES;
   const visibleItems =
@@ -3413,7 +3635,7 @@ function renderHomeLecturesCard(items, focusSubjectIds) {
             }</button>`
           : ""
       }`
-    : `<div class="home-empty">${ICONS.lecture}<strong>لا توجد محاضرات متاحة حالياً</strong><span>هتلاقي أحدث المحاضرات هنا أول ما تتضاف.</span></div>`;
+    : `<div class="home-empty">${ICONS.lecture}<strong>لا توجد محاضرات متاحة حالياً</strong><span>ستظهر أحدث المحاضرات هنا فور إضافتها.</span></div>`;
 
   return `<section class="home-card home-lectures-card" id="sec-home-lectures" data-spy-section="home-lectures" data-spy-label="آخر المحاضرات">
     <div class="home-card-head">
@@ -3447,8 +3669,8 @@ function homeQuizContent() {
       </div>
       <div class="home-quiz-empty">
         ${ICONS.question}
-        <strong>لسه مفيش محاولات</strong>
-        <span>ابدأ اختبار سريع وهتلاقي هنا متوسط درجاتك وأخطاءك اللي محتاجة مراجعة.</span>
+        <strong>لا توجد محاولات بعد</strong>
+        <span>ابدأ اختبارًا سريعًا لمتابعة متوسط درجاتك والأخطاء التي تحتاج إلى مراجعة.</span>
         <a class="home-mini-btn is-solid" href="#practice">اختبار سريع</a>
       </div>
     </section>`;
@@ -3459,10 +3681,10 @@ function homeQuizContent() {
     ? `<a class="home-quiz-resume" href="#practice${summary.hasInProgress.subjectId !== "all" ? `/${esc(summary.hasInProgress.subjectId)}` : ""}">
         <span class="home-quiz-resume-dot"></span>
         <span>
-          <strong>عندك اختبار مكمّل: ${esc(summary.hasInProgress.subjectName)}</strong>
-          <span>${summary.hasInProgress.answered} من ${summary.hasInProgress.total} سؤال · كمّل من حيث ما وقفت</span>
+          <strong>لديك اختبار غير مكتمل: ${esc(summary.hasInProgress.subjectName)}</strong>
+          <span>${summary.hasInProgress.answered} من ${summary.hasInProgress.total} سؤال · استكمل من حيث توقفت</span>
         </span>
-        <span class="home-quiz-resume-cta">كمّل</span>
+        <span class="home-quiz-resume-cta">استكمال</span>
       </a>`
     : "";
   const last = summary.lastAttempt
@@ -3476,7 +3698,7 @@ function homeQuizContent() {
             ? ` (متوسط ${summary.weakestSubject.avgScore}%)`
             : ""
         }.`
-    : "أداؤك متوازن — كمّل تدريبك للحفاظ على مستواك.";
+    : "أداؤك متوازن — استمر في التدريب للحفاظ على مستواك.";
 
   return `<section class="home-card home-quiz-card">
     <div class="home-card-head">
@@ -3518,12 +3740,43 @@ function refreshHomeQuizSlot() {
   slot.innerHTML = homeQuizContent();
 }
 
+function refreshHomeFocusSlot() {
+  const slot = viewEl.querySelector("[data-home-focus-slot]");
+  if (!slot) return;
+  slot.innerHTML = homeFocusCardMarkup();
+}
+
 function formatFocusDurationAr(minutes) {
   const mins = Math.max(0, Math.round(Number(minutes) || 0));
   if (mins < 60) return `${mins} د`;
   const hours = Math.floor(mins / 60);
   const rem = mins % 60;
   return rem ? `${hours} س ${rem} د` : `${hours} س`;
+}
+
+function homeFocusGoalMarkup(today) {
+  let goal = 60;
+  try {
+    goal = Number(window.HubPomodoro?.getFocusGoal?.()) || 60;
+  } catch {
+    goal = 60;
+  }
+  const pct = Math.min(100, Math.round((Math.max(0, Number(today) || 0) / goal) * 100));
+  return `<div class="home-focus-goal${pct >= 100 ? " is-complete" : ""}">
+    <div class="home-focus-goal-head">
+      <span>هدف التركيز اليومي</span>
+      <strong dir="ltr">${esc(formatFocusDurationAr(today))} / ${esc(formatFocusDurationAr(goal))}</strong>
+    </div>
+    <span class="home-focus-goal-bar" aria-hidden="true"><span style="width:${pct}%"></span></span>
+    <div class="home-focus-goal-presets" role="group" aria-label="تعديل هدف التركيز اليومي">
+      ${[30, 60, 90, 120, 180]
+        .map(
+          (minutes) =>
+            `<button class="home-focus-goal-preset${goal === minutes ? " is-active" : ""}" type="button" data-focus-goal="${minutes}" aria-pressed="${goal === minutes}">${minutes} د</button>`,
+        )
+        .join("")}
+    </div>
+  </div>`;
 }
 
 function homeFocusCardMarkup() {
@@ -3537,7 +3790,7 @@ function homeFocusCardMarkup() {
   const today = Number(summary?.todayMinutes) || 0;
   const sessions = Number(summary?.sessionsCount) || 0;
   const bySubject = summary?.bySubject || {};
-  const subjects = state.data?.subjects || [];
+  const subjects = (state.data?.subjects || []).filter(isStudySubject);
 
   if (!total) {
     return `<section class="home-card home-focus-card">
@@ -3546,8 +3799,12 @@ function homeFocusCardMarkup() {
           <span class="smart-kicker">سجل التركيز</span>
           <h3>وقت مذاكرتك حسب المادة</h3>
         </div>
-        <button class="home-card-link home-link-btn" type="button" data-open-pomodoro-tracker>السجل الكامل</button>
+        <div class="home-focus-head-actions">
+          <button class="home-card-link home-link-btn" type="button" data-open-wrapped>ملخص إنجازي</button>
+          <button class="home-card-link home-link-btn" type="button" data-open-pomodoro-tracker>السجل الكامل</button>
+        </div>
       </div>
+      ${homeFocusGoalMarkup(today)}
       <div class="home-focus-empty">
         <p>ابدأ جلسة تركيز لأي مادة وهيتحسب وقت كل مادة هنا بشكل منفصل تلقائياً.</p>
         <button class="home-mini-btn is-solid" type="button" data-open-pomodoro>ابدأ أول جلسة</button>
@@ -3590,13 +3847,17 @@ function homeFocusCardMarkup() {
         <span class="smart-kicker">سجل التركيز</span>
         <h3>وقت مذاكرتك حسب المادة</h3>
       </div>
-      <button class="home-card-link home-link-btn" type="button" data-open-pomodoro-tracker>السجل الكامل</button>
+      <div class="home-focus-head-actions">
+        <button class="home-card-link home-link-btn" type="button" data-open-wrapped>ملخص إنجازي</button>
+        <button class="home-card-link home-link-btn" type="button" data-open-pomodoro-tracker>السجل الكامل</button>
+      </div>
     </div>
     <div class="home-focus-kpis">
       <div class="home-focus-kpi"><span>اليوم</span><strong>${esc(formatFocusDurationAr(today))}</strong></div>
       <div class="home-focus-kpi"><span>الإجمالي</span><strong>${esc(formatFocusDurationAr(total))}</strong></div>
       <div class="home-focus-kpi"><span>الجلسات</span><strong>${sessions}</strong></div>
     </div>
+    ${homeFocusGoalMarkup(today)}
     <div class="home-track-list">${listHtml}</div>
   </section>`;
 }
@@ -3612,51 +3873,74 @@ function homeFocusActionMarkup() {
   } catch {
     summary = null;
   }
-  const minutes = Number(summary?.todayMinutes) || 0;
   const active = summary?.status === "running" || summary?.status === "paused";
   const completed = summary?.status === "completed";
-  const title = completed ? "كمّل جلسة التركيز" : active ? "مؤقت التركيز شغّال" : "ابدأ جلسة تركيز";
-  const meta = completed
-    ? "في انتظار التأكيد"
+  const isStopwatch = summary?.mode === "stopwatch";
+  const label = completed
+    ? "تأكيد التركيز"
     : active
-      ? "افتح المؤقت"
-      : minutes
-        ? `اليوم ${formatFocusDurationAr(minutes)}`
-        : "مؤقت 25 د";
-  return `<button class="home-focus-btn${active ? " is-live" : ""}${completed ? " is-completed" : ""}" type="button" data-open-pomodoro aria-label="${esc(title)}">
+      ? isStopwatch
+        ? "ساعة الإيقاف تعمل"
+        : "المؤقت يعمل"
+      : "25 دقيقة";
+  const aria = completed
+    ? "استكمال جلسة التركيز"
+    : active
+      ? "افتح مؤقت التركيز"
+      : "ابدأ مؤقت التركيز — 25 دقيقة";
+  return `<button class="home-focus-btn${active ? " is-live" : ""}${completed ? " is-completed" : ""}" type="button" data-open-pomodoro aria-label="${esc(aria)}" title="${esc(aria)}">
     <span class="home-focus-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="7.5" stroke="currentColor" stroke-width="1.7"/><path d="M12 9.5V13l2.5 1.8M9 2.5h6M12 2.5v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 7.8c-1.8-1-4.8-.9-6.6 1-1.9 2-2.2 5.4-1.3 8.1.9 2.6 3.1 4.1 6.2 4.1h3.4c3.1 0 5.3-1.5 6.2-4.1.9-2.7.6-6.1-1.3-8.1-1.8-1.9-4.8-2-6.6-1Z" stroke="var(--palette-flower, #c85f6b)" stroke-width="1.75" stroke-linejoin="round"/><path d="M12 7.8c0-1.7.4-3.1 1.2-4.1M8.2 6.1c1.3.3 2.7 1 3.8 1.7 1.1-.7 2.5-1.4 3.8-1.7" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 11.2v3.2l2.3 1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </span>
-    <span class="home-focus-text"><strong>${esc(title)}</strong><span>${esc(meta)}</span></span>
-    <svg class="home-focus-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 6-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="home-focus-text"><strong>${esc(label)}</strong></span>
   </button>`;
 }
 
 function renderHomeHero(now) {
-  const drawer = state.homeSectionDrawerOpen
-    ? `<div class="home-sec-drawer">
-        <span class="home-sec-drawer-label">اختار سكشنك</span>
-        <div class="home-sec-grid">
-          ${SECTION_VALUES.map(
-            (value) =>
-              `<button class="home-sec-btn${value === state.section ? " is-active" : ""}" type="button" data-pick-section="${value}" aria-pressed="${value === state.section}">${value}</button>`,
-          ).join("")}
-        </div>
-      </div>`
-    : "";
-
   return `<section class="home-hero">
     <div class="home-hero-main">
       <h2>${esc(getTimeGreeting(now))}</h2>
       <span class="home-hero-sep" aria-hidden="true">·</span>
       <span class="home-date">${esc(formatDate(now))}</span>
-      <span class="home-section-pill">
-        <span>سكشن ${esc(state.section)}</span>
-        <button type="button" data-home-change-section aria-expanded="${state.homeSectionDrawerOpen ? "true" : "false"}">تغيير</button>
-      </span>
     </div>
-    <div class="home-hero-actions">${homeFocusActionMarkup()}</div>
-    ${drawer}
+    <div class="home-hero-actions">
+      <button class="btn-summarize-highlight home-summ-btn" type="button" data-open-summarizer="">
+        ${ICONS.summary}
+        <span>ملخص مخصص</span>
+      </button>
+      <span data-home-focus-action>${homeFocusActionMarkup()}</span>
+    </div>
+  </section>`;
+}
+
+function renderHomeSummarizerSpot() {
+  const subjects = (state.data?.subjects || []).filter(isStudySubject);
+  const chips = subjects
+    .map(
+      (subject) =>
+        `<button class="home-summarizer-chip" type="button" data-summarize-subject="${esc(subject.id)}" style="--accent:${esc(subject.accent || "#4e8d9c")}"><span class="dot" style="background:${esc(subject.accent || "#4e8d9c")}"></span><span>${esc(subject.nameAr)}</span></button>`,
+    )
+    .join("");
+  return `<section class="home-summarizer-spot" id="home-summarizer-spot" aria-label="مركز راجع و امتحن">
+    <div class="home-summarizer-spot-copy">
+      <span class="home-summarizer-kicker">جديد · مركز المذاكرة والامتحانات</span>
+      <h2>راجع و امتحن</h2>
+      <p>مكان واحد يجمع لك كل أدوات المذاكرة: ملخصات شاملة لكل محاضرة بالتعريفات والقوانين وجداول المقارنة، وبنك أسئلة تفاعلي، وبطاقات مراجعة، ومتابعة لأخطائك.</p>
+      <div class="home-hub-pillars" role="navigation" aria-label="أقسام راجع و امتحن">
+        <a class="home-hub-pillar" href="#guides">${ICONS.summary}<span>الملخصات</span></a>
+        <a class="home-hub-pillar" href="#practice">${ICONS.question}<span>امتحني</span></a>
+        <a class="home-hub-pillar" href="#flashcards">${ICONS.cards}<span>البطاقات</span></a>
+        <a class="home-hub-pillar" href="#mistakes">${ICONS.bolt}<span>أخطائي</span></a>
+      </div>
+      ${chips ? `<div class="home-summarizer-chips">${chips}</div>` : ""}
+    </div>
+    <div class="home-summarizer-spot-actions">
+      <button class="btn btn-summarize-highlight home-summarizer-spot-cta" type="button" data-open-summarizer="">
+        ${ICONS.summary}
+        <span>ابدأ المراجعة الآن</span>
+      </button>
+      <a class="btn btn-sm home-summarizer-spot-secondary" href="#practice">${ICONS.question}<span>امتحن نفسك</span></a>
+    </div>
   </section>`;
 }
 
@@ -3667,21 +3951,34 @@ function renderHome() {
   }
   const now = getCountdownNow();
   const sched = resolveHomeSchedule(state.section, now);
-  const lectures = collectHomeLectures(sched.focusSubjectIds, now);
   viewEl.innerHTML = `<div class="home-page">
-    ${renderHomeHero(now)}
+    ${renderHomeSummarizerSpot()}
     <div class="home-grid">
-      <div class="home-col">
-        ${renderHomeScheduleCard(sched)}
-        ${renderHomeLecturesCard(lectures, sched.focusSubjectIds)}
-      </div>
-      <div class="home-col">
-        ${renderHomeTasksSlot(sched.focusSubjectIds)}
-        ${renderHomeQuizSlot()}
-        ${renderHomeFocusSlot()}
-      </div>
+      ${renderHomeScheduleCard(sched)}
+      ${renderHomeQuizSlot()}
+      ${renderHomeFocusSlot()}
     </div>
   </div>`;
+}
+
+function homeReadinessMarkup() {
+  if (!window.HubReadiness || !state.data) return "";
+  return window.HubReadiness.renderHomeCard(state.data, state.schedule, state.examStats, state.questions);
+}
+
+function refreshReadiness() {
+  if (searchActive() || !window.HubReadiness) return;
+  if (state.feature === "home") return;
+  if (state.feature) return;
+  const subject = subjectById(state.subjectId);
+  const card = viewEl.querySelector(".readiness-card");
+  if (!subject || !card) return;
+  card.outerHTML = window.HubReadiness.renderSubjectCard(
+    subject,
+    state.schedule,
+    state.examStats,
+    state.questions,
+  );
 }
 
 function render() {
@@ -3695,24 +3992,19 @@ function render() {
     renderTabs();
     renderSearch(state.query);
     document.title = `نتائج البحث — ${state.data.title}`;
-    renderSidebar();
-    setupScrollSpy();
     return;
   }
   if (state.feature === "home") {
     renderTabs();
     renderHome();
+    scheduleLazyExamStats();
     document.title = `الرئيسية — ${state.data.title}`;
-    renderSidebar();
-    setupScrollSpy();
     return;
   }
   if (state.feature === "schedule") {
     renderTabs();
     renderSchedule();
     document.title = `الجدول الدراسي — ${state.data.title}`;
-    renderSidebar();
-    setupScrollSpy();
     if (pendingCalendarScroll) {
       pendingCalendarScroll = false;
       document.getElementById("sec-calendar")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -3722,17 +4014,24 @@ function render() {
   if (state.feature === "practice") {
     renderTabs();
     renderPractice();
-    document.title = `بنك الأسئلة — ${state.data.title}`;
-    renderSidebar();
-    setupScrollSpy();
+    document.title = `امتحني — ${state.data.title}`;
+    return;
+  }
+  if (state.feature === "guides") {
+    renderTabs();
+    renderGuides();
     return;
   }
   if (state.feature === "mistakes") {
     renderTabs();
     renderMistakes();
     document.title = `بنك أخطائي — ${state.data.title}`;
-    renderSidebar();
-    setupScrollSpy();
+    return;
+  }
+  if (state.feature === "flashcards") {
+    renderTabs();
+    renderFlashcards();
+    document.title = `بطاقات المراجعة — ${state.data.title}`;
     return;
   }
 
@@ -3744,14 +4043,12 @@ function render() {
   if (state.renderedSubject !== subject.id) {
     state.renderedSubject = subject.id;
     tabsEl
-      .querySelector('[aria-selected="true"]')
+      .querySelector(".tab.is-active")
       ?.scrollIntoView({ block: "nearest", inline: "center" });
   }
 
   renderSubject(subject);
   document.title = `${subject.nameAr} — ${state.data.title}`;
-  renderSidebar();
-  setupScrollSpy();
 }
 
 function parseHash() {
@@ -3775,16 +4072,68 @@ function clearSearch() {
   }
 }
 
+let lastConfirmedHash = location.hash || "";
+
+function routeTargetIdentity(parsed) {
+  if (!parsed) return { feature: "home", subjectId: null };
+  if (parsed.subjectId === "home") return { feature: "home", subjectId: null };
+  if (parsed.subjectId === "schedule") return { feature: "schedule", subjectId: null };
+  if (parsed.subjectId === "practice") {
+    return { feature: "practice", subjectId: parsed.sectionId || null };
+  }
+  if (parsed.subjectId === "guides") {
+    const valid = (state.data?.subjects || []).some((s) => s.id === parsed.sectionId);
+    return { feature: "guides", subjectId: valid ? parsed.sectionId : null };
+  }
+  if (parsed.subjectId === "mistakes") {
+    const valid = (state.data?.subjects || []).some((s) => s.id === parsed.sectionId);
+    return { feature: "mistakes", subjectId: valid ? parsed.sectionId : null };
+  }
+  if (parsed.subjectId === "flashcards") {
+    const valid = (state.data?.subjects || []).some((s) => s.id === parsed.sectionId);
+    return { feature: "flashcards", subjectId: valid ? parsed.sectionId : null };
+  }
+  return { feature: null, subjectId: parsed.subjectId || null };
+}
+
+function shouldConfirmQuizLeave(parsed) {
+  if (!window.HubQuiz?.hasActiveSession?.()) return false;
+  if (parsed && (parsed.raw === "upload" || parsed.raw.indexOf("sync=") === 0)) return false;
+  const target = routeTargetIdentity(parsed);
+  if (target.feature !== state.feature) return true;
+  if (target.feature === "practice" && target.subjectId !== (state.practiceSubject || null)) {
+    return true;
+  }
+  if (target.feature === "mistakes" && target.subjectId !== (state.mistakesSubject || null)) {
+    return true;
+  }
+  return false;
+}
+
 function route() {
-  setSidebarOpen(false);
   window.HubQuiz?.closeSync?.();
   const parsed = parseHash();
+  if (shouldConfirmQuizLeave(parsed)) {
+    const ok = window.confirm(
+      "لديك اختبار قيد التقدم. هل تريد مغادرته وفقدان الإجابات غير المحفوظة؟",
+    );
+    if (!ok) {
+      history.replaceState(null, "", location.pathname + location.search + (lastConfirmedHash || "#practice"));
+      renderModeSwitcher();
+      renderTabs();
+      return;
+    }
+  }
+  const commitHash = () => {
+    lastConfirmedHash = location.hash || "";
+  };
   if (!parsed) {
     state.feature = "home";
     state.tabsExpanded = false;
     clearSearch();
     if (!modalEl.hidden) closePreview(false);
     render();
+    commitHash();
     return;
   }
 
@@ -3792,6 +4141,8 @@ function route() {
     const payload = parsed.raw.slice(5);
     history.replaceState(null, "", location.pathname + location.search + "#mistakes");
     state.feature = "mistakes";
+    state.mistakesSubject = null;
+    state.mistakesSort = null;
     window.HubQuiz?.reset();
     clearSearch();
     if (!modalEl.hidden) closePreview(false);
@@ -3813,6 +4164,7 @@ function route() {
     if (!modalEl.hidden) closePreview(false);
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
+    lastConfirmedHash = location.hash || "";
     return;
   }
 
@@ -3823,6 +4175,7 @@ function route() {
     const scrollToCalendar = pendingCalendarScroll;
     render();
     if (!scrollToCalendar) window.scrollTo({ top: 0, behavior: "smooth" });
+    lastConfirmedHash = location.hash || "";
     return;
   }
 
@@ -3834,16 +4187,54 @@ function route() {
     if (!modalEl.hidden) closePreview(false);
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
+    lastConfirmedHash = location.hash || "";
+    return;
+  }
+
+  if (parsed.subjectId === "guides") {
+    state.feature = "guides";
+    const requested = parsed.sectionId;
+    const valid =
+      requested &&
+      (state.data?.subjects || []).some((subject) => subject.id === requested && isStudySubject(subject));
+    state.guidesSubject = valid ? requested : null;
+    state.guidesUnit = parsed.fileId || null;
+    clearSearch();
+    if (!modalEl.hidden) closePreview(false);
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    lastConfirmedHash = location.hash || "";
+    return;
+  }
+
+  if (parsed.subjectId === "flashcards") {
+    state.feature = "flashcards";
+    const requested = parsed.sectionId;
+    state.flashcardsSubject =
+      requested && (state.data?.subjects || []).some((subject) => subject.id === requested)
+        ? requested
+        : null;
+    clearSearch();
+    if (!modalEl.hidden) closePreview(false);
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    lastConfirmedHash = location.hash || "";
     return;
   }
 
   if (parsed.subjectId === "mistakes") {
     state.feature = "mistakes";
+    const requested = parsed.sectionId;
+    state.mistakesSubject =
+      requested && (state.data?.subjects || []).some((subject) => subject.id === requested) ? requested : null;
+    state.mistakesSort = pendingMistakesSort;
+    pendingMistakesSort = null;
     window.HubQuiz?.reset();
     clearSearch();
     if (!modalEl.hidden) closePreview(false);
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
+    lastConfirmedHash = location.hash || "";
     return;
   }
 
@@ -3854,6 +4245,7 @@ function route() {
     clearSearch();
     if (!modalEl.hidden) closePreview(false);
     render();
+    lastConfirmedHash = location.hash || "";
     return;
   }
 
@@ -3863,6 +4255,8 @@ function route() {
   state.lastSubject = subject.id;
   state.tabsExpanded = false;
   render();
+  scheduleLazyExamStats();
+  lastConfirmedHash = location.hash || "";
 
   if (!parsed.fileId && !modalEl.hidden) closePreview(false);
 
@@ -3899,13 +4293,13 @@ function route() {
     );
     if (sectionEl) {
       sectionEl.dataset.open = "true";
-      sectionEl.querySelector(".section-head")?.setAttribute("aria-expanded", "true");
+      sectionEl.querySelector(".review-head-toggle, .section-head")?.setAttribute("aria-expanded", "true");
       if (!parsed.fileId) sectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
     } else if (!parsed.fileId) {
       const fallback =
         parsed.sectionId === "sec-final-blueprint" || parsed.sectionId === "final-blueprint"
           ? viewEl.querySelector("#sec-final-blueprint")
-          : parsed.sectionId === "midterm-revision"
+          : subject.sections?.some((s) => isReviewSection(s) && s.id === parsed.sectionId)
             ? viewEl.querySelector(".review-block")
             : parsed.sectionId === "lectures"
               ? viewEl.querySelector("#sec-matrix, .lec-list, .matrix-wrap")
@@ -3929,24 +4323,10 @@ function navigate(hash) {
   else location.hash = next;
 }
 
-let tabsExpandTimer;
-
 tabsBarEl.addEventListener("click", (event) => {
-  const collector = event.target.closest("[data-collector]");
-  if (collector) {
-    state.tabsExpanded = true;
-    renderTabs();
-    const firstOther = [...tabsEl.querySelectorAll(".tab:not(.tab-collector)")].find(
-      (button) => button.getAttribute("aria-selected") !== "true",
-    );
-    firstOther?.focus({ preventScroll: true });
-    return;
-  }
-
   const tab = event.target.closest(".tab");
   if (!tab) return;
   state.filtersOpen = false;
-  state.tabsExpanded = false;
   clearSearch();
   if (tab.dataset.route) navigate(tab.dataset.route);
   else navigate(tab.dataset.subject);
@@ -4038,6 +4418,32 @@ function toggleFileInfoPanel(infoBtn) {
 }
 
 viewEl.addEventListener("click", (event) => {
+  if (event.target.closest("[data-open-summarizer]")) {
+    const target = state.lastSubject || store.get("hub:lastGuideSubject", null);
+    navigate(target ? `guides/${target}` : "guides");
+    return;
+  }
+
+  if (event.target.closest("[data-open-wrapped]")) {
+    window.HubWrapped?.open?.("week");
+    return;
+  }
+
+  const offlineBtn = event.target.closest("[data-offline-cache]");
+  if (offlineBtn) {
+    event.preventDefault();
+    handleOfflineCache(offlineBtn);
+    return;
+  }
+
+  const focusGoalBtn = event.target.closest("[data-focus-goal]");
+  if (focusGoalBtn) {
+    window.HubPomodoro?.setFocusGoal?.(focusGoalBtn.dataset.focusGoal);
+    refreshHomeFocusSlot();
+    refreshReadiness();
+    return;
+  }
+
   if (event.target.closest("[data-open-pomodoro-tracker]")) {
     window.HubPomodoro?.open({ tab: "tracker" });
     return;
@@ -4051,7 +4457,7 @@ viewEl.addEventListener("click", (event) => {
   const sectionBtn = event.target.closest("[data-pick-section]");
   if (sectionBtn) {
     const value = String(sectionBtn.dataset.pickSection);
-    if (!SECTION_VALUES.includes(value)) return;
+    if (!getSectionValues().includes(value)) return;
     state.section = value;
     state.sectionPicked = true;
     state.homeSectionDrawerOpen = false;
@@ -4066,14 +4472,12 @@ viewEl.addEventListener("click", (event) => {
   if (event.target.closest("[data-home-change-section]")) {
     state.homeSectionDrawerOpen = !state.homeSectionDrawerOpen;
     renderHome();
-    setupScrollSpy();
     return;
   }
 
   if (event.target.closest("[data-home-lectures-toggle]")) {
     state.homeLecturesExpanded = !state.homeLecturesExpanded;
     renderHome();
-    setupScrollSpy();
     return;
   }
 
@@ -4117,6 +4521,13 @@ viewEl.addEventListener("click", (event) => {
     return;
   }
 
+  const summarizeBtn = event.target.closest("[data-summarize-subject]");
+  if (summarizeBtn) {
+    const subject = subjectById(summarizeBtn.dataset.summarizeSubject);
+    if (subject) navigate(`guides/${subject.id}`);
+    return;
+  }
+
   const viewToggle = event.target.closest("[data-view-toggle]");
   if (viewToggle) {
     state.viewMode = state.viewMode === "matrix" ? "classic" : "matrix";
@@ -4138,7 +4549,7 @@ viewEl.addEventListener("click", (event) => {
   const lecturesToggleAll = event.target.closest("[data-lectures-toggle-all]");
   if (lecturesToggleAll) {
     const openNext = lecturesToggleAll.dataset.allOpen !== "true";
-    if (openNext && state.subjectId === "computer-networks") {
+    if (openNext && isUnitsSubject(subjectById(state.subjectId))) {
       viewEl.querySelectorAll(".section.net-track").forEach((track) => {
         track.dataset.open = "true";
         track.querySelector(".section-head")?.setAttribute("aria-expanded", "true");
@@ -4163,12 +4574,13 @@ viewEl.addEventListener("click", (event) => {
     return;
   }
 
-  const head = event.target.closest(".section-head");
-  if (head && !event.target.closest("a")) {
+  const reviewToggle = event.target.closest(".review-head-toggle");
+  const head = reviewToggle ? reviewToggle.closest(".section-head") : event.target.closest(".section-head");
+  if (head && (!head.classList.contains("review-head") || reviewToggle)) {
     const section = head.closest(".section");
     const open = section.dataset.open !== "true";
     section.dataset.open = String(open);
-    head.setAttribute("aria-expanded", String(open));
+    (reviewToggle || head).setAttribute("aria-expanded", String(open));
     store.set(`section:${section.dataset.section}`, open ? "open" : "closed");
     return;
   }
@@ -4182,13 +4594,20 @@ viewEl.addEventListener("click", (event) => {
     return;
   }
 
-  const row = event.target.closest(".file");
-  if (row && !event.target.closest("a")) {
-    const wantsDownload = Boolean(event.target.closest(".dl-pill"));
-    if (wantsDownload || !isMobileView()) {
-      downloadRow(row);
-      return;
+  const dlLink = event.target.closest(".dl-pill");
+  if (dlLink) {
+    const row = dlLink.closest(".file");
+    if (row) {
+      row.classList.add("is-downloading");
+      setTimeout(() => row.classList.remove("is-downloading"), 800);
     }
+    return;
+  }
+
+  const primaryBtn = event.target.closest("[data-file-primary]");
+  if (primaryBtn) {
+    const row = primaryBtn.closest(".file");
+    if (!row) return;
     const subject = state.data.subjects.find((entry) => entry.id === row.dataset.subject);
     const file =
       subject && subjectFiles(subject).find((entry) => entry.path === row.dataset.file);
@@ -4224,28 +4643,6 @@ viewEl.addEventListener(
   true,
 );
 
-viewEl.addEventListener("keydown", (event) => {
-  const head = event.target.closest?.('.section-head[role="button"]');
-  if (head && event.target === head && (event.key === "Enter" || event.key === " ")) {
-    event.preventDefault();
-    head.click();
-    return;
-  }
-  const row = event.target.closest?.(".file");
-  if (!row || event.target !== row) return;
-  if (event.key === "Enter" || event.key === " ") {
-    event.preventDefault();
-    if (!isMobileView()) {
-      downloadRow(row);
-      return;
-    }
-    const subject = state.data.subjects.find((entry) => entry.id === row.dataset.subject);
-    const file =
-      subject && subjectFiles(subject).find((entry) => entry.path === row.dataset.file);
-    if (file) openPreview(file);
-  }
-});
-
 let searchTimer;
 searchEl.addEventListener("input", () => {
   clearTimeout(searchTimer);
@@ -4274,6 +4671,17 @@ facetsEl?.addEventListener("click", (event) => {
     return;
   }
   state.facets[button.dataset.facet] = button.dataset.value;
+  if (
+    button.dataset.facet === "subject" &&
+    state.facets.lecture !== "all" &&
+    state.facets.lecture !== "reviews" &&
+    state.facets.subject !== "all"
+  ) {
+    const nextSubject = subjectById(state.facets.subject);
+    if (nextSubject && Number(state.facets.lecture) > maxLecture(nextSubject)) {
+      state.facets.lecture = "all";
+    }
+  }
   render();
 });
 
@@ -4292,38 +4700,16 @@ filterToggleEl?.addEventListener("click", () => {
   render();
 });
 
-sidebarToggleEl?.addEventListener("click", () => {
-  setSidebarOpen(!state.sidebarOpen, { focus: true });
-});
-
-sidebarBackdropEl?.addEventListener("click", () => {
-  setSidebarOpen(false, { focus: true });
-});
-
-sidebarEl?.addEventListener("click", (event) => {
-  if (event.target.closest("[data-sidebar-close]")) {
-    setSidebarOpen(false, { focus: true });
-    return;
-  }
-  const spyBtn = event.target.closest("[data-spy-target]");
-  if (spyBtn) {
-    setSidebarOpen(false);
-    const el = viewEl.querySelector(`[data-spy-section="${CSS.escape(spyBtn.dataset.spyTarget)}"]`);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start", inline: "nearest" });
-      setActiveSpy(spyBtn.dataset.spyTarget);
-    }
-  }
-});
-
 modeSwitcherEl?.addEventListener("click", (event) => {
   const btn = event.target.closest("[data-mode]");
   if (!btn) return;
   const mode = btn.dataset.mode;
   state.filtersOpen = false;
   clearSearch();
-  if (mode === "lectures") {
-    navigate(state.lastSubject || "home");
+  if (mode === "home") {
+    navigate("home");
+  } else if (mode === "lectures") {
+    navigate(state.lastSubject || defaultSubjectId());
   } else if (mode === "schedule") {
     navigate("schedule");
   } else if (mode === "exam") {
@@ -4342,14 +4728,9 @@ tabsNextEl?.addEventListener("click", () => {
 
 window.addEventListener("resize", updateTabsScrollButtons);
 
-sidebarQuery.addEventListener("change", () => {
-  setSidebarOpen(false);
-  updateTabsScrollButtons();
-});
-
 sectionPickerEl?.addEventListener("change", (event) => {
   const value = String(event.target.value);
-  if (!SECTION_VALUES.includes(value)) return;
+  if (!getSectionValues().includes(value)) return;
   state.section = value;
   state.sectionPicked = true;
   state.homeSectionDrawerOpen = false;
@@ -4368,14 +4749,12 @@ document.addEventListener("keydown", (event) => {
     event.preventDefault();
     openSearch();
   }
-  if (event.key === "Escape" && state.sidebarOpen) setSidebarOpen(false, { focus: true });
   if (event.key === "Escape" && !modalEl.hidden) closePreview();
   if (event.key === "Escape" && !uploadEl.hidden) closeUpload();
   if (
     event.key === "Escape" &&
     modalEl.hidden &&
     uploadEl.hidden &&
-    !state.sidebarOpen &&
     (state.searchOpen || searchActive() || state.filtersOpen)
   ) {
     closeSearch();
@@ -4418,6 +4797,8 @@ function loadPdfJs() {
   }
   return pdfjsPromise;
 }
+
+window.HubPdf = { loadPdfJs };
 
 function shouldUsePdfJsViewer() {
   return isMobileView() || navigator.pdfViewerEnabled === false;
@@ -4885,9 +5266,32 @@ function renderMarkdownToHtml(source) {
   return out.join("\n");
 }
 
+function subjectForFile(file) {
+  if (!file || !state.data?.subjects) return null;
+  const path = String(file.path || "");
+  return (
+    state.data.subjects.find((subject) =>
+      (subject.sections || []).some((section) =>
+        (section.files || []).some((entry) => entry.path === path),
+      ),
+    ) || null
+  );
+}
+
 function openPreview(file, options = {}) {
   const ext = (file.ext || "").toLowerCase();
   teardownPdfViewer();
+
+  const summarizeBtn = $("#modal-summarize");
+  const previewSubject = options.subject || subjectForFile(file) || subjectById(state.subjectId);
+  if (summarizeBtn) {
+    summarizeBtn.hidden = ext !== "pdf";
+    summarizeBtn.onclick = () => {
+      if (ext !== "pdf") return;
+      closePreview(false);
+      window.HubSummarizer?.openForFile?.(file, previewSubject);
+    };
+  }
 
   $("#modal-title").textContent = file.title;
   $("#modal-badge").textContent = (file.ext || "file").toUpperCase();
@@ -4940,12 +5344,17 @@ function openPreview(file, options = {}) {
 
   modalEl.hidden = false;
   document.documentElement.style.overflow = "hidden";
+  window.HubDialog?.open(modalEl.querySelector(".modal-card"), {
+    initialFocusEl: modalEl.querySelector("[data-close]"),
+  });
   if (usePdfJs) openPdfViewer(file, body);
 }
 
 function openYouTubeEmbed(videoId, startSeconds = 0, title = "") {
   if (!videoId) return;
   teardownPdfViewer();
+  const summarizeBtn = $("#modal-summarize");
+  if (summarizeBtn) summarizeBtn.hidden = true;
   $("#modal-title").textContent = title || "مشاهدة الشرح";
   $("#modal-badge").textContent = "YouTube";
   $("#modal-badge").className = "file-badge";
@@ -4957,6 +5366,9 @@ function openYouTubeEmbed(videoId, startSeconds = 0, title = "") {
   body.innerHTML = `<div class="yt-embed-frame"><iframe src="${esc(buildYouTubeEmbedUrl(videoId, startSeconds))}" title="${esc(title || "YouTube")}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>`;
   modalEl.hidden = false;
   document.documentElement.style.overflow = "hidden";
+  window.HubDialog?.open(modalEl.querySelector(".modal-card"), {
+    initialFocusEl: modalEl.querySelector("[data-close]"),
+  });
 }
 
 viewEl.addEventListener("click", (event) => {
@@ -4969,6 +5381,26 @@ viewEl.addEventListener("click", (event) => {
   );
 });
 
+viewEl.addEventListener("click", (event) => {
+  const btn = event.target.closest("[data-readiness-start]");
+  if (!btn) return;
+  const subjectId = btn.dataset.readinessStart;
+  const action = btn.dataset.readinessAction;
+  window.HubPomodoro?.openForSubject?.(subjectId, { durationMin: 25, autoStart: false });
+  if (action === "mistakes") {
+    pendingMistakesSort = btn.dataset.readinessSort || "recent";
+    navigate(`mistakes/${subjectId}`);
+    return;
+  }
+  if (action === "lecture") {
+    const lecture = btn.dataset.readinessLecture;
+    const unit = btn.dataset.readinessUnit;
+    navigate(unit ? `${subjectId}/unit-${unit}` : lecture ? `${subjectId}/lec-${lecture}` : subjectId);
+    return;
+  }
+  navigate(`practice/${subjectId}`);
+});
+
 function note(title, message, icon) {
   return `<div class="modal-note">${ICONS[icon] || ICONS.file}<strong>${esc(title)}</strong><span>${esc(message)}</span></div>`;
 }
@@ -4978,6 +5410,7 @@ function closePreview(navigateBack = true) {
   modalEl.hidden = true;
   $("#modal-body").innerHTML = "";
   document.documentElement.style.overflow = "";
+  window.HubDialog?.close(modalEl.querySelector(".modal-card"));
   if (navigateBack && parseHash()?.fileId) navigate(state.subjectId || defaultSubjectId());
 }
 
@@ -4988,11 +5421,15 @@ modalEl.addEventListener("click", (event) => {
 function openUpload() {
   uploadEl.hidden = false;
   document.documentElement.style.overflow = "hidden";
+  window.HubDialog?.open(uploadEl.querySelector(".modal-card"), {
+    initialFocusEl: uploadEl.querySelector("[data-close-upload]"),
+  });
 }
 
 function closeUpload() {
   uploadEl.hidden = true;
   document.documentElement.style.overflow = "";
+  window.HubDialog?.close(uploadEl.querySelector(".modal-card"));
   if (location.hash === "#upload") navigate(state.subjectId || defaultSubjectId());
 }
 
@@ -5000,28 +5437,91 @@ uploadEl.addEventListener("click", (event) => {
   if (event.target.closest("[data-close-upload]")) closeUpload();
 });
 
+function communityLinkIcon(kind) {
+  if (kind === "telegram") {
+    return '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 11.5 15.5-7-3 15-5-4-2.5 2.5-.5-4.5L4 11.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.5 14 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  }
+  if (kind === "whatsapp") {
+    return '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.2a8.5 8.5 0 1 1 15.5-4.6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.8c.3 2.5 2 4.2 4.5 4.5l1-1 1.8 1c-.3.9-1.3 1.4-2.3 1.2-3.1-.5-5.6-3-6.1-6.1-.2-1 .3-2 1.2-2.3l1 1.8-1.1.9Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+  }
+  return ICONS.external;
+}
+
 function setFooter() {
   $("#site-title").textContent = state.data.title;
   $("#site-subtitle").textContent = state.data.subtitle;
+  const footerEl = $("#site-footer");
+  if (!footerEl) return;
+  const updated = state.data.updated ? formatDateShort(state.data.updated) : "";
+  const links = Array.isArray(state.data.communityLinks) ? state.data.communityLinks : [];
+  const socialHtml = links
+    .filter((link) => link && link.url && link.label)
+    .map((link) => {
+      const kindClass = link.kind ? ` ${esc(link.kind)}` : "";
+      return `<a class="social-link${kindClass}" href="${esc(link.url)}" target="_blank" rel="noopener">
+          ${communityLinkIcon(link.kind)}
+          <span>${esc(link.label)}</span>
+        </a>`;
+    })
+    .join("");
+  footerEl.innerHTML = `
+    <div class="footer-meta">
+      <strong>${esc(state.data.title)}</strong>
+      ${updated ? `<span class="footer-sep" aria-hidden="true">·</span><span>آخر تحديث: ${esc(updated)}</span>` : ""}
+    </div>
+    <div class="footer-side">
+      ${socialHtml ? `<div class="footer-social" aria-label="روابط الدفعة">${socialHtml}</div>` : ""}
+      <div class="footer-links">
+        <a class="social-link" href="#upload">إضافة ملفات</a>
+      </div>
+    </div>`;
 }
 
 window.addEventListener("hub:mistakes-updated", () => {
   syncMistakesBadge();
+  refreshReadiness();
   if (state.feature === "home") refreshHomeQuizSlot();
 });
 window.addEventListener("hub:quiz-updated", () => {
   syncMistakesBadge();
+  refreshReadiness();
   if (state.feature === "home") refreshHomeQuizSlot();
 });
 window.addEventListener("hub:focus-updated", () => {
+  refreshReadiness();
   if (state.feature === "home" && !searchActive()) {
-    renderHome();
-    setupScrollSpy();
+    refreshHomeFocusSlot();
+  }
+});
+window.addEventListener("hub:focus-goal-updated", () => {
+  refreshReadiness();
+  if (state.feature === "home" && !searchActive()) {
+    refreshHomeFocusSlot();
+  }
+});
+window.addEventListener("hub:open-file", (event) => {
+  const file = event?.detail?.file;
+  if (file) openPreview(file);
+});
+window.addEventListener("hub:section-updated", (event) => {
+  const next = String(event?.detail?.section || store.get("hub:mySection") || "");
+  if (!getSectionValues().includes(next)) return;
+  state.section = next;
+  state.sectionPicked = true;
+  state.homeSectionDrawerOpen = false;
+  renderSectionPicker();
+  render();
+});
+window.addEventListener("hub:flashcards-updated", (event) => {
+  syncFlashcardsBadge();
+  const source = event.detail?.source;
+  if (state.feature === "flashcards" && (source === "custom" || source === "import" || source === "sync")) {
+    renderFlashcards();
   }
 });
 window.addEventListener("hub:pomodoro-changed", () => {
   if (state.feature !== "home" || searchActive()) return;
-  const slot = viewEl.querySelector(".home-hero-actions");
+  const slot = viewEl.querySelector("[data-home-focus-action]");
   if (slot) slot.innerHTML = homeFocusActionMarkup();
 });
 window.addEventListener("hub:bookmarks-updated", (event) => {
@@ -5073,10 +5573,24 @@ document.addEventListener("keydown", (event) => {
   if (state.notifOpen) setNotifOpen(false);
 });
 
+let examStatsAttempted = false;
+let examStatsPromise = null;
+let allQuestionsAttempted = false;
+let allQuestionsPromise = null;
+const attemptedQuestionSubjects = new Set();
+const subjectQuestionPromises = new Map();
+
+function buildVersionSuffix() {
+  return `?v=${encodeURIComponent(window.__SITE_BUILD_VERSION__ || "dev")}`;
+}
+
 async function loadData() {
+  if (window.HubData) return window.HubData.loadManifest();
   if (location.protocol !== "file:") {
     try {
-      const response = await fetch("data/subjects.json", { cache: "no-store" });
+      const response = await fetch(`data/hubs/fcis-is-y3-t1-2026/subjects.json${buildVersionSuffix()}`, {
+        cache: "default",
+      });
       if (response.ok) return await response.json();
     } catch (error) {
       console.warn("manifest fetch failed, using embedded copy", error);
@@ -5087,9 +5601,12 @@ async function loadData() {
 }
 
 async function loadSchedule() {
+  if (window.HubData) return window.HubData.loadSchedule();
   if (location.protocol !== "file:") {
     try {
-      const response = await fetch("data/schedule.json", { cache: "no-store" });
+      const response = await fetch(`data/hubs/fcis-is-y3-t1-2026/schedule.json${buildVersionSuffix()}`, {
+        cache: "default",
+      });
       if (response.ok) return await response.json();
     } catch (error) {
       console.warn("schedule fetch failed, using embedded copy", error);
@@ -5098,16 +5615,96 @@ async function loadSchedule() {
   return window.__SITE_SCHEDULE__ || null;
 }
 
+async function ensureExamStatsLoaded() {
+  if (examStatsAttempted) return state.examStats;
+  if (examStatsPromise) return examStatsPromise;
+  examStatsPromise = (async () => {
+    try {
+      state.examStats = window.HubData
+        ? await window.HubData.loadExamStats()
+        : (window.__SITE_EXAM_STATS__ || null);
+      examStatsAttempted = true;
+      window.HubQuiz?.updateData?.({ examStats: state.examStats });
+      window.HubFlashcards?.updateData?.({ examStats: state.examStats });
+      refreshReadiness();
+      return state.examStats;
+    } finally {
+      examStatsPromise = null;
+    }
+  })();
+  return examStatsPromise;
+}
+
+function scheduleLazyExamStats() {
+  if (examStatsAttempted || examStatsPromise) return;
+  const run = () => {
+    ensureExamStatsLoaded();
+  };
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(run, { timeout: 800 });
+  } else {
+    window.setTimeout(run, 150);
+  }
+}
+
+async function ensureQuestionsLoaded(subjectId = null) {
+  if (!state.questions) state.questions = {};
+  if (subjectId && subjectId !== "all" && subjectById(subjectId)) {
+    if (!attemptedQuestionSubjects.has(subjectId)) {
+      let pending = subjectQuestionPromises.get(subjectId);
+      if (!pending) {
+        pending = (async () => {
+          try {
+            const bank = window.HubData?.loadSubjectQuestions
+              ? await window.HubData.loadSubjectQuestions(undefined, subjectId)
+              : (window.__SITE_QUESTIONS__?.[subjectId] || null);
+            if (bank) state.questions[subjectId] = bank;
+            attemptedQuestionSubjects.add(subjectId);
+          } finally {
+            subjectQuestionPromises.delete(subjectId);
+          }
+        })();
+        subjectQuestionPromises.set(subjectId, pending);
+      }
+      await pending;
+    }
+  } else if (!allQuestionsAttempted) {
+    if (!allQuestionsPromise) {
+      allQuestionsPromise = (async () => {
+        try {
+          const loaded = window.HubData
+            ? await window.HubData.loadQuestions(undefined, state.data?.subjects || [])
+            : (window.__SITE_QUESTIONS__ || {});
+          state.questions = Object.assign({}, state.questions, loaded);
+          (state.data?.subjects || []).filter(isStudySubject).forEach((s) => {
+            attemptedQuestionSubjects.add(s.id);
+          });
+          allQuestionsAttempted = true;
+        } finally {
+          allQuestionsPromise = null;
+        }
+      })();
+    }
+    await allQuestionsPromise;
+  }
+  await ensureExamStatsLoaded();
+  state.questionIndex = buildQuestionIndex();
+  window.HubQuiz?.updateData?.({ banks: state.questions, examStats: state.examStats });
+  window.HubFlashcards?.updateData?.({ banks: state.questions, examStats: state.examStats });
+  syncFlashcardsBadge();
+  return state.questions;
+}
+
 (async function boot() {
   themeInit();
-  initSection();
-  renderSectionPicker();
 
   let data;
   let schedule;
   try {
     [data, schedule] = await Promise.all([loadData(), loadSchedule()]);
   } catch (error) {
+    initSection();
+    renderSectionPicker();
     viewEl.innerHTML = `<div class="empty">
       ${ICONS.file}
       <strong>تعذّر تحميل قائمة الملفات</strong>
@@ -5118,8 +5715,23 @@ async function loadSchedule() {
 
   state.data = data;
   state.schedule = schedule;
-  state.questions = window.__SITE_QUESTIONS__ || {};
-  window.HubQuiz?.init({ banks: state.questions, subjects: state.data.subjects });
+  initSection();
+  renderSectionPicker();
+  state.questions = {};
+  state.examStats = null;
+  window.HubQuiz?.init({
+    banks: state.questions,
+    subjects: state.data.subjects,
+    examStats: state.examStats,
+    ensureBank: (subjectId) => ensureQuestionsLoaded(subjectId || null),
+  });
+  window.HubFlashcards?.init({
+    banks: state.questions,
+    subjects: state.data.subjects,
+    examStats: state.examStats,
+    ensureBank: (subjectId) => ensureQuestionsLoaded(subjectId || null),
+    isActive: () => state.feature === "flashcards" && !searchActive(),
+  });
   window.HubPomodoro?.init({
     topbarBtnEl: $("#pomo-toggle"),
     subjects: state.data.subjects,
@@ -5136,9 +5748,8 @@ async function loadSchedule() {
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) renderExamCountdown();
   });
-
-  const topbar = document.querySelector(".topbar");
-  const onScroll = () => topbar.classList.toggle("is-stuck", window.scrollY > 4);
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  window.addEventListener("online", updateOfflineStatus);
+  window.addEventListener("offline", updateOfflineStatus);
+  updateOfflineStatus();
 })();
+
