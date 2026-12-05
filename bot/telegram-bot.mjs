@@ -3,6 +3,7 @@ import path from "node:path";
 import os from "node:os";
 import http from "node:http";
 import { execFileSync } from "node:child_process";
+import { resolveHubPaths } from "./hub-config.mjs";
 
 const LOCAL_ROOT = path.resolve(import.meta.dirname, "..");
 
@@ -129,7 +130,7 @@ function ensureRepo() {
 }
 
 function readManifest(repoDir) {
-  return JSON.parse(fs.readFileSync(path.join(repoDir, "data", "subjects.json"), "utf8"));
+  return JSON.parse(fs.readFileSync(resolveHubPaths(repoDir).manifestPath, "utf8"));
 }
 
 function slugify(name) {
@@ -417,7 +418,7 @@ function removeEmptyParents(dirPath, stopDir) {
 }
 
 function commitAndPush(repoDir, manifest, commitMsg) {
-  const manifestPath = path.join(repoDir, "data", "subjects.json");
+  const manifestPath = resolveHubPaths(repoDir).manifestPath;
   manifest.updated = new Date().toISOString().slice(0, 10);
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n", "utf8");
 
@@ -556,7 +557,7 @@ async function extractQuestionsWithGemini(filePath, subjectId, title) {
 }
 
 async function updateQuestionBankFromUpload(repoDir, filePath, subjectId, title, defaultLecture = null) {
-  const questionsDir = path.join(repoDir, "data", "questions");
+  const questionsDir = resolveHubPaths(repoDir).questionsDir;
   const bankPath = path.join(questionsDir, `${subjectId}.json`);
   const existing = fs.existsSync(bankPath) ? JSON.parse(fs.readFileSync(bankPath, "utf8")) : [];
   if (!Array.isArray(existing)) {
@@ -865,7 +866,7 @@ function setYouTubeInRepo(relPath, youtubeUrl) {
 }
 
 function getSubjectYouTubeLinks(repoDir, subject) {
-  const schedulePath = path.join(repoDir, "data", "schedule.json");
+  const schedulePath = resolveHubPaths(repoDir).schedulePath;
   let links = [];
   if (fs.existsSync(schedulePath)) {
     const schedule = JSON.parse(fs.readFileSync(schedulePath, "utf8"));
@@ -888,7 +889,7 @@ function setSubjectYouTubeInRepo(subjectId, youtubeUrl, linkTitle = "شرح ال
   const subject = manifest.subjects.find((s) => s.id === subjectId);
   if (!subject) throw new Error(`Unknown subject: ${subjectId}`);
 
-  const schedulePath = path.join(repoDir, "data", "schedule.json");
+  const schedulePath = resolveHubPaths(repoDir).schedulePath;
   if (fs.existsSync(schedulePath)) {
     const schedule = JSON.parse(fs.readFileSync(schedulePath, "utf8"));
     const meta = schedule?.coursesMeta?.[subjectId];
@@ -917,7 +918,7 @@ function setSubjectYouTubeInRepo(subjectId, youtubeUrl, linkTitle = "شرح ال
 }
 
 function getSubjectExternalLinks(repoDir, subjectId) {
-  const schedulePath = path.join(repoDir, "data", "schedule.json");
+  const schedulePath = resolveHubPaths(repoDir).schedulePath;
   if (!fs.existsSync(schedulePath)) return [];
   const schedule = JSON.parse(fs.readFileSync(schedulePath, "utf8"));
   const links = schedule?.coursesMeta?.[subjectId]?.links;
@@ -930,7 +931,7 @@ function addSubjectLinkInRepo(subjectId, url, title = "فتح الرابط") {
   const subject = manifest.subjects.find((s) => s.id === subjectId);
   if (!subject) throw new Error(`Unknown subject: ${subjectId}`);
 
-  const schedulePath = path.join(repoDir, "data", "schedule.json");
+  const schedulePath = resolveHubPaths(repoDir).schedulePath;
   if (!fs.existsSync(schedulePath)) throw new Error("data/schedule.json not found");
   const schedule = JSON.parse(fs.readFileSync(schedulePath, "utf8"));
   if (!schedule.coursesMeta) schedule.coursesMeta = {};
@@ -957,7 +958,7 @@ function removeSubjectLinkInRepo(subjectId, kind, removeIdx) {
   const subject = manifest.subjects.find((s) => s.id === subjectId);
   if (!subject) throw new Error(`Unknown subject: ${subjectId}`);
 
-  const schedulePath = path.join(repoDir, "data", "schedule.json");
+  const schedulePath = resolveHubPaths(repoDir).schedulePath;
   if (!fs.existsSync(schedulePath)) throw new Error("data/schedule.json not found");
   const schedule = JSON.parse(fs.readFileSync(schedulePath, "utf8"));
   const meta = schedule?.coursesMeta?.[subjectId];
@@ -1148,7 +1149,7 @@ function formatTaskPreviewHtml(task, subjectName) {
 }
 
 function readScheduleInRepo(repoDir) {
-  const schedulePath = path.join(repoDir, "data", "schedule.json");
+  const schedulePath = resolveHubPaths(repoDir).schedulePath;
   if (!fs.existsSync(schedulePath)) throw new Error("data/schedule.json not found");
   return JSON.parse(fs.readFileSync(schedulePath, "utf8"));
 }
@@ -1161,7 +1162,7 @@ function getWeeklyTasksFromRepo(repoDir) {
 function addWeeklyTaskInRepo(taskData) {
   const repoDir = ensureRepo();
   const manifest = readManifest(repoDir);
-  const schedulePath = path.join(repoDir, "data", "schedule.json");
+  const schedulePath = resolveHubPaths(repoDir).schedulePath;
   if (!fs.existsSync(schedulePath)) throw new Error("data/schedule.json not found");
   const schedule = JSON.parse(fs.readFileSync(schedulePath, "utf8"));
   if (!Array.isArray(schedule.weeklyTasks)) schedule.weeklyTasks = [];
@@ -1198,7 +1199,7 @@ function addWeeklyTaskInRepo(taskData) {
 function removeWeeklyTaskInRepo(taskId) {
   const repoDir = ensureRepo();
   const manifest = readManifest(repoDir);
-  const schedulePath = path.join(repoDir, "data", "schedule.json");
+  const schedulePath = resolveHubPaths(repoDir).schedulePath;
   if (!fs.existsSync(schedulePath)) throw new Error("data/schedule.json not found");
   const schedule = JSON.parse(fs.readFileSync(schedulePath, "utf8"));
   if (!Array.isArray(schedule.weeklyTasks)) schedule.weeklyTasks = [];
@@ -1215,7 +1216,7 @@ function removeWeeklyTaskInRepo(taskId) {
 function pruneExpiredTasksInRepo() {
   const repoDir = ensureRepo();
   const manifest = readManifest(repoDir);
-  const schedulePath = path.join(repoDir, "data", "schedule.json");
+  const schedulePath = resolveHubPaths(repoDir).schedulePath;
   if (!fs.existsSync(schedulePath)) throw new Error("data/schedule.json not found");
   const schedule = JSON.parse(fs.readFileSync(schedulePath, "utf8"));
   const tasks = Array.isArray(schedule.weeklyTasks) ? schedule.weeklyTasks : [];
