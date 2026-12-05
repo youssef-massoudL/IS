@@ -84,6 +84,19 @@
       "dueDate": "2026-11-23",
       "expiresAt": null,
       "createdAt": "2026-11-22T16:14:45.041Z"
+    },
+    {
+      "id": "task-20261205-vpkr2f",
+      "subjectId": "general",
+      "kind": "quiz",
+      "title": "في كويز بكره وبعده في محاضره النتورك وكله يحضر في مجموعته",
+      "details": "",
+      "authorRole": "doctor",
+      "authorName": "",
+      "sections": "all",
+      "dueDate": "2026-12-06",
+      "expiresAt": null,
+      "createdAt": "2026-12-05T20:44:34.287Z"
     }
   ],
   "periods": [
