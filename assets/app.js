@@ -1346,7 +1346,7 @@ function renderWeeklyTaskItem(task, doneMap, highlightSubjectIds = null) {
   const meta = TASK_KIND_META[task.kind] || TASK_KIND_META.news;
   const subject =
     task.subjectId && task.subjectId !== "general" ? subjectById(task.subjectId) : null;
-  const accent = subject?.accent || "#4e8d9c";
+  const accent = task.accent || subject?.accent || "#4e8d9c";
   const subjectLabel = subject ? subject.nameAr : "عام — القسم";
   const subjectHtml = subject
     ? `<a class="task-subject" href="#${esc(subject.id)}">${esc(subjectLabel)}</a>`
@@ -1363,11 +1363,11 @@ function renderWeeklyTaskItem(task, doneMap, highlightSubjectIds = null) {
     task.subjectId !== "general" &&
     highlightSubjectIds?.has(task.subjectId);
   const focusHtml = focus ? `<span class="task-focus">مادة قريبة</span>` : "";
-  const done = Boolean(doneMap[task.id]);
-  const checkHtml =
-    task.kind === "news"
-      ? ""
-      : `<label class="task-check"><input type="checkbox" data-task-done="${esc(task.id)}"${done ? " checked" : ""}><span>تم</span></label>`;
+  const isNews = task.kind === "news";
+  const done = !isNews && Boolean(doneMap[task.id]);
+  const checkHtml = isNews
+    ? ""
+    : `<label class="task-check"><input type="checkbox" data-task-done="${esc(task.id)}"${done ? " checked" : ""}><span>تم</span></label>`;
   const authorLabel = TASK_ROLE_LABELS[task.authorRole];
   const authorHtml =
     task.authorName && authorLabel
@@ -1375,7 +1375,7 @@ function renderWeeklyTaskItem(task, doneMap, highlightSubjectIds = null) {
       : task.authorName
         ? `<span class="task-author">${esc(task.authorName)}</span>`
         : "";
-  return `<div class="task-item${done ? " is-done" : ""}${due?.urgent ? " is-urgent" : ""}${focus ? " is-focus" : ""}" data-task-id="${esc(task.id)}" style="--task-accent:${esc(accent)}">
+  return `<div class="task-item${isNews ? " is-news" : ""}${done ? " is-done" : ""}${due?.urgent ? " is-urgent" : ""}${focus ? " is-focus" : ""}" data-task-id="${esc(task.id)}" style="--task-accent:${esc(accent)}">
     <div class="task-head">
       <div class="task-meta">
         <span class="task-dot" style="background:${esc(accent)}"></span>
@@ -1393,18 +1393,41 @@ function renderWeeklyTaskItem(task, doneMap, highlightSubjectIds = null) {
   </div>`;
 }
 
+function formatNewsCountLabel(count) {
+  if (count <= 0) return "";
+  if (count === 1) return "خبر واحد";
+  if (count === 2) return "خبران";
+  if (count <= 10) return `${count} أخبار`;
+  return `${count} خبر`;
+}
+
 function renderWeeklyTasksCard({
   section = state.section,
   subjectIds = null,
   kicker = "أخبار ومطلوب الأسبوع",
   heading = null,
+  newsHeading = null,
+  mixedHeading = null,
   highlightSubjectIds = null,
   className = "",
 } = {}) {
   const doneMap = getTasksDone();
   const tasks = getActiveWeeklyTasks({ section, subjectIds });
-  const remaining = tasks.filter((task) => !doneMap[task.id]).length;
-  const countLabel = remaining ? `${remaining} مطلوب` : "لا توجد متطلبات";
+  const actionable = tasks.filter((task) => task.kind !== "news");
+  const newsCount = tasks.length - actionable.length;
+  const remaining = actionable.filter((task) => !doneMap[task.id]).length;
+  const countLabel = remaining
+    ? `${remaining} مطلوب`
+    : newsCount
+      ? formatNewsCountLabel(newsCount)
+      : "لا توجد متطلبات";
+  const resolvedHeading =
+    tasks.length && !actionable.length
+      ? newsHeading || heading
+      : actionable.length && newsCount
+        ? mixedHeading || heading
+        : heading;
+  const resolvedKicker = tasks.length && !actionable.length ? "أخبار الأسبوع" : kicker;
   const body = tasks.length
     ? `<div class="tasks-list">${tasks
         .map((task) => renderWeeklyTaskItem(task, doneMap, highlightSubjectIds))
@@ -1416,8 +1439,8 @@ function renderWeeklyTasksCard({
   return `<div class="smart-card tasks-card${className ? ` ${className}` : ""}" data-tasks-card>
     <div class="smart-head">
       <div>
-        <span class="smart-kicker">${esc(kicker)}</span>
-        ${heading ? `<strong class="smart-day tasks-heading">${esc(heading)}</strong>` : ""}
+        <span class="smart-kicker">${esc(resolvedKicker)}</span>
+        ${resolvedHeading ? `<strong class="smart-day tasks-heading">${esc(resolvedHeading)}</strong>` : ""}
       </div>
       <span class="tasks-count${remaining ? " is-active" : ""}">${esc(countLabel)}</span>
     </div>
@@ -1493,7 +1516,8 @@ function buildNotifications() {
     const subj = note.subjectId ? subjectById(note.subjectId) : null;
     items.push({
       id: note.id,
-      kind: "announcement",
+      kind: note.kind || "announcement",
+      tag: note.tag || null,
       priority: 0,
       title: note.title,
       meta: note.meta || "",
@@ -1507,7 +1531,7 @@ function buildNotifications() {
   const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const doneMap = getTasksDone();
   for (const task of getActiveWeeklyTasks({ section: state.section })) {
-    if (task.skipNotif || doneMap[task.id]) continue;
+    if (task.skipNotif || (task.kind !== "news" && doneMap[task.id])) continue;
     const due = task.dueDate ? parseDateParts(task.dueDate) : null;
     const days = due && !Number.isNaN(due.getTime())
       ? Math.round((due - todayMid) / 86400000)
@@ -1521,7 +1545,7 @@ function buildNotifications() {
     const kindMeta = TASK_KIND_META[task.kind] || TASK_KIND_META.news;
     items.push({
       id: `weekly-task:${task.id}`,
-      kind: "task",
+      kind: task.kind === "news" ? "news" : "task",
       priority: days !== null && days <= 1 ? 2 : 3,
       title: task.title,
       meta: `${subject?.nameAr || "عام — القسم"} · ${kindMeta.label}${
@@ -1529,7 +1553,7 @@ function buildNotifications() {
       }`,
       href: task.href || "#schedule",
       ctaLabel: "التفاصيل",
-      accent: subject?.accent || "#4e8d9c",
+      accent: task.accent || subject?.accent || "#4e8d9c",
     });
   }
 
@@ -1568,11 +1592,15 @@ function renderNotifications() {
         .map((item) => {
           const unread = !seen.has(item.id);
           const badge =
-            item.kind === "announcement"
-              ? `<span class="notif-tag is-soon">تحديث</span>`
-              : item.kind === "task"
-                ? `<span class="notif-tag is-soon">مطلوب</span>`
-                : `<span class="notif-tag">ملف جديد</span>`;
+            item.tag
+              ? `<span class="notif-tag${item.tag !== "خبر" && (item.kind === "announcement" || item.kind === "task") ? " is-soon" : ""}">${esc(item.tag)}</span>`
+              : item.kind === "announcement"
+                ? `<span class="notif-tag is-soon">تحديث</span>`
+                : item.kind === "news"
+                  ? `<span class="notif-tag">خبر</span>`
+                  : item.kind === "task"
+                    ? `<span class="notif-tag is-soon">مطلوب</span>`
+                    : `<span class="notif-tag">ملف جديد</span>`;
           return `<a class="notif-item${unread ? " is-unread" : ""}" href="${esc(item.href)}" data-notif-id="${esc(item.id)}">
             <span class="notif-dot" style="background:${esc(item.accent)}"></span>
             <div class="notif-item-body">
@@ -1605,7 +1633,7 @@ function maybeSendBrowserNotifications() {
   const browserSentKey = "hub:notif:browser-sent";
   const sent = new Set(store.getJson(browserSentKey, []));
   for (const item of items) {
-    if (item.kind !== "task") continue;
+    if (item.kind !== "task" && item.kind !== "news") continue;
     if (sent.has(item.id)) continue;
     sent.add(item.id);
     try {
@@ -1652,6 +1680,8 @@ function renderSmartStrip() {
     section: state.section,
     kicker: "أخبار ومطلوب الأسبوع",
     heading: `متطلبات الدكاترة والمعيدين · سكشن ${state.section}`,
+    newsHeading: `أخبار وتنبيهات الأسبوع · سكشن ${state.section}`,
+    mixedHeading: `أخبار ومتطلبات الأسبوع · سكشن ${state.section}`,
   });
   smartStripEl.innerHTML = `<div class="smart-card today-card">
       <div class="smart-head">
@@ -3570,15 +3600,17 @@ function renderHomeScheduleCard(sched) {
 function homeTasksMarkup(focusSubjectIds) {
   return renderWeeklyTasksCard({
     section: state.section,
-    kicker: "متطلبات هذا الأسبوع",
+    kicker: "أخبار ومطلوب الأسبوع",
     heading: "متطلبات الدكاترة والمعيدين",
+    newsHeading: "أخبار وتنبيهات الإدارة والدكاترة",
+    mixedHeading: "أخبار ومتطلبات الدكاترة والمعيدين",
     highlightSubjectIds: new Set(focusSubjectIds || []),
     className: "home-card",
   });
 }
 
 function renderHomeTasksSlot(focusSubjectIds) {
-  return `<div class="home-tasks-slot" data-home-tasks-slot id="sec-home-tasks" data-spy-section="home-tasks" data-spy-label="متطلبات هذا الأسبوع">${homeTasksMarkup(focusSubjectIds)}</div>`;
+  return `<div class="home-tasks-slot" data-home-tasks-slot id="sec-home-tasks" data-spy-section="home-tasks" data-spy-label="أخبار ومطلوب الأسبوع">${homeTasksMarkup(focusSubjectIds)}</div>`;
 }
 
 function formatExtraFilesBadge(count) {

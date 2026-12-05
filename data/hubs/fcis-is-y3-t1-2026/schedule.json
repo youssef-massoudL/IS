@@ -54,6 +54,7 @@
       "dueDate": "2026-12-12",
       "expiresAt": "2026-12-17",
       "href": "#schedule",
+      "accent": "#c85f6b",
       "skipNotif": true,
       "createdAt": "2026-12-05T02:05:00.000Z"
     },
@@ -88,7 +89,7 @@
     {
       "id": "task-20261205-vpkr2f",
       "subjectId": "general",
-      "kind": "quiz",
+      "kind": "news",
       "title": "في كويز بكره وبعده في محاضره النتورك وكله يحضر في مجموعته",
       "details": "",
       "authorRole": "doctor",
@@ -96,6 +97,7 @@
       "sections": "all",
       "dueDate": "2026-12-06",
       "expiresAt": null,
+      "accent": "#c85f6b",
       "createdAt": "2026-12-05T20:44:34.287Z"
     }
   ],
@@ -1147,6 +1149,7 @@
       "meta": "في مواعيد السكاشن · راجع جدول سكشنك",
       "href": "#schedule",
       "ctaLabel": "فتح الجدول",
+      "tag": "خبر",
       "accent": "#c85f6b"
     },
     {
