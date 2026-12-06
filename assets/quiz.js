@@ -983,7 +983,7 @@
       '<button type="button" class="qchip' +
       (!ui.config.examsOnly ? " is-active" : "") +
       '" data-quiz-action="exams-only" data-value="all">كل الأسئلة</button>' +
-      '<button type="button" class="qchip' +
+      '<button type="button" class="qchip is-exam-filter' +
       (ui.config.examsOnly ? " is-active" : "") +
       '" data-quiz-action="exams-only" data-value="exams">' +
       "أسئلة الامتحانات السابقة فقط</button>" +

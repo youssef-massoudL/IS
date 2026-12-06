@@ -26,7 +26,6 @@
     subjectId: null,
     mode: "single", // "single" | "merge"
     mergeDrawerOpen: false,
-    moreOpen: typeof window !== "undefined" && window.innerWidth > 720,
     tocOpen: typeof window !== "undefined" && window.innerWidth > 720,
     tocExpanded: false,
     track: "all",
@@ -391,7 +390,7 @@
       linkedCount: linked.length,
       maxExamCount: maxExamCount,
       examHitQuestions: examHitQuestions,
-      isExamHot: maxExamCount > 0 || Boolean(sec.examTrap) || linked.length > 0,
+      isExamHot: maxExamCount > 0,
     };
   }
 
@@ -685,6 +684,9 @@
 
     var en = isEn();
     var query = normalizeTerm(ui.summarySearch);
+    var examHotCount = merged.sections.filter(function (item) {
+      return sectionExamStats(item.section, examStats).isExamHot;
+    }).length;
     var filtered = merged.sections.filter(function (item) {
       var sec = item.section;
       var st = sectionExamStats(sec, examStats);
@@ -714,23 +716,31 @@
       '" aria-label="' +
       (en ? "Search comprehensive summary" : "ابحث في الملخص الشامل") +
       '">' +
-      '<button type="button" class="qchip' +
+      '<button type="button" class="qchip is-exam-filter' +
       (ui.examOnly ? " is-active" : "") +
       '" data-guide-action="toggle-exam-only" aria-pressed="' +
       (ui.examOnly ? "true" : "false") +
       '">' +
-      (en ? "Previously in Exams Only " : "في الامتحانات السابقة فقط ") +
       EXAM_CIRCLE_ICON +
-      "</button>" +
+      "<span>" +
+      (en ? "Previously in Exams Only" : "في الامتحانات السابقة فقط") +
+      '</span><span class="guide-exam-filter-count" dir="ltr">' +
+      examHotCount +
+      "/" +
+      merged.sections.length +
+      "</span></button>" +
       "</div>";
 
     if (!filtered.length) {
-      return (
-        toolbar +
-        '<div class="guide-empty">' +
-        (en ? "No sections match the current filter." : "لا توجد فقرات مطابقة لفلتر البحث الحالي.") +
-        "</div>"
-      );
+      var emptyMsg =
+        ui.examOnly && !query
+          ? en
+            ? "No sections from past exams are recorded for this unit — tap the filter above to show all sections."
+            : "لا توجد فقرات مسجلة من امتحانات سابقة في هذه الوحدة — اضغط على الزر بالأعلى لإظهار كل الفقرات."
+          : en
+            ? "No sections match the current filter."
+            : "لا توجد فقرات مطابقة لفلتر البحث الحالي.";
+      return toolbar + '<div class="guide-empty">' + emptyMsg + "</div>";
     }
 
     var tocStrip = "";
@@ -1163,7 +1173,7 @@
       basePool.length +
       ")</button>" +
       (examCountInPool > 0
-        ? '<button type="button" class="qchip' +
+        ? '<button type="button" class="qchip is-exam-filter' +
           (ui.qaFilter === "exam" ? " is-active" : "") +
           '" data-guide-action="qa-filter" data-value="exam">' +
           (en ? "Past Exams " : "امتحانات سابقة ") +
@@ -1441,16 +1451,8 @@
     var prevArrowPath = en ? "m15 6-6 6 6 6" : "m9 6 6 6-6 6";
     var nextArrowPath = en ? "m9 6 6 6-6 6" : "m15 6-6 6 6 6";
 
-    var guideMoreHtml =
-      '<details class="hub-more-menu guide-more-menu" data-guide-more-details' +
-      (ui.moreOpen ? " open" : "") +
-      ">" +
-      '<summary class="hub-more-summary" aria-label="' +
-      (en ? "More options" : "خيارات إضافية") +
-      '"><span>' +
-      (en ? "More" : "المزيد") +
-      '</span><span class="hub-more-dots" aria-hidden="true">⋯</span></summary>' +
-      '<div class="hub-more-panel">' +
+    var guideActionsHtml =
+      '<div class="guide-unit-actions">' +
       '<button type="button" class="qchip guide-merge-toggle' +
       (ui.mode === "merge" || ui.mergeDrawerOpen ? " is-active" : "") +
       '" data-guide-action="toggle-merge-drawer" aria-expanded="' +
@@ -1458,11 +1460,11 @@
       '">' +
       (en
         ? ui.mode === "merge"
-          ? "Merge (" + selectedUnits.length + ")"
-          : "Merge Units"
+          ? "Custom (" + selectedUnits.length + ")"
+          : "Custom Summary"
         : ui.mode === "merge"
-          ? "دمج (" + selectedUnits.length + ")"
-          : "دمج وحدات") +
+          ? "ملخص خاص (" + selectedUnits.length + ")"
+          : "ملخص خاص") +
       "</button>" +
       (!guide.isVirtual
         ? '<button type="button" class="btn btn-sm" data-guide-action="download-md">' +
@@ -1472,7 +1474,7 @@
       '<button type="button" class="btn btn-sm" data-guide-action="copy-prompt">' +
       (en ? "Copy AI Prompt" : "نسخ برومبت للـ AI") +
       "</button>" +
-      "</div></details>";
+      "</div>";
 
     var unitNavRowHtml =
       '<div class="guide-unit-nav-row">' +
@@ -1499,7 +1501,7 @@
       '><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="' +
       nextArrowPath +
       '" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
-      guideMoreHtml +
+      guideActionsHtml +
       "</div>";
 
     var mergeDrawerHtml = "";
@@ -1684,12 +1686,15 @@
       '">' +
       '<div class="guide-controls-card is-compact">' +
       '<div class="guide-controls-top">' +
-      '<div class="guide-subject-pills" role="group" aria-label="' +
-      (en ? "Select subject" : "اختيار المادة") +
-      '">' +
+      '<div class="guide-controls-head">' +
+      '<span class="guide-controls-label" id="guide-subject-label">' +
+      (en ? "Subject" : "المادة") +
+      "</span>" +
+      langSwitchHtml +
+      "</div>" +
+      '<div class="guide-subject-pills" role="group" aria-labelledby="guide-subject-label">' +
       subjectPills +
       "</div>" +
-      langSwitchHtml +
       "</div>" +
       unitNavRowHtml +
       mergeDrawerHtml +
@@ -2308,8 +2313,7 @@
         function (event) {
           var details = event.target;
           if (!details || !details.matches) return;
-          if (details.matches("[data-guide-more-details]")) ui.moreOpen = details.open;
-          else if (details.matches("[data-guide-toc-details]")) ui.tocOpen = details.open;
+          if (details.matches("[data-guide-toc-details]")) ui.tocOpen = details.open;
         },
         true,
       );

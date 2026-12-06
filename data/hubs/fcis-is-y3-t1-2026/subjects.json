@@ -9103,24 +9103,5 @@
     }
   ],
   "sectionsCount": 11,
-  "communityLinks": [
-    {
-      "id": "telegram",
-      "kind": "telegram",
-      "label": "تليجرام",
-      "url": "https://t.me/Materials_IS_2027"
-    },
-    {
-      "id": "whatsapp-is",
-      "kind": "whatsapp",
-      "label": "واتساب IS",
-      "url": "https://chat.whatsapp.com/Lo9Mw7ck8VOGmLm3aj0slp"
-    },
-    {
-      "id": "whatsapp-cis",
-      "kind": "whatsapp",
-      "label": "واتساب CIS",
-      "url": "https://chat.whatsapp.com/LwuhcrKpEwJ6XfvAQ7Vdk3"
-    }
-  ]
+  "communityLinks": []
 }

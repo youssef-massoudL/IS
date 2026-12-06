@@ -3863,8 +3863,8 @@ function renderHomeScheduleCard(sched) {
       fallback
         ? `<p class="home-free-note">اليوم وغدًا إجازة — أقرب يوم دراسي: ${esc(sched.nextDay.dayName)}</p>
            ${renderHomeDayGroup(`أقرب يوم دراسي · ${sched.nextDay.dayName}`, sched.nextDay.date, sched.nextDay.entries)}`
-        : `${renderHomeDayGroup(`اليوم · ${sched.today.dayName}`, sched.today.date, sched.today.entries, true)}
-           ${renderHomeDayGroup(`غدًا · ${sched.tomorrow.dayName}`, sched.tomorrow.date, sched.tomorrow.entries)}`
+        : `<div class="home-days-grid">${renderHomeDayGroup(`اليوم · ${sched.today.dayName}`, sched.today.date, sched.today.entries, true)}
+           ${renderHomeDayGroup(`غدًا · ${sched.tomorrow.dayName}`, sched.tomorrow.date, sched.tomorrow.entries)}</div>`
     }
   </section>`;
 }
@@ -4229,7 +4229,12 @@ function renderHomeSummarizerSpot() {
     <div class="home-summarizer-spot-copy">
       <span class="home-summarizer-kicker">جديد · مركز المذاكرة والامتحانات</span>
       <h2>راجع و امتحن</h2>
-      <p>مكان واحد يجمع لك كل أدوات المذاكرة: ملخصات شاملة لكل محاضرة بالتعريفات والقوانين وجداول المقارنة، وبنك أسئلة تفاعلي، وبطاقات مراجعة، ومتابعة لأخطائك.</p>
+      <p class="home-summarizer-lead">مكان واحد يجمع لك كل أدوات المذاكرة:</p>
+      <ul class="home-summarizer-bullets">
+        <li>ملخصات شاملة لكل محاضرة بالتعريفات والقوانين وجداول المقارنة</li>
+        <li>بنك أسئلة تفاعلي للامتحانات والمراجعة</li>
+        <li>بطاقات مراجعة سريعة ومتابعة لأخطائك</li>
+      </ul>
       <div class="home-hub-pillars" role="navigation" aria-label="أقسام راجع و امتحن">
         <a class="home-hub-pillar" href="#guides">${ICONS.summary}<span>الملخصات</span></a>
         <a class="home-hub-pillar" href="#practice">${ICONS.question}<span>امتحني</span></a>
