@@ -1,2 +1,22 @@
+User-agent: WhatsApp
+Allow: /$
+Allow: /assets/og-preview.png
+
+User-agent: TelegramBot
+Allow: /$
+Allow: /assets/og-preview.png
+
+User-agent: facebookexternalhit
+Allow: /$
+Allow: /assets/og-preview.png
+
+User-agent: Twitterbot
+Allow: /$
+Allow: /assets/og-preview.png
+
+User-agent: Discordbot
+Allow: /$
+Allow: /assets/og-preview.png
+
 User-agent: *
 Disallow: /
