@@ -51,6 +51,7 @@ const state = {
   lastSubject: null,
   section: "1",
   viewMode: "matrix",
+  subjectTab: "lectures",
   feature: null,
   practiceSubject: null,
   scheduleAll: false,
@@ -2307,10 +2308,10 @@ function renderFinalBlueprint(subject) {
   </details>`;
 }
 
-function renderReviewBlock(subject, files) {
+function renderReviewBlock(subject, files, { forceOpen = false } = {}) {
   const practiceHref = `#practice/${esc(subject.id)}`;
   const reviewSection = subject.sections?.find(isReviewSection);
-  const open = store.get("section:review") !== "closed";
+  const open = forceOpen || store.get("section:review") !== "closed";
   return `<section class="section review-block" id="sec-review" data-section="review" data-open="${open}" data-spy-section="review" data-spy-label="المراجعات والملفات الشاملة">
     <div class="section-head review-head">
       <button class="review-head-toggle" type="button" aria-expanded="${open}">
@@ -2335,10 +2336,13 @@ function renderReviewBlock(subject, files) {
   </section>`;
 }
 
-function renderSectionsBlock(subject, files) {
-  if (!files || !files.length) return "";
+function renderSectionsBlock(subject, files, { forceOpen = false, showEmpty = false } = {}) {
+  if (!files || !files.length) {
+    if (!showEmpty) return "";
+    return `<div class="empty">${ICONS.science}<strong>لا توجد ملفات سكاشن لهذه المادة حالياً</strong><span>ستظهر ملفات السكاشن والعملي هنا فور إضافتها.</span></div>`;
+  }
   const sectionsSection = subject.sections?.find(isSectionsSection);
-  const open = store.get("section:sections") !== "closed";
+  const open = forceOpen || store.get("section:sections") !== "closed";
   return `<section class="section sections-block" id="sec-sections" data-section="sections" data-open="${open}" data-spy-section="sections" data-spy-label="السكاشن والعملي">
     <button class="section-head" type="button" aria-expanded="${open}">
       <span class="section-icon">${ICONS.science}</span>
@@ -2420,7 +2424,7 @@ function renderLectureCard({
   </div>`;
 }
 
-function renderMatrix(subject) {
+function renderMatrix(subject, activeTab = "lectures") {
   const files = subjectFiles(subject);
   const lectureCount = lectureTotal(subject);
   const reviewSection = subject.sections.find(isReviewSection);
@@ -2439,6 +2443,12 @@ function renderMatrix(subject) {
     if (seenSections.has(file.path)) continue;
     seenSections.add(file.path);
     sectionsFiles.push(file);
+  }
+  if (activeTab === "sections") {
+    return renderSectionsBlock(subject, sectionsFiles, { forceOpen: true, showEmpty: true });
+  }
+  if (activeTab === "review") {
+    return renderReviewBlock(subject, reviewFiles, { forceOpen: true });
   }
   const sectionsSet = new Set(sectionsFiles.map((file) => file.path));
   const extraFiles = files.filter(
@@ -2509,8 +2519,6 @@ function renderMatrix(subject) {
 
   return `${studyProgressMarkup(subject, studiedCount)}
     ${table}
-    ${renderSectionsBlock(subject, sectionsFiles)}
-    ${renderReviewBlock(subject, reviewFiles)}
     ${extraSection}`;
 }
 
@@ -2603,13 +2611,19 @@ function renderNetworksUnitTable(subject, section, units, colLabels, studiedMap,
   return `<div class="lec-list net-lec-list">${cards}</div>`;
 }
 
-function renderUnitsHub(subject) {
+function renderUnitsHub(subject, activeTab = "lectures") {
   const byId = new Map((subject.sections || []).map((sec) => [sec.id, sec]));
   const tracks = Array.isArray(subject.tracks) ? subject.tracks : [];
   const reviewSec = subject.sections?.find(isReviewSection);
   const reviewFiles = reviewSec?.files || [];
   const sectionsSec = subject.sections?.find(isSectionsSection);
   const sectionsFiles = sectionsSec?.files || [];
+  if (activeTab === "sections") {
+    return renderSectionsBlock(subject, sectionsFiles, { forceOpen: true, showEmpty: true });
+  }
+  if (activeTab === "review") {
+    return renderReviewBlock(subject, reviewFiles, { forceOpen: true });
+  }
 
   const studiedMap = getStudied();
   let studiedCount = 0;
@@ -2668,9 +2682,7 @@ function renderUnitsHub(subject) {
     .join("");
 
   return `${studyProgressMarkup(subject, studiedCount, trackedUnitKeys.length)}
-    ${tracksHtml}
-    ${renderSectionsBlock(subject, sectionsFiles)}
-    ${renderReviewBlock(subject, reviewFiles)}`;
+    ${tracksHtml}`;
 }
 
 function readinessCardMarkup(subject) {
@@ -2678,25 +2690,62 @@ function readinessCardMarkup(subject) {
   return window.HubReadiness.renderSubjectCard(subject, state.schedule, state.examStats, state.questions);
 }
 
+function dedupeFilesByPath(files) {
+  const list = [];
+  const seen = new Set();
+  for (const file of files || []) {
+    if (!file || seen.has(file.path)) continue;
+    seen.add(file.path);
+    list.push(file);
+  }
+  return list;
+}
+
 function renderSubject(subject) {
   const useMatrix = state.viewMode !== "classic";
-  const bulkToggle = useMatrix
-    ? `<button class="btn btn-sm" type="button" data-lectures-toggle-all="1" aria-pressed="false">
-          <span>فتح كل المحاضرات</span>
-        </button>`
-    : "";
-  const toggle = `<div class="subject-toolbar">
-        <button class="btn btn-sm" type="button" data-view-toggle="1">
+  const activeTab = ["lectures", "sections", "review"].includes(state.subjectTab)
+    ? state.subjectTab
+    : "lectures";
+  const lecturesCount = isUnitsSubject(subject) ? trackedUnits(subject).length : lectureTotal(subject);
+  const sectionsCount = dedupeFilesByPath(subject.sections?.find(isSectionsSection)?.files).length;
+  const reviewCount = dedupeFilesByPath(subject.sections?.find(isReviewSection)?.files).length;
+  const subtabs = [
+    { id: "lectures", label: "المحاضرات", icon: ICONS.lecture, count: lecturesCount },
+    { id: "sections", label: "السكاشن", icon: ICONS.science, count: sectionsCount },
+    { id: "review", label: "المراجعات", icon: ICONS.revision, count: reviewCount },
+  ];
+  const subtabsHtml = `<div class="subject-subtabs" role="tablist" aria-label="أقسام المادة">
+    ${subtabs
+      .map(
+        (tab) => `<button class="subject-subtab${activeTab === tab.id ? " is-active" : ""}" type="button" role="tab" aria-selected="${activeTab === tab.id}" data-subject-tab="${tab.id}">
+          ${tab.icon}
+          <span>${tab.label}</span>
+          <span class="subject-subtab-count">${tab.count}</span>
+        </button>`,
+      )
+      .join("")}
+  </div>`;
+  const viewToggleBtn =
+    activeTab === "lectures"
+      ? `<button class="btn btn-sm" type="button" data-view-toggle="1">
           ${useMatrix ? ICONS.folder : ICONS.grid}
           <span>${useMatrix ? "عرض كأقسام كلاسيكية (القديم)" : "عرض كجدول محاضرات (الجديد)"}</span>
-        </button>
-        ${bulkToggle}
+        </button>`
+      : "";
+  const toggle = `<div class="subject-toolbar">
+        ${subtabsHtml}
+        ${viewToggleBtn}
       </div>`;
-  const body = useMatrix
-    ? isUnitsSubject(subject)
-      ? renderUnitsHub(subject)
-      : renderMatrix(subject)
-    : renderClassicSections(subject);
+  const body =
+    activeTab === "sections" || activeTab === "review"
+      ? isUnitsSubject(subject)
+        ? renderUnitsHub(subject, activeTab)
+        : renderMatrix(subject, activeTab)
+      : useMatrix
+        ? isUnitsSubject(subject)
+          ? renderUnitsHub(subject, "lectures")
+          : renderMatrix(subject, "lectures")
+        : renderClassicSections(subject);
 
   viewEl.innerHTML = `<div class="subject-wrap" style="--accent:${subject.accent}">
     <div class="subject-head">
@@ -4580,10 +4629,25 @@ function route() {
   }
 
   clearSearch();
+  const prevSubjectId = state.subjectId;
   state.feature = null;
   state.subjectId = subject.id;
   state.lastSubject = subject.id;
   state.tabsExpanded = false;
+  if (prevSubjectId !== subject.id) state.subjectTab = "lectures";
+  if (parsed.sectionId) {
+    if (parsed.sectionId === "sections" || parsed.sectionId === "labs") {
+      state.subjectTab = "sections";
+    } else if (
+      parsed.sectionId === "midterm-revision" ||
+      parsed.sectionId === "review" ||
+      subject.sections?.some((s) => isReviewSection(s) && s.id === parsed.sectionId)
+    ) {
+      state.subjectTab = "review";
+    } else if (/^(?:lec-\d+|unit-.+)$/.test(parsed.sectionId)) {
+      state.subjectTab = "lectures";
+    }
+  }
   render();
   scheduleLazyExamStats();
   lastConfirmedHash = location.hash || "";
@@ -4882,6 +4946,20 @@ viewEl.addEventListener("click", (event) => {
   if (summarizeBtn) {
     const subject = subjectById(summarizeBtn.dataset.summarizeSubject);
     if (subject) navigate(`guides/${subject.id}`);
+    return;
+  }
+
+  const subjectTabBtn = event.target.closest("[data-subject-tab]");
+  if (subjectTabBtn) {
+    const nextTab = subjectTabBtn.dataset.subjectTab;
+    if (["lectures", "sections", "review"].includes(nextTab) && state.subjectTab !== nextTab) {
+      state.subjectTab = nextTab;
+      window.HubAnalytics?.trackEvent?.("material_tab_switch", {
+        subject_id: state.subjectId || undefined,
+        tab: nextTab,
+      });
+      render();
+    }
     return;
   }
 

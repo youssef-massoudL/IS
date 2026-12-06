@@ -13365,3 +13365,102 @@ body.is-exam-active {
     padding: 14px;
   }
 }
+
+/* ---------- subject segmented tabs (lectures / sections / review) ---------- */
+.subject-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+.subject-subtabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.subject-subtab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: var(--text-sm, 0.875rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.subject-subtab svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.subject-subtab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--border) 65%, transparent);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .subject-subtab:hover {
+    color: var(--text);
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+  }
+}
+
+.subject-subtab.is-active {
+  background: var(--surface);
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--accent, var(--home-theme)) 40%, var(--border));
+  box-shadow: var(--shadow-sm);
+}
+
+.subject-subtab.is-active svg {
+  color: var(--accent, var(--home-theme));
+}
+
+.subject-subtab.is-active .subject-subtab-count {
+  background: color-mix(in srgb, var(--accent, var(--home-theme)) 16%, var(--surface));
+  color: var(--accent-text, var(--text));
+}
+
+[data-theme="dark"] .subject-subtab.is-active {
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--accent, var(--home-theme)) 48%, var(--border));
+}
+
+@media (max-width: 600px) {
+  .subject-subtabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .subject-subtab {
+    justify-content: center;
+    padding: 6px 8px;
+    font-size: 0.8rem;
+  }
+}

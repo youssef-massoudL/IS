@@ -9,6 +9,7 @@ const FALLBACK_SHELL = [
   "assets/styles.css",
   "assets/data.js",
   "assets/hub-core.js",
+  "assets/analytics.js",
   "assets/qr.js",
   "assets/quiz.js",
   "assets/pomodoro.js",
@@ -173,6 +174,20 @@ async function handleRequest(event) {
 
   if (request.method !== "GET") return fetch(request);
   if (url.pathname.endsWith("/assets/sw-manifest.json")) return fetch(request);
+
+  if (url.pathname.includes("/data/")) {
+    try {
+      const response = await fetch(new Request(request, { cache: "no-store" }));
+      if (response && response.ok && isCacheableRequest(url, response)) {
+        const cache = await caches.open(shellCacheName());
+        await cache.put(request, response.clone());
+      }
+      return response;
+    } catch (error) {
+      const cachedData = await cachedResponse(request);
+      return cachedData || offlineResponse(request);
+    }
+  }
 
   const cached = await cachedResponse(request);
   if (cached) {
