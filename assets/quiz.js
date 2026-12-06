@@ -1614,6 +1614,16 @@
           kind === "mistakes"
             ? "لا توجد أسئلة في بنك الأخطاء ضمن هذا النطاق."
             : "لا توجد أسئلة مطابقة لهذا النطاق.";
+        if (kind !== "mistakes") {
+          var expBankSize = subjectId === "all" ? allQuestions().length : bankFor(subjectId).length;
+          window.HubAnalytics?.trackError?.({
+            error_code: expBankSize === 0 ? "empty_question_bank" : "empty_quiz_pool",
+            context: "quiz.startSession.explicit",
+            subject_id: subjectId,
+            message: expBankSize === 0 ? "Question bank served 0 questions" : "Explicit quiz matched 0 questions",
+            fatal: expBankSize === 0,
+          });
+        }
         rerender();
         return;
       }
@@ -1625,6 +1635,14 @@
     }
     if (!pool.length) {
       ui.message = "لا توجد أسئلة مطابقة للفلاتر الحالية.";
+      var bankSize = subjectId === "all" ? allQuestions().length : bankFor(subjectId).length;
+      window.HubAnalytics?.trackError?.({
+        error_code: bankSize === 0 ? "empty_question_bank" : "empty_quiz_pool",
+        context: "quiz.startSession",
+        subject_id: subjectId,
+        message: bankSize === 0 ? "Question bank served 0 questions" : "Selected quiz filters matched 0 questions",
+        fatal: bankSize === 0,
+      });
       rerender();
       return;
     }
@@ -1674,6 +1692,16 @@
     ui.message = "";
     ui.finishConfirm = false;
     store.setJson(examKey(subjectId), session);
+    window.HubAnalytics?.trackEvent?.("quiz_start", {
+      subject_id: subjectId,
+      quiz_kind: kind,
+      quiz_mode: config.mode || "practice",
+      reveal_mode: revealMode,
+      question_count: chosen.length,
+      exam_type_label: examTypeLabel,
+      is_custom: Boolean(hasExplicit && kind !== "mistakes"),
+      exams_only: Boolean(config.examsOnly),
+    });
     rerender();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -1695,6 +1723,13 @@
       ui.screen = "builder";
       ui.session = null;
       ui.message = "لا توجد أسئلة متاحة لهذا الجزء حالياً.";
+      window.HubAnalytics?.trackError?.({
+        error_code: "empty_custom_quiz",
+        context: "quiz.startCustomQuiz",
+        subject_id: subjectId,
+        message: "Custom quiz had 0 valid questionIds",
+        fatal: false,
+      });
       rerender();
       return false;
     }
@@ -1786,6 +1821,12 @@
       ui.retryingId = id;
       ui.message = "";
     }
+    window.HubAnalytics?.trackEvent?.("mistake_retry", {
+      subject_id: question.subjectId || undefined,
+      question_id: id,
+      is_correct: selected === question.answer,
+      moved_to_mastered: Boolean(ui.retryFeedback && ui.retryFeedback.movedToCorrected),
+    });
     rerender();
   }
 
@@ -2036,6 +2077,22 @@
     }
     store.setJson(examKey(session.subjectId), session);
     recordHistoryFromSession(session);
+    var durationSec = session.startedAt
+      ? Math.max(0, Math.round((Date.now() - Date.parse(session.startedAt)) / 1000))
+      : undefined;
+    window.HubAnalytics?.trackEvent?.("quiz_complete", {
+      subject_id: session.subjectId,
+      quiz_kind: session.kind,
+      quiz_mode: session.mode || "practice",
+      reveal_mode: session.revealMode || "after",
+      question_count: session.ids.length,
+      correct_count: session.score.correct,
+      wrong_count: session.ids.length - session.score.correct,
+      score_pct: percent(session.score.correct, session.ids.length),
+      duration_sec: durationSec,
+      auto_submitted: Boolean(auto),
+      mastered_count: ui.mastered,
+    });
     ui.screen = "result";
     clearTimer();
     setExamActiveClass(false);
@@ -3417,6 +3474,15 @@
       return;
     }
     if (action === "exit") {
+      if (ui.session && !ui.session.finished) {
+        window.HubAnalytics?.trackEvent?.("quiz_abandon", {
+          subject_id: ui.session.subjectId,
+          quiz_kind: ui.session.kind,
+          answered_count: answeredCount(ui.session),
+          question_count: ui.session.ids.length,
+          reason: "exit_button",
+        });
+      }
       ui.finishConfirm = false;
       ui.screen = "builder";
       ui.session = null;
@@ -3500,6 +3566,21 @@
     }
   }
 
+  function startQuickPractice(subjectId) {
+    var target = subjectId || ui.subjectId || "all";
+    ui.kind = "practice";
+    ui.subjectId = target;
+    startSession("practice", target, {
+      difficulty: "all",
+      mode: "practice",
+      revealMode: "instant",
+      count: 10,
+      shuffle: true,
+      lectures: [],
+    });
+    startTimer();
+  }
+
   window.HubQuiz = {
     init: init,
     updateData: updateData,
@@ -3515,6 +3596,7 @@
     renderPractice: renderPractice,
     renderMistakes: renderMistakes,
     startCustomQuiz: startCustomQuiz,
+    startQuickPractice: startQuickPractice,
     getSummary: getSummary,
     hasActiveSession: hasActiveSession,
     exportProgress: exportProgress,

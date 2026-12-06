@@ -2024,5 +2024,6077 @@
     ],
     "answer": 1,
     "explanation": "Correct answer: Total citable items (articles & reviews) published during the previous two years"
+  },
+  {
+    "id": "rm-l5-130",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is an oral report?",
+    "options": [
+      "A written document submitted to a journal.",
+      "The presentation of one's research work in a scientific meeting.",
+      "A report read only by the researcher.",
+      "An informal discussion among colleagues."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The presentation of one's research work in a scientific meeting.."
+  },
+  {
+    "id": "rm-l5-131",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is NOT a scientific meeting for an oral report?",
+    "options": [
+      "Conference",
+      "Journal submission",
+      "Seminar",
+      "Workshop"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Journal submission."
+  },
+  {
+    "id": "rm-l5-132",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a key advantage of an oral report?",
+    "options": [
+      "It eliminates the need for a written report.",
+      "It allows the researcher to present unclear results and seek expert opinions.",
+      "It is always shorter and requires less preparation.",
+      "It guarantees publication of the research."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It allows the researcher to present unclear results and seek expert opinions.."
+  },
+  {
+    "id": "rm-l5-133",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "For a typical departmental seminar, what is the usual duration?",
+    "options": [
+      "30 minutes",
+      "45 minutes",
+      "60 minutes",
+      "90 minutes"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: 45 minutes."
+  },
+  {
+    "id": "rm-l5-134",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In some meetings, how is the time duration for an oral report determined?",
+    "options": [
+      "By the number of days of the meeting.",
+      "By the number of speakers.",
+      "By the status of the speaker.",
+      "All of the above. Topic: Oral Report Structure and Content"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: All of the above. Topic: Oral Report Structure and Content."
+  },
+  {
+    "id": "rm-l5-135",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Before preparing an oral report, what should be drawn based on time and audience?",
+    "options": [
+      "A graph",
+      "An outline",
+      "A use case diagram",
+      "A UML diagram"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: An outline."
+  },
+  {
+    "id": "rm-l5-136",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "According to the lecture, what is the key to a successful presentation?",
+    "options": [
+      "Making it very detailed and long.",
+      "Making it long enough to cover the topic and short enough to arouse curiosity.",
+      "Making it short and entertaining.",
+      "Making it strictly within the time limit."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Making it long enough to cover the topic and short enough to arouse curiosity.."
+  },
+  {
+    "id": "rm-l5-137",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How long does a short time report typically last?",
+    "options": [
+      "0-5 minutes",
+      "5-10 minutes",
+      "10-15 minutes",
+      "15-30 minutes"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: 10-15 minutes."
+  },
+  {
+    "id": "rm-l5-138",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a short time report, what should be done with less informative materials?",
+    "options": [
+      "They should be expanded.",
+      "They should be kept for the Q&A.",
+      "They should be dropped.",
+      "They should be added to the slides."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: They should be dropped.."
+  },
+  {
+    "id": "rm-l5-139",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a short time report, how should time be allocated?",
+    "options": [
+      "Most time should be spent on methodology.",
+      "Much time should be reserved for results, conclusion, and further directions.",
+      "Equal time for all sections.",
+      "Most time for introduction and background. results and conclusion.",
+      "Discuss problem definition, introduce topic, present results, describe methods, give technical details.",
+      "Present results, introduce topic, discuss problem, describe methods, give technical details.",
+      "Give technical details, introduce topic, discuss problem, describe methods, present results."
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Most time should be spent on methodology.."
+  },
+  {
+    "id": "rm-l5-140",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which part of an oral report should be presented very briefly in a short time report?",
+    "options": [
+      "Results and conclusion",
+      "Introduction and background",
+      "Methods and techniques",
+      "Problem definition"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Methods and techniques."
+  },
+  {
+    "id": "rm-l5-141",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the first step recommended when preparing an oral report?",
+    "options": [
+      "Practice hand gestures.",
+      "Establish a clear intention by asking about your goal and message.",
+      "Create slides with many images.",
+      "Write the full script word-for-word."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Establish a clear intention by asking about your goal and message.."
+  },
+  {
+    "id": "rm-l5-142",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "To engage the audience, what should a presenter do?",
+    "options": [
+      "Research the audience and adapt the approach.",
+      "Tell stories.",
+      "Both a and b.",
+      "Use complex technical jargon."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Both a and b.."
+  },
+  {
+    "id": "rm-l5-143",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does it mean to \"stay on point\" in a presentation?",
+    "options": [
+      "To mix up the content for different audiences.",
+      "To clarify your objective and shape all content around it.",
+      "To make the presentation relevant to the audience.",
+      "To adapt your approach based on feedback."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: To clarify your objective and shape all content around it.."
+  },
+  {
+    "id": "rm-l5-144",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is logical continuity in a presentation?",
+    "options": [
+      "Using soft skills to connect with the audience.",
+      "Moving from the simple to the complex, from the known to the unknown.",
+      "Establishing a clear intention from the start.",
+      "Making the content relevant to the audience's interests."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Moving from the simple to the complex, from the known to the unknown.."
+  },
+  {
+    "id": "rm-l5-145",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "According to the lecture, what is the 5/5/5 rule for slides?",
+    "options": [
+      "5 slides per minute, 5 key points per slide, 5 images total.",
+      "No more than 5 words per line, 5 lines per slide, 5 text-heavy slides in a row.",
+      "5 minutes for introduction, 5 for methods, 5 for results.",
+      "5 speakers, 5 slides each, 5 minutes each.",
+      "Avoid rehearsals to keep the delivery fresh.",
+      "Use as many technical details as possible."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: No more than 5 words per line, 5 lines per slide, 5 text-heavy slides in a row.."
+  },
+  {
+    "id": "rm-l5-146",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Is it necessary to rehearse before an oral presentation?",
+    "options": [
+      "Yes, it is essential for a smooth delivery.",
+      "No, rehearsals make the presentation sound rehearsed and unnatural.",
+      "Only if you are a beginner.",
+      "Only if the presentation is long."
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Yes, it is essential for a smooth delivery.."
+  },
+  {
+    "id": "rm-l5-147",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the recommended use of images in slides?",
+    "options": [
+      "To make the slides look attractive, even if unrelated to content.",
+      "To support your message and keep the content light.",
+      "To fill any empty space on the slide.",
+      "To replace the need for text entirely."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: To support your message and keep the content light.."
+  },
+  {
+    "id": "rm-l5-148",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is an essential element of the title page in a presentation?",
+    "options": [
+      "Outline of the presentation",
+      "Background information",
+      "Presentation date",
+      "Problem statement"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Presentation date."
+  },
+  {
+    "id": "rm-l5-149",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which part of the presentation structure is considered optional?",
+    "options": [
+      "Outline",
+      "Background",
+      "Problem statement",
+      "Methodology"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Background."
+  },
+  {
+    "id": "rm-l5-150",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How should a presenter handle the time frame during the presentation?",
+    "options": [
+      "Speak as fast as possible to cover all content.",
+      "Modulate the voice as required and do not violate the time frame.",
+      "Ignore the time if the content is important.",
+      "Let the audience decide when to stop.",
+      "Objectives and scope"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Modulate the voice as required and do not violate the time frame.."
+  },
+  {
+    "id": "rm-l5-151",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which section of the presentation provides a global view of the research steps and logic?",
+    "options": [
+      "Outline",
+      "Background",
+      "Problem statement",
+      "Methodology"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Methodology."
+  },
+  {
+    "id": "rm-l5-152",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In which section of the presentation do you provide a quick summary and highlight achievements?",
+    "options": [
+      "Outline",
+      "Background",
+      "Conclusion",
+      "Objectives and scope"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Conclusion."
+  },
+  {
+    "id": "rm-l5-153",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How can a presenter make the session interactive?",
+    "options": [
+      "By posing questions to the audience.",
+      "By telling personal stories.",
+      "By using many animations.",
+      "By speaking in a loud voice."
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: By posing questions to the audience.."
+  },
+  {
+    "id": "rm-l5-154",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the recommended structure for the flow of a presentation?",
+    "options": [
+      "First tell them what you told them, then tell them, then tell them what you are going to tell.",
+      "First tell them what you are going to tell, then tell them, then tell them what you told them.",
+      "Tell them, then tell them what you told them, then tell them what you are going to tell.",
+      "Tell them what you told them, then what you are going to tell, then tell them."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: First tell them what you are going to tell, then tell them, then tell them what you told them.."
+  },
+  {
+    "id": "rm-l5-155",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is research reporting?",
+    "options": [
+      "The process of conducting experiments.",
+      "The oral or written presentation of important and useful aspects of the research work.",
+      "The review of literature.",
+      "Speed up the delivery to cover more.",
+      "Hand out written notes."
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: The process of conducting experiments.."
+  },
+  {
+    "id": "rm-l5-156",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How should clarifications be given during Q&A?",
+    "options": [
+      "They should be clear and convincing, and avoid arguments.",
+      "They should be lengthy to cover all aspects.",
+      "They should be defensive to protect your work.",
+      "They should be deferred to the expert panel."
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: They should be clear and convincing, and avoid arguments.."
+  },
+  {
+    "id": "rm-l5-157",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the best way to combat stage fright?",
+    "options": [
+      "Memorize the entire presentation.",
+      "Practice and seek feedback.",
+      "Avoid eye contact with the audience.",
+      "Read from the slides."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Practice and seek feedback.."
+  },
+  {
+    "id": "rm-l5-158",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following should be avoided during a presentation?",
+    "options": [
+      "Using body language.",
+      "Making eye contact with the audience.",
+      "Repeated use of filler words like \"well\" and \"you know\".",
+      "Smiling occasionally."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Repeated use of filler words like \"well\" and \"you know\".."
+  },
+  {
+    "id": "rm-l5-159",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What should a presenter concentrate on regarding body language?",
+    "options": [
+      "Standing rigidly without movement.",
+      "Smooth movements, occasional smile, and pleasing manners.",
+      "Moving constantly to show energy.",
+      "Keeping hands in pockets."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Smooth movements, occasional smile, and pleasing manners.."
+  },
+  {
+    "id": "rm-l5-160",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How should eye contact be maintained?",
+    "options": [
+      "Stare at one person in the audience.",
+      "Look at the slides most of the time.",
+      "Let your eyes move uniformly around the entire audience.",
+      "Avoid eye contact to reduce nervousness.",
+      "The data analysis phase. Topic: Types of Research Documents"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Look at the slides most of the time.."
+  },
+  {
+    "id": "rm-l5-161",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a research paper?",
+    "options": [
+      "A report of entire work for a Ph.D. degree.",
+      "A report published in a journal, magazine, or conference proceedings.",
+      "A practice document for a Master's degree.",
+      "An oral presentation script."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: A report published in a journal, magazine, or conference proceedings.."
+  },
+  {
+    "id": "rm-l5-162",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is scientific writing intended to do?",
+    "options": [
+      "To present clearly the purpose and outcome of a specific research investigation.",
+      "To write in a complex and technical style.",
+      "To summarize only the positive results.",
+      "To replace the need for an oral report."
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: To present clearly the purpose and outcome of a specific research investigation.."
+  },
+  {
+    "id": "rm-l5-163",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why is reporting a crucial part of research?",
+    "options": [
+      "Because it is the last and major part, and without it the study is incomplete and useless.",
+      "Because it is required by the university for graduation.",
+      "Because it helps the researcher avoid future work.",
+      "Because it is easier than conducting the research."
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Because it is the last and major part, and without it the study is incomplete and useless.."
+  },
+  {
+    "id": "rm-l5-164",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the \"Iron Rule\" in academic matters?",
+    "options": [
+      "Teach or Transcend.",
+      "Publish or Perish.",
+      "Research or Relinquish.",
+      "Network or Neglect."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Publish or Perish.."
+  },
+  {
+    "id": "rm-l5-165",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why should a researcher report his findings?",
+    "options": [
+      "To prevent others from working on the same problem.",
+      "Because without reporting, the correctness, validity, and originality of the work are under question.",
+      "Because it is a tradition in academia.",
+      "To show superiority over other researchers."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Because without reporting, the correctness, validity, and originality of the work are under question.."
+  },
+  {
+    "id": "rm-l5-166",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is a characteristic of a good report?",
+    "options": [
+      "It must be written in a highly complex style.",
+      "It should be free from contradictions and confusion.",
+      "It should avoid formal structure.",
+      "It must be very brief.",
+      "A report that does not require original contributions."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: It should avoid formal structure.."
+  },
+  {
+    "id": "rm-l5-167",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a key requirement for a Ph.D. dissertation?",
+    "options": [
+      "It must be short and concise.",
+      "It should contain original contributions to the research topic.",
+      "It need not be formal.",
+      "It is not required to be original."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It should contain original contributions to the research topic.."
+  },
+  {
+    "id": "rm-l5-168",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the purpose of a Master's dissertation?",
+    "options": [
+      "It is designed as practice for a Ph.D. thesis and helps learn the present status of the topic.",
+      "It is a publishable document in high-impact journals.",
+      "It is more rigorous than a Ph.D. dissertation.",
+      "It focuses on breadth rather than depth."
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: It is designed as practice for a Ph.D. thesis and helps learn the present status of the topic.."
+  },
+  {
+    "id": "rm-l5-169",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How does a Master's program differ from a Doctoral program?",
+    "options": [
+      "Master's program is very focused and specialized, while Doctoral program is versatile.",
+      "Master's program requires intensive research training, while Doctoral program requires coursework.",
+      "Master's program provides variety of courses in a short period, while Doctoral program needs intensive research training.",
+      "Master's program requires a dissertation, while Doctoral program does not."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Master's program provides variety of courses in a short period, while Doctoral program needs intensive research training.."
+  },
+  {
+    "id": "rm-l5-170",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is true about a Master's program?",
+    "options": [
+      "It is very focused and specialized.",
+      "It provides breadth not necessarily depth.",
+      "It requires passing field-specific major exams.",
+      "It is only for those pursuing academic careers."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It provides breadth not necessarily depth.."
+  },
+  {
+    "id": "rm-l5-171",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the recommended approach for preparing a report?",
+    "options": [
+      "Write the final version in one go.",
+      "Prepare multiple drafts, such as first, second, and third drafts.",
+      "Avoid revising to maintain originality.",
+      "Let a professional writer prepare it.",
+      "Informal style for Ph.D. dissertation."
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Let a professional writer prepare it.."
+  },
+  {
+    "id": "rm-l5-172",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How does reporting help the researcher?",
+    "options": [
+      "It helps get feedback from other researchers and experts.",
+      "It guarantees promotion.",
+      "It eliminates the need for further research.",
+      "It makes the research easier to conduct."
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: It helps get feedback from other researchers and experts.."
+  },
+  {
+    "id": "rm-l5-173",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the presentation structure, what is the purpose of the \"Future Research\" slide?",
+    "options": [
+      "To discuss the background of the research.",
+      "To present the results and analysis.",
+      "To state the research vision and potential future work.",
+      "To thank the audience."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: To state the research vision and potential future work.."
+  },
+  {
+    "id": "rm-l5-174",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What should be done during the Q&A session?",
+    "options": [
+      "Anticipate questions and prepare for them.",
+      "Avoid difficult questions.",
+      "Let the moderator answer all questions.",
+      "Rush through the questions to end early."
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Anticipate questions and prepare for them.."
+  },
+  {
+    "id": "rm-l6-175",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the first recommended step when preparing the outline of a report?",
+    "options": [
+      "Begin typing the final draft.",
+      "Write down various topics, subtopics, and the material to be presented in them.",
+      "Send a draft to colleagues for feedback.",
+      "Design all tables and charts."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Write down various topics, subtopics, and the material to be presented in them.."
+  },
+  {
+    "id": "rm-l6-176",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the primary importance of a report's outline?",
+    "options": [
+      "To finalize the reference list.",
+      "To ensure logical relationships between parts and smooth flow of content.",
+      "To determine the number of pages.",
+      "To select the journal for submission."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: To ensure logical relationships between parts and smooth flow of content.."
+  },
+  {
+    "id": "rm-l6-177",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The three-stage preparation of a report consists of:",
+    "options": [
+      "Proposal, Draft, Submission.",
+      "Data Collection, Analysis, Writing.",
+      "First draft (rough), Second draft (rewriting/polishing), Third draft (final).",
+      "Introduction, Body, Conclusion."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: First draft (rough), Second draft (rewriting/polishing), Third draft (final).."
+  },
+  {
+    "id": "rm-l6-178",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What should be included in the First (Rough) Draft?",
+    "options": [
+      "Perfect grammar and final formatting.",
+      "Only the conclusions and future directions.",
+      "What was done, the procedure, difficulties faced, broad findings, and concluding remarks.",
+      "The complete list of references."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: What was done, the procedure, difficulties faced, broad findings, and concluding remarks.."
+  },
+  {
+    "id": "rm-l6-179",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A recommended strategy during the Second Draft is to edit the manuscript by:",
+    "options": [
+      "Assuming you are the intended reader.",
+      "Imagining that someone else has written it.",
+      "Focusing only on adding more data.",
+      "Changing all sentences to passive voice."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Imagining that someone else has written it.."
+  },
+  {
+    "id": "rm-l6-180",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the Second Draft, what should be done with complicated sentences?",
+    "options": [
+      "They should be highlighted for the supervisor.",
+      "They should be rewritten and broken into simpler ones.",
+      "They should be kept to demonstrate complexity.",
+      "They should be moved to the appendices."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: They should be rewritten and broken into simpler ones.."
+  },
+  {
+    "id": "rm-l6-181",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The focus of the Third Draft is on:",
+    "options": [
+      "Adding more jargon to sound authoritative.",
+      "Concentrating on final touches to make the report weighty, authoritative, attractive, and convincing.",
+      "Changing the core research findings.",
+      "Converting the report into a presentation."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Concentrating on final touches to make the report weighty, authoritative, attractive, and convincing.."
+  },
+  {
+    "id": "rm-l6-182",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is advised regarding the use of personal pronouns in a research report?",
+    "options": [
+      "Use \"I\" frequently to establish ownership.",
+      "It is better to avoid them; some supervisors prefer \"we\".",
+      "Use \"the author\" exclusively for clarity.",
+      "Use \"you\" to engage the reader directly."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It is better to avoid them; some supervisors prefer \"we\".."
+  },
+  {
+    "id": "rm-l6-183",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "According to the lecture, which tense should be used to describe data collection and work done?",
+    "options": [
+      "Present tense",
+      "Future tense",
+      "Past tense",
+      "Present perfect tense"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Past tense."
+  },
+  {
+    "id": "rm-l6-184",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which tense is appropriate for interpretations, assessments, and discussions?",
+    "options": [
+      "Past tense",
+      "Future tense",
+      "Present tense",
+      "Conditional tense"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Present tense."
+  },
+  {
+    "id": "rm-l6-185",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a recommended practice for ensuring your paper is well-received before journal submission?",
+    "options": [
+      "Submit it to as many journals as possible simultaneously.",
+      "Ask colleagues in the same field and those unfamiliar with the topic to read and comment.",
+      "Publish the abstract online first to gauge interest.",
+      "Translate it into another language for a wider audience."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Ask colleagues in the same field and those unfamiliar with the topic to read and comment.."
+  },
+  {
+    "id": "rm-l6-186",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The lecture advises that a research paper title should be:",
+    "options": [
+      "Long and descriptive, over 20 words.",
+      "Brief, preferably not more than 10-15 words, and may include helpful keywords.",
+      "A question to intrigue the reader.",
+      "Written only after completing the abstract."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Brief, preferably not more than 10-15 words, and may include helpful keywords.."
+  },
+  {
+    "id": "rm-l6-187",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the primary purpose of an abstract?",
+    "options": [
+      "To thank everyone who helped.",
+      "To list all references used.",
+      "To provide positive information and a summary so a reader can decide whether to read the full paper.",
+      "To detail the methodology in depth."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: To provide positive information and a summary so a reader can decide whether to read the full paper.."
+  },
+  {
+    "id": "rm-l6-188",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "An effective abstract should contain:",
+    "options": [
+      "Jokes or puns related to the topic.",
+      "The final results and main conclusions of the paper.",
+      "All raw data collected.",
+      "A lengthy background of the field."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The final results and main conclusions of the paper.."
+  },
+  {
+    "id": "rm-l6-189",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is typically part of the introductory chapter(s) of a report?",
+    "options": [
+      "Detailed statistical analysis",
+      "Features of the topic, present status of the field, and statement of the problem undertaken.",
+      "Copies of research publications",
+      "Computer programs"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Features of the topic, present status of the field, and statement of the problem undertaken.."
+  },
+  {
+    "id": "rm-l6-190",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How should the main chapters describing actual research work be organized?",
+    "options": [
+      "Each chapter should contain introduction, research work, results, and conclusion.",
+      "All results should be placed in a single chapter at the end.",
+      "Methodology should be omitted if it is standard.",
+      "They should be written before the introduction and conclusion."
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Each chapter should contain introduction, research work, results, and conclusion.."
+  },
+  {
+    "id": "rm-l6-191",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the recommended way to present results where possible?",
+    "options": [
+      "Only in lengthy paragraphs.",
+      "In the form of figures, illustrations, and tables.",
+      "Exclusively in the appendices.",
+      "Using technical jargon only experts would understand."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: In the form of figures, illustrations, and tables.."
+  },
+  {
+    "id": "rm-l6-192",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What should be done after plotting a set of data or making a curve?",
+    "options": [
+      "Leave it for the reader to interpret.",
+      "Provide a proper explanation for the observed variations.",
+      "Ensure the figure caption repeats the text verbatim.",
+      "Use it only if it matches the hypothesis perfectly."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Provide a proper explanation for the observed variations.."
+  },
+  {
+    "id": "rm-l6-193",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How should equations be presented in the report?",
+    "options": [
+      "They should be left-aligned and unnumbered.",
+      "They should be centered and numbered, and not repeated.",
+      "They should be placed only in footnotes.",
+      "They should be described in words but not written symbolically."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: They should be centered and numbered, and not repeated.."
+  },
+  {
+    "id": "rm-l6-194",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What should the conclusion at the end of a chapter include?",
+    "options": [
+      "Trivial matters and obvious points.",
+      "A brief summary, unanswered questions, and possible future research.",
+      "New data not discussed in the chapter.",
+      "Jokes to lighten the content."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: A brief summary, unanswered questions, and possible future research.."
+  },
+  {
+    "id": "rm-l6-195",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the function of appendices in a research report?",
+    "options": [
+      "To present the core findings of the study.",
+      "To list the references in alphabetical order.",
+      "To contain supplementary content relevant for understanding but which would break the continuity of the main discussion.",
+      "To replace the need for an abstract."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: To contain supplementary content relevant for understanding but which would break the continuity of the main discussion.."
+  },
+  {
+    "id": "rm-l6-196",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How should appendices be numbered?",
+    "options": [
+      "With Roman numerals (i, ii, iii...).",
+      "With lowercase letters (a, b, c...).",
+      "With capital alphabets (A, B, C...).",
+      "They should not be numbered."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: With capital alphabets (A, B, C...).."
+  },
+  {
+    "id": "rm-l6-197",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which information is essential for a journal article reference?",
+    "options": [
+      "The author's university and department.",
+      "The price of the journal issue.",
+      "Author name(s), article title, journal name, volume, page numbers, and year.",
+      "The editor's personal comments."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Author name(s), article title, journal name, volume, page numbers, and year.."
+  },
+  {
+    "id": "rm-l6-198",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "References in the list can be ordered:",
+    "options": [
+      "Only by the date of access.",
+      "Only alphabetically by the first author's name.",
+      "Either alphabetically by author or in the order they are cited in the report.",
+      "By the length of the article title."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Either alphabetically by author or in the order they are cited in the report.."
+  },
+  {
+    "id": "rm-l6-199",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "According to the lecture's typing specifications, the thesis should be:",
+    "options": [
+      "Single-spaced with 30 lines per page.",
+      "Double-spaced with not more than 25 lines per page.",
+      "Typed only on one side of the paper.",
+      "Handwritten for authenticity."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Double-spaced with not more than 25 lines per page.."
+  },
+  {
+    "id": "rm-l6-200",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is advised regarding the first word of a sentence?",
+    "options": [
+      "It should always be a technical term.",
+      "It should not be an abbreviation.",
+      "It should be in boldface.",
+      "It should be a verb."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It should not be an abbreviation.."
+  },
+  {
+    "id": "rm-l6-201",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What should be done with important terms when they are used for the first time?",
+    "options": [
+      "They should be underlined twice.",
+      "They can be in italic letters and bold face.",
+      "They should be placed in a footnote.",
+      "They should be avoided and replaced with simpler words."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: They can be in italic letters and bold face.."
+  },
+  {
+    "id": "rm-l6-202",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Choosing a journal or conference to target after you begin to prepare your paper will enable you to tailor your writing to the journal's audience.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l6-203",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Specific guidelines for authors can be found on the journal's website.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l6-204",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which factor asks: \"Does the journal provide a peer review service, considered a stamp of quality?\"",
+    "options": [
+      "Peer review",
+      "Relevance",
+      "Reputation"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Peer review."
+  },
+  {
+    "id": "rm-l6-205",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which factor asks: \"Does the journal publish papers similar to yours (theoretical/experimental/applied)?\"",
+    "options": [
+      "Peer review",
+      "Relevance",
+      "Reputation"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Relevance."
+  },
+  {
+    "id": "rm-l6-206",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which factor asks: \"Does the journal have a strong reputation in your field?\"",
+    "options": [
+      "Peer review",
+      "Relevance",
+      "Reputation"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Reputation."
+  },
+  {
+    "id": "rm-l6-207",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which factor considers whether the venue is broad or specialist?",
+    "options": [
+      "Scope",
+      "Cost",
+      "Timeliness"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Scope."
+  },
+  {
+    "id": "rm-l6-208",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which factor considers how fast the venue publishes?",
+    "options": [
+      "Scope",
+      "Cost",
+      "Timeliness"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Timeliness."
+  },
+  {
+    "id": "rm-l6-209",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which factor considers publication fees and charges for extras like color figures?",
+    "options": [
+      "Scope",
+      "Cost",
+      "Timeliness"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Cost."
+  },
+  {
+    "id": "rm-l6-210",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which factor relates to the language of publication and the potential need for language editing?",
+    "options": [
+      "Citation",
+      "Indexing",
+      "Language"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Language."
+  },
+  {
+    "id": "rm-l6-211",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which factor asks how likely the venue is to be cited by others in your field?",
+    "options": [
+      "Citation",
+      "Indexing",
+      "Language"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Citation."
+  },
+  {
+    "id": "rm-l6-212",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which factor asks if the venue is indexed in major databases like ISI Web of Science?",
+    "options": [
+      "Citation",
+      "Indexing",
+      "Language"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Indexing."
+  },
+  {
+    "id": "rm-l6-213",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Most international journals or conferences publish papers written in:",
+    "options": [
+      "Arabic",
+      "English",
+      "French",
+      "All of these"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: English."
+  },
+  {
+    "id": "rm-l6-214",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which factor considers if the journal's paper format (layout, style) is suitable for your work?",
+    "options": [
+      "Appearance",
+      "Citation",
+      "Reputation"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Appearance."
+  },
+  {
+    "id": "rm-l6-215",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The \"Top Ten Factors\" include which of the following?",
+    "options": [
+      "Appearance",
+      "Citation",
+      "Reputation",
+      "All of them"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: All of them."
+  },
+  {
+    "id": "rm-l6-216",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ is more preferred to journal publication in certain areas of computer science.",
+    "options": [
+      "Conference publication",
+      "Conference cost",
+      "Indexing",
+      "Journal"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Conference publication."
+  },
+  {
+    "id": "rm-l6-217",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Conferences are generally more timely than journals.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l6-218",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which tend to have higher standards of novelty?",
+    "options": [
+      "Conferences",
+      "Journals",
+      "Novel"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Conferences."
+  },
+  {
+    "id": "rm-l6-219",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ often only require 20-30% of the material to be new, compared to an earlier conference version.",
+    "options": [
+      "Conferences",
+      "Journals",
+      "Novel"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Journals."
+  },
+  {
+    "id": "rm-l6-220",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Conferences have higher standards than journals.",
+    "options": [
+      "False (Journals have higher standards)",
+      "True"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: False (Journals have higher standards)."
+  },
+  {
+    "id": "rm-l6-221",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which may have longer page limits?",
+    "options": [
+      "Conferences",
+      "Journals",
+      "Novel"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Journals."
+  },
+  {
+    "id": "rm-l6-222",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Journal reviews tend to be more detailed than conference reviews.",
+    "options": [
+      "Conferences",
+      "Journals",
+      "Novel"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Journals."
+  },
+  {
+    "id": "rm-l6-223",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ committees sometimes enlist inexperienced graduate students as reviewers to meet quotas.",
+    "options": [
+      "Conferences",
+      "Journals",
+      "Novel"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Conferences."
+  },
+  {
+    "id": "rm-l6-224",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Conference papers are typically limited in length.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l6-225",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The quality of reviews for conference papers is generally:",
+    "options": [
+      "High",
+      "Low",
+      "Medium"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Medium."
+  },
+  {
+    "id": "rm-l6-226",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A large number of papers must be reviewed within a short time in __.",
+    "options": [
+      "Conferences",
+      "Journals",
+      "Novel"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Conferences."
+  },
+  {
+    "id": "rm-l6-227",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In __, there are usually no page limits, allowing authors to explain ideas completely.",
+    "options": [
+      "Conferences",
+      "Journals",
+      "Novel"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Journals."
+  },
+  {
+    "id": "rm-l6-228",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ can choose qualified reviewers carefully.",
+    "options": [
+      "Editors",
+      "Reviewers",
+      "Publishers"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Editors."
+  },
+  {
+    "id": "rm-l6-229",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ can take adequate time to write thorough reviews.",
+    "options": [
+      "Editors",
+      "Reviewers",
+      "Publishers"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Reviewers."
+  },
+  {
+    "id": "rm-l6-230",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "By polishing a manuscript for journal publication, the author maximizes errors and improves clarity.",
+    "options": [
+      "False (minimizes errors)",
+      "True"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: False (minimizes errors)."
+  },
+  {
+    "id": "rm-l6-231",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Submitting papers to journals or conferences for publication is an important task for researchers.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l6-232",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "It is important your paper is sent to referees with current expertise in your field.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l6-233",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Many journals have __ where you can find instructions for authors.",
+    "options": [
+      "Browsers",
+      "Websites",
+      "Novels"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Websites."
+  },
+  {
+    "id": "rm-l6-234",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Having a great impact on others is to __ your work and aim for better versions.",
+    "options": [
+      "Polish",
+      "Publish",
+      "Pull",
+      "Drop"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Polish."
+  },
+  {
+    "id": "rm-l6-235",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Reviews from __ can provide great opinions to help you polish your work.",
+    "options": [
+      "Conferences",
+      "Journals",
+      "Novel",
+      "All of them"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: All of them."
+  },
+  {
+    "id": "rm-l6-236",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "It can be annoying if reviewers give opinions without fully understanding your work, which may impede publication.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l6-237",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Writing a rebuttal for conferences or replies for journals is quite an unimportant procedure.",
+    "options": [
+      "True",
+      "False (It is important)"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False (It is important)."
+  },
+  {
+    "id": "rm-l6-238",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A rebuttal is also an unimportant way to exchange ideas and clarify confusion raised by reviewers.",
+    "options": [
+      "True",
+      "False (It is important)"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False (It is important)."
+  },
+  {
+    "id": "rm-l6-239",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If an author receives a decision of \"accept with revisions,\" they must revise based on reviewer comments.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l6-240",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The __ is then submitted to the committee along with a point-by-point response.",
+    "options": [
+      "revised manuscript",
+      "decisions",
+      "comments"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: revised manuscript."
+  },
+  {
+    "id": "rm-l6-241",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A cover letter for a revised manuscript should be sent to the editor with the author's responses.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l6-242",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "This cover letter with responses is called a __.",
+    "options": [
+      "response letter",
+      "rebuttal letter",
+      "revised letter",
+      "A and B"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: A and B."
+  },
+  {
+    "id": "rm-l6-243",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "It is important to compose a good response letter, whether for a journal or conference.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l6-244",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A response/rebuttal letter can be written in __ main parts.",
+    "options": [
+      "Four",
+      "Two",
+      "One"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Two."
+  },
+  {
+    "id": "rm-l6-245",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A rebuttal letter is divided into an introductory part addressed to the __ and a second part with responses to the __.",
+    "options": [
+      "Journal-Reviewers",
+      "Reviewers-Journal",
+      "Writer-Responser"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Journal-Reviewers."
+  },
+  {
+    "id": "rm-l6-246",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Begin the rebuttal letter by mentioning the manuscript title and ID.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l6-247",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "You should address each and every point raised by the editor and reviewers.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l6-248",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When addressing reviewer comments, provide point-by-point responses.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l6-249",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When addressing reviewer comments, categorize the reviewers' comments.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l6-250",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Reviewer comments are usually in the form of paragraphs.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l6-251",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When adding new data or figures, mention their location in the manuscript.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l7-252",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a primary advantage of choosing a target journal or conference before you begin writing your paper?",
+    "options": [
+      "It guarantees your paper will be accepted.",
+      "It allows you to tailor your writing to the venue's audience and format.",
+      "It eliminates the need for peer review.",
+      "It allows you to publish the paper anonymously."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It allows you to tailor your writing to the venue's audience and format.."
+  },
+  {
+    "id": "rm-l7-253",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which factor asks if the venue provides a service considered a \"stamp of quality\" from the research community?",
+    "options": [
+      "Relevance",
+      "Reputation",
+      "Peer Review",
+      "Indexing"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Peer Review."
+  },
+  {
+    "id": "rm-l7-254",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The \"Relevance\" factor for choosing a publication venue primarily checks:",
+    "options": [
+      "The journal's impact factor.",
+      "If the venue publishes papers similar to yours in terms of topic and type (theoretical/experimental/applied).",
+      "How often the journal is cited.",
+      "The cost of publication. (theoretical/experimental/applied)."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: If the venue publishes papers similar to yours in terms of topic and type (theoretical/experimental/applied).."
+  },
+  {
+    "id": "rm-l7-255",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which factor involves checking if a journal is broad or specialized for a particular community?",
+    "options": [
+      "Timeliness",
+      "Scope",
+      "Language",
+      "Appearance"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Scope."
+  },
+  {
+    "id": "rm-l7-256",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The \"Cost\" factor for a journal includes considering charges for:",
+    "options": [
+      "Peer review feedback.",
+      "Extra pages, color figures, or supplementary data.",
+      "Editor's time.",
+      "Citation indexing."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Extra pages, color figures, or supplementary data.."
+  },
+  {
+    "id": "rm-l7-257",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why might an author need to have their paper checked by a native English speaker before submission?",
+    "options": [
+      "Because all journals are based in English-speaking countries.",
+      "Because most international journals or conferences publish papers written in English.",
+      "Because it is a mandatory requirement for all publications.",
+      "Because non-English papers are never cited. English."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Because most international journals or conferences publish papers written in English.."
+  },
+  {
+    "id": "rm-l7-258",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which factor assesses how likely other researchers are to cite papers from a particular venue?",
+    "options": [
+      "Indexing",
+      "Citation",
+      "Reputation",
+      "Appearance"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Citation."
+  },
+  {
+    "id": "rm-l7-259",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Checking if a journal is indexed in major databases like ISI Web of Science relates to which factor?",
+    "options": [
+      "Language",
+      "Indexing",
+      "Timeliness",
+      "Relevance"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Indexing."
+  },
+  {
+    "id": "rm-l7-260",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The \"Appearance\" factor refers to whether:",
+    "options": [
+      "The journal's website looks modern.",
+      "The journal publishes papers in a format suitable for your work (e.g., layout, style).",
+      "The journal has colorful covers.",
+      "The editors are well-known. style)."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The journal publishes papers in a format suitable for your work (e.g., layout, style).."
+  },
+  {
+    "id": "rm-l7-261",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "According to the lecture, what are two main reasons to prefer conference publication in some fields like computer science?",
+    "options": [
+      "Higher page limits and more detailed reviews.",
+      "Conferences are more timely and have higher standards of novelty.",
+      "Conferences are cheaper and have no review process.",
+      "Conference proceedings have a higher impact factor than journals."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Conferences are more timely and have higher standards of novelty.."
+  },
+  {
+    "id": "rm-l7-262",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The lecture states that journals often only require what percentage of material to be new compared to an earlier conference version?",
+    "options": [
+      "50-60%",
+      "80-90%",
+      "20-30%",
+      "100%"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: 20-30%."
+  },
+  {
+    "id": "rm-l7-263",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why do many universities evaluate faculty based on journal publications?",
+    "options": [
+      "Because journals have lower standards than conferences.",
+      "Because, in most scientific fields, journals have higher standards than conferences.",
+      "Because journal papers are always shorter.",
+      "Because conferences do not allow faculty to publish. conferences."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Because, in most scientific fields, journals have higher standards than conferences.."
+  },
+  {
+    "id": "rm-l7-264",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a cited disadvantage regarding the quality of reviews for conference papers?",
+    "options": [
+      "Reviews are always more detailed than journal reviews.",
+      "The quality is generally low due to page limits and short review timelines.",
+      "Conferences do not have a review process.",
+      "Only senior researchers review conference papers."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The quality is generally low due to page limits and short review timelines.."
+  },
+  {
+    "id": "rm-l7-265",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "For journals, what advantage do authors have regarding explaining their ideas?",
+    "options": [
+      "There are usually strict page limits.",
+      "There are usually no page limits, allowing complete explanation.",
+      "They must use only figures and no text.",
+      "They have a shorter time to explain."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: There are usually no page limits, allowing complete explanation.."
+  },
+  {
+    "id": "rm-l7-266",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What should you do as soon as your dissertation adviser says your research is ready for publication?",
+    "options": [
+      "Immediately publish it on a personal blog.",
+      "Submit one or more papers to research journals or conferences.",
+      "Wait for at least a year before submitting.",
+      "Start a completely new research project."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Submit one or more papers to research journals or conferences.."
+  },
+  {
+    "id": "rm-l7-267",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Before submission, it is important that your paper is sent to referees who have:",
+    "options": [
+      "A background in a completely different field.",
+      "Current expertise in the field of your research.",
+      "No prior publishing experience.",
+      "A personal connection to you."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Current expertise in the field of your research.."
+  },
+  {
+    "id": "rm-l7-268",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Where can you typically find a journal's specific instructions for authors?",
+    "options": [
+      "In a printed novel.",
+      "On the journal's website.",
+      "By contacting the publisher via telephone.",
+      "In general academic writing guides."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: On the journal's website.."
+  },
+  {
+    "id": "rm-l7-269",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "According to the lecture, what is the purpose of writing a rebuttal or reply to reviewers?",
+    "options": [
+      "To criticize the reviewers for their opinions.",
+      "To withdraw your paper from consideration.",
+      "To exchange ideas, clarify confusion, and show how you've improved the manuscript.",
+      "To submit a completely new paper on a different topic. manuscript."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: To exchange ideas, clarify confusion, and show how you've improved the manuscript.."
+  },
+  {
+    "id": "rm-l7-270",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "After receiving a decision of \"accept with major/minor revisions,\" what must the author do?",
+    "options": [
+      "Submit the same manuscript to a different journal.",
+      "Revise the manuscript based on the peer reviewer comments.",
+      "Ignore the comments and publish the paper elsewhere.",
+      "Thank the editor and consider the process complete."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Revise the manuscript based on the peer reviewer comments.."
+  },
+  {
+    "id": "rm-l7-271",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the document called that is submitted along with a revised manuscript, containing point-by-point responses to reviewers?",
+    "options": [
+      "A cover letter only.",
+      "A response letter or rebuttal letter.",
+      "A new abstract.",
+      "A legal disclaimer."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: A response letter or rebuttal letter.."
+  },
+  {
+    "id": "rm-l7-272",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "One way to structure a rebuttal letter is to divide it into two sections. What are these sections?",
+    "options": [
+      "A critique of the journal and a list of new references.",
+      "An introduction to the author and a summary of the original submission.",
+      "An introductory part addressed to the editor and a second part with detailed responses to reviewers.",
+      "A methods section and a results section. responses to reviewers."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: An introductory part addressed to the editor and a second part with detailed responses to reviewers.."
+  },
+  {
+    "id": "rm-l7-273",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a recommended first step when beginning your rebuttal letter?",
+    "options": [
+      "Immediately list all the flaws in the review.",
+      "Mention the manuscript title and ID.",
+      "Ask for the reviewer's names.",
+      "Demand immediate acceptance."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Mention the manuscript title and ID.."
+  },
+  {
+    "id": "rm-l7-274",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How should you address the points raised by editors and reviewers in your rebuttal?",
+    "options": [
+      "Only address the major comments and ignore minor ones.",
+      "Address each and every point, copying comments and writing replies clearly after each. Part 2: References and Citation (Questions 28-99)",
+      "Write a single general paragraph thanking them without specific responses.",
+      "Argue that the reviewers are incorrect on all points. after each."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Address each and every point, copying comments and writing replies clearly after each. Part 2: References and Citation (Questions 28-99)."
+  },
+  {
+    "id": "rm-l7-275",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If a reviewer's comments are in the form of long paragraphs, what should you do?",
+    "options": [
+      "Respond with an equally long paragraph.",
+      "Split them into separate points to address individually.",
+      "Ignore them as they are too vague.",
+      "Thank the reviewer for being concise."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Split them into separate points to address individually.."
+  },
+  {
+    "id": "rm-l7-276",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What should you do if you feel a reviewer has misunderstood something in your manuscript?",
+    "options": [
+      "Point out their lack of expertise rudely.",
+      "Clarify the point politely in your response.",
+      "Do not mention it to avoid conflict.",
+      "Withdraw your manuscript immediately."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Clarify the point politely in your response.."
+  },
+  {
+    "id": "rm-l7-277",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When you add new data or figures based on reviewer comments, what should you do in the rebuttal?",
+    "options": [
+      "Assume the reviewer will find them.",
+      "Mention their location in the revised manuscript.",
+      "Keep them secret to surprise the reviewer.",
+      "Send them in a separate email."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Mention their location in the revised manuscript.."
+  },
+  {
+    "id": "rm-l7-278",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What tone should be maintained throughout the rebuttal letter?",
+    "options": [
+      "Sarcastic and dismissive.",
+      "Polite and respectful.",
+      "Aggressive and demanding.",
+      "Informal and casual."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Polite and respectful.."
+  },
+  {
+    "id": "rm-l7-279",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ are a list of sources chosen by the writers to represent the best materials related to the research topic.",
+    "options": [
+      "References",
+      "Materials",
+      "Novels",
+      "Researches"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: References."
+  },
+  {
+    "id": "rm-l7-280",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ serve as the cornerstone for every research article.",
+    "options": [
+      "Materials",
+      "Novels",
+      "Researches",
+      "References"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: References."
+  },
+  {
+    "id": "rm-l7-281",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ are highly significant in research writing.",
+    "options": [
+      "Materials",
+      "Novels",
+      "Researches",
+      "References"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: References."
+  },
+  {
+    "id": "rm-l7-282",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ set the stage for the hypothesis and serve to establish the need for the research investigation.",
+    "options": [
+      "Hypotheses",
+      "Novels",
+      "Researches",
+      "References"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: References."
+  },
+  {
+    "id": "rm-l7-283",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ provide a suitable context through which the study findings should be seen and evaluated.",
+    "options": [
+      "Hypotheses",
+      "References aid",
+      "Researchers",
+      "References"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: References aid."
+  },
+  {
+    "id": "rm-l7-284",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ assist writers in explaining the purpose for the study and providing insights on methodology.",
+    "options": [
+      "Hypotheses",
+      "References aid",
+      "Researchers",
+      "References"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: References aid."
+  },
+  {
+    "id": "rm-l7-285",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ lend credence to the interpretations proposed, hypotheses formed, and inferences drawn.",
+    "options": [
+      "Hypotheses",
+      "References aid",
+      "Researchers",
+      "References"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: References aid."
+  },
+  {
+    "id": "rm-l7-286",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When properly chosen, __ contribute to the scientific reputation of the paper.",
+    "options": [
+      "Reviewers",
+      "References aid",
+      "Researchers",
+      "References"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: References."
+  },
+  {
+    "id": "rm-l7-287",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Editors go through reference lists to choose reviewers.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l7-288",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ are also a collection of resources on the issue being referred, and students and other readers utilize them to find related material to help them comprehend it better.",
+    "options": [
+      "Reference lists",
+      "References aid",
+      "References",
+      "Peer reviewers"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Reference lists."
+  },
+  {
+    "id": "rm-l7-289",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "References allow __ to evaluate research work more effectively and efficiently.",
+    "options": [
+      "peer reviewers",
+      "References aid",
+      "Reviewers"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: peer reviewers."
+  },
+  {
+    "id": "rm-l7-290",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "References are used by __ to double-check the details of a method that has been mentioned.",
+    "options": [
+      "Readers",
+      "Reviewers",
+      "Novel",
+      "Aider"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Readers."
+  },
+  {
+    "id": "rm-l7-291",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Individual scientists are also given credit when their work is mentioned in reference lists.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l7-292",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "While planning the research, writing the protocol, and even conducting the study, investigators conduct a comprehensive search for relevant literature.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l7-293",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "After the results have been evaluated and interpreted, a new round of literature searches is conducted to hunt for relevant evidence that may have been created during the intervening period.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l7-294",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ are unable to cite all of the content that has been read in the text.",
+    "options": [
+      "Reference lists",
+      "References aid",
+      "References",
+      "Peer reviewers"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Reference lists."
+  },
+  {
+    "id": "rm-l7-295",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ must distinguish between the most appropriate and relevant materials and those that are just tangentially linked.",
+    "options": [
+      "Reference lists",
+      "References aid",
+      "References",
+      "Peer reviewers"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: References."
+  },
+  {
+    "id": "rm-l7-296",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Due to limitations on the number of references that may be listed, even all relevant sources can be cited.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False."
+  },
+  {
+    "id": "rm-l7-297",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The __ are compelled to choose only a few items from a large pool of relevant content.",
+    "options": [
+      "Authors",
+      "Researchers",
+      "Reviewers"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Authors."
+  },
+  {
+    "id": "rm-l7-298",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The __ element of reference organization is the selection.",
+    "options": [
+      "Second",
+      "Third",
+      "First"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: First."
+  },
+  {
+    "id": "rm-l7-299",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ includes the writers citing the most credible and appropriate sources from this pool of highly relevant content.",
+    "options": [
+      "reference organization",
+      "References aid",
+      "Reference lists"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: reference organization."
+  },
+  {
+    "id": "rm-l7-300",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The __ level of organizing is determining which sources or references belong to certain sections of the article.",
+    "options": [
+      "First",
+      "Second",
+      "Third"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Second."
+  },
+  {
+    "id": "rm-l7-301",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The __ provides background information to allow readers to judge the need for conducting the research study.",
+    "options": [
+      "introduction section",
+      "methodology section",
+      "results section",
+      "discussion section"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: introduction section."
+  },
+  {
+    "id": "rm-l7-302",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The __ describes how the study was conducted.",
+    "options": [
+      "introduction section",
+      "methodology section",
+      "results section",
+      "discussion section"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: methodology section."
+  },
+  {
+    "id": "rm-l7-303",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The __ provides the study findings.",
+    "options": [
+      "introduction section",
+      "methodology section",
+      "results section",
+      "discussion section"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: results section."
+  },
+  {
+    "id": "rm-l7-304",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The __ provides a forum to describe the interpretation and implications of the study findings.",
+    "options": [
+      "introduction section",
+      "methodology section",
+      "results section",
+      "discussion section"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: discussion section."
+  },
+  {
+    "id": "rm-l7-305",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "With the exception of the __, various claims in these parts must be backed by references.",
+    "options": [
+      "introduction section",
+      "methodology section",
+      "results section",
+      "discussion section"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: results section."
+  },
+  {
+    "id": "rm-l7-306",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A __ is a holistic set of rules and guidelines for creating an academic paper.",
+    "options": [
+      "citation style",
+      "formatting style",
+      "fashion style",
+      "A & b"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: A & b."
+  },
+  {
+    "id": "rm-l7-307",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Different formatting styles give papers a slightly different appearance and structure.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l7-308",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ includes information about how to cite sources.",
+    "options": [
+      "A citation style",
+      "A formatting style",
+      "A fashion style",
+      "A & b"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: A citation style."
+  },
+  {
+    "id": "rm-l7-309",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Formatting style includes information such as how to format the title and author information, margin and line spacing details, in-text citation rules, and reference formatting, among others.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l7-310",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The Council of Science Editors (CSE) specifies __ methods for documenting the cited content.",
+    "options": [
+      "Two",
+      "Three",
+      "One"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Three."
+  },
+  {
+    "id": "rm-l7-311",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "All of the three CSE methods require the inclusion of a reference list at the conclusion of the research article.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l7-312",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The three CSE systems are roughly classified as:",
+    "options": [
+      "citation name",
+      "citation sequence",
+      "name year",
+      "All of them"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: All of them."
+  },
+  {
+    "id": "rm-l7-313",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the __ system, sources are listed alphabetically in the reference list at the conclusion of the research paper.",
+    "options": [
+      "citation name",
+      "citation sequence",
+      "name year",
+      "All of them"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: citation name."
+  },
+  {
+    "id": "rm-l7-314",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In contrast to the other two CSE methods, the sources in the reference list are numbered.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False."
+  },
+  {
+    "id": "rm-l7-315",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the __ system, sources are referenced by stating the author's last name and year of publication in parenthesis.",
+    "options": [
+      "citation name",
+      "citation sequence",
+      "name year"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: name year."
+  },
+  {
+    "id": "rm-l7-316",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the __ system, references are numbered.",
+    "options": [
+      "Citation Sequence",
+      "Citation Name",
+      "name year"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Citation Sequence."
+  },
+  {
+    "id": "rm-l7-317",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the __ system, the reference list is ordered numerically in the sequence they appear in the text.",
+    "options": [
+      "Citation Sequence",
+      "Citation Name",
+      "name year"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Citation Sequence."
+  },
+  {
+    "id": "rm-l7-318",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the __ system, the reference list is ordered alphabetically by author surname.",
+    "options": [
+      "Citation Sequence",
+      "Citation Name",
+      "name year"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Citation Name."
+  },
+  {
+    "id": "rm-l7-319",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the Citation Name system, numbers assigned to the end references are used for the in- text references regardless of the sequence in which they appear in the text of the work.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l7-320",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The Vancouver, Harvard, APA, ASA, MLA, Chicago, and many others are examples of citation and formatting styles.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l7-321",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The __ is an example of a citation sequence format employing a sequential numbering system.",
+    "options": [
+      "The Vancouver system",
+      "The Harvard system",
+      "The Physical system"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: The Vancouver system."
+  },
+  {
+    "id": "rm-l7-322",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The __ is an example of a name-publication year system and is the most often found.",
+    "options": [
+      "The Vancouver system",
+      "The Harvard system",
+      "The Physical system"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The Harvard system."
+  },
+  {
+    "id": "rm-l7-323",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The __ is widely used in medical and physical science and is seen to be simpler and easier to utilize, particularly when reviewing manuscript versions.",
+    "options": [
+      "The Vancouver system",
+      "The Harvard system",
+      "The Physical system"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: The Vancouver system."
+  },
+  {
+    "id": "rm-l7-324",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The __, on the other hand, is mostly utilized in humanities and social science literature and honors individual scientists' contributions by guaranteeing that their names appear in the primary text.",
+    "options": [
+      "The Vancouver system",
+      "The Harvard system",
+      "The Physical system"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The Harvard system."
+  },
+  {
+    "id": "rm-l7-325",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Authors' Responsibilities include the writer's obligation to correctly credit the most relevant and acceptable sources.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l7-326",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The __ should precisely and truthfully quote, report, or paraphrase what the source has stated.",
+    "options": [
+      "Article",
+      "Novel",
+      "Research",
+      "List"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Article."
+  },
+  {
+    "id": "rm-l7-327",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The __ should accurately provide the various elements of the source such as authors' names, article title, journal name, volume number, year of publication, and page numbers.",
+    "options": [
+      "reference lists",
+      "references aid",
+      "references",
+      "peer reviewers"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: reference lists."
+  },
+  {
+    "id": "rm-l7-328",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Errors in supplying source elements are connected with favorable outcomes.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False."
+  },
+  {
+    "id": "rm-l7-329",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Many writers utilize citation management software tools, also known as __.",
+    "options": [
+      "reference lists",
+      "references aid",
+      "references",
+      "reference managers"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: reference managers."
+  },
+  {
+    "id": "rm-l7-330",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "EndNote, Mendeley, Zotero, and RefWorks are examples of __.",
+    "options": [
+      "reference lists",
+      "references aid",
+      "references",
+      "reference managers"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: reference managers."
+  },
+  {
+    "id": "rm-l7-331",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The text summarizes the possible outcomes or consequences of errors in citing various sources in the reference.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l7-332",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The Editor cannot find the sources specified in the __.",
+    "options": [
+      "reference lists",
+      "references aid",
+      "references",
+      "reference managers"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: reference lists."
+  },
+  {
+    "id": "rm-l7-333",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The __ is unable to invite peer reviewers using the incorrect reference list.",
+    "options": [
+      "Editor",
+      "Researcher",
+      "Managers",
+      "Reviewers"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Editor."
+  },
+  {
+    "id": "rm-l7-334",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ are unable to identify the source or verify the validity of remarks ascribed to sources.",
+    "options": [
+      "Editor",
+      "Researcher",
+      "Managers",
+      "Reviewers"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Reviewers."
+  },
+  {
+    "id": "rm-l7-335",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Reviewers being unable to identify the source or verify the validity of remarks has a positive impact on the review process's efficiency and efficacy.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False."
+  },
+  {
+    "id": "rm-l7-336",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ cannot utilize references to learn more about the technique or to better understand the mentioned work.",
+    "options": [
+      "Editor",
+      "Researcher",
+      "Managers",
+      "Readers"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Readers."
+  },
+  {
+    "id": "rm-l7-337",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ are not correctly connected in electronic databases.",
+    "options": [
+      "Editor",
+      "Researcher",
+      "References",
+      "Readers"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: References."
+  },
+  {
+    "id": "rm-l7-338",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The source's authors are not given the credit they deserve when references are incorrect.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l7-339",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ must choose the most relevant and acceptable references from the collected content. Every reference in a research paper should be accurate and offer proper credit.",
+    "options": [
+      "Editor",
+      "Researcher",
+      "Authors",
+      "Reviewers"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Authors."
+  },
+  {
+    "id": "rm-l7-340",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Review articles can help readers understand a body of original work, but they may not properly reflect the original work, and the linked remark may represent the reviewer's viewpoint.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l7-341",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Authors shouldn't follow the guidelines for the amount of references that can be mentioned in a research publication.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False."
+  },
+  {
+    "id": "rm-l7-342",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "It is preferable to avoid utilizing conference abstracts as references because they are rarely submitted to a rigorous peer review procedure.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l7-343",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ must refrain from using self-citation excessively.",
+    "options": [
+      "Editor",
+      "Researcher",
+      "Authors",
+      "Reviewers"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Authors."
+  },
+  {
+    "id": "rm-l7-344",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Articles that have been approved but have not yet been published should be labeled as \"in press.\"",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l7-345",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Information from papers that have been submitted but have not yet been approved may be mentioned as \"published observations.\"",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False."
+  },
+  {
+    "id": "rm-l7-346",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ can use their own words to summarize content (information, or opinion) from other publications.",
+    "options": [
+      "Editor",
+      "Researcher",
+      "Authors",
+      "Reviewers"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Authors."
+  },
+  {
+    "id": "rm-l7-347",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When the referred source is cited using the same words, phrases, or sentences as in the original article, double inverted commas should be used.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l7-348",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "It is not critical to follow the guidelines governing how citations should be referenced.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False."
+  },
+  {
+    "id": "rm-l8-349",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What are references in a research context?",
+    "options": [
+      "A list of the researcher's personal opinions.",
+      "A list of sources chosen to represent the best materials related to the research topic.",
+      "A summary of the paper's methodology.",
+      "The contact information for the journal's editors."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: A list of sources chosen to represent the best materials related to the research topic.."
+  },
+  {
+    "id": "rm-l8-350",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "References serve as the __ for every research article.",
+    "options": [
+      "abstract",
+      "conclusion",
+      "cornerstone",
+      "appendix"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: cornerstone."
+  },
+  {
+    "id": "rm-l8-351",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is a primary purpose of citing references?",
+    "options": [
+      "To increase the length of the paper.",
+      "To set the stage for the hypothesis and establish the need for the research.",
+      "To avoid having to write an original conclusion.",
+      "To list all books the author has ever read."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: To set the stage for the hypothesis and establish the need for the research.."
+  },
+  {
+    "id": "rm-l8-352",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "References aid in:",
+    "options": [
+      "providing a suitable context for evaluating study findings.",
+      "replacing the need for a results section.",
+      "guaranteeing paper acceptance.",
+      "summarizing the author's biography."
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: providing a suitable context for evaluating study findings.."
+  },
+  {
+    "id": "rm-l8-353",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How do references assist writers in the methodology section?",
+    "options": [
+      "They provide the raw data for the study.",
+      "They lend credence to interpretations and help explain the study's purpose and methodological insights.",
+      "They list the software used for typing.",
+      "They are used to thank participants."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: They lend credence to interpretations and help explain the study's purpose and methodological insights.."
+  },
+  {
+    "id": "rm-l8-354",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Properly chosen references contribute to:",
+    "options": [
+      "the word count of the paper.",
+      "the scientific reputation of the paper.",
+      "reducing the need for peer review.",
+      "the paper's font size."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: the scientific reputation of the paper.."
+  },
+  {
+    "id": "rm-l8-355",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Editors use reference lists to:",
+    "options": [
+      "choose potential peer reviewers.",
+      "write the paper's abstract.",
+      "calculate the publication cost.",
+      "design the journal cover."
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: choose potential peer reviewers.."
+  },
+  {
+    "id": "rm-l8-356",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How do references help peer reviewers?",
+    "options": [
+      "They provide the reviewers' personal contact information.",
+      "They allow reviewers to evaluate the research work more effectively and efficiently.",
+      "They tell reviewers what score to give.",
+      "They are used to bypass the review process."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: They allow reviewers to evaluate the research work more effectively and efficiently.."
+  },
+  {
+    "id": "rm-l8-357",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Readers use references to:",
+    "options": [
+      "contact the author directly.",
+      "double-check the details of a mentioned method and find related material.",
+      "skip reading the main text.",
+      "evaluate the journal's popularity."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: double-check the details of a mentioned method and find related material.."
+  },
+  {
+    "id": "rm-l8-358",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Citing a scientist's work in a reference list:",
+    "options": [
+      "is considered plagiarism.",
+      "is optional and rarely done.",
+      "gives credit to that individual scientist.",
+      "requires the scientist's written permission."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: gives credit to that individual scientist.."
+  },
+  {
+    "id": "rm-l8-359",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When do investigators conduct a comprehensive literature search?",
+    "options": [
+      "Only after writing the discussion.",
+      "While planning, writing the protocol, and conducting the study.",
+      "Just before submitting the paper.",
+      "Never; it is the librarian's job."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: While planning, writing the protocol, and conducting the study.."
+  },
+  {
+    "id": "rm-l8-360",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why might authors be unable to cite all the literature they have read?",
+    "options": [
+      "Because they forget.",
+      "Due to limitations on the number of references allowed and the need to select only the most appropriate.",
+      "Because journals prohibit long lists.",
+      "Because all reading material is irrelevant."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Due to limitations on the number of references allowed and the need to select only the most appropriate.."
+  },
+  {
+    "id": "rm-l8-361",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The first element of reference organization is:",
+    "options": [
+      "formatting the list alphabetically.",
+      "the selection of the most credible and appropriate sources.",
+      "numbering the references.",
+      "deciding the font style."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: the selection of the most credible and appropriate sources.."
+  },
+  {
+    "id": "rm-l8-362",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The second level of reference organization involves:",
+    "options": [
+      "choosing the citation software.",
+      "determining which references belong to specific sections of the article (e.g., introduction, methods).",
+      "printing the reference list.",
+      "translating references into another language."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: determining which references belong to specific sections of the article (e.g., introduction, methods).."
+  },
+  {
+    "id": "rm-l8-363",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In which section of a paper are claims NOT necessarily required to be backed by references?",
+    "options": [
+      "Introduction",
+      "Methodology",
+      "Results",
+      "Discussion"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Results."
+  },
+  {
+    "id": "rm-l8-364",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a citation or formatting style?",
+    "options": [
+      "The author's personal writing flair.",
+      "A holistic set of rules and guidelines for creating an academic paper.",
+      "The journal's color scheme.",
+      "The process of submitting a paper."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: A holistic set of rules and guidelines for creating an academic paper.."
+  },
+  {
+    "id": "rm-l8-365",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does a formatting style typically include?",
+    "options": [
+      "The editor's name.",
+      "Rules for title formatting, margins, in-text citations, and reference formatting.",
+      "The price of publication.",
+      "Instructions for conducting experiments."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Rules for title formatting, margins, in-text citations, and reference formatting.."
+  },
+  {
+    "id": "rm-l8-366",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The three CSE systems are:",
+    "options": [
+      "Vancouver, Harvard, and APA.",
+      "citation-name, citation-sequence, and name-year.",
+      "MLA, Chicago, and ASA.",
+      "primary, secondary, and tertiary."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: citation-name, citation-sequence, and name-year.."
+  },
+  {
+    "id": "rm-l8-367",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the name-year system, how are sources listed in the reference list?",
+    "options": [
+      "Numerically by the order they appear.",
+      "Alphabetically and are not numbered.",
+      "By the date they were accessed.",
+      "Randomly."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Alphabetically and are not numbered.."
+  },
+  {
+    "id": "rm-l8-368",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How are sources referenced in the text using the name-year system?",
+    "options": [
+      "With a superscript number.",
+      "By stating the author's last name and year of publication in parentheses.",
+      "By using a footnote.",
+      "By writing the full title."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: By stating the author's last name and year of publication in parentheses.."
+  },
+  {
+    "id": "rm-l8-369",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the citation-sequence system:",
+    "options": [
+      "References are numbered, and the list is ordered numerically as they appear in the text.",
+      "References are listed alphabetically by author surname.",
+      "Only the year of publication is used in-text.",
+      "No reference list is required."
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: References are numbered, and the list is ordered numerically as they appear in the text.."
+  },
+  {
+    "id": "rm-l8-370",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the citation-name system:",
+    "options": [
+      "References are numbered, and the list is ordered alphabetically by author surname.",
+      "References are listed chronologically.",
+      "In-text citations use only the author's first name.",
+      "It is identical to the name-year system."
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: References are numbered, and the list is ordered alphabetically by author surname.."
+  },
+  {
+    "id": "rm-l8-371",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is an example of a citation-sequence format?",
+    "options": [
+      "Harvard system",
+      "Vancouver system",
+      "APA system",
+      "MLA system"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Vancouver system."
+  },
+  {
+    "id": "rm-l8-372",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which system is widely used in medical and physical sciences and is considered simpler for reviewing manuscripts?",
+    "options": [
+      "Harvard",
+      "Vancouver",
+      "Chicago",
+      "MLA"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Vancouver."
+  },
+  {
+    "id": "rm-l8-373",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The Harvard system (a name-year style) is often used in:",
+    "options": [
+      "medical sciences exclusively.",
+      "humanities and social sciences.",
+      "computer programming manuals.",
+      "patent documents."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: humanities and social sciences.."
+  },
+  {
+    "id": "rm-l8-374",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a key author responsibility regarding references?",
+    "options": [
+      "To cite as many sources as possible regardless of relevance.",
+      "To correctly credit the most relevant and acceptable sources with accuracy.",
+      "To use only the most recent sources.",
+      "To let the editor choose the references."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: To correctly credit the most relevant and acceptable sources with accuracy.."
+  },
+  {
+    "id": "rm-l8-375",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Accuracy in referencing has two components: accurate quotation/paraphrasing and:",
+    "options": [
+      "using expensive citation software.",
+      "providing accurate source details in the reference list.",
+      "writing references in a foreign language.",
+      "submitting references on a separate disk."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: providing accurate source details in the reference list.."
+  },
+  {
+    "id": "rm-l8-376",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a common tool used to help guarantee a correct and error-free reference list?",
+    "options": [
+      "Spreadsheet software",
+      "Citation management software (e.g., EndNote, Mendeley)",
+      "Grammar checkers only",
+      "Online dictionaries"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Citation management software (e.g., EndNote, Mendeley)."
+  },
+  {
+    "id": "rm-l8-377",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which is a potential consequence of errors in a reference list?",
+    "options": [
+      "The editor may trust the work more.",
+      "The editor may be unable to find sources or invite suitable reviewers.",
+      "The paper will be published faster.",
+      "Readers will have fewer questions."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The editor may be unable to find sources or invite suitable reviewers.."
+  },
+  {
+    "id": "rm-l8-378",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When choosing references for citation, authors should:",
+    "options": [
+      "cite all materials they have read.",
+      "choose the most relevant and acceptable references that add value.",
+      "preferentially cite their own previous work (self-citation).",
+      "avoid citing any review articles."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: choose the most relevant and acceptable references that add value.."
+  },
+  {
+    "id": "rm-l8-379",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why should conference abstracts generally be avoided as references?",
+    "options": [
+      "They are always wrong.",
+      "They are rarely submitted to a rigorous peer-review process.",
+      "They are too long.",
+      "They are not published."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: They are rarely submitted to a rigorous peer-review process.."
+  },
+  {
+    "id": "rm-l8-380",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How should \"in press\" articles be treated in a reference list?",
+    "options": [
+      "They should not be cited.",
+      "They should be labeled as \"in press.\"",
+      "They should be cited as \"unpublished observations.\"",
+      "They should be listed with a future publication date."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: They should be labeled as \"in press.\"."
+  },
+  {
+    "id": "rm-l8-381",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How should information from a submitted but not yet accepted paper be cited?",
+    "options": [
+      "As \"in press\"",
+      "As \"personal communication\" in the text (with permission).",
+      "As \"unpublished observations\" in the text (with permission).",
+      "It should not be cited under any circumstances."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: As \"unpublished observations\" in the text (with permission).."
+  },
+  {
+    "id": "rm-l8-382",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What should an author do when using the exact words from a source?",
+    "options": [
+      "Paraphrase them without citation.",
+      "Use double quotation marks and cite the source.",
+      "Change a few words and not cite it.",
+      "Put it in the appendix."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Use double quotation marks and cite the source.."
+  },
+  {
+    "id": "rm-l8-383",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Where should a citation number typically be placed?",
+    "options": [
+      "At the beginning of the paragraph.",
+      "In the header of the document.",
+      "Immediately after the information from the source.",
+      "Only in the reference list."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Immediately after the information from the source.."
+  },
+  {
+    "id": "rm-l8-384",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If two references from the same year are needed to support a claim, how should they be ordered?",
+    "options": [
+      "By the journal's impact factor.",
+      "Alphabetically by the first author's last name.",
+      "By the length of the article title.",
+      "Randomly."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Alphabetically by the first author's last name.."
+  },
+  {
+    "id": "rm-l8-385",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The primary reason authors must follow the journal's recommended citation format is:",
+    "options": [
+      "it is a legal requirement.",
+      "the author has no say in the matter and must adhere to journal guidelines.",
+      "it makes the paper more expensive to publish.",
+      "it allows the author to use more references."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: the author has no say in the matter and must adhere to journal guidelines.."
+  },
+  {
+    "id": "rm-l7-386",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Can be qualitative, quantitative, or a combination of the two.",
+    "options": [
+      "Primary",
+      "systematic review",
+      "Meta-analysis",
+      "Narrative review"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Meta-analysis."
+  },
+  {
+    "id": "rm-l7-387",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "You should skip the outline when we present the oral report.",
+    "options": [
+      "True",
+      "false"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: false."
+  },
+  {
+    "id": "rm-l7-388",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "is an oral or a written presentation of important and useful aspects of the research work done.",
+    "options": [
+      "Research reporting",
+      "research design",
+      "survey",
+      "literature review"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Research reporting."
+  },
+  {
+    "id": "rm-l7-389",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": ".................... is a report published in a journal or magazine or conference.",
+    "options": [
+      "research paper",
+      "Ph.D. dissertation",
+      "Master dissertation",
+      "none"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: research paper."
+  },
+  {
+    "id": "rm-l7-390",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "is a report of the entire work done by a researcher to a university or an institution for the award of the degree of doctor.",
+    "options": [
+      "research paper",
+      "Ph.D. dissertation",
+      "Master dissertation",
+      "none"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Ph.D. dissertation."
+  },
+  {
+    "id": "rm-l7-391",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "is designed as a practice for Ph.D. thesis. It will help the researcher learn and understand the present status of the topic need not be publishable in journals.",
+    "options": [
+      "research paper",
+      "Ph.D. dissertation",
+      "Master dissertation",
+      "none"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Master dissertation."
+  },
+  {
+    "id": "rm-l7-392",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When we put only the content of which you done in the theses we make.",
+    "options": [
+      "first draft",
+      "second draft",
+      "final draft",
+      "polishing draft"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: first draft."
+  },
+  {
+    "id": "rm-l7-393",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How Does a Reader Decide Whether to Read the Content of a Paper or Not from.",
+    "options": [
+      "Abstract",
+      "introduction",
+      "related work",
+      "framework"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Abstract."
+  },
+  {
+    "id": "rm-l7-394",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "This is the most important and difficult part of the writing we can make polishing of the content.",
+    "options": [
+      "first draft",
+      "second draft",
+      "final draft",
+      "sketching"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: second draft."
+  },
+  {
+    "id": "rm-l7-395",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In this stage, one can concentrate on final touches and finishing.",
+    "options": [
+      "first draft",
+      "second draft",
+      "third draft",
+      "sketching"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: third draft."
+  },
+  {
+    "id": "rm-l7-396",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Use present tense to describe the data collection and work done by others and you.",
+    "options": [
+      "True",
+      "false"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: false."
+  },
+  {
+    "id": "rm-l7-397",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "It are written to thank those who have helped the researcher during their course of investigation.",
+    "options": [
+      "Abstract",
+      "Acknowledgments",
+      "References",
+      "Appendices"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Acknowledgments."
+  },
+  {
+    "id": "rm-l7-398",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "They are relevant for understanding the particular part of the report. Which can be placed at the end of report after references.",
+    "options": [
+      "Abstract",
+      "Acknowledgments",
+      "Introduction",
+      "Appendices"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Appendices."
+  },
+  {
+    "id": "rm-l7-399",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which chapter doesn't contain summary and abstract?",
+    "options": [
+      "Introduction",
+      "Conclusion",
+      "a&b",
+      "main text"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: a&b."
+  },
+  {
+    "id": "rm-l7-400",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "At the end of each chapter (except in the introductory chapter(s)), one can place a brief summary of the outcome of the work.",
+    "options": [
+      "Conclusion",
+      "Related work",
+      "Abstract",
+      "Framework"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Conclusion."
+  },
+  {
+    "id": "rm-l7-401",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": ".................... It should contain a very short statement of the problem, methodology and procedures adapted in the work and results of the study in a very condensed form.",
+    "options": [
+      "Conclusion",
+      "Related work",
+      "Abstract",
+      "Framework"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Abstract."
+  },
+  {
+    "id": "rm-l7-402",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "All the preliminary pages should be numbered with lower-case roman numbers.",
+    "options": [
+      "True",
+      "false"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "rm-l7-403",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Bioinformatics is defined in the lecture as:",
+    "options": [
+      "The study of biological organisms through experiments only",
+      "The merger of biology, computer science, and information technology",
+      "The theory of cell division",
+      "The computational study of chemicals"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The merger of biology, computer science, and information technology."
+  },
+  {
+    "id": "rm-l7-404",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why has bioinformatics become necessary in modern biology?",
+    "options": [
+      "Biological data has become too simple to analyze manually",
+      "Large volumes of DNA sequence data require computational analysis",
+      "Computers replaced laboratories",
+      "Biology no longer requires experiments"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Large volumes of DNA sequence data require computational analysis."
+  },
+  {
+    "id": "rm-l7-405",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is not one of the lecture's stated objectives?",
+    "options": [
+      "Focusing on algorithms used in bioinformatics",
+      "Understanding biology without computers",
+      "Combining biology and computing",
+      "Studying the applications of algorithms"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Understanding biology without computers."
+  },
+  {
+    "id": "rm-l7-406",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "One of the main goals of bioinformatics is to:",
+    "options": [
+      "Build new laboratories for biology",
+      "Use databases and software tools to extract new biological knowledge",
+      "Replace experimental biology entirely",
+      "Study medical imaging"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Use databases and software tools to extract new biological knowledge."
+  },
+  {
+    "id": "rm-l7-407",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "According to the lecture, bioinformatics creates and manages:",
+    "options": [
+      "Hospitals and medical devices",
+      "Databases for biological information",
+      "DNA molecules",
+      "Gene therapy treatments"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Databases for biological information."
+  },
+  {
+    "id": "rm-l7-408",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Bioinformatics involves developing:",
+    "options": [
+      "Software tools and efficient algorithms",
+      "Gene editing technologies",
+      "New microscope systems",
+      "Diagnostic imaging software only"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Software tools and efficient algorithms."
+  },
+  {
+    "id": "rm-l7-409",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Computational biology differs from bioinformatics primarily because it:",
+    "options": [
+      "Deals only with data storage",
+      "Focuses on theoretical algorithm development",
+      "Studies bacteria",
+      "Has no overlap with informatics"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Focuses on theoretical algorithm development."
+  },
+  {
+    "id": "rm-l7-410",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following branches of science form the foundation of bioinformatics?",
+    "options": [
+      "Biology, Physics, Chemistry",
+      "Biology, Computer Science, Information Technology",
+      "Biology, Medicine, Anatomy",
+      "Computer Engineering, Math, Physics"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Biology, Computer Science, Information Technology."
+  },
+  {
+    "id": "rm-l7-411",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the lecture, molecular biology and evolution are mentioned under which heading?",
+    "options": [
+      "Biology Basics",
+      "Genome Structure",
+      "Data Mining",
+      "Medical Informatics"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Biology Basics."
+  },
+  {
+    "id": "rm-l7-412",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the smallest structural unit of life?",
+    "options": [
+      "Atom",
+      "Gene",
+      "Cell",
+      "Tissue"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Cell."
+  },
+  {
+    "id": "rm-l7-413",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following are types of cells mentioned in the lecture?",
+    "options": [
+      "Prokaryotic and Eukaryotic",
+      "Somatic and Germ cells",
+      "Plant and Animal cells",
+      "Simple and Complex cells"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Prokaryotic and Eukaryotic."
+  },
+  {
+    "id": "rm-l7-414",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "DNA stands for:",
+    "options": [
+      "Deoxyribonucleic Acid",
+      "Deoxyriboprotein Acid",
+      "Deoxyribonitric Acid",
+      "Deoxyribolipid Acid"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Deoxyribonucleic Acid."
+  },
+  {
+    "id": "rm-l7-415",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "DNA is composed of:",
+    "options": [
+      "Amino acids only",
+      "Sugar molecule, phosphate group, and a base",
+      "Proteins and RNA",
+      "Lipids and carbohydrates"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Sugar molecule, phosphate group, and a base."
+  },
+  {
+    "id": "rm-l7-416",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is not a base in DNA?",
+    "options": [
+      "Adenine",
+      "Guanine",
+      "Thymine",
+      "Uracil"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Uracil."
+  },
+  {
+    "id": "rm-l7-417",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In RNA, thymine (T) is replaced by:",
+    "options": [
+      "Cytosine (C)",
+      "Guanine (G)",
+      "Uracil (U)",
+      "Adenine (A)"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Uracil (U)."
+  },
+  {
+    "id": "rm-l7-418",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The process of making mRNA from DNA is called:",
+    "options": [
+      "Translation",
+      "Transcription",
+      "Transformation",
+      "Duplication"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Transcription."
+  },
+  {
+    "id": "rm-l7-419",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The process by which RNA is converted into a protein sequence is called:",
+    "options": [
+      "Transformation",
+      "Translation",
+      "Transduction",
+      "Translocation"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Translation."
+  },
+  {
+    "id": "rm-l7-420",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Each amino acid is coded by how many DNA bases?",
+    "options": [
+      "One",
+      "Two",
+      "Three",
+      "Four"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Three."
+  },
+  {
+    "id": "rm-l7-421",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Proteins are composed of:",
+    "options": [
+      "Nucleotides",
+      "Amino acids",
+      "Lipids",
+      "Sugars"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Amino acids."
+  },
+  {
+    "id": "rm-l7-422",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How many amino acids are common in living organisms according to the lecture?",
+    "options": [
+      "10",
+      "15",
+      "20",
+      "25"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: 20."
+  },
+  {
+    "id": "rm-l7-423",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The Central Dogma of Biology describes:",
+    "options": [
+      "Protein folding",
+      "The flow of genetic information from DNA to RNA to protein",
+      "The replication of cells",
+      "The energy cycle in mitochondria"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The flow of genetic information from DNA to RNA to protein."
+  },
+  {
+    "id": "rm-l7-424",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A gene is described as:",
+    "options": [
+      "The physical appearance of an organism",
+      "All information (DNA) a cell needs to function",
+      "A protein molecule",
+      "A type of enzyme"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: All information (DNA) a cell needs to function."
+  },
+  {
+    "id": "rm-l7-425",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The genome of an organism is:",
+    "options": [
+      "A single chromosome",
+      "Its complete set of DNA",
+      "Only the expressed genes",
+      "Its RNA content"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Its complete set of DNA."
+  },
+  {
+    "id": "rm-l7-426",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "According to the lecture, the human genome has approximately:",
+    "options": [
+      "24 chromosomes and 3 billion base pairs",
+      "12 chromosomes and 2 billion base pairs",
+      "46 chromosomes and 1 billion base pairs",
+      "3 chromosomes and 24 billion base pairs"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: 24 chromosomes and 3 billion base pairs."
+  },
+  {
+    "id": "rm-l7-427",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The abbreviation bp in genetics stands for:",
+    "options": [
+      "Biological Part",
+      "Base Pair",
+      "Biochemical Protein",
+      "Base Process"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Base Pair."
+  },
+  {
+    "id": "rm-l7-428",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "According to the lecture, 10 kb equals how many base pairs?",
+    "options": [
+      "1,000",
+      "10,000",
+      "100,000",
+      "1,000,000"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: 10,000."
+  },
+  {
+    "id": "rm-l7-429",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "At the DNA level, bioinformatics studies include:",
+    "options": [
+      "Protein folding",
+      "Gene prediction and gene evolution",
+      "Post-transcriptional modification",
+      "RNA transport"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Gene prediction and gene evolution."
+  },
+  {
+    "id": "rm-l7-430",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "At the RNA level, the lecture mentions bioinformatics is used to study:",
+    "options": [
+      "Transcription mechanism and post-transcription",
+      "Protein folding",
+      "DNA replication",
+      "Metabolic pathways"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Transcription mechanism and post-transcription."
+  },
+  {
+    "id": "rm-l7-431",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "At the protein level, bioinformatics deals with:",
+    "options": [
+      "Gene sequencing",
+      "Protein-protein and protein-DNA interactions",
+      "RNA folding",
+      "Cell wall formation"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Protein-protein and protein-DNA interactions."
+  },
+  {
+    "id": "rm-l7-432",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The scope of bioinformatics includes:",
+    "options": [
+      "Writing software for sequence, structural, and functional analysis",
+      "Developing vaccines",
+      "Chemical testing",
+      "Biological staining techniques"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Writing software for sequence, structural, and functional analysis."
+  },
+  {
+    "id": "rm-l7-433",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Primary biological databases are characterized by:",
+    "options": [
+      "Containing only theoretical data",
+      "Containing original raw sequence data",
+      "Including only protein structures",
+      "Storing clinical trial information"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Containing original raw sequence data."
+  },
+  {
+    "id": "rm-l7-434",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Examples of primary databases listed in the lecture include:",
+    "options": [
+      "SWISS-Prot, PIR",
+      "GenBank, EMBL, DDBJ",
+      "Flybase, HIV sequence database",
+      "Ribosomal Database Project"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: GenBank, EMBL, DDBJ."
+  },
+  {
+    "id": "rm-l7-435",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Secondary databases differ from primary ones because they:",
+    "options": [
+      "Contain original sequence data",
+      "Contain processed information derived from primary databases",
+      "Are based on image data",
+      "Are used only for RNA"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Contain processed information derived from primary databases."
+  },
+  {
+    "id": "rm-l7-436",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Examples of secondary databases mentioned in the lecture are:",
+    "options": [
+      "SWISS-Prot and PIR",
+      "GenBank and EMBL",
+      "HIV sequence and Flybase",
+      "DDBJ and PDB"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: SWISS-Prot and PIR."
+  },
+  {
+    "id": "rm-l7-437",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Specialized databases are used for:",
+    "options": [
+      "Any random type of biological data",
+      "Specific organisms or particular types of data",
+      "Clinical patient records",
+      "Mathematical modeling"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Specific organisms or particular types of data."
+  },
+  {
+    "id": "rm-l7-438",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a pairwise alignment using the Needleman-Wunsch algorithm, which aspect is optimized?",
+    "options": [
+      "The total local similarity between short sequence fragments",
+      "The global alignment score over the entire length of both sequences",
+      "The alignment of only identical bases",
+      "The alignment ignoring all gap penalties"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The global alignment score over the entire length of both sequences."
+  },
+  {
+    "id": "rm-l7-439",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The Smith-Waterman algorithm differs from the Needleman-Wunsch algorithm primarily because it:",
+    "options": [
+      "Ignores mismatch scores",
+      "Performs local alignment between subsequences",
+      "Assigns no penalties to gaps",
+      "Always starts from the top-left matrix cell"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Performs local alignment between subsequences."
+  },
+  {
+    "id": "rm-l7-440",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If a scoring scheme is defined as Match=2, Mismatch=-1, Gap=-1, and two identical sequences are aligned globally, the total score will:",
+    "options": [
+      "Equal the number of bases multiplied by 2",
+      "Always include negative values",
+      "Be independent of gap penalties",
+      "Be zero"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Equal the number of bases multiplied by 2."
+  },
+  {
+    "id": "rm-l7-441",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When performing Needleman-Wunsch alignment, what is the initial step before filling the scoring matrix?",
+    "options": [
+      "Setting all cell values to zero",
+      "Assigning gap penalties along the first row and first column",
+      "Randomly filling the diagonal",
+      "Choosing only the local best match"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Assigning gap penalties along the first row and first column."
+  },
+  {
+    "id": "rm-l7-442",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the Smith-Waterman matrix, negative intermediate scores are replaced with:",
+    "options": [
+      "-∞",
+      "0",
+      "1",
+      "Gap penalty value"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: 0."
+  },
+  {
+    "id": "rm-l7-443",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following correctly describes a gap penalty in sequence alignment?",
+    "options": [
+      "It rewards sequence similarity",
+      "It reduces the score when aligning gaps in one sequence",
+      "It increases when two bases are identical",
+      "It has no effect on the final score"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It reduces the score when aligning gaps in one sequence."
+  },
+  {
+    "id": "rm-l7-444",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If the match score is smaller and the gap penalty is more negative in one algorithm compared to another, this means that:",
+    "options": [
+      "Gaps are less tolerated in the first algorithm",
+      "Gaps are more tolerated in the first algorithm",
+      "Matches are favored more strongly",
+      "Both algorithms will give identical alignments"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Gaps are less tolerated in the first algorithm."
+  },
+  {
+    "id": "rm-l7-445",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which matrix cell is chosen to begin traceback in Needleman-Wunsch alignment?",
+    "options": [
+      "The first cell (top-left)",
+      "The highest-scoring local cell",
+      "The last cell (bottom-right)",
+      "The middle cell of the matrix"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: The last cell (bottom-right)."
+  },
+  {
+    "id": "rm-l7-446",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following statements about pairwise alignment is supported by the lecture content?",
+    "options": [
+      "It compares a sequence to an entire database simultaneously",
+      "It aligns two sequences to identify regions of similarity",
+      "It can only be used for protein data",
+      "It requires at least three sequences"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It aligns two sequences to identify regions of similarity."
+  },
+  {
+    "id": "rm-l7-447",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When filling the scoring matrix in Needleman-Wunsch, the score for each cell depends on:",
+    "options": [
+      "Only the diagonal value",
+      "The values of the upper, left, and diagonal cells",
+      "Randomly chosen neighboring cells",
+      "The global average of the entire matrix"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The values of the upper, left, and diagonal cells."
+  },
+  {
+    "id": "rm-l7-448",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In Smith-Waterman alignment, when does the traceback process stop?",
+    "options": [
+      "When reaching the first row or column",
+      "When a cell with value zero is encountered",
+      "When the sequence lengths are equal",
+      "After all possible matches are considered"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: When a cell with value zero is encountered."
+  },
+  {
+    "id": "rm-l7-449",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If an algorithm assigns positive values to matches and negative values to mismatches and gaps, the final alignment score represents:",
+    "options": [
+      "The average GC content",
+      "The overall similarity between the sequences",
+      "The sequence length",
+      "The mutation rate"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The overall similarity between the sequences."
+  },
+  {
+    "id": "rm-l7-450",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the scoring parameters given in the lecture, which algorithm uses a higher match reward but smaller gap penalty?",
+    "options": [
+      "Smith-Waterman",
+      "Needleman-Wunsch",
+      "Dynamic-BLAST",
+      "None"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Needleman-Wunsch."
+  },
+  {
+    "id": "rm-l7-451",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If two sequences are completely different, what will happen in the Smith-Waterman scoring matrix?",
+    "options": [
+      "The highest score will be large and positive",
+      "All cell values will become zero",
+      "Traceback will begin from the bottom-right cell",
+      "The algorithm will skip mismatch calculations"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: All cell values will become zero."
+  },
+  {
+    "id": "rm-l7-452",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When comparing two sequences of unequal lengths, Needleman-Wunsch alignment will:",
+    "options": [
+      "Ignore the longer sequence's extra bases",
+      "Introduce gaps to align the sequences globally",
+      "Stop when the shorter sequence ends",
+      "Skip mismatch scoring"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Introduce gaps to align the sequences globally."
+  },
+  {
+    "id": "rm-l7-453",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which step distinguishes local from global sequence alignment?",
+    "options": [
+      "Type of input sequence",
+      "The initialization and boundary conditions in the scoring matrix",
+      "The nucleotide alphabet used",
+      "Whether mismatches are allowed"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The initialization and boundary conditions in the scoring matrix."
+  },
+  {
+    "id": "rm-l7-454",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In pairwise alignment, a negative mismatch value means:",
+    "options": [
+      "Mismatches reduce the alignment score",
+      "Mismatches are ignored",
+      "Mismatches increase similarity",
+      "Mismatches have no effect"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Mismatches reduce the alignment score."
+  },
+  {
+    "id": "rm-l7-455",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which algorithm is more suitable when two long sequences share only a short region of similarity?",
+    "options": [
+      "Needleman-Wunsch",
+      "Smith-Waterman",
+      "Global Needleman variant",
+      "None of the above"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Smith-Waterman."
+  },
+  {
+    "id": "rm-l7-456",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If a cell in the alignment matrix has possible scores from diagonal=4, up=3, and left=2, and a gap penalty of -1 is applied, the chosen score for that cell will be:",
+    "options": [
+      "4",
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: 4."
+  },
+  {
+    "id": "rm-l7-457",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the Smith-Waterman algorithm, why is the maximum local score reported instead of the bottom-right value?",
+    "options": [
+      "The algorithm is unfinished",
+      "Because alignment is local and does not necessarily extend to the sequence ends",
+      "Because the bottom-right cell contains zeros",
+      "To avoid gap penalties ends"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Because alignment is local and does not necessarily extend to the sequence ends."
+  },
+  {
+    "id": "rm-l7-458",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a Needleman-Wunsch global alignment, the current cell can receive a score from three directions: diagonal, up, and left. If the diagonal score=6, the upper cell score=5, the left cell score=4, and the gap penalty=-1, which value should be filled in this cell?",
+    "options": [
+      "6",
+      "5",
+      "4",
+      "7"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: 6."
+  },
+  {
+    "id": "rm-l7-459",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "During Needleman-Wunsch initialization, if the gap penalty=-2, what will be the score in the 4th cell of the first row (counting from 0)?",
+    "options": [
+      "-2",
+      "-4",
+      "-6",
+      "0"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: -6."
+  },
+  {
+    "id": "rm-l7-460",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a Smith-Waterman local alignment, if the diagonal cell=3, top cell=2, left cell=1, and the match score=+2, what is the new cell value?",
+    "options": [
+      "5",
+      "3",
+      "4",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: 5."
+  },
+  {
+    "id": "rm-l7-461",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In Smith-Waterman, if a calculated score becomes -2 at any cell, the algorithm will:",
+    "options": [
+      "Keep -2 and continue",
+      "Replace it with 0",
+      "Add a gap penalty",
+      "Skip that cell"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Replace it with 0."
+  },
+  {
+    "id": "rm-l7-462",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If a Needleman-Wunsch alignment uses Match=+2, Mismatch=-1, and Gap=-1, what is the score for aligning the sequences A-A and A-G in two consecutive positions?",
+    "options": [
+      "3",
+      "2",
+      "1",
+      "0"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: 1."
+  },
+  {
+    "id": "rm-l7-463",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the Needleman-Wunsch scoring matrix, if the current diagonal value is 2, and you are adding a mismatch penalty of -1, what is the potential diagonal score for this position?",
+    "options": [
+      "3",
+      "2",
+      "1",
+      "-1"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: 1."
+  },
+  {
+    "id": "rm-l7-464",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "For the Smith-Waterman algorithm, suppose the top cell=2, left cell=0, and diagonal cell=4, with a mismatch (-1). What value should fill the current cell?",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "0"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: 3."
+  },
+  {
+    "id": "rm-l7-465",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a global alignment (Needleman-Wunsch), which of the following situations will introduce a gap penalty?",
+    "options": [
+      "Skipping a character in one sequence",
+      "A perfect match",
+      "A substitution (mismatch)",
+      "Aligning identical bases"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Skipping a character in one sequence."
+  },
+  {
+    "id": "rm-l7-466",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If the match=+1, mismatch=-1, and gap=-2, what is the optimal score for aligning identical 3-letter sequences globally?",
+    "options": [
+      "0",
+      "+1",
+      "+3",
+      "+2"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: +3."
+  },
+  {
+    "id": "rm-l7-467",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the Smith-Waterman algorithm, suppose all computed scores around a given cell are negative, but the diagonal match yields +1. What happens to this cell's value?",
+    "options": [
+      "It becomes +1",
+      "It becomes -1",
+      "It becomes 0",
+      "It remains unfilled"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: It becomes +1."
+  },
+  {
+    "id": "rm-l7-468",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When performing Needleman-Wunsch alignment, a traceback is performed starting from:",
+    "options": [
+      "The top-left cell (0,0)",
+      "The cell with the maximum local score",
+      "The bottom-right cell",
+      "Any cell with value zero"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: The bottom-right cell."
+  },
+  {
+    "id": "rm-l7-469",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When performing Smith-Waterman alignment, the traceback starts from:",
+    "options": [
+      "The first row",
+      "The bottom-right cell",
+      "The highest-scoring cell anywhere in the matrix",
+      "The top-left cell"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: The highest-scoring cell anywhere in the matrix."
+  },
+  {
+    "id": "rm-l7-470",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If two sequences have many mismatches, which algorithm would still find a high-scoring local match segment?",
+    "options": [
+      "Needleman-Wunsch",
+      "Smith-Waterman",
+      "Both equally",
+      "None"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Smith-Waterman."
+  },
+  {
+    "id": "rm-l7-471",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If the gap penalty in an alignment algorithm is increased (made more negative), what happens to the resulting alignment?",
+    "options": [
+      "More gaps will appear",
+      "Fewer gaps will appear",
+      "It will not affect the alignment",
+      "Mismatches will increase"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Fewer gaps will appear."
+  },
+  {
+    "id": "rm-l7-472",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a global alignment matrix, what should the top-left corner cell always contain?",
+    "options": [
+      "1",
+      "0",
+      "The gap penalty",
+      "The match score"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: 0."
+  },
+  {
+    "id": "rm-l7-473",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If the sequences are completely identical, both Needleman-Wunsch and Smith-Waterman will produce:",
+    "options": [
+      "The same alignment but different scores",
+      "Different alignments and scores",
+      "The same alignment and score",
+      "Zero score"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: The same alignment and score."
+  },
+  {
+    "id": "rm-l7-474",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In Smith-Waterman, what happens to cells corresponding to long regions of mismatch?",
+    "options": [
+      "They accumulate negative scores",
+      "They reset to zero",
+      "They are skipped during computation",
+      "They are filled with previous row values"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: They reset to zero."
+  },
+  {
+    "id": "rm-l7-475",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When calculating the score of a new cell in Needleman-Wunsch, if diagonal=1, top=-1, left=0, and match=+2, what is the new score?",
+    "options": [
+      "3",
+      "2",
+      "1",
+      "0"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: 3."
+  },
+  {
+    "id": "rm-l7-476",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In local alignment, a traceback stops when:",
+    "options": [
+      "A zero cell is reached",
+      "The matrix boundary is reached",
+      "A mismatch is found",
+      "The highest diagonal is found"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: A zero cell is reached."
+  },
+  {
+    "id": "rm-l7-477",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "…........ is the presentation of one’s research work in a scientific meeting. Scientific meetings include conference, seminar, symposium, workshop, departmental weekly seminar, etc. [Source: Final 2023 (Solved) Q13]",
+    "options": [
+      "Written report",
+      "Oral report",
+      "hypothesis",
+      "All of them"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Oral report."
+  },
+  {
+    "id": "rm-l7-478",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Preparation of a report passed through three stages which stage concerned with what has been done in the research study. Procedure, methods, theory, and technique applied. [Source: Final 2023 (Solved) Q16]",
+    "options": [
+      "first draft",
+      "second draft",
+      "third draft",
+      "main text"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: first draft."
+  },
+  {
+    "id": "rm-l7-479",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "…........... include title of the report, acknowledgment, certificate page, list of publications and table of contents. [Source: Final 2023 (Solved) Q17]",
+    "options": [
+      "Main text",
+      "preliminary pages",
+      "End matters",
+      "None of them"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: preliminary pages."
+  },
+  {
+    "id": "rm-l7-480",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "We can evaluate a good research work in many ways [Source: Final 2023 (Solved) Q20]",
+    "options": [
+      "published",
+      "Cited",
+      "All of them",
+      "None of them"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: All of them."
+  },
+  {
+    "id": "rm-l7-481",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "………….. is of the report generally consists of References, Appendices and research publications [Source: Final 2023 (Solved) Q21]",
+    "options": [
+      "Main text",
+      "End matters",
+      "Preliminary pages",
+      "All of them"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: End matters."
+  },
+  {
+    "id": "rm-l7-482",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "………. Are supplementary contents which are not placed in the main report in order to keep the continuity of the discussion. [Source: Final 2023 (Solved) Q22]",
+    "options": [
+      "References",
+      "Appendices",
+      "research publications",
+      "Main text"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Appendices."
+  },
+  {
+    "id": "rm-l7-483",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Does the journal or conference publish other papers similar to the one you are preparing? Does it publish theoretical, experimental or applied research? This is knowing as: [Source: Final 2023 (Solved) Q27]",
+    "options": [
+      "Relevance",
+      "Peer review",
+      "Reputation",
+      "Scope"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Relevance."
+  },
+  {
+    "id": "rm-l7-484",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Is the journal or conference broad in its scope or is it a specialist journal read mainly by a particular community? This is knowing as …………… [Source: Final 2023 (Solved) Q28]",
+    "options": [
+      "Relevance",
+      "Peer review",
+      "Reputation",
+      "Scope"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Scope."
+  },
+  {
+    "id": "rm-l7-485",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "………… is containing introduction, Actual research work performed and the findings and summary and conclusion. [Source: Final 2023 (Solved) Q30]",
+    "options": [
+      "Main text",
+      "End matters",
+      "Preliminary pages",
+      "All of them By AB & AM & MR & AS 4"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Main text."
+  },
+  {
+    "id": "rm-l7-486",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The format of thesis writing is the same as: [Source: Final 2023 (Solved) Q31]",
+    "options": [
+      "Writing a seminar representation",
+      "Preparation of research paper/article",
+      "A research dissertation",
+      "Presenting a workshop/conference paper"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: A research dissertation."
+  },
+  {
+    "id": "rm-l7-487",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does a good thesis involve? [Source: Final 2023 (Solved) Q34]",
+    "options": [
+      "Correct reference citations",
+      "Consistency in the way of thesis writing",
+      "Well defined abstract",
+      "All of them"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: All of them."
+  },
+  {
+    "id": "rm-l7-488",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What are the core elements of a dissertation? [Source: Final 2023 (Solved) Q35]",
+    "options": [
+      "Introduction; Data Collection; Data Analysis; Conclusion and Recommendations",
+      "Executive Summary; Literature review; Data gathered; Conclusions; Bibliography",
+      "Research Plan; Research Data; Analysis; References",
+      "Introduction; Literature review; Research methodology; Results; Discussions and Conclusions"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Introduction; Literature review; Research methodology; Results; Discussions and Conclusions."
+  },
+  {
+    "id": "rm-l6-489",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Regarding the context, __ is the joining of wholes. [Source: Final 2023 & Mid & Quizzes Q2]",
+    "options": [
+      "Data",
+      "Information",
+      "Knowledge",
+      "Wisdom"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Knowledge."
+  },
+  {
+    "id": "rm-l6-490",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The implementation stage includes all of the following phases except [Source: Final 2023 & Mid & Quizzes Q14]",
+    "options": [
+      "conclusions",
+      "sampling",
+      "report",
+      "interpretations"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: conclusions."
+  },
+  {
+    "id": "rm-l6-491",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A/An __ provides a bridge between the researcher and the audience and offers greater scope to the researcher for explaining the actual work performed, its outcome, and its significance. [Source: Final 2023 & Mid & Quizzes Q21]",
+    "options": [
+      "thesis",
+      "journal paper",
+      "oral report",
+      "conference paper"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: oral report."
+  },
+  {
+    "id": "rm-l6-492",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Short time report can be represented in __ minutes. [Source: Final 2023 & Mid & Quizzes Q22]",
+    "options": [
+      "15-30",
+      "5-15",
+      "10-20",
+      "20-40"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: 5-15."
+  },
+  {
+    "id": "rm-l6-493",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The __ should have positive information about the paper's content and a summary of the work reported in it. [Source: Final 2023 & Mid & Quizzes Q23]",
+    "options": [
+      "conclusion",
+      "abstract",
+      "title",
+      "literature review"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: abstract."
+  },
+  {
+    "id": "rm-l6-494",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In __ draft, we should rewrite and polish the rough draft. [Source: Final 2023 & Mid & Quizzes Q24]",
+    "options": [
+      "first",
+      "third",
+      "second",
+      "final"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: second."
+  },
+  {
+    "id": "rm-l6-495",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Undergraduate scientific research projects are __ assessments. [Source: Final 2023 & Mid & Quizzes Q25]",
+    "options": [
+      "Formative",
+      "Summative",
+      "Written",
+      "Oral"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Formative."
+  },
+  {
+    "id": "rm-l6-496",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ is how much detail into the area is investigated. [Source: Final 2023 & Mid & Quizzes Q26]",
+    "options": [
+      "Scope",
+      "Depth",
+      "Cost",
+      "Duration"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Depth."
+  },
+  {
+    "id": "rm-l6-497",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ keeps a record of your work that is vital to show progression and how your work has evolved. [Source: Final 2023 & Mid & Quizzes Q28]",
+    "options": [
+      "Literature review",
+      "Poster session",
+      "Oral presentation",
+      "Notebook, diary, or blog"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Notebook, diary, or blog."
+  },
+  {
+    "id": "rm-l6-498",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In colors and personality profile, the color __ refers to being very outgoing and friendly and preferring to be part of a team. [Source: Final 2023 & Mid & Quizzes Q29]",
+    "options": [
+      "blue",
+      "red",
+      "green",
+      "yellow"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: yellow."
+  },
+  {
+    "id": "rm-l6-499",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In colors and personality profile, the __ color refers to dependable, practical, and paced methodically. [Source: Final 2023 & Mid & Quizzes Q31]",
+    "options": [
+      "green",
+      "blue",
+      "red",
+      "yellow"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: blue."
+  },
+  {
+    "id": "rm-l6-500",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A departmental seminar is usually __ minutes in duration. [Source: Final 2023 & Mid & Quizzes Q32]",
+    "options": [
+      "15",
+      "60",
+      "20",
+      "45"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: 45."
+  },
+  {
+    "id": "rm-l6-501",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ should be precise, clear, and objective. Further directions may be pointed out. [Source: Final 2023 & Mid & Quizzes Q33]",
+    "options": [
+      "Introduction",
+      "Conclusion",
+      "Materials and methods",
+      "Literature review"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Conclusion."
+  },
+  {
+    "id": "rm-l6-502",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ assessments are a sum of work to date, and feedback is provided with a formally assessed mark. [Source: Final 2023 & Mid & Quizzes Q34]",
+    "options": [
+      "Summative",
+      "Oral",
+      "Formative",
+      "Written"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Summative."
+  },
+  {
+    "id": "rm-l6-503",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ projects involve collecting data from volunteers rather than samples and are lower risk than intervention projects but still require ethics and recruitment. [Source: Final 2023 & Mid & Quizzes Q35]",
+    "options": [
+      "Questionnaire",
+      "Data analysis",
+      "Intervention",
+      "Laboratory"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Questionnaire."
+  },
+  {
+    "id": "rm-l6-504",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Long-time report presentation includes all of the following except [Source: Final 2023 & Mid & Quizzes Q37]",
+    "options": [
+      "discuss the definition of the problem",
+      "methods and techniques used can be presented very briefly",
+      "give technical details",
+      "present results and conclusion. MidTerm 2025"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: methods and techniques used can be presented very briefly."
+  },
+  {
+    "id": "rm-l6-505",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ projects typically have some element of repetition, sample preparation, and analysis. [Source: Final 2023 & Mid & Quizzes Q38]",
+    "options": [
+      "Literature",
+      "Intervention",
+      "Laboratory",
+      "Meta-analysis"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Laboratory."
+  },
+  {
+    "id": "rm-l6-506",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ is a summary of your work. Timing and keeping to the point are the keys to success. [Source: Final 2023 & Mid & Quizzes Q39]",
+    "options": [
+      "Oral presentation",
+      "Notebook, diary, or blog",
+      "Poster session",
+      "Literature review"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Oral presentation."
+  },
+  {
+    "id": "rm-l6-507",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ can act as a tool to control the flow of ideas in the thesis. It can help you link logically the reasons for the research and the aims of the work. [Source: Final 2023 & Mid & Quizzes Q40]",
+    "options": [
+      "Conclusion",
+      "Abstract",
+      "Methods",
+      "Methodology"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Abstract."
+  },
+  {
+    "id": "rm-l4-508",
+    "subjectId": "research-methods",
+    "lecture": 4,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "The evaluation of research is concerned with. [Source: Final 2025 Q6]",
+    "options": [
+      "How well are we doing?",
+      "Why are we doing?",
+      "What are we doing?",
+      "None of the above"
+    ],
+    "answer": 0,
+    "explanation": "تقييم البحث (Evaluation of research) يركز على قياس جودة الأداء والإنجاز (How well are we doing?)."
+  },
+  {
+    "id": "rm-l8-509",
+    "subjectId": "research-methods",
+    "lecture": 8,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "The sources in the reference list are not numbered and sources are referenced by stating the author's last name and year of publication in parenthesis. [Source: Final 2025 Q8]",
+    "options": [
+      "Name-Year",
+      "Citation-Sequence",
+      "Citation-Name",
+      "None of them"
+    ],
+    "answer": 0,
+    "explanation": "نظام التوثيق الذي يذكر اسم عائلة المؤلف وسنة النشر بين قوسين دون ترقيم قائمة المراجع هو نظام الاسم والسنة (Name-Year)."
+  },
+  {
+    "id": "rm-l6-510",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "The format of A research dissertation writing is the same as in [Source: Final 2025 Q12]",
+    "options": [
+      "Writing of Seminar representation",
+      "Preparation of research paper/article",
+      "Thesis",
+      "Presenting a workshop/conference paper"
+    ],
+    "answer": 2,
+    "explanation": "يتبع تنسيق كتابة الرسالة العلمية (Dissertation) نفس تنسيق الأطروحة الأكاديمية (Thesis)."
+  },
+  {
+    "id": "rm-l7-511",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "__________ may have longer page limits and reviews tend to be more detailed so there are usually no page limits, authors can explain their ideas completely. [Source: Final 2025 Q13]",
+    "options": [
+      "Journals",
+      "conferences",
+      "seminars",
+      "None of them"
+    ],
+    "answer": 0,
+    "explanation": "المجلات العلمية (Journals) تسمح بحدود صفحات أطول ومراجعات أكثر تفصيلاً ليشرح المؤلفون أفكارهم بالكامل."
+  },
+  {
+    "id": "rm-l7-512",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Does the journal or conference publish papers in a format that is suitable for your work? This is known as ___ [Source: Final 2025 Q19]",
+    "options": [
+      "Relevance",
+      "Peer review",
+      "Reputation",
+      "Appearance"
+    ],
+    "answer": 3,
+    "explanation": "تقييم ما إذا كانت المجلة أو المؤتمر ينشر الأوراق بتنسيق ومظهر مناسب لعملك يُعرف بمعيار المظهر/الشكل (Appearance)."
+  },
+  {
+    "id": "rm-l7-513",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "The rebuttal letter can be divided into sections [Source: Final 2025 Q23]",
+    "options": [
+      "introductory part",
+      "detailed responses",
+      "a & b",
+      "None of them"
+    ],
+    "answer": 2,
+    "explanation": "تُقسم رسالة الرد على المحكمين (Rebuttal letter) إلى جزء تمهيدي (introductory part) وردود تفصيلية (detailed responses)."
+  },
+  {
+    "id": "rm-l6-514",
+    "subjectId": "research-methods",
+    "lecture": 6,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In the __________ report less informative materials must be dropped. [Source: Final 2025 Q24]",
+    "options": [
+      "Short-time",
+      "long-time",
+      "Short-time & long-time",
+      "None of them"
+    ],
+    "answer": 0,
+    "explanation": "في التقارير قصيرة المدى أو الموجزة (Short-time report) تُحذف المواد قليلة الفائدة المعلوماتية للاختصار."
+  },
+  {
+    "id": "rm-l7-515",
+    "subjectId": "research-methods",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If there are too many comments, you can _______ in the rebuttal letter. [Source: Final 2025 Q25]",
+    "options": [
+      "categorize the reviewers' comments",
+      "merge the reviewers' comments",
+      "a & b",
+      "None of them"
+    ],
+    "answer": 0,
+    "explanation": "عند كثرة ملاحظات المحكمين يُنصح بتصنيفها وتجميعها في فئات (categorize the reviewers' comments) داخل رسالة الرد."
+  },
+  {
+    "id": "rm-l5-516",
+    "subjectId": "research-methods",
+    "lecture": 5,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In the ____ stage, What has been done in the research study, Procedure, method, theory and technique applied. [Source: Final 2025 Q27]",
+    "options": [
+      "First draft",
+      "Second Draft",
+      "Third Draft",
+      "References"
+    ],
+    "answer": 0,
+    "explanation": "في مرحلة المسودة الأولى (First draft) يتم تدوين ما أُنجز في الدراسة والإجراءات والطرق والنظريات والتقنيات المطبقة."
   }
 ]

@@ -1,11 +1,16 @@
 {
   "version": 1,
   "subjectId": "research-methods",
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-06",
   "ignoredSourceIds": [
     "research-methods-previous-exam-questions-first-4-lectures-midterm",
     "research-1-to-4-exam-questions-byamr-hesmam",
-    "research-methods-question-bank-translated-explained-1-to-4"
+    "research-methods-question-bank-translated-explained-1-to-4",
+    "rm-lec-07-08-arabic-summary",
+    "rm-lec-05-08-written-summary",
+    "rm-final-2026",
+    "rm-final-2025-solved",
+    "rm-final-2023-mid-quizzes"
   ],
   "presets": [
     {
@@ -20,25 +25,29 @@
       ]
     },
     {
-      "id": "post-midterm-5-6",
-      "label": "ما بعد الميدترم (المحاضرات 5–6)",
-      "labelEn": "Post-Midterm (Lectures 5–6)",
+      "id": "post-midterm-5-8",
+      "label": "ما بعد الميدترم (المحاضرات 5–8)",
+      "labelEn": "Post-Midterm (Lectures 5–8)",
       "unitIds": [
         "lec-05",
-        "lec-06"
+        "lec-06",
+        "lec-07",
+        "lec-08"
       ]
     },
     {
       "id": "all-units",
-      "label": "كل الوحدات (المحاضرات 1–6)",
-      "labelEn": "All Units (Lectures 1–6)",
+      "label": "كل الوحدات (المحاضرات 1–8)",
+      "labelEn": "All Units (Lectures 1–8)",
       "unitIds": [
         "lec-01",
         "lec-02",
         "lec-03",
         "lec-04",
         "lec-05",
-        "lec-06"
+        "lec-06",
+        "lec-07",
+        "lec-08"
       ]
     }
   ],
@@ -58,12 +67,16 @@
       "sources": [
         {
           "fileId": "research-methods-lec-01",
+          "title": "المحاضرة 01",
           "kind": "lecture",
+          "lecture": 1,
           "sha256": "2b2fd8a6e39de1c9b3c964f5d57aa3e181b89629c0d31ba181608eb49fc64a94"
         },
         {
           "fileId": "lecture-1-summary-youssef-nageh",
+          "title": "ملخص المحاضرة 01 — Youssef Nageh",
           "kind": "summary",
+          "lecture": 1,
           "sha256": "b4c5cd1fee0363a25ecb847c93562bb77e3c5051e4a3003b01c5aa0b283bf464"
         }
       ],
@@ -619,12 +632,16 @@
       "sources": [
         {
           "fileId": "research-methods-lec-02",
+          "title": "المحاضرة 02",
           "kind": "lecture",
+          "lecture": 2,
           "sha256": "4447d14dab2a0f9aad7d2b45b8d0cc17ffb3a0bdbf40845d8fbe174659f75c8f"
         },
         {
           "fileId": "lecture-2-summary-youssef-nageh",
+          "title": "ملخص المحاضرة 02 — Youssef Nageh",
           "kind": "summary",
+          "lecture": 2,
           "sha256": "4b2596d70f6d6543a8ad4f600e40a955beb94cb593ef2b9b8d91c0d888104696"
         }
       ],
@@ -1026,12 +1043,16 @@
       "sources": [
         {
           "fileId": "research-methods-lec-03",
+          "title": "المحاضرة 03",
           "kind": "lecture",
+          "lecture": 3,
           "sha256": "2e58515d0e17728ae11b1b299f1c0ee5760feeef1901caa25313dc689d6b779c"
         },
         {
           "fileId": "research-methods-lecture-3-summary-youssef-nageh",
+          "title": "ملخص المحاضرة 03 — Youssef Nageh",
           "kind": "summary",
+          "lecture": 3,
           "sha256": "10ea72abb9a3c625dc8cb2d27a4eb276b7908d161558fc17e9c9e8d90a30957f"
         }
       ],
@@ -1266,7 +1287,7 @@
         },
         {
           "name": "Manual h-index Calculation",
-          "expression": "h = max { rank i : Citations(i) >= i }  (sorted descending by Citations)",
+          "expression": "h = max { rank i : Citations(i) >= i } (sorted descending by Citations)",
           "variables": "ترتيب الأوراق تنازليًا من الأعلى استشهادًا للأقل، ثم مقارنة عدد الاستشهادات بالرتبة i",
           "variablesEn": "Sort papers in descending order from highest to lowest citations, then compare citation count against rank i",
           "whenToUse": "لحساب مؤشر h-index للباحث يدويًا؛ نتوقف قبل أول ورقة تصبح فيها رتبتها أكبر من عدد استشهاداتها.",
@@ -1529,22 +1550,30 @@
       "sources": [
         {
           "fileId": "research-methods-lec-04",
+          "title": "المحاضرة 04",
           "kind": "lecture",
+          "lecture": 4,
           "sha256": "83a0c9ad13dd2eed06bbb2161520c199f72477f43ce862d843efbee0a8d76b55"
         },
         {
           "fileId": "lecture-4-summary-youssef-nageh",
+          "title": "ملخص المحاضرة 04 — Youssef Nageh",
           "kind": "summary",
+          "lecture": 4,
           "sha256": "d3c1154e25b7a5bb5c301e21eba40b96bc6e2e2e9d068a564c0dd60d4d718160"
         },
         {
           "fileId": "research-methods-summary-4-lectures-youssef-nageh",
+          "title": "Research Methods Summary - 4 Lectures - Youssef Nageh",
           "kind": "review",
+          "lecture": null,
           "sha256": "35637b86c5b7a5e037d9cd8a181142d3cd6eda9f7ff3accc7f09f9e7879d3655"
         },
         {
           "fileId": "research-methods-full-summary-mohamed-sena",
+          "title": "Research Methods Full Summary — Mohamed Sena",
           "kind": "review",
+          "lecture": null,
           "sha256": "0dc89fc93686d75e0905475bbd947917ba169802b34c97a11064b2cee5a711fb"
         }
       ],
@@ -1779,7 +1808,7 @@
       "formulas": [
         {
           "name": "Hypothesis Formulation & Validation Rules",
-          "expression": "Hypothesis = Expected/Proposed Solution (from available data) + Tentative Explanation  [If X -> Then Y]",
+          "expression": "Hypothesis = Expected/Proposed Solution (from available data) + Tentative Explanation [If X -> Then Y]",
           "variables": "شروط الصلاحية: صياغة قبل العمل الفعلي + تعريفات إجرائية للمتغيرات + وضوح مفاهيمي وتوجه نظري + قابلية الاختبار والدحض بالبيانات",
           "variablesEn": "Validity conditions: formulated before actual work + operational definitions of variables + conceptual clarity and theoretical orientation + testable and falsifiable by data",
           "whenToUse": "عند صياغة الفرضيات في المرحلة الخامسة من البحث والتحقق من صلاحيتها للامتحان.",
@@ -1997,23 +2026,31 @@
       "lectureNumbers": [
         5
       ],
-      "questionIdPrefixes": [],
+      "questionIdPrefixes": [
+        "rm-l5-"
+      ],
       "label": "Lec 05 — Oral Reports, Scientific Seminars & Thesis Writing",
       "labelAr": "المحاضرة الخامسة: التقارير الشفهية والندوات العلمية وكتابة الأبحاث والرسائل",
       "sources": [
         {
           "fileId": "fci-it-is-rm-hala-ahmed-week-05-lec",
+          "title": "المحاضرة 05",
           "kind": "lecture",
+          "lecture": 5,
           "sha256": "36e44d9677d3ce66ee20be2c881c6a5b777064d9d85c77bebf744e48595474a6"
         },
         {
           "fileId": "research-methods-lec-05-arabic",
+          "title": "المحاضرة 05 — النسخة العربية",
           "kind": "lecture",
+          "lecture": 5,
           "sha256": "84ae7cfb3604a49b813230d91f2437c595d28800225127d0fd08ac359a2f8dde"
         },
         {
           "fileId": "lecture-5-summary-youssef-nageh",
+          "title": "ملخص المحاضرة 05 — Youssef Nageh",
           "kind": "summary",
+          "lecture": 5,
           "sha256": "83612a88efcc8d30f7873d74a41b38bf2139ab9bb2d303fd67fb737f4e3b9e61"
         }
       ],
@@ -2180,7 +2217,7 @@
         },
         {
           "name": "5/5/5 Visual Slide Constraint",
-          "expression": "Words/Line <= 5  AND  Lines/Slide <= 5  AND  Consecutive Text-Heavy Slides <= 5",
+          "expression": "Words/Line <= 5 AND Lines/Slide <= 5 AND Consecutive Text-Heavy Slides <= 5",
           "variables": "ضابط تصميم الشرائح مع استخدام الصور وحجم خط مناسب لشاشة العرض لا شاشة الحاسوب",
           "variablesEn": "Slide design constraint paired with visuals and a font size suited to the projection screen rather than a laptop screen",
           "whenToUse": "أثناء إعداد شرائح السيمينار أو مناقشة المشروع.",
@@ -2302,18 +2339,24 @@
       "lectureNumbers": [
         6
       ],
-      "questionIdPrefixes": [],
+      "questionIdPrefixes": [
+        "rm-l6-"
+      ],
       "label": "Lec 06 — Report Drafting, Layout & Academic Formatting",
       "labelAr": "المحاضرة السادسة: مسودات كتابة التقرير والهيكل الكامل وقواعد التنسيق والطباعة",
       "sources": [
         {
           "fileId": "fci-it-is-rm-hala-ahmed-week-06-lec",
+          "title": "المحاضرة 06",
           "kind": "lecture",
+          "lecture": 6,
           "sha256": "d4e80ade8eaf445f060c9b6d21d83bc686242b89803a5ce0ae7887ce018e9608"
         },
         {
           "fileId": "it324p-research-methodology-lec-6-study-summary-yousef-nageh",
+          "title": "ملخص المحاضرة 06",
           "kind": "summary",
+          "lecture": 6,
           "sha256": "bd0e931a23e29eaba06e7873540e355c3589a874073f3c5f78df2c3d73638a0b"
         }
       ],
@@ -2473,7 +2516,7 @@
       "formulas": [
         {
           "name": "Academic Report Density & Title Limits",
-          "expression": "Paper Title <= 10–15 words  |  Thesis Page <= 25 lines/page (Double-Spaced)",
+          "expression": "Paper Title <= 10–15 words | Thesis Page <= 25 lines/page (Double-Spaced)",
           "variables": "حد الإيجاز في عنوان الورقة البحثية وكثافة الأسطر والتباعد عند طباعة الرسالة",
           "variablesEn": "Conciseness limit for a research paper title and line density/spacing when typing the thesis",
           "whenToUse": "أثناء كتابة المسودة الأولى ومرحلة الطباعة والتنسيق النهائي للرسالة.",
@@ -2482,7 +2525,7 @@
         },
         {
           "name": "Scientific Writing Tense Rule",
-          "expression": "Past Tense -> Data collection & work done  |  Present Tense -> Interpretation, assessments & discussions",
+          "expression": "Past Tense -> Data collection & work done | Present Tense -> Interpretation, assessments & discussions",
           "variables": "قاعدة اختيار الزمن في التقرير مع تجنب I و the author واستخدام Active/Passive حسب الحاجة",
           "variablesEn": "Tense selection rule in reporting while avoiding 'I' and 'the author' and choosing Active/Passive voice as needed",
           "whenToUse": "أثناء صياغة ومراجعة فصول العمل الفعلي والنتائج والمناقشة.",
@@ -2491,7 +2534,7 @@
         },
         {
           "name": "Report Numbering & Writing Order Rule",
-          "expression": "Writing Order: Actual Work -> Conclusion -> Introduction  |  Numbering: Preliminary (i, ii, iii) & Appendices (A, B, C)",
+          "expression": "Writing Order: Actual Work -> Conclusion -> Introduction | Numbering: Preliminary (i, ii, iii) & Appendices (A, B, C)",
           "variables": "الترتيب العملي لكتابة فصول المتن ونظام الترقيم القياسي للأجزاء التمهيدية والختامية",
           "variablesEn": "Practical writing order for main-text chapters and standard numbering system for preliminary and end-matter sections",
           "whenToUse": "لتنظيم كتابة الرسالة وضبط تسلسل الصفحات والملاحق.",
@@ -2628,6 +2671,627 @@
               "Book",
               "Author(s), Title, Publisher name, Place of publication, Year, Edition",
               "No duplicates; must match in-text citations"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lec-07",
+      "order": 7,
+      "track": null,
+      "lectureNumbers": [
+        7
+      ],
+      "questionIdPrefixes": [
+        "rm-l7-"
+      ],
+      "label": "Lec 07 — Publishing Strategy, Conferences vs Journals & Reviewer Rebuttals",
+      "labelAr": "المحاضرة السابعة: اختيار وعاء النشر والمؤتمرات مقابل المجلات والرد على المحكمين",
+      "sources": [
+        {
+          "fileId": "research-methods-lec-07",
+          "title": "Research Methods - Lec 07",
+          "kind": "lecture",
+          "lecture": 7,
+          "sha256": "823dd938c945a8bc8696607f7bb0afb486c97f49d06c22b960b37a32b5e2291a"
+        },
+        {
+          "fileId": "research-methods-lec-07-summary",
+          "title": "ملخص المحاضرة 07",
+          "kind": "summary",
+          "lecture": 7,
+          "sha256": "f49defbfeb16abe69b9cf87e39db42492d14dd9fd38ed50e8518953e8764c32f"
+        }
+      ],
+      "overviewAr": "تتناول المحاضرة السابعة استراتيجية النشر العلمي بدءًا من اختيار المجلة أو المؤتمر المستهدف قبل كتابة الورقة البحثية، مرورًا بالعوامل العشرة الحاسمة لتقييم وعاء النشر، والمقارنة العملية بين المؤتمرات والمجلات وخطوات التقديم الإلكتروني، وانتهاءً بمنهجية كتابة خطاب الرد على المحكمين (Rebuttal Letter) ومعالجة ملاحظاتهم باحترافية.",
+      "overviewEn": "Lecture 7 covers scientific publishing strategy: selecting a target journal or conference before drafting, the ten key factors for evaluating a publication venue, a practical comparison between conferences and journals alongside the submission workflow, and professional guidelines for writing rebuttal letters and addressing reviewer comments.",
+      "sections": [
+        {
+          "id": "choosing-publication-venue-and-ten-factors",
+          "heading": "Choosing Where to Submit & The Ten Evaluation Factors",
+          "headingAr": "اختيار وعاء النشر والعوامل العشرة لتقييم المجلات والمؤتمرات",
+          "pages": "3–4",
+          "sourceFileId": "research-methods-lec-07",
+          "summaryAr": "من الأخطاء الشائعة بدء كتابة الورقة البحثية قبل تحديد مكان نشرها؛ إذ يتيح الاختيار المبكر للمجلة أو المؤتمر تكييف أسلوب الكتابة لجمهور القراء والالتزام بتعليمات التنسيق الخاصة بالوعاء منذ البداية، مع الموازنة بين عشرة عوامل أساسية تشمل التحكيم والصلة والسمعة والنطاق والتنسيق والسرعة والفهرسة والتأثير والجمهور وسياسات النشر.",
+          "summaryEn": "Beginning to write a paper before deciding where to publish is a common pitfall. Choosing a target journal or conference early lets authors tailor their narrative to the target audience and format the manuscript per official guidelines from the start, guided by ten core factors covering peer review, relevance, reputation, scope, format, timeliness, indexing, impact, readership, and publication policies.",
+          "points": [
+            "الاختيار قبل الكتابة (Choosing Early): تحديد المجلة أو المؤتمر مسبقًا يوفّر الوقت ويمنع إعادة الكتابة أو إعادة التنسيق لاحقًا، ويوجّه التركيز (إبراز التجارب للمجلات التطبيقية والتجريبية أو المفاهيم للمجلات النظرية).",
+            "تحكيم الأقران (Peer Review) والصلة (Relevance): التحكيم هو ختم الجودة من المجتمع العلمي؛ والصلة تعني نشر الوعاء لأبحاث مشابهة في الموضوع والمنهج (نظري أم تجريبي أم تطبيقي).",
+            "السمعة (Reputation) والنطاق (Scope): السمعة القوية ونشر كبار الباحثين في الوعاء يرفعان أثر البحث؛ بينما يحدد النطاق هل الوعاء عام متعدد التخصصات أم متخصص في مجال دقيق (Niche).",
+            "التنسيق والملاءمة (Format): التأكد من أن المجلة أو المؤتمر ينشر أوراقًا بصيغة تتناسب مع طبيعة عملك وحجمه (بحث كامل، ورقة قصيرة، مراجعة أدبيات، أو دراسة حالة).",
+            "التوقيت وسرعة النشر (Timeliness) والفهرسة (Indexing): سرعة التحكيم ودورة النشر مهمة جدًا في التخصصات المتسارعة، كما تضمن الفهرسة في قواعد مثل Scopus و Web of Science و IEEE Xplore ظهور البحث وقابليته للاستشهاد.",
+            "الأثر (Impact) والجمهور (Readership) والسياسات (Fees & Open Access): مراعاة مؤشرات التأثير مثل JIF أو تصنيفات المؤتمرات، ومن سيقرأ البحث، ورسوم النشر (APCs) وخيارات الوصول المفتوح وحدود الصفحات."
+          ],
+          "pointsEn": [
+            "Choosing before writing: selecting the journal or conference early saves time, prevents later rewriting or reformatting, and sharpens emphasis (highlighting experiments for experimental/applied venues vs. concepts for theoretical ones).",
+            "Peer review and relevance: peer review acts as the research community's stamp of quality, while relevance checks whether the venue publishes similar topics and research types (theoretical, experimental, or applied).",
+            "Reputation and scope: strong reputation and top researchers publishing in the venue amplify your work's impact; scope determines whether the venue is broad/multidisciplinary or specialized in a niche.",
+            "Format suitability: verifying whether the journal or conference publishes papers in a format suitable for your work (full research article, short communication, survey, or case study).",
+            "Timeliness and indexing: review turnaround and time-to-publication are vital in fast-moving fields, while indexing in databases like Scopus, Web of Science, or IEEE Xplore ensures discoverability and citability.",
+            "Impact, readership, and publication policies: evaluating citation impact (e.g., JIF or conference rank), target readership, page limits, and open-access or article processing charge (APC) policies."
+          ],
+          "examTrap": "فرّق في أسئلة الاختيار بين المصطلحات: هل ينشر الوعاء أوراقًا بصيغة مناسبة لعملك؟ هذا عامل **Format**؛ وهل ينشر أبحاثًا مشابهة (نظري/تجريبي/تطبيقي)؟ هذا عامل **Relevance**؛ وهل يوفر فحصًا من خبراء التخصص؟ هذا عامل **Peer Review**.",
+          "examTrapEn": "Distinguish carefully in exam items: whether the venue publishes papers in a suitable format for your work is **Format**; whether it publishes similar topics/methods (theoretical, experimental, applied) is **Relevance**; and expert quality checking is **Peer Review**.",
+          "linkedQuestionIds": [
+            "rm-l7-512"
+          ]
+        },
+        {
+          "id": "conferences-vs-journals-and-submission",
+          "heading": "Conferences vs. Journals & The Submission Process",
+          "headingAr": "المؤتمرات مقابل المجلات العلمية وخطوات إرسال الورقة البحثية",
+          "pages": "Slides",
+          "sourceFileId": "research-methods-lec-07",
+          "summaryAr": "يعتمد الاختيار بين المؤتمر والمجلة على أولويات الباحث: فالمؤتمرات تمنح سرعة في النشر وتفاعلًا مباشرًا مع الخبراء، بينما تتيح المجلات حدود صفحات أطول وتحكيمًا أعمق وأكثر تفصيلًا دون ضغط مواعيد المؤتمرات الصارمة. وبعد الاستقرار على الوعاء، تمر عملية التقديم بمراجعة إرشادات المؤلفين وإعداد الملفات التكميلية والمتابعة عبر نظام التحكيم.",
+          "summaryEn": "Choosing between a conference and a journal depends on research priorities: conferences offer rapid dissemination and direct expert interaction, whereas journals allow longer page limits and more detailed, iterative reviews without strict conference deadlines. Once chosen, submission follows a structured workflow of guideline verification, cover letter preparation, and online portal tracking.",
+          "points": [
+            "لماذا نفضّل المؤتمرات (Conferences)؟ دورة تحكيم ونشر سريعة تناسب التخصصات المتسارعة، عرض النتائج الأولية والمبتكرة مبكرًا، الحصول على تغذية راجعة فورية في جلسات النقاش، وبناء شبكة علاقات علمية (Networking) مباشرة مع الخبراء.",
+            "لماذا نفضّل المجلات (Journals)؟ حدود صفحات أطول (Longer page limits) تسمح بشرح وافٍ للخلفية والتجارب، وتحكيم أكثر تفصيلًا وعمقًا (More detailed reviews) عبر جولات مراجعة هادئة دون قيود مواعيد نهائية صارمة كما في المؤتمرات، إضافةً إلى الوزن الأكاديمي الأعلى في الترقيات والرسائل.",
+            "التحضير قبل الإرسال (Pre-Submission): مراجعة تعليمات المؤلفين (Author Guidelines) بدقة، استخدام قالب الوعاء (Word/LaTeX)، الالتزام بحدود الصفحات والكلمات، وإخفاء هوية المؤلفين إذا كان التحكيم مزدوج التعمية (Double-Blind).",
+            "خطوات الإرسال والمتابعة (Submission Workflow): تجهيز خطاب التقديم للمحرر (Cover Letter) وملخص الإضافة العلمية وإقرارات النزاهة وتعارض المصالح، ثم الرفع عبر النظام الإلكتروني ومراجعة نسخة PDF النهائية، ثم متابعة الحالات (Submitted → With Editor → Under Review → Decision)."
+          ],
+          "pointsEn": [
+            "Why prefer conferences? Faster review and publication cycle ideal for fast-moving fields, early dissemination of timely/novel results, immediate Q&A feedback, and direct face-to-face networking with peers and experts.",
+            "Why prefer journals? Longer page limits allowing comprehensive methodology and experiments, more detailed and thorough peer reviews without strict single-conference deadline pressure, and stronger archival prestige for promotions and degrees.",
+            "Pre-submission preparation: carefully verify Author Guidelines, apply the venue template (Word/LaTeX), respect page/word limits and citation style, and anonymize the manuscript if double-blind review applies.",
+            "Submission and tracking workflow: prepare the Cover Letter, declarations (ethics, conflict of interest), and suggested reviewers if requested; upload files through the editorial portal, approve the compiled PDF proof, and track status from submission through editorial decision."
+          ],
+          "examTrap": "قارن بوضوح: **Journals** لها حدود صفحات أطول (Longer page limits) ومراجعات أكثر تفصيلًا بلا قيود زمنية صارمة للحدث، بينما **Conferences** مقيدة بموعد نهائي صارم وصفحات أقصر لكنها أسرع نشرًا وتفاعلية.",
+          "examTrapEn": "Keep the contrast sharp: **Journals** offer longer page limits and more detailed reviews with no strict event deadline pressure, whereas **Conferences** enforce strict deadlines and shorter limits in exchange for speed and live interaction.",
+          "linkedQuestionIds": [
+            "rm-l7-511"
+          ]
+        },
+        {
+          "id": "rebuttals-and-replies-to-reviewers",
+          "heading": "Writing Rebuttals & Addressing Reviewer Comments",
+          "headingAr": "كتابة خطاب الرد على المحكمين ومعالجة ملاحظات التحكيم",
+          "pages": "Slides",
+          "sourceFileId": "research-methods-lec-07",
+          "summaryAr": "عند استلام قرار التعديلات (Minor أو Major Revision)، يصبح خطاب الرد على المحكمين (Rebuttal / Response Letter) الوثيقة الحاسمة لقبول الورقة. يبدأ الخطاب بعنوان الورقة ورقمها المرجعي وشكر المحرر والمحكمين، ثم يُنظَّم في أقسام واضحة وبأسلوب نقطة بنقطة يعالج كل ملاحظة بدقة واحترام.",
+          "summaryEn": "Upon receiving a revision decision (minor or major), the rebuttal or response letter becomes decisive for acceptance. It opens with the manuscript title, ID, and appreciation for the editor and reviewers, then organizes point-by-point, respectful, evidence-backed answers inside clear sections addressing every single comment.",
+          "points": [
+            "بداية خطاب الرد (Opening): ابدأ بذكر عنوان المخطوطة ورقمها التعريفي (Manuscript Title & ID)، واشكر المحرر والمحكمين على وقتهم وملاحظاتهم البنّاءة، مع ملخص موجز لأهم التحسينات المُجراة.",
+            "تقسيم الخطاب وتصنيف الملاحظات (Sections & Categorizing): قسّم خطاب الرد إلى أقسام واضحة (Sections) مثل تعليقات المحرر ثم المحكم الأول ثم الثاني؛ وإذا كانت التعليقات كثيرة جدًا يمكنك تصنيفها/تجميعها (Categorize) إلى رئيسية وثانوية أو حسب المحاور لتسهيل القراءة.",
+            "الرد نقطة بنقطة على كل تعليق (Point-by-Point & Exhaustive): يجب الإجابة عن كل نقطة أثارها المحرر والمحكمون دون استثناء؛ انسخ نص الملاحظة كما وردت، وأتبعها برد واضح يحدد مكان التعديل بالصفحة والسطر مع إظهار النص المعدَّل أو تمييزه بالألوان.",
+            "النبرة العلمية ومعالجة الخلاف (Tone & Disagreement): حافظ على نبرة مهذبة وموضوعية دائمًا ولا تأخذ النقد بشكل شخصي؛ وإذا لم تتمكن من تنفيذ اقتراح أو اختلفت مع محكم، قدّم مبررًا علميًا مهذبًا مدعومًا بالمراجع أو البيانات أو التجارب.",
+            "المراجعة النهائية للرد (Final Check): تأكد من تطابق أرقام الصفحات والأسطر والجداول بين خطاب الرد والنسخة المعدلة من البحث قبل إعادة الإرسال."
+          ],
+          "pointsEn": [
+            "Opening the rebuttal letter: start by stating the manuscript title and manuscript ID, thank the editor and reviewers for their time and constructive feedback, and summarize the major revisions made.",
+            "Structuring into sections and categorizing: divide the rebuttal letter into clear sections (e.g., Editor, Reviewer 1, Reviewer 2); if there are too many comments, categorize/group them (e.g., major vs. minor or by topic) for clarity.",
+            "Point-by-point completeness: address each and every point raised by the editor and reviewers without skipping any; quote each comment verbatim, provide a clear reply, and cite the exact page/line/section where changes appear.",
+            "Professional tone and handling disagreements: stay polite, respectful, and objective; if a comment cannot be implemented or you disagree, explain calmly using scientific evidence, additional data, or citations.",
+            "Final verification: cross-check that all page/line numbers, figure labels, and highlighted edits match between the rebuttal letter and the revised manuscript before resubmitting."
+          ],
+          "examTrap": "احفظ 4 ثوابت امتحان عن **Rebuttal Letter**: يبدأ بـ **Manuscript Title & ID**؛ يُقسّم إلى **Sections**؛ عند كثرة التعليقات يمكن **Categorize/Group**؛ ويجب الرد على **كل نقطة** بأسلوب **Point-by-point**.",
+          "examTrapEn": "Memorize 4 exam rules for a **Rebuttal Letter**: start with **Manuscript Title & ID**; divide it into **sections**; **categorize** comments if there are too many; and address **each and every point** in a **point-by-point** format.",
+          "linkedQuestionIds": [
+            "rm-l7-513",
+            "rm-l7-515"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Peer Review",
+          "ar": "تحكيم الأقران",
+          "meaning": "فحص الورقة البحثية وتقييمها من قِبل خبراء متخصصين في المجال قبل النشر، ويُعد ختم الجودة والمصداقية من المجتمع العلمي.",
+          "meaningEn": "Evaluation of a research manuscript by independent subject-matter experts prior to publication, regarded as a stamp of quality and credibility from the research community.",
+          "examNote": "يمثل أحد أهم العوامل العشرة عند اختيار المجلة أو المؤتمر.",
+          "examNoteEn": "One of the top ten factors when choosing a journal or conference.",
+          "page": 4
+        },
+        {
+          "term": "Rebuttal / Response Letter",
+          "ar": "خطاب الرد على المحكمين",
+          "meaning": "رسالة منظمة يُرسلها المؤلفون مع النسخة المعدلة من البحث للرد نقطة بنقطة على جميع ملاحظات المحرر والمحكمين وتوضيح التعديلات المُجراة.",
+          "meaningEn": "A structured document submitted alongside a revised manuscript providing polite, point-by-point responses to every editor and reviewer comment and documenting all changes made.",
+          "examNote": "يبدأ بذكر عنوان المخطوطة ورقمها (Title & ID)، ويُقسّم لأقسام، وتُصنَّف التعليقات إذا كثرت.",
+          "examNoteEn": "Opens with manuscript title and ID, is divided into sections, and categorizes comments if numerous.",
+          "page": 2
+        },
+        {
+          "term": "Venue Relevance vs. Format",
+          "ar": "صلة الوعاء البحثي مقابل صيغته",
+          "meaning": "الصلة (Relevance) تعني نشر الوعاء لأبحاث مشابهة لبحثك ونوعه (نظري/تجريبي/تطبيقي)، بينما الصيغة (Format) تعني قبول الوعاء لشكل الورقة المناسب لعملك.",
+          "meaningEn": "Relevance asks whether the venue publishes similar research topics and methodologies (theoretical, experimental, or applied), whereas Format asks whether it publishes papers in a format suitable for your work.",
+          "examNote": "انتبه للسؤال الذي يذكر كلمة 'suitable format' فإجابته Format.",
+          "examNoteEn": "Watch for exam wording mentioning 'suitable format' — the factor is Format.",
+          "page": 4
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Pre-Writing Venue Selection Principle",
+          "expression": "Select Venue BEFORE Drafting -> Tailor Audience + Follow Guidelines -> Save Rewriting Time",
+          "variables": "اختيار المجلة أو المؤتمر قبل بدء الكتابة لمواءمة الجمهور والتنسيق وتجنب إهدار الوقت",
+          "variablesEn": "Selecting the journal or conference prior to drafting to align with audience and guidelines and avoid wasted rework",
+          "whenToUse": "قبل البدء في صياغة الورقة البحثية وقبل اختيار نوع الأمثلة والتركيز البحثي.",
+          "whenToUseEn": "Before drafting the manuscript and deciding which aspects (experimental vs. theoretical) to emphasize.",
+          "page": 3
+        },
+        {
+          "name": "Rebuttal Letter Golden Structure",
+          "expression": "Title & ID + Gratitude -> Sections (Editor / R1 / R2) -> Categorize if Numerous -> Quote Comment + Point-by-Point Reply + Location",
+          "variables": "الهيكل القياسي لخطاب الرد لضمان شمولية الإجابة وسهولة مراجعة المحكمين للتعديلات",
+          "variablesEn": "Standard rebuttal structure ensuring complete coverage and easy verification by editors and reviewers",
+          "whenToUse": "عند استلام قرار تعديلات (Minor أو Major Revision) وإعداد حزمة إعادة الإرسال.",
+          "whenToUseEn": "When preparing a revised submission package following a minor or major revision decision.",
+          "page": 2
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Conferences vs. Journals",
+          "columns": [
+            "وجه المقارنة",
+            "المؤتمرات (Conferences)",
+            "المجلات العلمية (Journals)"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "Conferences",
+            "Journals"
+          ],
+          "rows": [
+            [
+              "سرعة النشر والمواعيد",
+              "سريعة نسبيًا ومقيّدة بمواعيد نهائية صارمة للإرسال والقبول",
+              "دورة أطول غالبًا دون قيود موعد حدث سنوي صارم"
+            ],
+            [
+              "حدود الصفحات وعمق التحكيم",
+              "حدود صفحات أقصر ومراجعات أسرع وأكثر إيجازًا",
+              "حدود صفحات أطول ومراجعات أكثر تفصيلًا وعمقًا (Longer page limits & detailed reviews)"
+            ],
+            [
+              "التفاعل وبناء العلاقات",
+              "عرض شفهي ونقاش مباشر وتغذية راجعة فورية وبناء شبكة علاقات",
+              "تواصل تحريري مكتوب عبر جولات التحكيم دون لقاء مباشر"
+            ],
+            [
+              "الهدف والوزن الأكاديمي",
+              "مناسب للنتائج الأولية السريعة والمبتكرة في المجالات المتغيرة",
+              "مرجع أرشيفي مكتمل ذو معامل تأثير (Impact Factor) ووزن عالٍ في الترقيات"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Publication speed & deadlines",
+              "Relatively fast, governed by strict submission and event deadlines",
+              "Usually longer cycle without strict single-event deadline pressure"
+            ],
+            [
+              "Page limits & review depth",
+              "Shorter page limits with faster, more concise reviews",
+              "Longer page limits and more detailed, thorough reviews"
+            ],
+            [
+              "Interaction & networking",
+              "Live presentation, immediate Q&A feedback, and direct networking",
+              "Written editorial correspondence across revision rounds without live interaction"
+            ],
+            [
+              "Purpose & archival weight",
+              "Ideal for timely, early, or fast-moving innovations",
+              "Comprehensive archival record carrying Impact Factor and high promotion weight"
+            ]
+          ]
+        },
+        {
+          "title": "Core Venue Selection Factors",
+          "columns": [
+            "العامل",
+            "السؤال التقييمي",
+            "الأهمية العملية"
+          ],
+          "columnsEn": [
+            "Factor",
+            "Diagnostic Question",
+            "Practical Significance"
+          ],
+          "rows": [
+            [
+              "Peer Review",
+              "هل يخضع الوعاء لتحكيم خبراء متخصصين؟",
+              "يمنح البحث ختم الجودة والمصداقية العلمية"
+            ],
+            [
+              "Relevance",
+              "هل ينشر أبحاثًا مشابهة (نظري/تجريبي/تطبيقي)؟",
+              "يقلل فرص الرفض المكتبي لعدم ملاءمة المنهج أو الموضوع"
+            ],
+            [
+              "Reputation & Impact",
+              "هل الوعاء معروف وينشر فيه الرواد وما تأثيره؟",
+              "يزيد انتشار البحث والاستشهادات وقيمته الأكاديمية"
+            ],
+            [
+              "Scope & Format",
+              "هل النطاق عام أم دقيق وهل الصيغة مناسبة لعملك؟",
+              "يضمن توافق طول الورقة وطبيعتها مع متطلبات الوعاء"
+            ],
+            [
+              "Timeliness & Indexing",
+              "ما سرعة التحكيم وأين يُفهرس الوعاء؟",
+              "يضمن نشرًا في الوقت المناسب وسهولة العثور على الورقة في قواعد البيانات"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Peer Review",
+              "Does the venue provide expert peer review?",
+              "Grants a community stamp of quality and credibility"
+            ],
+            [
+              "Relevance",
+              "Does it publish similar papers (theoretical/experimental/applied)?",
+              "Prevents desk rejection due to topic or method mismatch"
+            ],
+            [
+              "Reputation & Impact",
+              "Is it well-known among top researchers with strong impact?",
+              "Boosts paper visibility, citations, and academic value"
+            ],
+            [
+              "Scope & Format",
+              "Is it broad or niche, and is the paper format suitable?",
+              "Ensures length and article type match venue expectations"
+            ],
+            [
+              "Timeliness & Indexing",
+              "How fast is review and which databases index it?",
+              "Ensures timely dissemination and discoverability in major indexes"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lec-08",
+      "order": 8,
+      "track": null,
+      "lectureNumbers": [
+        8
+      ],
+      "questionIdPrefixes": [
+        "rm-l8-"
+      ],
+      "label": "Lec 08 — Citations, Reference Systems, Formatting & Author Integrity",
+      "labelAr": "المحاضرة الثامنة: المراجع والاستشهادات العلمية وأنظمة التوثيق ومسؤوليات المؤلف",
+      "sources": [
+        {
+          "fileId": "research-methods-lec-08",
+          "title": "Research Methods - Lec 08",
+          "kind": "lecture",
+          "lecture": 8,
+          "sha256": "7a2cf6f7b01bb7a3d551f9daec6c72ea7e96839e4ac8fcd20096db92b679de56"
+        },
+        {
+          "fileId": "research-methods-lec-08-summary",
+          "title": "ملخص المحاضرة 08",
+          "kind": "summary",
+          "lecture": 8,
+          "sha256": "1fab064cfec9ba47a8b8a9e586a5aec1cac1f55480dc451865191e741b0857eb"
+        }
+      ],
+      "overviewAr": "تختتم المحاضرة الثامنة المقرر بتفصيل فلسفة وقواعد التوثيق العلمي: تعريف المراجع وأهميتها الاستراتيجية، وأغراض الاستشهاد للباحثين والمحررين والمحكمين، وأنظمة تنظيم المراجع الثلاثة (Citation-Sequence و Name-Year و Alphabet-Number)، وصيغ التوثيق الشائعة مثل APA و IEEE، وقواعد إدراج الاستشهادات داخل النص، ومسؤوليات المؤلف في التحقق من المصادر وتجنب الانتحال العلمي.",
+      "overviewEn": "Lecture 8 concludes the course with the principles and mechanics of academic referencing: what references are and why they form the backbone of research, their roles for authors, editors, and reviewers, the three reference organization systems (Citation-Sequence, Name-Year, and Alphabet-Number), APA vs. IEEE formatting, in-text citation rules, and author responsibilities including verification, publication status rules, and plagiarism prevention.",
+      "sections": [
+        {
+          "id": "what-are-references-and-purposes",
+          "heading": "What Are References & Purposes of Citing Them",
+          "headingAr": "ماهية المراجع وأغراض الاستشهاد العلمي بها",
+          "pages": "3–6",
+          "sourceFileId": "research-methods-lec-08",
+          "summaryAr": "المراجع (References) هي قائمة مختارة من أفضل المصادر ذات الصلة بموضوع البحث، وتشكل حجر الأساس والعمود الفقري لكل ورقة علمية؛ فرغم إعدادها النهائي غالبًا في ختام الكتابة، فإنها تمهّد للفرضية وتبرر الحاجة للدراسة وتمنح النتائج سياقها التفسيري، كما يستعين بها المحررون والمحكمون في التقييم.",
+          "summaryEn": "References are a curated list of the best sources related to a research topic and serve as the cornerstone and backbone of every research article. Although finalized near the end of writing, they set the stage for the hypothesis, justify the investigation, frame results in context, and support editors and reviewers in evaluating the work.",
+          "points": [
+            "تعريف المراجع ودورها التأسيسي (Foundation): ليست مجرد قائمة كتب أو مقالات، بل تمثل الدراسات المحورية التي أثّرت في البحث وبنت أساس الفرضية وأثبتت الحاجة العلمية للدراسة.",
+            "تبرير الدراسة والمنهجية (Purpose & Methodology): تساعد المراجع الكاتب على توضيح هدف البحث وتقديم رؤى حول المنهجية والأدوات المختارة.",
+            "تعزيز المصداقية والسياق (Credibility & Contextual Understanding): تمنح المراجع المختارة بعناية مصداقية للتفسيرات والفرضيات والاستنتاجات، وتُظهر للقرّاء كيف تتفق نتائجك أو تختلف مع الأبحاث السابقة.",
+            "السمعة العلمية وشبكة المعرفة (Reputation & Networking Science): ترفع المراجع الدقيقة السمعة العلمية للورقة، وتعمل كشبكة تربط بحثك بأبحاث الآخرين وتسهّل التعاون العلمي.",
+            "دور المحررين والمحكمين وحقوق المؤلفين (Editors, Reviewers & Credit): يستخدم المحررون (Editors) قائمة المراجع لاختيار المحكمين المناسبين، ويعتمد عليها المحكمون لتقييم البحث بفاعلية؛ كما تضمن حفظ الفضل والاعتراف لأصحاب الأعمال الأصلية."
+          ],
+          "pointsEn": [
+            "Definition and foundation: references represent the best materials related to the topic—not just a book list, they capture the critical studies shaping the hypothesis and establishing the need for the investigation.",
+            "Justifying study and methodology: references help authors explain the purpose of the study and provide insight into the chosen research methods.",
+            "Credibility and contextual understanding: well-chosen references lend credence to proposed interpretations, hypotheses, and inferences while showing how results align with or differ from prior studies.",
+            "Scientific reputation and networking: accurate references enhance a paper's scientific reputation and form a citation network linking the study to related literature.",
+            "Editor/reviewer evaluation and author credit: editors inspect reference lists to select appropriate reviewers, reviewers use them to evaluate claims and methods effectively, and proper citation credits original authors."
+          ],
+          "examTrap": "تذكّر الوظيفة التحريرية المزدوجة للمراجع: **المحررون (Editors)** يفحصون قائمة المراجع لاختيار **المحكمين (Reviewers)**، بينما **المحكمون** يستخدمونها لتقييم العمل العلمي والتحقق من صحته.",
+          "examTrapEn": "Remember the dual editorial function of references: **Editors** scan reference lists to choose suitable **reviewers**, while **reviewers** use them to evaluate the research work effectively.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "organization-and-citation-systems",
+          "heading": "Organization of References & The Three Citation Systems",
+          "headingAr": "تنظيم قائمة المراجع وأنظمة التوثيق الثلاثة",
+          "pages": "Slides",
+          "sourceFileId": "research-methods-lec-08",
+          "summaryAr": "تنظيم المراجع يعني هيكلتها بطريقة منهجية تدعم الورقة البحثية وتلتزم تمامًا بصيغة المجلة المستهدفة. وتنقسم أنظمة تنظيم المراجع إلى ثلاثة أنظمة رئيسية: تسلسل الاستشهاد (Citation-Sequence)، والاسم والسنة (Name-Year)، والأبجدي الرقمي (Alphabet-Number).",
+          "summaryEn": "Organizing references means structuring sources systematically to support the manuscript in strict compliance with the target venue's style. Three primary organization systems exist: Citation-Sequence, Name-Year, and Alphabet-Number.",
+          "points": [
+            "الالتزام بصيغة المجلة (Following Recommended Format): السبب الأساسي لاتباع صيغة التوثيق الموصى بها من المجلة هو ضمان الاتساق والدقة وسهولة التحقق والفهرسة ومطابقة معايير النشر الخاصة بالوعاء.",
+            "نظام تسلسل الاستشهاد (Citation-Sequence System): تُرقَّم الاستشهادات داخل النص تصاعديًا (1، 2، 3...) حسب ترتيب **أول ظهور لها في المتن**، وتُرتَّب قائمة المراجع النهائية بالترتيب الرقمي نفسه.",
+            "نظام الاسم والسنة (Name-Year System): قائمة المراجع **غير مرقّمة** وتُرتَّب أبجديًا حسب اسم عائلة المؤلف الأول، ويُستشهد داخل النص بذكر **اسم المؤلف وسنة النشر** مثل (Smith, 2023).",
+            "النظام الأبجدي الرقمي (Alphabet-Number System): نظام هجين تُرتَّب فيه قائمة المراجع **أبجديًا أولًا** ثم تُرقَّم بالتسلسل (1، 2، 3...)، ويُشار إليها داخل النص بتلك الأرقام (لذا لا تظهر الأرقام في المتن بالضرورة مرتبة تصاعديًا).",
+            "معايير اختيار المراجع (Selection Guidelines): اعتمد على المصادر الأولية المحكمة والحديثة والأكثر صلة بالادعاء، وتجنب حشو المراجع غير الضرورية أو الاعتماد المفرط على مصادر ثانوية."
+          ],
+          "pointsEn": [
+            "Following the journal's recommended format: the primary reason to follow the venue's citation format is ensuring consistency, accuracy, readability, and compliance with publishing and indexing standards.",
+            "Citation-Sequence system: in-text citations are numbered sequentially (1, 2, 3...) in the exact order of first appearance in the text, and the reference list follows that same numerical order.",
+            "Name-Year system: sources in the reference list are NOT numbered and are sorted alphabetically by author; in-text citations state the author's surname and publication year.",
+            "Alphabet-Number system: a hybrid format where the reference list is first sorted alphabetically by author's last name and then numbered sequentially, with those assigned numbers cited in the text.",
+            "Reference selection guidelines: prioritize primary, peer-reviewed, authoritative, and up-to-date sources directly supporting each claim, avoiding unnecessary citation padding."
+          ],
+          "examTrap": "السؤال المباشر في التمييز: النظام الذي تكون فيه المصادر في القائمة **غير مرقّمة** ويُستشهد فيه باسم المؤلف وسنة النشر هو **Name-Year System** (وليس Alphabet-Number الذي تُرقّم فيه القائمة بعد الترتيب الأبجدي).",
+          "examTrapEn": "Classic exam distinction: when sources in the reference list are **not numbered** and are cited by **author's name and year**, the system is **Name-Year** (unlike **Alphabet-Number**, which sorts alphabetically and then numbers the list).",
+          "linkedQuestionIds": [
+            "rm-l8-509",
+            "rm-l8-385"
+          ]
+        },
+        {
+          "id": "citation-formats-apa-ieee-and-in-text-rules",
+          "heading": "Citation & Reference Formats (APA vs. IEEE) & In-Text Rules",
+          "headingAr": "صيغ التوثيق (APA و IEEE) وقواعد إدراج الاستشهاد داخل النص",
+          "pages": "Slides",
+          "sourceFileId": "research-methods-lec-08",
+          "summaryAr": "تُعد صيغتا APA و IEEE من أشهر قوالب التوثيق الأكاديمي؛ حيث تمثل APA عائلة Name-Year بينما تمثل IEEE عائلة Citation-Sequence. كما تحكم إدراج الاستشهادات داخل النص قواعد دقيقة لموضع رقم الاستشهاد، وترتيب المراجع المتعددة من نفس السنة، وضوابط الاقتباس الحرفي.",
+          "summaryEn": "APA and IEEE are two of the most widely used academic reference styles, representing the Name-Year and Citation-Sequence families respectively. Inserting citations into the text also follows strict rules regarding citation number placement, ordering same-year references, and quoting exact words.",
+          "points": [
+            "صيغة APA (Name-Year): تبرز المؤلف والسنة داخل المتن مثل (Ahmed, 2024)، وتُكتب القائمة أبجديًا مع وضع اسم العائلة أولًا متبوعًا بالأحرف الأولى والسنة بين قوسين ثم العنوان واسم المجلة والمجلد والصفحات والـ DOI.",
+            "صيغة IEEE (Citation-Sequence): تستخدم أرقامًا بين معقوفتين `[1]` في المتن حسب أول ظهور، وتُكتب القائمة مرقّمةً مع تقديم الأحرف الأولى لاسم المؤلف قبل اسم العائلة مثل: `[1] A. Ahmed, \"Title,\" Journal, vol. x, no. y, pp. z–z, Year.`",
+            "موضع رقم الاستشهاد في النص (Placement of Citation Number): يُوضع رقم الاستشهاد مباشرةً عند موضع المعلومة أو بعد اسم المؤلف أو في نهاية الجملة/العبارة المدعومة بالمرجع (وعادةً قبل علامة الترقيم النهائية في الأنظمة الهندسية كـ IEEE أو وفق دليل المجلة) ليرتبط بوضوح بالادعاء المحدد.",
+            "ترتيب مرجعين من نفس السنة (Ordering Same-Year References): عند الحاجة إلى مرجعين من نفس السنة لدعم ادعاء واحد، يُرتّبان وفق نظام التنسيق المتّبع (أبجديًا حسب اسم المؤلف الأول أو بإضافة لاحقة `a, b` للمؤلف نفسه، أو تصاعديًا حسب الأرقام في الأنظمة الرقمية).",
+            "استخدام الكلمات الحرفية (Exact Words / Direct Quotes): عند نقل كلمات حرفية من مصدر، يجب وضع النص المنقول بين علامتي تنصيص (`\"...\"`) مع توثيق المصدر ورقم الصفحة، ولا يكفي التوثيق العام وحده."
+          ],
+          "pointsEn": [
+            "APA format (Name-Year): highlights author and year in text, e.g., (Ahmed, 2024), with an unnumbered alphabetical list placing surname first, initials, year in parentheses, title, journal, volume(issue), pages, and DOI.",
+            "IEEE format (Citation-Sequence): uses bracketed numbers `[1]` in order of first appearance, with a numbered reference list placing initials before surname, quoted article title, abbreviated journal, volume, issue, pages, and year.",
+            "Placement of citation numbers: place a citation number immediately next to the author's name, specific claim, or at the end of the sentence/clause it supports (typically before the period in IEEE or per journal style) so the attribution is unambiguous.",
+            "Ordering two references from the same year: when two references from the same year support a claim, order them consistently per the style guide (alphabetically by author surname—or with `a, b` suffixes for the same author—in Name-Year styles, or in numerical order in numbered styles).",
+            "Using exact words from a source: whenever exact words are borrowed, enclose them in quotation marks (`\"...\"`) and cite the source (with page number); omitting quotation marks constitutes plagiarism."
+          ],
+          "examTrap": "ثلاث قواعد متكررة في الامتحان: 1) الكلمات الحرفية (Exact words) تتطلب **علامات تنصيص + توثيق**؛ 2) وضع رقم الاستشهاد يكون **مباشرةً عند المعلومة/الاسم أو نهاية الجملة المدعومة**؛ 3) مرجعان من نفس السنة يُرتّبان **أبجديًا (أو بـ a, b للمؤلف ذاته) / تصاعديًا حسب النظام**.",
+          "examTrapEn": "Three recurring exam rules: 1) exact words require **quotation marks + citation**; 2) citation numbers go immediately after the supported name/claim or at sentence end; 3) same-year references are ordered consistently (**alphabetically / `a, b` for same author, or numerically in numbered styles**).",
+          "linkedQuestionIds": [
+            "rm-l8-383",
+            "rm-l8-384",
+            "rm-l8-382"
+          ]
+        },
+        {
+          "id": "authors-responsibilities-tasks-and-integrity",
+          "heading": "Authors' Responsibilities, Reference Tasks & Academic Integrity",
+          "headingAr": "مسؤوليات المؤلف ومهام المراجع والنزاهة الأكاديمية",
+          "pages": "Slides",
+          "sourceFileId": "research-methods-lec-08",
+          "summaryAr": "يتحمل المؤلف المسؤولية الكاملة عن دقة كل مرجع في بحثه ومطابقته للمصدر الأصلي، والالتزام بالضوابط الدقيقة للمقالات المقبولة قيد النشر (In Press) مقابل الأوراق المرسلة التي لم تُقبل بعد، وصون النزاهة الأكاديمية بتجنب الانتحال العلمي بكافة صوره.",
+          "summaryEn": "Authors bear full responsibility for verifying every reference against its original source, applying proper rules for 'in press' versus unaccepted submitted manuscripts, and upholding academic integrity by preventing all forms of plagiarism.",
+          "points": [
+            "التحقق من المصادر الأصلية (Verify Against Original): على المؤلف مراجعة كل بيانات المرجع (أسماء المؤلفين، السنة، العنوان، المجلد، الصفحات، الـ DOI) من الورقة الأصلية مباشرة، وعدم نسخ المراجع عميًا من أبحاث أخرى.",
+            "المطابقة الكاملة (1-to-1 Correspondence): كل استشهاد داخل النص يجب أن يقابله مرجع مكتمل في القائمة، وكل مرجع في القائمة يجب أن يكون مستشهَدًا به داخل النص.",
+            "معاملة مقالات قيد النشر ('In Press' Articles): المقالة التي قُبلت رسميًا للنشر وتنتظر صدور العدد تُدرج في قائمة المراجع مع الإشارة إليها بعبارة **\"in press\"** (أو رقم DOI).",
+            "معاملة الأوراق المرسلة ولم تُقبل بعد (Submitted Papers): الورقة التي أُرسلت للمجلة ولم تحصل على قبول نهائي بعد **لا تُدرج في قائمة المراجع**، ويمكن فقط الإشارة إلى معلوماتها في المتن كـ **\"unpublished observations\"** أو **\"submitted\"** بعد إذن أصحابها.",
+            "منع الانتحال العلمي (Plagiarism Prevention): يجب صياغة الأفكار بأسلوبك الخاص مع التوثيق، واستخدام علامات التنصيص للاقتباس الحرفي، وتجنب الانتحال الذاتي (Self-plagiarism)، والاستعانة ببرامج إدارة المراجع (مثل Zotero و Mendeley و BibTeX) لتقليل الأخطاء."
+          ],
+          "pointsEn": [
+            "Verify against original sources: authors must verify all bibliographic details (authors, year, title, volume, pages, DOI) directly from the original publication rather than copying citations blindly from another paper.",
+            "One-to-one correspondence: every in-text citation must have a matching entry in the reference list, and every entry in the reference list must be cited in the text.",
+            "Treating 'in press' articles: articles formally accepted for publication and awaiting issue assignment should be included in the reference list marked as **\"in press\"** (with DOI if available).",
+            "Treating submitted but not yet accepted papers: manuscripts that have been submitted but not yet accepted must **NOT** be listed in the reference list; if referenced, cite them in the text only as **\"unpublished observations\"** or **\"submitted\"** with permission.",
+            "Preventing plagiarism: paraphrase ideas in your own words while citing the source, quote verbatim text with quotation marks, avoid self-plagiarism, and use reference managers (e.g., Zotero, Mendeley, BibTeX) to prevent formatting errors."
+          ],
+          "examTrap": "أهم فخ في هذه الجزئية: **In press** (مقبول وينتظر النشر) -> **يُدرج في قائمة المراجع**؛ أما **Submitted but not yet accepted** (مُرسل ولم يُقبل بعد) -> **لا يُدرج في قائمة المراجع** بل يُذكر في النص فقط كـ `unpublished observations`.",
+          "examTrapEn": "Top exam trap in this section: **In press** (accepted, awaiting publication) -> **include in reference list**; **Submitted but not yet accepted** -> **do NOT list in references**, cite in text only as `unpublished observations`.",
+          "linkedQuestionIds": [
+            "rm-l8-380",
+            "rm-l8-381"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "References",
+          "ar": "المراجع العلمية",
+          "meaning": "قائمة مختارة من أفضل المصادر ذات الصلة بموضوع البحث، تمثل حجر الأساس لكل مقال علمي وتمهد للفرضية وتوفر السياق لتفسير النتائج.",
+          "meaningEn": "A list of sources chosen by the authors to represent the best materials related to the research topic, serving as the cornerstone of every research article and framing hypotheses and findings.",
+          "examNote": "تُعد عادة قرب نهاية كتابة المقال لكنها بالغة الأهمية لتحديد السياق والمصداقية.",
+          "examNoteEn": "Usually compiled near the end of article writing, yet critical for context and credibility.",
+          "page": 3
+        },
+        {
+          "term": "Citation-Sequence System",
+          "ar": "نظام تسلسل الاستشهاد",
+          "meaning": "نظام توثيق تُرقَّم فيه المراجع تصاعديًا داخل النص وفي قائمة المراجع حسب ترتيب أول ظهور لها في متن البحث (مثل نظام IEEE).",
+          "meaningEn": "A referencing system in which citations are numbered sequentially both in the text and in the reference list according to the order of their first appearance (e.g., IEEE).",
+          "examNote": "المرجع الذي يظهر أولًا في النص يأخذ رقم [1] دائمًا.",
+          "examNoteEn": "The first source cited in the text always receives number [1].",
+          "page": 2
+        },
+        {
+          "term": "Name-Year System",
+          "ar": "نظام الاسم والسنة",
+          "meaning": "نظام توثيق تكون فيه قائمة المراجع غير مرقّمة ومرتّبة أبجديًا، ويُستشهد داخل النص باسم عائلة المؤلف وسنة النشر (مثل نظام APA).",
+          "meaningEn": "A referencing system where the reference list is unnumbered and sorted alphabetically, and in-text citations state the author's surname and publication year (e.g., APA).",
+          "examNote": "علامته المميزة: قائمة المراجع غير مرقمة (Not numbered).",
+          "examNoteEn": "Key identifier: the reference list is NOT numbered.",
+          "page": 2
+        },
+        {
+          "term": "Alphabet-Number System",
+          "ar": "النظام الأبجدي الرقمي",
+          "meaning": "نظام توثيق تُرتَّب فيه قائمة المراجع أبجديًا حسب اسم المؤلف أولًا ثم تُرقَّم بالتسلسل، وتُستخدم تلك الأرقام داخل النص.",
+          "meaningEn": "A hybrid referencing system in which the reference list is first alphabetized by author's last name and then numbered sequentially, with those numbers used for in-text citations.",
+          "examNote": "تظهر الأرقام داخل النص غير مرتبة تصاعديًا بالضرورة.",
+          "examNoteEn": "In-text citation numbers do not necessarily appear in ascending order.",
+          "page": 2
+        },
+        {
+          "term": "Plagiarism",
+          "ar": "الانتحال العلمي",
+          "meaning": "استخدام كلمات أو أفكار أو بيانات أو نتائج باحث آخر وتقديمها دون نسبتها الصريحة إلى مصدرها الأصلي، أو نقل نص حرفي دون علامات تنصيص.",
+          "meaningEn": "Presenting another author's words, ideas, data, or results without proper attribution, including copying exact text without quotation marks.",
+          "examNote": "الكلمات الحرفية بدون علامات تنصيص تُعد انتحالًا حتى لو ذُكر المرجع.",
+          "examNoteEn": "Verbatim words without quotation marks still count as plagiarism even if cited.",
+          "page": 2
+        }
+      ],
+      "formulas": [
+        {
+          "name": "1-to-1 Citation-Reference Consistency Rule",
+          "expression": "Every In-Text Citation <-> Exact Entry in Reference List (Verified from Original Source)",
+          "variables": "مسؤولية المؤلف في مطابقة الاستشهادات النصية مع قائمة المراجع والتحقق من كل مصدر أصلي",
+          "variablesEn": "Author responsibility to maintain strict 1-to-1 correspondence and verify every entry against the original source",
+          "whenToUse": "أثناء المراجعة النهائية للورقة وقبل التقديم للمجلة أو المؤتمر.",
+          "whenToUseEn": "During final manuscript proofreading prior to journal or conference submission.",
+          "page": 2
+        },
+        {
+          "name": "Publication Status Citation Rule (In Press vs. Submitted)",
+          "expression": "Accepted ('In Press') -> Include in Reference List | Submitted (Not Yet Accepted) -> Text Mention Only ('unpublished observations')",
+          "variables": "التمييز بين الورقة المقبولة رسميًا والورقة التي ما زالت قيد التحكيم ولم تُقبل بعد",
+          "variablesEn": "Distinction between formally accepted manuscripts awaiting publication and unaccepted submitted manuscripts",
+          "whenToUse": "عند الاستشهاد بأبحاث حديثة لم تصدر في مجلد أو عدد مطبوع بعد.",
+          "whenToUseEn": "When citing recent studies that have not yet appeared in a published volume/issue.",
+          "page": 2
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Three Citation & Reference Organization Systems",
+          "columns": [
+            "النظام",
+            "ترتيب قائمة المراجع",
+            "شكل الاستشهاد في النص",
+            "أمثلة وتخصصات شائعة"
+          ],
+          "columnsEn": [
+            "System",
+            "Reference List Ordering",
+            "In-Text Citation Format",
+            "Examples & Typical Fields"
+          ],
+          "rows": [
+            [
+              "Citation-Sequence",
+              "مرقّمة حسب ترتيب أول ظهور في النص (1، 2، 3...)",
+              "أرقام متسلسلة مثل [1] أو رقم علوي",
+              "IEEE / Vancouver — الهندسة وعلوم الحاسب والطب"
+            ],
+            [
+              "Name-Year",
+              "غير مرقّمة ومرتّبة أبجديًا حسب اسم عائلة المؤلف",
+              "اسم المؤلف وسنة النشر مثل (Smith, 2023)",
+              "APA / Harvard — العلوم الاجتماعية والإنسانية والتربية"
+            ],
+            [
+              "Alphabet-Number",
+              "مرتّبة أبجديًا أولًا ثم مرقّمة بالتسلسل (1، 2، 3...)",
+              "رقم المرجع في القائمة الأبجدية مثل [5]",
+              "بعض المجلات العلمية والهندسية الهجينة"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Citation-Sequence",
+              "Numbered in order of first appearance in text (1, 2, 3...)",
+              "Sequential numbers such as [1] or superscripts",
+              "IEEE / Vancouver — Engineering, CS, Medicine"
+            ],
+            [
+              "Name-Year",
+              "Unnumbered and sorted alphabetically by author surname",
+              "Author surname and year, e.g., (Smith, 2023)",
+              "APA / Harvard — Social Sciences, Humanities, Education"
+            ],
+            [
+              "Alphabet-Number",
+              "Sorted alphabetically first, then numbered sequentially",
+              "Assigned list number, e.g., [5]",
+              "Hybrid scientific and engineering journals"
+            ]
+          ]
+        },
+        {
+          "title": "APA vs. IEEE Reference Formatting",
+          "columns": [
+            "العنصر",
+            "أسلوب APA (Name-Year)",
+            "أسلوب IEEE (Citation-Sequence)"
+          ],
+          "columnsEn": [
+            "Element",
+            "APA Style (Name-Year)",
+            "IEEE Style (Citation-Sequence)"
+          ],
+          "rows": [
+            [
+              "الاستشهاد داخل المتن",
+              "(اسم العائلة، السنة) مثل (Ahmed, 2024)",
+              "رقم بين معقوفتين حسب الظهور مثل [1]"
+            ],
+            [
+              "كتابة اسم المؤلف في القائمة",
+              "اسم العائلة أولًا ثم الأحرف الأولى: Ahmed, H.",
+              "الأحرف الأولى أولًا ثم اسم العائلة: H. Ahmed"
+            ],
+            [
+              "ترتيب قائمة المراجع",
+              "أبجديًا بدون ترقيم مع مسافة معلقة (Hanging indent)",
+              "رقميًا [1]، [2]، [3] حسب أول ظهور في النص"
+            ],
+            [
+              "موقع سنة النشر",
+              "بعد اسم المؤلف مباشرةً بين قوسين (2024)",
+              "في نهاية المرجع قبل/بعد الصفحات"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "In-text citation",
+              "(Surname, Year), e.g., (Ahmed, 2024)",
+              "Bracketed appearance number, e.g., [1]"
+            ],
+            [
+              "Author name in list",
+              "Surname first, then initials: Ahmed, H.",
+              "Initials first, then surname: H. Ahmed"
+            ],
+            [
+              "Reference list ordering",
+              "Alphabetical, unnumbered, hanging indent",
+              "Numerical [1], [2], [3] by first in-text appearance"
+            ],
+            [
+              "Year placement",
+              "Immediately after authors in parentheses (2024)",
+              "Near the end of the entry around pages/month"
             ]
           ]
         }

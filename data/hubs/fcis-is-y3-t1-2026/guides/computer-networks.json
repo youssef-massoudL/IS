@@ -1,11 +1,19 @@
 {
   "version": 1,
   "subjectId": "computer-networks",
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-06",
   "ignoredSourceIds": [
     "book-questions",
     "computer-networks-exam-bank-amr-hesham",
-    "q-and-a-d-ahmed-atwan-book"
+    "q-and-a-d-ahmed-atwan-book",
+    "cn-quiz-1-to-4-2025-2026-answers",
+    "cn-final-2026-is-it-cs",
+    "cn-final-2025-it-solved",
+    "cn-mid-2025",
+    "cn-final-2023-solved",
+    "cn-all-abbreviations",
+    "cn-port-numbers-table",
+    "cn-list-of-numbers"
   ],
   "presets": [
     {
@@ -24,17 +32,19 @@
     },
     {
       "id": "mahfouz-all",
-      "label": "مسار د. محمد محفوظ (Ch 1–2)",
-      "labelEn": "Dr. Mohamed Mahfouz Track (Ch 1–2)",
+      "label": "مسار د. محمد محفوظ (Ch 1–4)",
+      "labelEn": "Dr. Mohamed Mahfouz Track (Ch 1–4)",
       "unitIds": [
         "mahfouz-ch01",
-        "mahfouz-ch02"
+        "mahfouz-ch02",
+        "mahfouz-ch03",
+        "mahfouz-ch04"
       ]
     },
     {
       "id": "all-units",
-      "label": "كل الوحدات (9 فصول)",
-      "labelEn": "All Units (9 Chapters)",
+      "label": "كل الوحدات (11 فصلاً)",
+      "labelEn": "All Units (11 Chapters)",
       "unitIds": [
         "atwan-ch01",
         "atwan-ch02",
@@ -44,7 +54,9 @@
         "atwan-ch06",
         "atwan-ch07",
         "mahfouz-ch01",
-        "mahfouz-ch02"
+        "mahfouz-ch02",
+        "mahfouz-ch03",
+        "mahfouz-ch04"
       ]
     }
   ],
@@ -66,17 +78,23 @@
       "sources": [
         {
           "fileId": "cn-atwan-ch01-pdf",
+          "title": "Ch 01: Introduction to Computer Networks",
           "kind": "summary",
+          "lecture": null,
           "sha256": "7062eb079b4e21ebb68706e12d18a89d129a4e31a9a44dad356a97fe395060f1"
         },
         {
           "fileId": "cn-atwan-ch01-md",
+          "title": "ملخص Ch 01 — Introduction to Computer Networks",
           "kind": "summary",
+          "lecture": null,
           "sha256": "2a85c19a07fc29f88316a5aeca45c6f7cfae387a599e218bf40b9d17c36f12a7"
         },
         {
           "fileId": "cn-atwan-lec01-pdf",
+          "title": "ملخص محاضرة 01 (Ch. 1 & Ch. 2)",
           "kind": "summary",
+          "lecture": null,
           "sha256": "fa0c981f38538f1b274cddb4f1de98409893f9a37d1c1078cefa9d2e835ef139"
         }
       ],
@@ -515,17 +533,23 @@
       "sources": [
         {
           "fileId": "cn-atwan-ch02-pdf",
+          "title": "Ch 02: Data Communication",
           "kind": "summary",
+          "lecture": null,
           "sha256": "a6fd1e86484c2c891397115560f6a5c8e6434e220ad9f8d0cef2e0c9ca1d0510"
         },
         {
           "fileId": "cn-atwan-ch02-md",
+          "title": "ملخص Ch 02 — Data Communication",
           "kind": "summary",
+          "lecture": null,
           "sha256": "016031739a9dc2653210282c5be9c0d9a40ee0fb90698d5f3012c9f970b99beb"
         },
         {
           "fileId": "cn-atwan-lec01-pdf",
+          "title": "ملخص محاضرة 01 (Ch. 1 & Ch. 2)",
           "kind": "summary",
+          "lecture": null,
           "sha256": "fa0c981f38538f1b274cddb4f1de98409893f9a37d1c1078cefa9d2e835ef139"
         }
       ],
@@ -568,7 +592,8 @@
             "cn-atwan-lec1-291",
             "cn-atwan-lec1-296",
             "cn-atwan-lec1-299",
-            "cn-atwan-lec1-312"
+            "cn-atwan-lec1-312",
+            "cn-l1-1006"
           ]
         },
         {
@@ -691,7 +716,10 @@
             "cn-atwan-lec1-288",
             "cn-atwan-lec1-302",
             "cn-atwan-lec1-303",
-            "cn-atwan-lec1-304"
+            "cn-atwan-lec1-304",
+            "cn-l1-1001",
+            "cn-l1-1010",
+            "cn-amr-615"
           ]
         },
         {
@@ -723,7 +751,8 @@
             "cn-atwan-ch2-058",
             "cn-atwan-ch2-060",
             "cn-atwan-lec1-289",
-            "cn-atwan-lec1-290"
+            "cn-atwan-lec1-290",
+            "cn-l3-1005"
           ]
         }
       ],
@@ -1170,17 +1199,23 @@
       "sources": [
         {
           "fileId": "cn-atwan-ch03-pdf",
+          "title": "Ch 03: Network Hardware and LAN",
           "kind": "summary",
+          "lecture": null,
           "sha256": "078a4a164bdeee956eef32f9651a1695c1cf34c716110cd23c1e118d1b817c02"
         },
         {
           "fileId": "cn-atwan-ch03-md",
+          "title": "ملخص Ch 03 — Network Hardware & LAN",
           "kind": "summary",
+          "lecture": null,
           "sha256": "74cdf4538c5ffea72a4f29fc6cd5ee2a1a0407cd1724f61781b6f2846cdba4f3"
         },
         {
           "fileId": "cn-atwan-lec02-pdf",
+          "title": "ملخص محاضرة 02 (Ch. 3 & Ch. 4)",
           "kind": "summary",
+          "lecture": null,
           "sha256": "8cf6e4761cc685f82ae69f1946cdb0646d55b0ba92c0950f1469a1438ae0f384"
         }
       ],
@@ -1225,7 +1260,8 @@
             "cn-atwan-lec2-321",
             "cn-atwan-lec2-322",
             "cn-atwan-lec2-323",
-            "cn-atwan-lec2-324"
+            "cn-atwan-lec2-324",
+            "cn-amr-614"
           ]
         },
         {
@@ -1273,7 +1309,8 @@
             "cn-atwan-lec2-335",
             "cn-atwan-lec2-336",
             "cn-atwan-lec2-337",
-            "cn-atwan-lec2-338"
+            "cn-atwan-lec2-338",
+            "cn-amr-616"
           ]
         },
         {
@@ -1323,7 +1360,9 @@
             "cn-atwan-lec2-350",
             "cn-atwan-lec2-351",
             "cn-atwan-lec2-352",
-            "cn-atwan-lec2-353"
+            "cn-atwan-lec2-353",
+            "cn-amr-605",
+            "cn-amr-610"
           ]
         },
         {
@@ -1361,7 +1400,10 @@
             "cn-atwan-lec2-357",
             "cn-atwan-lec2-358",
             "cn-atwan-lec2-362",
-            "cn-atwan-lec2-364"
+            "cn-atwan-lec2-364",
+            "cn-amr-612",
+            "cn-amr-618",
+            "cn-atwan-ch67-261"
           ]
         },
         {
@@ -1390,7 +1432,9 @@
             "cn-atwan-lec2-359",
             "cn-atwan-lec2-360",
             "cn-atwan-lec2-361",
-            "cn-atwan-lec2-363"
+            "cn-atwan-lec2-363",
+            "cn-l1-1002",
+            "cn-amr-611"
           ]
         }
       ],
@@ -1786,22 +1830,30 @@
       "sources": [
         {
           "fileId": "cn-atwan-ch04-pdf",
+          "title": "Ch 04: OSI Model",
           "kind": "summary",
+          "lecture": null,
           "sha256": "f8fb1672e5d4b153a7f4f831131ac637041b22404e143ca40127a665e1a061bd"
         },
         {
           "fileId": "cn-atwan-ch04-md",
+          "title": "ملخص Ch 04 — OSI Model",
           "kind": "summary",
+          "lecture": null,
           "sha256": "bc46360809d2ebc7c0f2fb3f0407b689fa4b8ca3c2967efc035f4595ba65c61f"
         },
         {
           "fileId": "cn-atwan-lec02-pdf",
+          "title": "ملخص محاضرة 02 (Ch. 3 & Ch. 4)",
           "kind": "summary",
+          "lecture": null,
           "sha256": "8cf6e4761cc685f82ae69f1946cdb0646d55b0ba92c0950f1469a1438ae0f384"
         },
         {
           "fileId": "cn-atwan-lec03-pdf",
+          "title": "ملخص محاضرة 03 (Ch. 4 OSI & Ch. 5)",
           "kind": "summary",
+          "lecture": null,
           "sha256": "9e4e8512299c191ac99edd78f43cefa86b8af9c4231c0ab036aa1a7955dd28b2"
         }
       ],
@@ -1851,7 +1903,8 @@
             "cn-atwan-lec2-391",
             "cn-atwan-lec3-418",
             "cn-atwan-lec3-430",
-            "cn-atwan-lec3-431"
+            "cn-atwan-lec3-431",
+            "cn-l1-1009"
           ]
         },
         {
@@ -1903,7 +1956,9 @@
             "cn-atwan-lec3-429",
             "cn-atwan-lec3-432",
             "cn-atwan-lec3-433",
-            "cn-atwan-lec3-434"
+            "cn-atwan-lec3-434",
+            "cn-l1-1003",
+            "cn-amr-617"
           ]
         },
         {
@@ -1951,7 +2006,8 @@
             "cn-atwan-lec3-421",
             "cn-atwan-lec3-422",
             "cn-atwan-lec3-423",
-            "cn-atwan-lec3-424"
+            "cn-atwan-lec3-424",
+            "cn-l4-1011"
           ]
         },
         {
@@ -1986,7 +2042,8 @@
             "cn-atwan-lec3-402",
             "cn-atwan-lec3-403",
             "cn-atwan-lec3-404",
-            "cn-atwan-lec3-405"
+            "cn-atwan-lec3-405",
+            "cn-amr-620"
           ]
         },
         {
@@ -2376,32 +2433,44 @@
       "sources": [
         {
           "fileId": "cn-atwan-ch05-pdf",
+          "title": "Ch 05: Protocols",
           "kind": "summary",
+          "lecture": 3,
           "sha256": "37cfb3bd8947b1661e3ce5b9e8ff66099a08870f19e9efaf4defdbcf783a4a04"
         },
         {
           "fileId": "cn-atwan-ch05-md",
+          "title": "ملخص Ch 05 — Protocols",
           "kind": "summary",
+          "lecture": 3,
           "sha256": "349a79fafb4a2d5f2f995b2f501d2103e0b2c1a3e6ec2de7313fc7df02da2e3a"
         },
         {
           "fileId": "cn-atwan-lec03-pdf",
+          "title": "ملخص محاضرة 03 (Ch. 4 OSI & Ch. 5)",
           "kind": "summary",
+          "lecture": null,
           "sha256": "9e4e8512299c191ac99edd78f43cefa86b8af9c4231c0ab036aa1a7955dd28b2"
         },
         {
           "fileId": "cn-atwan-lec04-pdf",
+          "title": "محاضرة 04 (Ch. 5: UDP, IPX/SPX, DLC)",
           "kind": "lecture",
+          "lecture": 3,
           "sha256": "a98ed3be8b40fa8beb19f48575ad82c245f434dfeb341c149b4eeeee08cd7748"
         },
         {
           "fileId": "cn-atwan-lec05-pdf",
+          "title": "محاضرة 05 (Ch. 5: HTTP, ARP, POP3, SMTP, FTP, DHCP)",
           "kind": "lecture",
+          "lecture": 4,
           "sha256": "5c36b2ca362ab11e227c1cfb10659e0108a7d2bda7cd49973fc935bbabb0fd34"
         },
         {
           "fileId": "cn-atwan-ipv4-pdf",
+          "title": "شرح IPv4 Packet Structure",
           "kind": "summary",
+          "lecture": 5,
           "sha256": "9494d47e9c3a92cbf9f0595caac4fbe72006fa12db15afadce6e211ef93dcf44"
         }
       ],
@@ -2466,7 +2535,8 @@
             "cn-atwan-ch5-138",
             "cn-atwan-ch5-139",
             "cn-atwan-lec5-455",
-            "cn-atwan-lec5-459"
+            "cn-atwan-lec5-459",
+            "cn-amr-613"
           ]
         },
         {
@@ -3101,12 +3171,16 @@
       "sources": [
         {
           "fileId": "cn-atwan-ch06-pdf",
+          "title": "Ch 06: Wide Area Networks",
           "kind": "summary",
+          "lecture": 6,
           "sha256": "d63510fc6e27c48cfff6f5090a51e552950a10c59ca1a9c25692dafbba36cc0f"
         },
         {
           "fileId": "cn-atwan-ch06-md",
+          "title": "ملخص Ch 06 — Wide Area Networks",
           "kind": "summary",
+          "lecture": 6,
           "sha256": "1c1b3667591e2216cc6a3657e75bf9beb099e81a404566dd686399c36b7c2ce8"
         }
       ],
@@ -3181,7 +3255,8 @@
             "cn-atwan-ch6-187",
             "cn-atwan-ch67-191",
             "cn-atwan-ch67-192",
-            "cn-atwan-ch67-193"
+            "cn-atwan-ch67-193",
+            "cn-atwan-ch67-258"
           ]
         },
         {
@@ -3241,7 +3316,8 @@
             "cn-atwan-ch6-186",
             "cn-atwan-ch67-195",
             "cn-atwan-ch67-196",
-            "cn-atwan-ch67-197"
+            "cn-atwan-ch67-197",
+            "cn-amr-619"
           ]
         }
       ],
@@ -3539,17 +3615,23 @@
       "sources": [
         {
           "fileId": "cn-atwan-ch07-pdf",
+          "title": "Ch 07: Addressing",
           "kind": "summary",
+          "lecture": 6,
           "sha256": "13e5ed3209cbde3d9c334c579d80557fc1ce0c4cf1d96edb962e542bae06ee69"
         },
         {
           "fileId": "cn-atwan-ch07-md",
+          "title": "ملخص Ch 07 — Addressing",
           "kind": "summary",
+          "lecture": 6,
           "sha256": "f763d169dd07b6d0546bc1cde85e4036021a43586fa6869ebeca6c16fe30d8f7"
         },
         {
           "fileId": "cn-atwan-ipv4-pdf",
+          "title": "شرح IPv4 Packet Structure",
           "kind": "summary",
+          "lecture": 5,
           "sha256": "9494d47e9c3a92cbf9f0595caac4fbe72006fa12db15afadce6e211ef93dcf44"
         }
       ],
@@ -4258,14 +4340,23 @@
       "sources": [
         {
           "fileId": "cn-mahfouz-ch01-pdf",
+          "title": "Ch 01: Introduction (Full — 84 Slides)",
+          "kind": "lecture",
+          "lecture": 1,
           "sha256": "13f6416b6924156017e4fd4ed0850ca628d6ccf03bcb433e0f8c59ef7ea8ca35"
         },
         {
           "fileId": "cn-mahfouz-ch01-md",
+          "title": "ملخص Ch 01 — Introduction (Full)",
+          "kind": "summary",
+          "lecture": 1,
           "sha256": "5763c13339864689bf60f8f6261b764e97f94b07ef2d8cdf3a47a10688ca66ee"
         },
         {
           "fileId": "computer-networks-study-guide-amr-hesham",
+          "title": "Computer Networks Study Guide Amr Hesham",
+          "kind": "review",
+          "lecture": null,
           "sha256": "29d3ace9d495ba5af40843f9e0f251dc935323355b783de16d0522c9a631863b"
         }
       ],
@@ -4674,7 +4765,7 @@
         },
         {
           "name": "End-to-End Packet Switching Delay (Store-and-Forward vs. Pipelined)",
-          "expression": "Single packet (N links): d_end-to-end = N × (L / R)   |   P packets (N links, pipelined): T = (N + P - 1) × (L / R)",
+          "expression": "Single packet (N links): d_end-to-end = N × (L / R) | P packets (N links, pipelined): T = (N + P - 1) × (L / R)",
           "variables": "N = number of links (routers + 1), P = number of packets, L = packet size (bits), R = link rate (bps) (assuming d_proc = d_prop = d_queue = 0)",
           "variablesEn": "N = number of links (routers + 1), P = number of packets, L = packet size (bits), R = link rate (bps) (assuming d_proc = d_prop = d_queue = 0)",
           "whenToUse": "في مسائل نقل رسالة مقسمة لـ P حزمة عبر N روابط متساوية السرعة: أول حزمة بتاخد N×(L/R)، وكل حزمة إضافية بتاخد (L/R) فقط بسبب الـ Pipelining.",
@@ -4683,7 +4774,7 @@
         },
         {
           "name": "End-to-End Throughput (الإنتاجية من الطرف للطرف)",
-          "expression": "Throughput = min(R_s, R_c)   |   With M shared flows on core link R: min(R_s, R_c, R / M)",
+          "expression": "Throughput = min(R_s, R_c) | With M shared flows on core link R: min(R_s, R_c, R / M)",
           "variables": "R_s = server link rate, R_c = client link rate, R = shared backbone link rate, M = number of concurrent flows",
           "variablesEn": "R_s = server link rate, R_c = client link rate, R = shared backbone link rate, M = number of concurrent flows",
           "whenToUse": "لتحديد سرعة التحميل الفعلية وزمن نقل ملف حجمه F bits (Time = F / Throughput) بناءً على الـ Bottleneck Link.",
@@ -5003,10 +5094,16 @@
       "sources": [
         {
           "fileId": "cn-mahfouz-ch02-trimmed-pdf",
+          "title": "Ch 02: Application Layer (Slides 1–42 — حتى Web Caches)",
+          "kind": "lecture",
+          "lecture": 7,
           "sha256": "f739bb0cf646292a7f936648b55878bd21a41e18f55a80daa5c02adb7ee2791b"
         },
         {
           "fileId": "cn-mahfouz-ch02-md",
+          "title": "ملخص Ch 02 — Application Layer (Slides 1–42)",
+          "kind": "summary",
+          "lecture": 7,
           "sha256": "3fd127ad3c6042b5bbe3e27b1038c1e62948f1b425b1d7241048820fcc2350cb"
         }
       ],
@@ -5045,7 +5142,12 @@
             "cn-mahfouz-ch2-568",
             "cn-mahfouz-ch2-569",
             "cn-mahfouz-ch2-570",
-            "cn-l3-b110"
+            "cn-l3-b110",
+            "cn-mahfouz-ch1-557",
+            "cn-amr-622",
+            "cn-l7-1053",
+            "cn-l7-1055",
+            "cn-l7-1057"
           ]
         },
         {
@@ -5117,7 +5219,8 @@
             "cn-mahfouz-ch2-576",
             "cn-l3-b106",
             "cn-l3-b124",
-            "cn-l3-b125"
+            "cn-l3-b125",
+            "cn-amr-609"
           ]
         },
         {
@@ -5157,7 +5260,8 @@
             "cn-mahfouz-ch2-602",
             "cn-l3-b123",
             "cn-l3-b178",
-            "cn-l3-b180"
+            "cn-l3-b180",
+            "cn-mahfouz-ch1-558"
           ]
         },
         {
@@ -5200,7 +5304,8 @@
             "cn-l3-b182",
             "cn-l3-b183",
             "cn-l3-b184",
-            "cn-l3-b187"
+            "cn-l3-b187",
+            "cn-l7-1051"
           ]
         },
         {
@@ -5234,7 +5339,9 @@
             "cn-mahfouz-ch2-597",
             "cn-mahfouz-ch2-598",
             "cn-mahfouz-ch2-603",
-            "cn-mahfouz-ch2-604"
+            "cn-mahfouz-ch2-604",
+            "cn-l7-1056",
+            "cn-l7-1058"
           ]
         }
       ],
@@ -5378,7 +5485,7 @@
         },
         {
           "name": "Persistent HTTP Response Time (زمن الاستجابة لـ Persistent HTTP)",
-          "expression": "Response Time (all N referenced objects) ≈ RTT_TCP + RTT_HTML + (L_HTML/R) + 1 × RTT + Σ(L_obj/R)  (or as little as 1 RTT for pipelined objects)",
+          "expression": "Response Time (all N referenced objects) ≈ RTT_TCP + RTT_HTML + (L_HTML/R) + 1 × RTT + Σ(L_obj/R) (or as little as 1 RTT for pipelined objects)",
           "variables": "RTT = Round-Trip Time, L_obj/R = transmission time for each referenced object over the already-open TCP connection",
           "variablesEn": "RTT = Round-Trip Time, L_obj/R = transmission time for each referenced object over the already-open TCP connection",
           "whenToUse": "عند استخدام HTTP/1.1 حيث يبقى اتصال TCP مفتوحاً بعد جلب ملف HTML الأساسي؛ تحتاج جميع العناصر المرجعية لـ 1 RTT إضافي فقط (مع Pipelining) بدل 2RTT لكل عنصر.",
@@ -5396,7 +5503,7 @@
         },
         {
           "name": "Conditional GET Verification (آلية التحديث المشروط للويب كاش)",
-          "expression": "Request: GET /obj HTTP/1.1 + If-Modified-Since: <date>  →  Fresh: 304 Not Modified (0 bytes body) | Stale: 200 OK (<new object>)",
+          "expression": "Request: GET /obj HTTP/1.1 + If-Modified-Since: <date> → Fresh: 304 Not Modified (0 bytes body) | Stale: 200 OK (<new object>)",
           "variables": "If-Modified-Since = timestamp of cached copy stored in proxy/browser",
           "variablesEn": "If-Modified-Since = timestamp of cached copy stored in proxy/browser",
           "whenToUse": "للتأكد أن النسخة المخزنة في الـ Web Cache أو المتصفح ما زالت محدثة دون إعادة تحميل الملف كاملاً إذا لم يتغير.",
@@ -5794,6 +5901,985 @@
               "DNS Resource Record",
               "Identifies the Mail Server hostname associated with a domain name",
               "Allows mail and web servers to share the same domain name (e.g., foo.com)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mahfouz-ch03",
+      "order": 10,
+      "track": "د. محمد محفوظ",
+      "trackEn": "Dr. Mohamed Mahfouz",
+      "label": "Ch 03 — Transport Layer (Kurose & Ross)",
+      "shortLabel": "Ch 03 (KR)",
+      "labelAr": "شابتر 3: طبقة النقل (Transport Layer)",
+      "lectureNumbers": [
+        8
+      ],
+      "questionIdPrefixes": [
+        "cn-l8-"
+      ],
+      "sources": [
+        {
+          "fileId": "cn-mahfouz-ch03-pdf",
+          "title": "Ch 03: Transport Layer (Full Slides)",
+          "kind": "lecture",
+          "lecture": 8,
+          "sha256": "2fb18e066a2d97571a4da0cca12635b3c3fc0ba7edef3c0b30c4d8e63b0616a4"
+        },
+        {
+          "fileId": "cn-mahfouz-ch03-summary",
+          "title": "ملخص Ch 03 — Transport Layer",
+          "kind": "summary",
+          "lecture": 8,
+          "sha256": "05e49ab2838b0eef163c595fbd401bd6b271b52ed54f87210244c940cba770b4"
+        }
+      ],
+      "overviewAr": "الفصل الثالث من كتاب Kurose & Ross بيشرح طبقة النقل (Transport Layer) بالتفصيل: الفرق بين اتصال العمليات (Process-to-Process) واتصال الأجهزة (Host-to-Host)، آلية Multiplexing و Demultiplexing في UDP و TCP، بروتوكول UDP البسيط وحساب الـ Checksum، مبادئ النقل الموثوق (rdt1.0 حتى rdt3.0 و Go-Back-N و Selective Repeat)، ثم الغوص في بروتوكول TCP (تركيب الـ Segment، تقدير الـ RTT، التحكم في التدفق Flow Control، المصافحة الثلاثية 3-Way Handshake، والتحكم في الازدحام Congestion Control مثل AIMD و Slow Start و Tahoe/Reno، وصولاً إلى QUIC).",
+      "overviewEn": "Chapter 3 of Kurose & Ross covers the Transport Layer in full depth: process-to-process vs. host-to-host logical communication, multiplexing and demultiplexing in UDP and TCP, connectionless UDP and its checksum, principles of Reliable Data Transfer (rdt1.0 through rdt3.0, Go-Back-N, and Selective Repeat), and a deep dive into TCP (segment structure, RTT estimation, flow control, the 3-way handshake, and congestion control including AIMD, Slow Start, Tahoe/Reno, fairness, and QUIC).",
+      "sections": [
+        {
+          "id": "transport-services-overview",
+          "heading": "Transport-Layer Services: Process-to-Process Communication",
+          "headingAr": "خدمات طبقة النقل: التواصل بين العمليات (Process-to-Process)",
+          "pages": "1–7",
+          "sourceFileId": "cn-mahfouz-ch03-pdf",
+          "summaryAr": "طبقة النقل بتوفر تواصل منطقي (Logical Communication) بين العمليات التطبيقية (Processes) الشغالة على أجهزة مختلفة، وبتشتغل فقط في الأجهزة الطرفية (End Systems) مش في الراوترات. في الإرسال بتقسم الرسالة لـ Segments، وفي الاستقبال بتعيد تجميعها وتسلمها للتطبيق، وبتوفر بروتوكولين أساسيين: TCP الموثوق و UDP غير الموثوق.",
+          "summaryEn": "The transport layer provides logical communication between application processes running on different hosts and runs exclusively on end systems (not routers). At the sender it breaks application messages into segments, at the receiver it reassembles them for the application, and on the Internet it provides two main protocols: reliable TCP and unreliable UDP.",
+          "points": [
+            "الفرق الجوهري: طبقة الشبكة (Network Layer) بتوفر تواصل Host-to-Host، أما طبقة النقل (Transport Layer) فبتوسعه لتواصل Process-to-Process (تشبيه البيوت والأطفال والرسائل: ساعي البريد هو Network Layer، والأطفال جوا البيت هم Transport Layer).",
+            "في جهة الإرسال (Sender): طبقة النقل بتقطع رسائل التطبيق إلى Segments وتمررها لطبقة الشبكة؛ وفي جهة الاستقبال (Receiver): بتعيد تجميع الـ Segments إلى رسائل وتمررها لطبقة التطبيق.",
+            "بروتوكول TCP بيوفر خدمة موثوقة ومرتبة (Reliable, In-order delivery) مع التحكم في الازدحام (Congestion Control) والتدفق (Flow Control) وإعداد الاتصال (Connection Setup).",
+            "بروتوكول UDP بيوفر خدمة غير موثوقة وغير مرتبة (Unreliable, Unordered delivery) وهو امتداد بسيط بدون ضمانات على خدمة Best-Effort الخاصة بـ IP.",
+            "لا TCP ولا UDP بيضمنوا التأخير (Delay) أو عرض النطاق (Bandwidth)، وكلاهما لا يقدمان تشفيراً مدمجاً (لذلك البيانات وكلمات المرور في TCP/UDP العادي بتتنقل كنص واضح Cleartext ما لم نستخدم TLS)."
+          ],
+          "pointsEn": [
+            "Core distinction: the Network Layer provides Host-to-Host communication, while the Transport Layer extends this to Process-to-Process communication (the house-and-kids analogy: the postal service is the Network Layer, and the kids distributing letters inside are the Transport Layer).",
+            "At the sender side: the transport layer breaks application messages into segments and passes them to the network layer; at the receiver side: it reassembles segments into messages and delivers them to the application layer.",
+            "TCP provides reliable, in-order delivery along with congestion control, flow control, and connection setup.",
+            "UDP provides unreliable, unordered delivery—a minimal no-frills extension of IP's best-effort delivery service.",
+            "Neither TCP nor UDP provides delay or bandwidth guarantees, and neither provides built-in encryption (plaintext data/passwords traverse the Internet in cleartext unless TLS is added)."
+          ],
+          "examTrap": "خدعة امتحان: لا TCP ولا UDP يضمنان Delay أو Bandwidth أو Encryption! التشفير (Encryption) بيتم في طبقة التطبيق/TLS مش في TCP أو UDP بشكل افتراضي.",
+          "examTrapEn": "Exam trap: neither TCP nor UDP guarantees delay, bandwidth, or encryption! Encryption is provided by TLS on top, not by plain TCP or UDP.",
+          "linkedQuestionIds": [
+            "cn-l8-1047"
+          ]
+        },
+        {
+          "id": "multiplexing-and-demultiplexing",
+          "heading": "Multiplexing and Demultiplexing (UDP 2-Tuple vs. TCP 4-Tuple)",
+          "headingAr": "تعدد الإرسال وفك التعدد (Multiplexing & Demultiplexing)",
+          "pages": "8–16",
+          "sourceFileId": "cn-mahfouz-ch03-pdf",
+          "summaryAr": "الـ Multiplexing عند المرسل هو تجميع البيانات من عدة Sockets وإضافة Transport Header لها، والـ Demultiplexing عند المستقبل هو قراءة الهيدر لتوجيه كل Segment إلى الـ Socket الصحيح. في UDP يعتمد التوجيه على رقم البورت الوجهة فقط (2-Tuple)، بينما في TCP يعتمد على 4 قيم (4-Tuple).",
+          "summaryEn": "Multiplexing at the sender gathers data from multiple sockets and encapsulates it with transport headers, while demultiplexing at the receiver uses header fields to deliver received segments to the correct socket. UDP demultiplexes using a 2-tuple (destination IP, destination port), whereas TCP uses a full 4-tuple.",
+          "points": [
+            "عملية Multiplexing (عند المرسل): تجميع كتل البيانات من عدة Sockets، تغليف كل كتلة بـ Transport Header (تحديد أرقام الـ Ports)، ثم تمريرها لطبقة الشبكة.",
+            "عملية Demultiplexing (عند المستقبل): استخدام معلومات الهيدر (خاصة أرقام البورتات) لتوجيه الـ Segment المستلم إلى الـ Socket الصحيح.",
+            "في Connectionless Demultiplexing (UDP): يُعرف الـ Socket بـ 2-Tuple فقط (Destination IP + Destination Port). لذلك إذا أرسل جهازان مختلفان إلى نفس (Dest IP, Dest Port)، تصل بياناتهما لنفس الـ UDP Socket.",
+            "في Connection-Oriented Demultiplexing (TCP): يُعرف الـ Socket بـ 4-Tuple كامل (Source IP, Source Port, Destination IP, Destination Port). لذلك السيرفر يفتح Socket مخصصاً لكل عميل حتى لو اتصل الكل على نفس البورت 80.",
+            "أرقام الـ Port تتكون من 16 بت (من 0 إلى 65535)، والأرقام من 0 إلى 1023 محجوزة كـ Well-Known Ports (مثل HTTP=80, DNS=53, SMTP=25)."
+          ],
+          "pointsEn": [
+            "Multiplexing (at sender): handles data from multiple sockets, adds transport header (port numbers) for later demultiplexing, and passes segments to the network layer.",
+            "Demultiplexing (at receiver): uses header information (specifically port numbers) to deliver received segments to the appropriate socket.",
+            "In Connectionless Demultiplexing (UDP): a socket is identified solely by a 2-tuple (Destination IP, Destination Port). Two segments from different sources targeting the same destination IP and port go to the same UDP socket.",
+            "In Connection-Oriented Demultiplexing (TCP): a socket is identified by a full 4-tuple (Source IP, Source Port, Destination IP, Destination Port). A web server can therefore maintain separate sockets for concurrent clients all hitting port 80.",
+            "Port numbers are 16-bit integers (0 to 65535), with 0–1023 reserved as Well-Known Ports (e.g., HTTP=80, DNS=53, SMTP=25)."
+          ],
+          "examTrap": "سؤال امتحان متكرر: 'In UDP, demultiplexing uses destination port number only (and dest IP)' — صح! بينما في TCP بيستخدم الـ 4-Tuple كامل (Source IP, Source Port, Dest IP, Dest Port).",
+          "examTrapEn": "Frequent exam question: UDP demultiplexes using the destination port number (and destination IP) only, whereas TCP uses the full 4-tuple (source IP, source port, destination IP, destination port).",
+          "linkedQuestionIds": [
+            "cn-l8-1046",
+            "cn-l8-1049",
+            "cn-l8-1052"
+          ]
+        },
+        {
+          "id": "udp-protocol-and-checksum",
+          "heading": "Connectionless Transport: UDP & Internet Checksum",
+          "headingAr": "النقل بدون اتصال: بروتوكول UDP وحساب الـ Checksum",
+          "pages": "17–24",
+          "sourceFileId": "cn-mahfouz-ch03-pdf",
+          "summaryAr": "بروتوكول UDP هو أبسط بروتوكول نقل: لا يوجد Handshake، ولا حالة اتصال (No Connection State)، وحجم الهيدر صغير جداً (8 Bytes فقط)، ولا يوجد تحكم في الازدحام؛ لذلك تفضله تطبيقات البث المباشر و DNS و SNMP. يستخدم الـ Checksum لاكتشاف الأخطاء عبر جمع كلمات 16-bit وأخذ الـ 1's Complement.",
+          "summaryEn": "UDP is a minimal transport protocol: no handshaking, no connection state, tiny 8-byte header, and no congestion control—making it ideal for streaming media, DNS, and SNMP. It uses the Internet Checksum to detect bit errors via 16-bit 1's complement arithmetic.",
+          "points": [
+            "مميزات UDP: لا يوجد تأخير لبدء الاتصال (No Connection Establishment RTT delay)، لا يحتفظ بـ Connection State، هيدر صغير جداً (8 Bytes فقط مقابل 20 Byte في TCP)، ولا يخنق معدل الإرسال بـ Congestion Control.",
+            "تركيب UDP Header (4 حقول × 2 Byte = 8 Bytes): Source Port (16 bit)، Destination Port (16 bit)، Length (طول الـ UDP segment بالكامل شامل الهيدر والبيانات بالبايت)، و Checksum (16 bit).",
+            "هدف الـ Checksum: اكتشاف حدوث أخطاء في البتات (Bit Errors) داخل الـ Segment أثناء النقل عبر جمع كل الكلمات (16-bit integers) وإضافة أي Carry فائض (Wraparound) ثم قلب البتات (1's Complement).",
+            "عند المستقبل: يجمع كل كلمات الـ 16-bit مع قيمة الـ Checksum المستلمة؛ إذا لم يكن الناتج كله وحايد (1111111111111111)، فهناك خطأ مؤكد في البيانات.",
+            "بروتوكول UDP لا يقوم بإعادة إرسال الحزم المفقودة أو تصحيح الأخطاء؛ هو فقط يكتشف الخطأ وقد يمرره للتطبيق مع تحذير أو يتخلص منه (Discard)."
+          ],
+          "pointsEn": [
+            "Why use UDP: no connection establishment delay (zero handshake RTT), no connection state at end systems, small 8-byte header overhead (vs. 20 bytes in TCP), and no congestion control throttling.",
+            "UDP Header structure (4 fields × 2 bytes = 8 bytes): Source Port (16 bits), Destination Port (16 bits), Length (total UDP segment length in bytes including header + data), and Checksum (16 bits).",
+            "Checksum purpose: detect bit errors in the transmitted segment by summing all 16-bit integers with carry wraparound and taking the 1's complement of the sum.",
+            "At the receiver: all 16-bit words including the received checksum are summed; if the result is not all 1s (1111111111111111), an error has occurred.",
+            "UDP does NOT perform error correction or retransmission of lost packets; it only detects bit errors (and discards or passes the segment with a warning)."
+          ],
+          "examTrap": "خدعة الـ Checksum: لو حصل خطأين في نفس موضع البت في كلمتين مختلفتين (مثلاً بت اتقلب من 0 لـ 1 في كلمة، وبت مناظر اتقلب من 1 لـ 0 في كلمة أخرى)، المجموع هيفضل واحد والـ Checksum مش هيكتشف الخطأ! كمان قيمة Length في UDP بتشمل الهيدر (8 بايت) + البيانات.",
+          "examTrapEn": "Checksum trap: if two bit flips cancel each other out in the same bit position across two 16-bit words, the sum remains unchanged and the checksum fails to detect the error! Also, UDP Length includes both the 8-byte header and the payload.",
+          "linkedQuestionIds": [
+            "cn-l8-1035",
+            "cn-amr-620"
+          ]
+        },
+        {
+          "id": "reliable-data-transfer-rdt",
+          "heading": "Principles of Reliable Data Transfer (rdt1.0–3.0, GBN & SR)",
+          "headingAr": "مبادئ نقل البيانات الموثوق (rdt1.0–3.0 و GBN و SR)",
+          "pages": "25–49",
+          "sourceFileId": "cn-mahfouz-ch03-pdf",
+          "summaryAr": "ندرس بناء النقل الموثوق فوق قناة غير موثوقة تدريجياً عبر آلات الحالة (FSM): من القناة المثالية rdt1.0، لاكتشاف الأخطاء rdt2.0 (ACK/NAK)، ثم أرقام التسلسل rdt2.1 والاستغناء عن NAK بـ Duplicate ACKs في rdt2.2، ثم معالجة ضياع الحزم بالـ Timer في rdt3.0. ولرفع الكفاءة نستخدم Pipelining عبر بروتوكولي Go-Back-N و Selective Repeat.",
+          "summaryEn": "We incrementally construct a reliable data transfer protocol over an unreliable channel using FSMs: from the ideal rdt1.0, to bit-error handling with ACK/NAK (rdt2.0), sequence numbers for corrupted feedback (rdt2.1), NAK-free duplicate ACKs (rdt2.2), and countdown timers for packet loss (rdt3.0). Pipelining improves throughput via Go-Back-N (GBN) and Selective Repeat (SR).",
+          "points": [
+            "rdt1.0: قناة موثوقة تماماً (لا أخطاء ولا فقدان). rdt2.0: قناة قد تقلب البتات، فأضفنا Checksum + رسائل ACK/NAK + إعادة إرسال Stop-and-Wait.",
+            "rdt2.1 و rdt2.2: عالجت مشكلة تشوه الـ ACK/NAK نفسه بإضافة Sequence Numbers (0 و 1)؛ وفي rdt2.2 استغنينا عن NAK تماماً (NAK-free) حيث يرسل المستقبل ACK لآخر حزمة سليمة وصلت، وإذا وصل المرسل Duplicate ACK يعيد الإرسال.",
+            "rdt3.0 (Alternating-Bit Protocol): قناة بتفقد حزم وتقلب بتات؛ أضفنا Countdown Timer عند المرسل لإعادة الإرسال عند Timeout، وكفاءة الإرسال (Utilization) في Stop-and-Wait ضعيفة جداً لأن المرسل ينتظر RTT كاملة بعد كل حزمة.",
+            "في Go-Back-N (GBN): المرسل يرسل حتى N حزمة بدون انتظار، ويستخدم Cumulative ACK (تأكيد لكل الحزم حتى رقم n) و Timer واحد لأقدم حزمة لم يتم تأكيدها؛ المستقبل لا يخزن الحزم التي تصل خارج الترتيب (Discards Out-of-Order) ويعيد إرسال ACK لآخر حزمة مرتبة.",
+            "في Selective Repeat (SR): المستقبل يرسل ACK منفصل لكل حزمة سليمة ويخزن الحزم خارج الترتيب (Buffers Out-of-Order)، والمرسل يحتفظ بـ Timer لكل حزمة ويعيد إرسال المفقود فقط؛ بشرط أساسي ألا يتجاوز حجم النافذة نصف مساحة أرقام التسلسل (Window Size <= 2^(k-1)) لمنع التباس الحزم القديمة بالجديدة."
+          ],
+          "pointsEn": [
+            "rdt1.0 assumes a completely reliable channel. rdt2.0 handles bit errors using checksums, ACK/NAK feedback, and stop-and-wait retransmission.",
+            "rdt2.1 and rdt2.2 handle corrupted ACKs/NAKs by adding 0/1 sequence numbers; rdt2.2 eliminates NAKs entirely (NAK-free) by having the receiver send an ACK for the last correctly received packet—duplicate ACKs trigger retransmission.",
+            "rdt3.0 (Alternating-Bit Protocol) adds a countdown timer at the sender to recover from packet loss; however, stop-and-wait link utilization is dismal on high-speed long-RTT links.",
+            "In Go-Back-N (GBN): the sender pipelines up to N unacknowledged packets with a single timer for the oldest unacked packet and uses Cumulative ACKs; the receiver discards out-of-order packets and re-ACKs the highest in-order sequence number.",
+            "In Selective Repeat (SR): the receiver individually ACKs each valid packet and buffers out-of-order packets, while the sender keeps one timer per packet and retransmits only lost ones; the window size must satisfy N <= 2^(k-1) (half the sequence number space) to avoid sequence-number wraparound ambiguity."
+          ],
+          "examTrap": "قانون ذهبي في الامتحان لـ Selective Repeat: لو عدد بتات الـ Sequence Number هو k (يعني المساحة 2^k)، أقصى Window Size مسموح به في SR هو 2^k / 2 = 2^(k-1)، أما في GBN فهو 2^k - 1! وكمان rdt2.2 و TCP بيستخدموا Duplicate ACK بدل NAK.",
+          "examTrapEn": "Golden exam rule for Selective Repeat: with k sequence-number bits (space 2^k), max window size in SR is 2^(k-1) (half the space), whereas in GBN it is 2^k - 1! Also remember both rdt2.2 and TCP are NAK-free and rely on duplicate ACKs.",
+          "linkedQuestionIds": [
+            "cn-l8-1054"
+          ]
+        },
+        {
+          "id": "tcp-segment-and-reliability",
+          "heading": "TCP Segment Structure, RTT Estimation & Reliable Transfer",
+          "headingAr": "بنية مقطع TCP وتقدير RTT والنقل الموثوق",
+          "pages": "50–64",
+          "sourceFileId": "cn-mahfouz-ch03-pdf",
+          "summaryAr": "بروتوكول TCP اتصال موجه (Point-to-Point) ينقل تيار بايتات موثوق ومرتب في اتجاهين (Full-Duplex) بحجم أقصى للبيانات MSS. رقم التسلسل (Seq#) يعبر عن رقم أول بايت في الـ Segment، ورقم التأكيد (Ack#) هو رقم البايت التالي المتوقع (Cumulative ACK). يتم ضبط Timeout ديناميكياً من قياسات SampleRTT مع ميزة Fast Retransmit.",
+          "summaryEn": "TCP is a point-to-point, full-duplex, reliable in-order byte-stream protocol with maximum payload size MSS. Sequence numbers index bytes in the stream (not packet counts), and acknowledgment numbers denote the next expected byte (cumulative ACK). TCP adapts its timeout dynamically from SampleRTT and uses Fast Retransmit upon 3 duplicate ACKs.",
+          "points": [
+            "خصائص TCP: اتصال نقطة لنقطة (Point-to-Point: مرسل واحد ومستقبل واحد)، تيار بايتات موثوق ومرتب، Full-Duplex (نقل متزامن في الاتجاهين مع Piggybacking)، وبحجم بيانات أقصى MSS (غالباً 1460 bytes فوق Ethernet MTU=1500).",
+            "في هيدر TCP (الحد الأدنى 20 Bytes): Sequence Number (32 bit) هو رقم أول بايت في حقل البيانات بالتيار، و Acknowledgment Number (32 bit) هو رقم البايت التالي الذي ينتظره المستقبل (Cumulative ACK).",
+            "حساب مهلة الانتظار (TimeoutInterval): يجب أن تكون أكبر من RTT دون أن تكون ضخمة؛ يحسب TCP متوسطاً مرجحاً EstimatedRTT وتشتتاً DevRTT ثم يجمع: TimeoutInterval = EstimatedRTT + 4 × DevRTT.",
+            "يستخدم TCP مؤقتاً واحداً (Single Retransmission Timer) لأقدم بايت غير مؤكد؛ وعند حدوث Timeout يعيد إرسال أقدم Segment غير مؤكد ويضاعف مهلة الـ Timeout (Timer Backoff).",
+            "ميزة Fast Retransmit: إذا استقبل المرسل 3 إشعارات ACK مكررة (Triple Duplicate ACKs — أي وصل نفس الـ ACK 4 مرات إجمالاً)، يعيد إرسال الـ Segment المفقود فوراً دون انتظار انتهاء الـ Timer."
+          ],
+          "pointsEn": [
+            "TCP traits: point-to-point (one sender, one receiver), reliable in-order byte stream, full-duplex bidirectional flow (often with piggybacked ACKs), and payload capped at MSS (typically 1460 bytes for a 1500-byte Ethernet MTU).",
+            "In the TCP header (minimum 20 bytes): Sequence Number (32 bits) is the byte-stream offset of the first byte in the segment, while Acknowledgment Number (32 bits) is the sequence number of the next byte expected (cumulative ACK).",
+            "Timeout calculation: TCP maintains an exponentially weighted moving average EstimatedRTT and deviation DevRTT, setting TimeoutInterval = EstimatedRTT + 4 × DevRTT.",
+            "TCP uses a single retransmission timer for the oldest unacknowledged segment; on timeout, it retransmits that segment and doubles the timeout interval (exponential backoff).",
+            "Fast Retransmit: if the sender receives 3 duplicate ACKs for the same data (4 identical ACKs total), it immediately retransmits the missing segment without waiting for the timer to expire."
+          ],
+          "examTrap": "انتبه لفرق مهم جداً: Sequence Number في TCP بعدّ بالـ Bytes مش بعدد الـ Segments! فلو أرسلت Segment من 1000 بايت يبدأ بـ Seq=0، فالمقطع التالي يبدأ بـ Seq=1000، والمستقبل يرد بـ ACK=1000. وكمان Fast Retransmit بيحصل عند 3 Duplicate ACKs (يعني 4 ACKs متماثلة إجمالاً).",
+          "examTrapEn": "Crucial distinction: TCP Sequence Numbers count BYTES, not segments! Sending 1000 bytes starting at Seq=0 means the receiver replies with ACK=1000 and the next segment starts at Seq=1000. Also, Fast Retransmit triggers on 3 duplicate ACKs (4 identical ACKs in total)."
+        },
+        {
+          "id": "tcp-flow-and-connection-management",
+          "heading": "TCP Flow Control & Connection Management (3-Way Handshake)",
+          "headingAr": "التحكم في التدفق (Flow Control) وإدارة الاتصال (3-Way Handshake)",
+          "pages": "65–74",
+          "sourceFileId": "cn-mahfouz-ch03-pdf",
+          "summaryAr": "التحكم في التدفق (Flow Control) يحمي المستقبل البطيء من امتلاء ذاكرته المؤقتة (RcvBuffer) عبر إرسال قيمة rwnd في هيدر TCP ليلتزم المرسل بها. ويُفتح اتصال TCP بمصافحة ثلاثية (3-Way Handshake: SYN ثم SYNACK ثم ACK) ويُغلق بمصافحة رباعية (FIN/ACK مع فترة TIME_WAIT).",
+          "summaryEn": "Flow control prevents a fast sender from overflowing a slow receiver's buffer (RcvBuffer) by advertising free buffer space (rwnd) in the TCP header. Connections are established via a 3-way handshake (SYN, SYNACK, ACK) and torn down via FIN/ACK exchanges followed by TIME_WAIT.",
+          "points": [
+            "الفرق بين Flow Control و Congestion Control: الـ Flow Control يمنع المرسل من إغراق المستقبل (حماية Receiver Buffer)، بينما الـ Congestion Control يمنع المرسل من إغراق الشبكة والراوترات.",
+            "المستقبل يضع المساحة الفارغة المتاحة في حقل Receive Window (rwnd) داخل كل TCP Header يرسله؛ ويلتزم المرسل بأن يكون عدد البايتات غير المؤكدة (LastByteSent - LastByteAcked) <= rwnd.",
+            "لو أرسل المستقبل rwnd = 0، يستمر المرسل في إرسال Segment بحجم 1 بايت بشكل دوري (Zero Window Probe) حتى يخبره المستقبل أن الـ Buffer فرغ وأصبح rwnd > 0.",
+            "فتح الاتصال (3-Way Handshake): 1) العميل يرسل SYN=1 و Initial Seq (client_isn)، 2) السيرفر يرد بـ SYN=1, ACK=1 ورقم server_isn و ack=client_isn+1 مع حجز Buffers، 3) العميل يرسل ACK=1 (ack=server_isn+1) ويمكن أن يحمل أول بيانات HTTP Request.",
+            "إغلاق الاتصال (Connection Teardown): يرسل كل طرف FIN=1 ويستقبل ACK، ثم ينتظر العميل فترة TIME_WAIT (عادة 30 ثانية أو 2×MSL) لضمان وصول الـ ACK الأخير قبل تحرير الموارد؛ ومن أشهر هجمات فتح الاتصال هجوم SYN Flood الذي يستنزف ذاكرة السيرفر (ويُعالج بـ SYN Cookies)."
+          ],
+          "pointsEn": [
+            "Flow Control vs. Congestion Control: Flow control prevents a sender from overwhelming the receiver's buffer, whereas congestion control prevents senders from overloading the network.",
+            "The receiver advertises available buffer space in the Receive Window (rwnd) field of every TCP header; the sender ensures unacknowledged data (LastByteSent - LastByteAcked) <= rwnd.",
+            "If rwnd = 0, the sender continues sending occasional 1-byte segments (zero-window probes) so the receiver can advertise a non-zero rwnd once buffer space frees up.",
+            "3-Way Handshake: (1) Client sends SYN=1 with client_isn; (2) Server allocates buffers and replies with SYN=1, ACK=1, server_isn, and ack=client_isn+1; (3) Client sends ACK=1 (ack=server_isn+1), which may piggyback application data (e.g., an HTTP request).",
+            "Connection Teardown: each side exchanges FIN and ACK; the initiator enters TIME_WAIT (typically 30s / 2×MSL) to ensure the final ACK arrives cleanly. SYN Flood attacks exhaust server half-open state and are mitigated using SYN Cookies."
+          ],
+          "examTrap": "خدعة امتحان في 3-Way Handshake: يمكن إرسال أول بيانات (مثل HTTP Request) داخل الخطوة الثالثة (الـ ACK الأخير للـ Handshake) — وليس في الخطوة الأولى (SYN) في TCP القياسي!",
+          "examTrapEn": "3-Way Handshake exam trick: application data (like an HTTP GET request) can be piggybacked on the 3rd step (final ACK) of the handshake—not the 1st SYN packet in standard TCP.",
+          "linkedQuestionIds": [
+            "cn-atwan-lec5-481"
+          ]
+        },
+        {
+          "id": "tcp-congestion-control",
+          "heading": "Congestion Control (AIMD, Slow Start, Tahoe/Reno, Fairness & QUIC)",
+          "headingAr": "التحكم في الازدحام (AIMD و Slow Start و Tahoe/Reno والعدالة و QUIC)",
+          "pages": "75–102",
+          "sourceFileId": "cn-mahfouz-ch03-pdf",
+          "summaryAr": "الازدحام يحدث عندما ترسل مصادر كثيرة بيانات تفوق سعة الشبكة، مما يسبب تأخيراً ضخماً في الطوابير وضياع حزم وإعادة إرسال غير مفيدة. يدير TCP الازدحام عبر نافذة cwnd بمراحل Slow Start (نمو أسي) و Congestion Avoidance (زيادة خطية AIMD) و Fast Recovery (الفرق بين Tahoe و Reno)، مع تحقيق العدالة (Fairness) وتطور بروتوكول QUIC فوق UDP.",
+          "summaryEn": "Congestion occurs when aggregate traffic exceeds network capacity, causing excessive queuing delays, packet loss, and wasted retransmissions. TCP regulates sending rate via cwnd across Slow Start (exponential growth), Congestion Avoidance (AIMD linear increase), and Fast Recovery (distinguishing Tahoe vs. Reno), aiming for fairness while motivating newer protocols like QUIC over UDP.",
+          "points": [
+            "تكاليف الازدحام (Costs of Congestion): تأخير طويل في الطوابير عندما يقترب معدل الوصول من سعة اللينك، عمل ضائع في الراوترات لإعادة إرسال الحزم المفقودة، وتفويت حزم أرسلت بالفعل عبر عدة قفزات قبل أن تُسقط (Dropped Upstream).",
+            "في TCP Congestion Control: يضبط المرسل نافذة الازدحام (cwnd) بحيث لا تتجاوز البيانات غير المؤكدة min(cwnd, rwnd)، ويكون معدل الإرسال التقريبي هو cwnd / RTT.",
+            "خوارزمية AIMD (Additive Increase, Multiplicative Decrease): زيادة cwnd بمقدار 1 MSS كل RTT في حالة النجاح، وتقسيم cwnd إلى النصف عند حدوث Loss؛ وهي في الظروف المثالية تتقارب نحو التوزيع العادل (Fairness) بين الاتصالات المتنافسة.",
+            "مرحلة Slow Start: تبدأ بـ cwnd = 1 MSS وتتضاعف كل RTT (+1 MSS لكل ACK) بشكل أسي حتى تصل إلى عتبة ssthresh، ثم تنتقل لمرحلة Congestion Avoidance (نمو خطي +1 MSS كل RTT).",
+            "الفرق بين TCP Tahoe و TCP Reno: في حالة Timeout كلاهما يضبط ssthresh = cwnd/2 ويعيد cwnd = 1 MSS؛ أما عند 3 Duplicate ACKs، فـ Tahoe ينزل بـ cwnd إلى 1 MSS أيضاً، بينما Reno ينفذ Fast Recovery ويضبط cwnd = ssthresh = cwnd/2.",
+            "تحديات عدالة TCP (Fairness Challenges): عدم التزام تطبيقات الـ Multimedia (التي تستخدم UDP بدون تحكم في الازدحام) بالعدالة، وفتح المتصفحات لعدة اتصالات TCP متوازية لانتزاع حصة أكبر من الباندويدث.",
+            "بروتوكول QUIC (أساس HTTP/3): ينفذ النقل الموثوق والتحكم في الازدحام والتشفير في Application Layer فوق UDP، مما يدمج مصافحة النقل والتشفير (TLS) معاً لتأسيس الاتصال في 1-RTT أو 0-RTT وتجنب Head-of-Line Blocking بين التيارات."
+          ],
+          "pointsEn": [
+            "Costs of congestion: large queuing delays as arrival rate approaches link capacity, wasted router work due to retransmissions, and wasted upstream transmission capacity when packets are dropped downstream.",
+            "TCP Congestion Control caps unacknowledged data at min(cwnd, rwnd), yielding an approximate sending rate of cwnd / RTT.",
+            "AIMD (Additive Increase, Multiplicative Decrease): increases cwnd by 1 MSS per RTT on success and halves cwnd on loss; under idealized conditions (equal RTTs, single bottleneck), AIMD converges to an equal/fair share of bandwidth.",
+            "Slow Start: begins at cwnd = 1 MSS and doubles cwnd every RTT (+1 MSS per ACK, exponential growth) until reaching ssthresh, then transitions to Congestion Avoidance (linear +1 MSS per RTT).",
+            "TCP Tahoe vs. TCP Reno: on a timeout, both set ssthresh = cwnd/2 and reset cwnd = 1 MSS. On 3 duplicate ACKs, Tahoe still drops cwnd to 1 MSS, whereas Reno enters Fast Recovery by setting ssthresh = cwnd/2 and cwnd = ssthresh (plus 3 MSS).",
+            "Challenges to TCP fairness: UDP-based multimedia apps do not throttle down during congestion, and applications (e.g., web browsers) can open multiple parallel TCP connections to grab a larger share of bottleneck bandwidth.",
+            "QUIC (powering HTTP/3): implements reliable transport, congestion control, and encryption in the application layer on top of UDP, combining transport and TLS handshakes into 1-RTT (or 0-RTT) connection setup while avoiding cross-stream Head-of-Line blocking."
+          ],
+          "examTrap": "خدعة امتحان شهيرة: في Slow Start النمو أسي (Exponential) مش بطيء رغم اسمه (بيسمى Slow Start فقط لأنه يبدأ من cwnd = 1 MSS)! وكمان TCP Reno يفرق بين Timeout (ينزل cwnd لـ 1) و 3 Duplicate ACKs (ينزل cwnd للنص فقط)، عكس Tahoe اللي بينزل لـ 1 في الحالتين.",
+          "examTrapEn": "Classic exam trap: Slow Start grows EXPONENTIALLY (doubling every RTT), despite its name—it is only called 'slow' because it starts at cwnd = 1 MSS! Also, TCP Reno distinguishes timeout (cwnd -> 1 MSS) from 3 duplicate ACKs (cwnd -> cwnd/2), whereas Tahoe resets cwnd to 1 MSS in both cases.",
+          "linkedQuestionIds": [
+            "cn-l8-895",
+            "cn-l8-896",
+            "cn-l8-897",
+            "cn-l8-898"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Multiplexing & Demultiplexing",
+          "ar": "تعدد الإرسال وفك التعدد",
+          "meaning": "تجميع البيانات من عدة Sockets وإضافة الهيدر في الإرسال (Multiplexing)، وقراءة أرقام البورتات في الاستقبال لتوجيه كل Segment إلى الـ Socket الصحيح (Demultiplexing).",
+          "meaningEn": "Gathering data from multiple sockets and adding transport headers at the sender (Multiplexing), and using header port/IP fields at the receiver to deliver segments to the correct socket (Demultiplexing).",
+          "examNote": "UDP يوجه بـ 2-Tuple (Dest IP, Dest Port)؛ TCP يوجه بـ 4-Tuple.",
+          "examNoteEn": "UDP uses a 2-tuple (Dest IP, Dest Port); TCP uses a 4-tuple.",
+          "page": 8
+        },
+        {
+          "term": "Internet Checksum",
+          "ar": "مجموع الاختبار (Checksum)",
+          "meaning": "حقل 16-bit في هيدر UDP و TCP لاكتشاف أخطاء البتات عبر جمع كل الكلمات (16-bit) بمتمم الواحد (1's Complement)؛ لا يصحح الأخطاء ولا يعيد الإرسال.",
+          "meaningEn": "A 16-bit field in UDP/TCP headers used to detect bit errors via 1's complement summation of 16-bit words; it provides error detection only, not correction.",
+          "examNote": "يُعتبر ضعفاً نسبياً مقارنة بـ CRC لأن الأخطاء المتعاكسة في نفس موضع البت قد تمر دون كشف.",
+          "examNoteEn": "Relatively weak compared to CRC because canceling bit flips in the same bit position go undetected.",
+          "page": 22
+        },
+        {
+          "term": "Go-Back-N (GBN) & Selective Repeat (SR)",
+          "ar": "بروتوكولا خط الأنابيب: GBN و SR",
+          "meaning": "بروتوكولات Pipelining للنقل الموثوق: GBN يستخدم Cumulative ACK ومؤقتاً واحداً ويعيد إرسال النافذة من الحزمة المفقودة؛ SR يستخدم ACK منفصلاً ومؤقتاً لكل حزمة ويخزن الحزم خارج الترتيب.",
+          "meaningEn": "Pipelined reliable data transfer protocols: GBN uses cumulative ACKs, one timer, and retransmits from the lost packet onward; SR uses individual ACKs, per-packet timers, and receiver buffering.",
+          "examNote": "في SR يشترط Window Size <= 2^(k-1) لتجنب تداخل أرقام التسلسل.",
+          "examNoteEn": "SR requires Window Size <= 2^(k-1) to prevent sequence number ambiguity.",
+          "page": 40
+        },
+        {
+          "term": "Flow Control (rwnd) vs. Congestion Control (cwnd)",
+          "ar": "التحكم في التدفق مقابل التحكم في الازدحام",
+          "meaning": "الـ Flow Control يحمي الـ Buffer الخاص بالمستقبل عبر قيمة rwnd؛ أما الـ Congestion Control فيحمي الشبكة من الازدحام عبر نافذة cwnd.",
+          "meaningEn": "Flow control protects the receiver's buffer using the advertised rwnd, whereas congestion control prevents network overload by limiting unacked data with cwnd.",
+          "examNote": "الحد الفعلي لغير المؤكد عند المرسل هو min(cwnd, rwnd).",
+          "examNoteEn": "The sender's effective unacknowledged byte limit is min(cwnd, rwnd).",
+          "page": 66
+        },
+        {
+          "term": "QUIC (Quick UDP Internet Connections)",
+          "ar": "بروتوكول QUIC",
+          "meaning": "بروتوكول نقل حديث في طبقة التطبيق مبني فوق UDP يدمج الموثوقية والتحكم في الازدحام والتشفير TLS في مصافحة واحدة (1-RTT أو 0-RTT) وهو أساس HTTP/3.",
+          "meaningEn": "A modern application-layer transport protocol built over UDP that integrates reliability, congestion control, and TLS authentication into a single 1-RTT/0-RTT handshake; underpins HTTP/3.",
+          "examNote": "يتغلب على مشكلة Head-of-Line Blocking بين الـ Streams المتعددة في TCP.",
+          "examNoteEn": "Eliminates cross-stream Head-of-Line blocking present in HTTP/2 over TCP.",
+          "page": 100
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Stop-and-Wait Sender Utilization (كفاءة المرسل في Stop-and-Wait)",
+          "expression": "U_sender = (L / R) / (RTT + L / R)",
+          "variables": "L = packet length (bits), R = link transmission rate (bps), RTT = Round-Trip Time",
+          "variablesEn": "L = packet length (bits), R = link transmission rate (bps), RTT = Round-Trip Time",
+          "whenToUse": "لحساب نسبة الوقت الذي يكون فيه المرسل مشغولاً بضخ البتات في rdt3.0 (Stop-and-Wait). مع Pipelining بنافذة N تصبح الكفاءة N × (L/R) / (RTT + L/R) بحد أقصى 1.",
+          "whenToUseEn": "To compute the fraction of time the sender is busy transmitting bits in rdt3.0 (Stop-and-Wait). With pipelining of window N, utilization scales by N (capped at 1).",
+          "page": 37
+        },
+        {
+          "name": "Selective Repeat Max Window Size (أقصى حجم نافذة في Selective Repeat)",
+          "expression": "N_max = 2^(k - 1) = (2^k) / 2",
+          "variables": "k = number of bits in the sequence number field, N_max = maximum sender/receiver window size",
+          "variablesEn": "k = number of bits in the sequence number field, N_max = maximum sender/receiver window size",
+          "whenToUse": "لتحديد أقصى Window Size مسموح به في Selective Repeat (نصف مساحة الأرقام)، مقارنة بـ 2^k - 1 في Go-Back-N.",
+          "whenToUseEn": "To find the maximum valid window size in Selective Repeat (half the sequence number space), compared to 2^k - 1 in Go-Back-N.",
+          "page": 48
+        },
+        {
+          "name": "TCP RTT Estimation & Timeout Interval (تقدير RTT ومهلة الانتظار في TCP)",
+          "expression": "EstimatedRTT = (1 - α)·EstimatedRTT + α·SampleRTT (α = 0.125)\nDevRTT = (1 - β)·DevRTT + β·|SampleRTT - EstimatedRTT| (β = 0.25)\nTimeoutInterval = EstimatedRTT + 4·DevRTT",
+          "variables": "SampleRTT = measured time from segment sent to ACK received; EstimatedRTT = smoothed RTT; DevRTT = RTT variability",
+          "variablesEn": "SampleRTT = measured time from segment sent to ACK received; EstimatedRTT = smoothed RTT; DevRTT = RTT variability",
+          "whenToUse": "لحساب مهلة إعادة الإرسال الديناميكية في TCP بحيث تتكيف مع تغيرات الشبكة وتضيف هامش أمان 4×DevRTT.",
+          "whenToUseEn": "To compute TCP's dynamic retransmission timeout interval, smoothing jitter and adding a 4×DevRTT safety margin.",
+          "page": 56
+        },
+        {
+          "name": "TCP Receive Window & Throughput (نافذة الاستقبال ومعدل النقل في TCP)",
+          "expression": "rwnd = RcvBuffer - [LastByteRcvd - LastByteRead]\nAvg TCP Throughput ≈ (0.75 × W) / RTT",
+          "variables": "RcvBuffer = receiver buffer size, W = max congestion window size (bytes) right before loss, RTT = Round-Trip Time",
+          "variablesEn": "RcvBuffer = receiver buffer size, W = max congestion window size (bytes) right before loss, RTT = Round-Trip Time",
+          "whenToUse": "لحساب المساحة المعلنة rwnd في Flow Control، أو تقدير متوسط إنتاجية TCP في حالة Congestion Avoidance المستقرة.",
+          "whenToUseEn": "To calculate available receiver buffer space rwnd for flow control, or estimate steady-state TCP throughput under AIMD.",
+          "page": 67
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Transport Layer (UDP) vs. TCP",
+          "columns": [
+            "وجه المقارنة",
+            "UDP (User Datagram Protocol)",
+            "TCP (Transmission Control Protocol)"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "UDP (User Datagram Protocol)",
+            "TCP (Transmission Control Protocol)"
+          ],
+          "rows": [
+            [
+              "نوع الاتصال",
+              "Connectionless (بدون مصافحة)",
+              "Connection-Oriented (3-Way Handshake)"
+            ],
+            [
+              "الموثوقية والترتيب",
+              "غير موثوق وغير مرتب (Unreliable, Unordered)",
+              "موثوق ومرتب كتيار بايتات (Reliable, In-order byte stream)"
+            ],
+            [
+              "معيار Demultiplexing",
+              "2-Tuple: (Dest IP, Dest Port)",
+              "4-Tuple: (Src IP, Src Port, Dest IP, Dest Port)"
+            ],
+            [
+              "حجم الهيدر",
+              "8 Bytes ثابتة",
+              "20 Bytes حد أدنى (حتى 60 Bytes بالخيارات)"
+            ],
+            [
+              "التحكم في التدفق والازدحام",
+              "لا يوجد (يرسل بأي سرعة)",
+              "يوجد Flow Control (rwnd) و Congestion Control (cwnd)"
+            ],
+            [
+              "استخدامات شائعة",
+              "DNS, Streaming, Gaming, SNMP, QUIC",
+              "HTTP/1.1 & 2, SMTP, IMAP, FTP, SSH"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Connection Setup",
+              "Connectionless (zero handshake delay)",
+              "Connection-oriented (3-way handshake)"
+            ],
+            [
+              "Reliability & Order",
+              "Unreliable, unordered delivery",
+              "Reliable, in-order byte stream"
+            ],
+            [
+              "Demultiplexing Key",
+              "2-Tuple: (Dest IP, Dest Port)",
+              "4-Tuple: (Src IP, Src Port, Dest IP, Dest Port)"
+            ],
+            [
+              "Header Overhead",
+              "Fixed 8 bytes",
+              "Minimum 20 bytes (up to 60 bytes with options)"
+            ],
+            [
+              "Flow & Congestion Control",
+              "None (application sends at full rate)",
+              "Built-in Flow Control (rwnd) & Congestion Control (cwnd)"
+            ],
+            [
+              "Typical Applications",
+              "DNS, Streaming, Online Gaming, SNMP, QUIC",
+              "HTTP/1.1 & 2, SMTP, IMAP, FTP, SSH"
+            ]
+          ]
+        },
+        {
+          "title": "Pipelined RDT: Go-Back-N (GBN) vs. Selective Repeat (SR)",
+          "columns": [
+            "وجه المقارنة",
+            "Go-Back-N (GBN)",
+            "Selective Repeat (SR)"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "Go-Back-N (GBN)",
+            "Selective Repeat (SR)"
+          ],
+          "rows": [
+            [
+              "نوع الـ ACK",
+              "Cumulative ACK (يؤكد كل ما قبل الرقم)",
+              "Individual ACK (يؤكد كل حزمة منفردة)"
+            ],
+            [
+              "حالة الحزم خارج الترتيب",
+              "المستقبل يتجاهلها (Discards Out-of-Order)",
+              "المستقبل يخزنها (Buffers Out-of-Order)"
+            ],
+            [
+              "عدد المؤقتات (Timers)",
+              "Timer واحد لأقدم حزمة غير مؤكدة",
+              "Timer مستقل لكل حزمة داخل النافذة"
+            ],
+            [
+              "سلوك Timeout",
+              "يعيد إرسال الحزمة المفقودة وكل ما بعدها في النافذة",
+              "يعيد إرسال الحزمة التي انتهى مؤقتها فقط"
+            ],
+            [
+              "أقصى Window Size (لـ k بت)",
+              "2^k - 1",
+              "2^(k - 1) (نصف المساحة)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "ACK Mechanism",
+              "Cumulative ACK (acknowledges all packets up to n)",
+              "Individual ACK (per-packet acknowledgment)"
+            ],
+            [
+              "Out-of-Order Packets",
+              "Discarded by receiver",
+              "Buffered by receiver until gap is filled"
+            ],
+            [
+              "Number of Timers",
+              "Single timer for the oldest unacked packet",
+              "Separate logical timer per unacked packet"
+            ],
+            [
+              "On Timeout",
+              "Retransmits lost packet and all higher unacked packets",
+              "Retransmits only the single timed-out packet"
+            ],
+            [
+              "Max Window Size (k bits)",
+              "2^k - 1",
+              "2^(k - 1) (half the sequence number space)"
+            ]
+          ]
+        },
+        {
+          "title": "TCP Tahoe vs. TCP Reno (Loss Reactions)",
+          "columns": [
+            "حدث الفقد (Loss Event)",
+            "TCP Tahoe",
+            "TCP Reno"
+          ],
+          "columnsEn": [
+            "Loss Event",
+            "TCP Tahoe",
+            "TCP Reno"
+          ],
+          "rows": [
+            [
+              "عند انتهاء المهلة (Timeout)",
+              "ssthresh = cwnd/2، و cwnd = 1 MSS (Slow Start)",
+              "ssthresh = cwnd/2، و cwnd = 1 MSS (Slow Start)"
+            ],
+            [
+              "عند 3 Duplicate ACKs",
+              "ssthresh = cwnd/2، و cwnd = 1 MSS (Slow Start)",
+              "Fast Recovery: ssthresh = cwnd/2، و cwnd = ssthresh (+3 MSS)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "On Timeout",
+              "ssthresh = cwnd/2, cwnd = 1 MSS (Slow Start)",
+              "ssthresh = cwnd/2, cwnd = 1 MSS (Slow Start)"
+            ],
+            [
+              "On 3 Duplicate ACKs",
+              "ssthresh = cwnd/2, cwnd = 1 MSS (Slow Start)",
+              "Fast Recovery: ssthresh = cwnd/2, cwnd = ssthresh (+3 MSS)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mahfouz-ch04",
+      "order": 11,
+      "track": "د. محمد محفوظ",
+      "trackEn": "Dr. Mohamed Mahfouz",
+      "label": "Ch 04 — Network Layer: Data Plane (Kurose & Ross)",
+      "shortLabel": "Ch 04 (KR)",
+      "labelAr": "شابتر 4: طبقة الشبكة — مستوى البيانات (Network Layer: Data Plane)",
+      "lectureNumbers": [
+        9
+      ],
+      "questionIdPrefixes": [
+        "cn-l9-"
+      ],
+      "sources": [
+        {
+          "fileId": "cn-mahfouz-ch04-pdf",
+          "title": "Ch 04: Network Layer — Data Plane (Full Slides)",
+          "kind": "lecture",
+          "lecture": 9,
+          "sha256": "b82c365820ca47053ce3051f02d28e948c9bdfbc85534ccfc8a8c6b92faf5a6b"
+        },
+        {
+          "fileId": "cn-mahfouz-ch04-summary",
+          "title": "ملخص Ch 04 — Network Layer Data Plane",
+          "kind": "summary",
+          "lecture": 9,
+          "sha256": "84fc7b657ff08c0ee63ff6a581111598e4b37ad5e85a2719edfab16a372b11ab"
+        }
+      ],
+      "overviewAr": "الفصل الرابع من كتاب Kurose & Ross يركز على طبقة الشبكة ومستوى البيانات (Data Plane): الفرق الجوهري بين التمرير المحلي (Forwarding) والتوجيه على مستوى الشبكة (Routing)، نموذج خدمة Best-Effort في الإنترنت، المعمارية الداخلية للراوتر (Input/Output Ports و Switching Fabric والطوابير و HOL Blocking)، التوجيه المعمم (SDN/Match+Action)، ثم هيكلة حزمة IPv4 وتجزئتها (Fragmentation)، العنونة والـ CIDR و Longest Prefix Matching، وبروتوكولات DHCP و NAT والـ Middleboxes، وصولاً إلى IPv6 والانتقال إليه عبر Dual-Stack و Tunneling.",
+      "overviewEn": "Chapter 4 of Kurose & Ross explores the Network Layer Data Plane: the core distinction between local per-router Forwarding (Data Plane) and network-wide Routing (Control Plane), the Internet's best-effort service model, router internals (input/output ports, switching fabrics, queuing, and HOL blocking), generalized SDN match+action forwarding, IPv4 datagram format and fragmentation, IPv4 addressing/CIDR/longest prefix matching, DHCP, NAT and middleboxes, and IPv6 with Dual-Stack and Tunneling.",
+      "sections": [
+        {
+          "id": "network-layer-overview-data-vs-control",
+          "heading": "Network Layer: Data Plane vs. Control Plane & Service Models",
+          "headingAr": "طبقة الشبكة: مستوى البيانات (Data Plane) مقابل مستوى التحكم (Control Plane)",
+          "pages": "1–11",
+          "sourceFileId": "cn-mahfouz-ch04-pdf",
+          "summaryAr": "طبقة الشبكة تنقل الـ Datagrams من جهاز المرسل لجهاز المستقبل عبر الراوترات الموجودة في كل عقدة بالشبكة. تنقسم لوظيفتين: Forwarding (مستوى البيانات Data Plane) وهو تمرير الحزمة محلياً بالراوتر في نانوثوانٍ، و Routing (مستوى التحكم Control Plane) وهو تحديد المسار عبر الشبكة باستخدام خوارزميات Link-State أو Distance Vector أو متحكم SDN.",
+          "summaryEn": "The network layer transports datagrams from sending host to receiving host across routers present in every network node. It splits into two planes: Data Plane (local per-router forwarding at nanosecond speeds) and Control Plane (network-wide routing via Link-State/Distance-Vector algorithms or centralized SDN controllers), operating over the Internet's Best-Effort service model.",
+          "points": [
+            "طبقة الشبكة موجودة في كل أجهزة الإنترنت (End Hosts و Routers)، بخلاف طبقة النقل والتطبيقات التي توجد في الـ Hosts فقط.",
+            "الـ Forwarding (وظيفة Data Plane): إجراء محلي داخل كل راوتر (Per-router function) ينقل الحزمة من منفذ الدخل المناسب إلى منفذ الخرج المناسب عبر قراءة جدول التمرير (Forwarding Table) بسرعة الهاردوير (Nanoseconds).",
+            "الـ Routing (وظيفة Control Plane): عملية شاملة على مستوى الشبكة (Network-wide) تحدد المسار الكلي من المصدر للوجهة (باستخدام خوارزميات مثل Link-State ذات المعرفة الكاملة للطوبولوجيا أو Distance Vector التي تعتمد على تبادل الجيران)، سواء بنمط تقليدي داخل كل راوتر أو مركزي عبر SDN Controller.",
+            "نطاقات التوجيه: Intra-domain / Intra-AS Routing يعني التوجيه بين الأجهزة والراوترات داخل نفس الشبكة أو النظام المستقل (Same Network / AS)، بينما Inter-AS يربط بين شبكات مستقلة مختلفة.",
+            "نموذج خدمة الإنترنت هو Best-Effort: لا يقدم أي ضمانات لوصول الحزم، أو ترتيبها، أو زمن وصولها، أو عرض النطاق، وبساطته كانت سبب انتشار الإنترنت السريع مع اعتماد الموثوقية على الطبقات الأعلى (TCP و CDNs)."
+          ],
+          "pointsEn": [
+            "The network layer resides in every Internet device (both end hosts and routers), unlike the transport and application layers which live only on end hosts.",
+            "Forwarding (Data Plane function): a router-local action that moves an arriving packet from an input link to the appropriate output link via the forwarding table at hardware speed (nanoseconds).",
+            "Routing (Control Plane function): a network-wide process that determines end-to-end paths (using Link-State algorithms with global topology view or Distance Vector algorithms exchanging neighbor info), either per-router traditionally or centrally via an SDN controller.",
+            "Routing scope: Intra-domain routing handles paths among hosts and routers within the same network/AS, whereas inter-AS routing connects distinct autonomous systems.",
+            "The Internet's Network Service Model is Best-Effort: it provides no guarantees on delivery, ordering, timing, or bandwidth—its simplicity enabled massive scalability while pushing reliability up to TCP and application-layer CDNs."
+          ],
+          "examTrap": "خدعة امتحان شائعة: التمييز بين Router و Switch، وبين Forwarding و Routing! الراوتر هو الجهاز المسؤول عن Forwarding في طبقة الشبكة (Layer 3)، و Routing هو حساب الجدول (Control Plane) بينما Forwarding هو التنفيذ اللحظي على الحزمة (Data Plane).",
+          "examTrapEn": "Common exam trap: a Router performs Layer-3 Forwarding! Routing computes the table (Control Plane, milliseconds/seconds), while Forwarding executes the per-packet lookup and transfer (Data Plane, nanoseconds).",
+          "linkedQuestionIds": [
+            "cn-l9-1039",
+            "cn-l9-1044",
+            "cn-l9-943",
+            "cn-amr-606"
+          ]
+        },
+        {
+          "id": "router-architecture-and-queuing",
+          "heading": "Inside a Router: Switching Fabric, Queuing, HOL Blocking & SDN",
+          "headingAr": "معمارية الراوتر: نسيج التبديل والطوابير و HOL Blocking و SDN",
+          "pages": "12–30",
+          "sourceFileId": "cn-mahfouz-ch04-pdf",
+          "summaryAr": "يتكون الراوتر من 4 مكونات رئيسية: منافذ الدخل (Input Ports) التي تنفذ البحث اللامركزي بالـ Forwarding Table، ونسيج التبديل (Switching Fabric) عبر الذاكرة أو الناقل المشترك أو Crossbar، ومنافذ الخرج (Output Ports) التي تدير الطوابير والجدولة، ومعالج التوجيه (Routing Processor). وعند امتلاء الطوابير قد يحدث Head-of-Line (HOL) Blocking أو إسقاط الحزم.",
+          "summaryEn": "A router comprises four core components: Input Ports (performing decentralized forwarding-table lookup), Switching Fabric (via memory, shared bus, or crossbar/interconnection network), Output Ports (buffering and packet scheduling), and the Routing Processor. Contention causes input/output queuing, Head-of-Line (HOL) blocking, and packet drops.",
+          "points": [
+            "وظيفة Input Port: إنهاء الخط الفيزيائي، معالجة Link Layer، والبحث اللامركزي (Match+Action / Lookup) في نسخة محلية من Forwarding Table بذاكرة سريعة لإرسال الحزمة عبر الـ Fabric دون اختناق.",
+            "أنواع Switching Fabric: التبديل عبر الذاكرة (Memory: بطيء لقراءة/كتابة الذاكرة)، عبر الناقل (Bus: يعالج حزمة واحدة في المرة)، وعبر Crossbar / Interconnection Network (الأسرع لأنه يسمح بنقل عدة حزم بالتوازي لمنافذ خرج مختلفة).",
+            "ظاهرة Head-of-Line (HOL) Blocking في طوابير الدخل: تحدث عندما تتعطل حزمة في طابور الدخل رغم أن منفذ الخرج المطلوب لها فارغ، بسبب وقوفها خلف حزمة أخرى في مقدمة الطابور تتنافس على نفس منفذ الخرج.",
+            "في Output Ports: يحدث الـ Buffering عندما تتجاوز سرعة وصول الحزم من الـ Fabric سرعة خط الخرج R، وتتم الجدولة بسياسات مثل FIFO أو Priority أو Round Robin أو Weighted Fair Queuing (WFQ)، وإذا امتلأ الطابور تسقط الحزم (Drop-Tail أو RED).",
+            "دعم مسارات متساوية التكلفة (ECMP - Equal-Cost Multi-Path): قدرة الراوتر على توزيع الحزم عبر عدة مسارات متساوية التكلفة لنفس الوجهة؛ وفي المعماريات الحديثة (SDN / OpenFlow) تتجه الشبكات لاستبدال الأجهزة المغلقة بـ Whitebox Hardware مفتوحة البرمجة تعتمد على Match+Action."
+          ],
+          "pointsEn": [
+            "Input Port functions: physical line termination, link-layer processing, and decentralized forwarding-table lookup using a local shadow copy in fast memory to forward at line rate.",
+            "Switching Fabric types: Switching via Memory (slow, two memory crossings), via Shared Bus (one packet transfers across the bus at a time), and via Crossbar / Interconnection Network (fastest, transfers multiple packets in parallel to distinct output ports).",
+            "Head-of-Line (HOL) Blocking at input queues: a queued packet at an input port is blocked from forwarding—even though its destination output port is free—because the packet ahead of it at the head of the queue is waiting for a busy output port.",
+            "Output Port Queuing & Scheduling: buffering occurs when switching fabric arrival rate exceeds output link speed R; packets are scheduled via FIFO, Priority, Round Robin, or Weighted Fair Queuing (WFQ), and dropped via Drop-Tail or RED when buffers overflow.",
+            "Equal-Cost Multi-Path (ECMP) lets a router distribute packets across multiple equal-cost paths to the same destination; modern SDN / OpenFlow replaces proprietary closed boxes with whitebox hardware running open Match+Action software."
+          ],
+          "examTrap": "خدعة امتحان: الـ Buffer Overflow وضياع الحزم بيحصل في طوابير الخرج (Output Queue) لو سرعة الـ Fabric أسرع من خط الخرج R (عادة سرعة الـ Fabric لازم تكون N × R)، أما HOL Blocking فمشهورة جداً في طوابير الدخل (Input Queue)!",
+          "examTrapEn": "Exam trap: Packet loss due to buffer overflow commonly happens at OUTPUT queues when the switching fabric outpaces the output link rate R (fabrics typically run at N×R), whereas Head-of-Line (HOL) blocking is a classic INPUT-queue phenomenon!",
+          "linkedQuestionIds": [
+            "cn-l9-944",
+            "cn-l9-946"
+          ]
+        },
+        {
+          "id": "ipv4-datagram-and-fragmentation",
+          "heading": "IPv4 Datagram Format & Fragmentation",
+          "headingAr": "هيكل حزمة IPv4 والتجزئة (Fragmentation)",
+          "pages": "31–38",
+          "sourceFileId": "cn-mahfouz-ch04-pdf",
+          "summaryAr": "هيدر IPv4 الأساسي حجمه 20 بايت (ويصل لـ 60 بايت بالخيارات)، ويحمل حقولاً حيوية مثل الطول الكلي و TTL والبروتوكول العلوي و Header Checksum. وإذا تجاوز حجم الحزمة أقصى وحدة نقل للشبكة (MTU) يقوم الراوتر بتجزئتها (Fragmentation)، وتتم إعادة التجميع (Reassembly) في جهاز المستقبل النهائي فقط.",
+          "summaryEn": "The standard IPv4 header is 20 bytes (up to 60 bytes with options), carrying critical fields like Total Length, TTL, Upper-Layer Protocol, and Header Checksum. When a datagram exceeds a link's Maximum Transmission Unit (MTU), routers fragment it into smaller pieces; reassembly occurs ONLY at the final destination host.",
+          "points": [
+            "أهم حقول IPv4 Header (20 Bytes بدون Options): Version (4)، Header Length (عدد الكلمات ذات 4 بايت، عادة 5 أي 20 بايت)، Total Length (حتى 65,535 بايت)، TTL (ينقص بـ 1 عند كل راوتر)، Protocol (مثل 6 لـ TCP و 17 لـ UDP)، Header Checksum (يُعاد حسابه في كل راوتر لتغير TTL)، و Source/Destination IP.",
+            "تجزئة الحزم (IPv4 Fragmentation): عندما يكون حجم حزمة IP أكبر من الـ MTU (مثلاً 1500 بايت في Ethernet) على رابط ما، يقسم الراوتر حقل البيانات إلى عدة Fragments أصغر يأخذ كل منها هيدر IP جديداً.",
+            "حقول التحكم في التجزئة: Identifier (نفس الرقم لكل أجزاء الحزمة الواحدة)، Flags (بت DF = Don't Fragment وبت MF = More Fragments الذي يكون 1 لكل الأجزاء عدا الأخير 0)، و Fragmentation Offset (موقع بداية البيانات بوحدة 8 Bytes، أي Byte Offset / 8).",
+            "قاعدة إعادة التجميع (Reassembly): لا تقوم الراوترات الوسيطة بإعادة تجميع الأجزاء أبداً لتخفيف الحمل؛ يتم التجميع فقط في Destination End Host.",
+            "إذا فُقد جزء واحد (Fragment) أثناء النقل، يفشل جهاز المستقبل في إعادة تجميع الحزمة ويسقط الحزمة بالكامل (Entire Datagram is Discarded)، وتتكفل الطبقات العليا مثل TCP بإعادة الإرسال من البداية."
+          ],
+          "pointsEn": [
+            "Key IPv4 Header fields (20 bytes without options): Version (4), Header Length (in 4-byte words, normally 5 = 20 bytes), Total Length (max 65,535 bytes), TTL (decremented by 1 at each hop), Protocol (e.g., 6=TCP, 17=UDP), Header Checksum (recomputed at every router as TTL changes), and Source/Destination IP.",
+            "IPv4 Fragmentation: if an outgoing datagram exceeds the link's MTU (e.g., 1500 bytes on Ethernet), the router splits the payload into multiple smaller IP fragments, each carrying its own IP header.",
+            "Fragmentation fields: 16-bit Identifier (shared by all fragments of the original datagram), Flags (DF = Don't Fragment, MF = More Fragments: 1 for all fragments except the last which has MF=0), and Fragmentation Offset (data starting byte divided by 8).",
+            "Reassembly rule: intermediate routers NEVER reassemble fragments; reassembly is performed solely at the final destination host.",
+            "If even a single fragment is lost in transit, the destination host cannot reassemble the datagram and discards the entire datagram (end-to-end TCP must retransmit)."
+          ],
+          "examTrap": "خدعتان مضمونتان في الامتحان: 1) Fragmentation Offset بيتحسب بوحدة 8 Bytes (يعني لو أول 1480 بايت بيانات اتبعتت في Fragment 1، الـ Offset بتاع Fragment 2 هو 1480 / 8 = 185 مش 1480!). 2) ضياع Fragment واحد بيؤدي لإسقاط الـ Datagram كله عند المستقبل!",
+          "examTrapEn": "Two guaranteed exam traps: (1) Fragmentation Offset is measured in 8-byte units (so after 1480 payload bytes, the next fragment's offset is 1480 / 8 = 185, NOT 1480!). (2) Losing a single fragment forces the receiver to discard the ENTIRE datagram!",
+          "linkedQuestionIds": [
+            "cn-l9-1041",
+            "cn-l9-1042",
+            "cn-l9-1043"
+          ]
+        },
+        {
+          "id": "ipv4-addressing-cidr-lpm",
+          "heading": "IPv4 Addressing, Subnets, CIDR & Longest Prefix Matching",
+          "headingAr": "عنونة IPv4 والشبكات الفرعية (CIDR) ومطابقة أطول بادئة (LPM)",
+          "pages": "39–52",
+          "sourceFileId": "cn-mahfouz-ch04-pdf",
+          "summaryAr": "عنوان IPv4 هو معرف 32-bit لواجهة الشبكة (Interface) يتكون من جزء الشبكة (Subnet) وجزء الجهاز (Host). اعتمد الإنترنت عنونة CIDR المرنة (a.b.c.d/x) بدلاً من الفئات الثابتة، وتعتمد الراوترات عند فحص جدول التمرير على قاعدة Longest Prefix Matching لاختيار المسار الأكثر تحديداً.",
+          "summaryEn": "An IPv4 address is a 32-bit identifier for a network interface, split into a subnet part and a host part. The Internet uses Classless Interdomain Routing (CIDR: a.b.c.d/x) rather than rigid classes, and routers resolve forwarding-table entries using Longest Prefix Matching (LPM).",
+          "points": [
+            "عنوان IP مرتبط بـ Interface (منفذ الاتصال بالشبكة) وليس بالجهاز ككل؛ لذا فالراوتر يمتلك عنوان IP مختلفاً لكل منفذ (Interface) يتصل بشبكة.",
+            "تعريف الـ Subnet (الشبكة الفرعية): مجموعة من الـ Interfaces لها نفس جزء الشبكة (Subnet Part) ويمكنها الوصول لبعضها فيزيائياً دون المرور عبر راوتر وسيط.",
+            "عنونة CIDR (Classless Interdomain Routing): تُكتب بصيغة `a.b.c.d/x` حيث يشير `x` إلى عدد بتات الـ Subnet Prefix، ويتبقى `32 - x` بتاً لعنونة الأجهزة (أمثلة: `/24` يعني أول 24 بت للشبكة).",
+            "جدول التمرير (Forwarding Table) في الراوتر يحتوي على أزواج من (Address Prefix Range -> Output Link Interface)، وذلك يقلص حجم الجدول بدلاً من تخزين كل عنوان IP منفرداً (Route Aggregation).",
+            "قاعدة Longest Prefix Matching (LPM): عند بحث الراوتر عن الوجهة في جدول التمرير، إذا تطابق العنوان مع أكثر من صف، يختار الراوتر الصف صاحب أطول Prefix (أكبر قيمة لـ `/x` وأكثر تحديداً)، ويُنفذ في الهاردوير باستخدام ذاكرة TCAM."
+          ],
+          "pointsEn": [
+            "An IP address is associated with a network Interface rather than the host itself; hence a router with multiple links has a distinct IP address for each interface.",
+            "Subnet definition: interfaces sharing the same subnet prefix that can physically reach each other without an intervening router.",
+            "CIDR (Classless Interdomain Routing): written as `a.b.c.d/x`, where `x` indicates the number of bits in the subnet prefix and `32 - x` bits identify hosts.",
+            "A router's Forwarding Table stores destination address prefix ranges mapped to outgoing link interfaces (enabling route aggregation rather than listing billions of individual host IPs).",
+            "Longest Prefix Matching (LPM): when looking up a destination IP in the forwarding table, if multiple entries match, the router selects the entry with the longest matching prefix (most specific match), typically accelerated via TCAM hardware."
+          ],
+          "examTrap": "خدعة امتحان في جدول التمرير (Forwarding Table): الترتيب لا يهم! الراوتر دائماً يختار الصف صاحب أطول Prefix مطابق (Longest Prefix Match) حتى لو كان هناك صف `/24` وصف `/20` وكلاهما يطابق العنوان، سيفوز `/24` دائماً، والـ Default Route `0.0.0.0/0` يُستخدم فقط إذا لم يطابق أي صف آخر.",
+          "examTrapEn": "Forwarding table exam trap: row order does NOT matter! When both a `/20` and a `/24` prefix match a destination IP, Longest Prefix Matching ALWAYS picks the `/24` entry; the default route `0.0.0.0/0` is chosen only if no more specific prefix matches.",
+          "linkedQuestionIds": [
+            "cn-l9-1045"
+          ]
+        },
+        {
+          "id": "dhcp-nat-and-middleboxes",
+          "heading": "DHCP, NAT & Middleboxes (IP Hourglass Model)",
+          "headingAr": "بروتوكولات DHCP و NAT والـ Middleboxes",
+          "pages": "53–68",
+          "sourceFileId": "cn-mahfouz-ch04-pdf",
+          "summaryAr": "بروتوكول DHCP يمنح الأجهزة عناوين IP وإعدادات الشبكة تلقائياً (Plug-and-Play) عبر 4 خطوات DORA. أما NAT فيسمح لشبكة محلية كاملة بمشاركة عنوان IP عام واحد عبر ترجمة العناوين وأرقام البورتات. كما يوضح الفصل دور الـ Middleboxes في نموذج الساعة الرملية لـ IP.",
+          "summaryEn": "DHCP automates IP address and network configuration (Plug-and-Play) via the 4-step DORA exchange. NAT allows an entire private LAN to share a single public IPv4 address by translating IP addresses and port numbers. The chapter also examines middleboxes ('middle-age love handles') in the IP hourglass architecture.",
+          "points": [
+            "بروتوكول DHCP (بورتات UDP 67 للسيرفر و 68 للعميل): يوفر للجهاز تلقائياً عنوان IP مؤقت (Lease)، و Subnet Mask، وعنوان الـ Default Gateway (أول راوتر)، وعنوان الـ DNS Server.",
+            "خطوات DHCP الأربع (DORA): 1) DHCP Discover (Broadcast من العميل `255.255.255.255`)، 2) DHCP Offer (من السيرفر)، 3) DHCP Request (اختيار العميل للعرض)، 4) DHCP ACK (تأكيد التخصيص).",
+            "بروتوكول NAT (Network Address Translation): تخفي الأجهزة المحلية خلف عنوان IP عام واحد (WAN IP) باستخدام نطاقات Private IP (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) التي لا تُوجه على الإنترنت العام.",
+            "آلية عمل NAT Translation Table: عند خروج الحزمة، يبدل راوتر NAT الـ (Private IP, Src Port) بـ (Public WAN IP, New Port) ويسجل الربط في جدوله؛ وعند عودة الرد، يقرأ الجدول ويعيد توجيه الحزمة للجهاز المحلي الصحيح.",
+            "جدل NAT و الـ Middleboxes: يعترض البعض على NAT لأنه ينتهك مبدأ الطبقات (يعدل طبقة النقل Port في جهاز شبكة Layer 3) ويصعب اتصال الـ P2P (NAT Traversal)؛ وفي نموذج IP Hourglass تمثل الأجهزة الوسطية مثل NAT و Firewalls و Load Balancers ما يُعرف بـ 'Middle-age love handles'."
+          ],
+          "pointsEn": [
+            "DHCP (UDP ports 67 server / 68 client): dynamically assigns a host its IP address (with lease time), subnet mask, default gateway (first-hop router), and local DNS server.",
+            "The 4-step DHCP DORA exchange: (1) DHCP Discover (client broadcast to `255.255.255.255`), (2) DHCP Offer, (3) DHCP Request, and (4) DHCP ACK.",
+            "NAT (Network Address Translation): lets an entire local network share one public IPv4 address using non-routable private IP spaces (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`).",
+            "NAT Translation Table operation: on outgoing packets, the NAT router rewrites `(LAN IP, LAN port)` to `(WAN IP, assigned WAN port)` and records the mapping; on incoming replies, it consults the table to restore the original private IP and port.",
+            "NAT controversy & Middleboxes: purists criticize NAT for violating layering (routers should not modify Layer-4 ports) and breaking end-to-end connectivity/P2P (requiring NAT traversal). In the IP hourglass model, middleboxes (NATs, firewalls, load balancers) are depicted as 'middle-age love handles'."
+          ],
+          "examTrap": "خدعة امتحان: DHCP بيشتغل فوق UDP (مش TCP!) ببورت 67 و 68، والعميل في أول رسالة Discover بيبعت من `0.0.0.0` إلى Broadcast `255.255.255.255` لأنه لسه مأخدش IP!",
+          "examTrapEn": "Exam trap: DHCP runs over UDP (ports 67 & 68, NOT TCP!), and in the initial DHCP Discover message the client sends from source `0.0.0.0` to broadcast `255.255.255.255` because it has no IP yet.",
+          "linkedQuestionIds": [
+            "cn-l4-1011",
+            "cn-l9-945"
+          ]
+        },
+        {
+          "id": "ipv6-and-tunneling",
+          "heading": "IPv6 Datagram Format & IPv4-to-IPv6 Transition (Tunneling)",
+          "headingAr": "حزمة IPv6 وآليات الانتقال من IPv4 (Dual-Stack و Tunneling)",
+          "pages": "69–79",
+          "sourceFileId": "cn-mahfouz-ch04-pdf",
+          "summaryAr": "صُمم IPv6 لحل مشكلة نفاد عناوين IPv4 وتبسيط معالجة الراوتر عبر عناوين 128-bit وهيدر ثابت الحجم 40 بايت بدون Checksum وبدون Fragmentation في الراوترات. وبسبب استحالة تحويل كل الشبكات في يوم واحد (No Flag Day)، يُعتمد على تقنية Tunneling بتغليف حزم IPv6 داخل IPv4.",
+          "summaryEn": "IPv6 addresses IPv4 address exhaustion and speeds up router processing using 128-bit addresses and a streamlined, fixed 40-byte header with no header checksum and no router fragmentation. Because a global simultaneous cutover ('flag day') is impossible, transition relies on mechanisms such as Tunneling (encapsulating IPv6 datagrams inside IPv4 payloads).",
+          "points": [
+            "مميزات هيدر IPv6: طول ثابت 40 Bytes لمعالجة أسرع، وعناوين ضخمة 128-bit (تُكتب بصيغة Hexadecimal)، وإلغاء حقل Header Checksum تماماً لتوفير الوقت في كل راوتر (اعتماداً على Checksum في طبقة النقل والربط).",
+            "حقول جديدة ومعدلة في IPv6: Flow Label (لتعريف الحزم التابعة لنفس التدفق)، Next Header (يشير لبروتوكول النقل مثل TCP/UDP)، و Hop Limit (نفس وظيفة TTL في IPv4).",
+            "ممنوع التجزئة في الراوترات (No Router Fragmentation in IPv6): إذا كانت الحزمة أكبر من الـ MTU، يسقطها الراوتر ويرسل رسالة ICMPv6 'Packet Too Big' للمصدر ليقوم المصدر بالتجزئة أو تقليص الحجم (Path MTU Discovery).",
+            "عدم إمكانية 'Flag Day': لا يمكن إيقاف الإنترنت لتحويل كل الراوترات لـ IPv6 دفعة واحدة، لذا يجب أن يتعايش IPv4 و IPv6 معاً.",
+            "تقنية Tunneling للانتقال: عندما تتصل شبكة IPv6 بأخرى عبر نفق من راوترات تدعم IPv4 فقط، يتم تغليف (Encapsulate) حزمة IPv6 كاملة كـ Payload داخل حزمة IPv4 (مع حقل Protocol = 41) ثم فك تغليفها عند راوتر IPv6 المستلم."
+          ],
+          "pointsEn": [
+            "IPv6 header simplifications: fixed 40-byte length for faster hardware processing, massive 128-bit addresses (written in hexadecimal), and NO IP-layer header checksum (relying on transport/link layers instead).",
+            "Key IPv6 fields: Flow Label (identifies packets belonging to the same flow), Next Header (indicates the upper-layer protocol like TCP/UDP), and Hop Limit (replaces IPv4's TTL).",
+            "No fragmentation at IPv6 routers: if a datagram exceeds the outgoing MTU, the router drops it and returns an ICMPv6 'Packet Too Big' error to the source, which must handle sizing/fragmentation.",
+            "No 'Flag Day': it is impossible to upgrade all routers worldwide simultaneously, requiring gradual IPv4/IPv6 coexistence.",
+            "Tunneling transition mechanism: an IPv6 datagram traversing an intermediate IPv4-only network is encapsulated as the payload of an IPv4 datagram (Protocol = 41) between tunnel-edge dual-stack routers."
+          ],
+          "examTrap": "خدعة امتحان مشهورة: في IPv6 تم إلغاء Checksum الهيدر وإلغاء Fragmentation في الراوترات! وكمان في Tunneling، حزمة IPv6 بتتغلف جوا IPv4 (مش العكس!) عشان تعدي من راوترات IPv4 القديمة.",
+          "examTrapEn": "Famous exam trap: IPv6 removed BOTH the IP header checksum AND router fragmentation! Also in Tunneling, an IPv6 packet is encapsulated INSIDE an IPv4 packet (not the reverse) to cross legacy IPv4-only routers."
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Forwarding (Data Plane) vs. Routing (Control Plane)",
+          "ar": "التمرير مقابل التوجيه",
+          "meaning": "الـ Forwarding وظيفة محلية سريعة داخل الراوتر لنقل الحزمة من Input Port إلى Output Port بالاعتماد على جدول التمرير؛ بينما Routing عملية شاملة على مستوى الشبكة لحساب المسارات وبناء الجداول.",
+          "meaningEn": "Forwarding (Data Plane) is the nanosecond-scale local router action of moving a packet from input to output port; Routing (Control Plane) is the network-wide process of computing end-to-end paths.",
+          "examNote": "تذكر: Router is responsible for Forwarding (Data Plane).",
+          "examNoteEn": "Remember: the router executes Forwarding in the Data Plane.",
+          "page": 4
+        },
+        {
+          "term": "Head-of-Line (HOL) Blocking",
+          "ar": "تعطل مقدمة الطابور (HOL Blocking)",
+          "meaning": "حالة تتعطل فيها حزمة في طابور Input Port بالراوتر لأن الحزمة التي تسبقها مباشرة تنتظر منفذ خرج مشغولاً، رغم أن منفذ الخرج المطلوب للحزمة الخلفية فارغ.",
+          "meaningEn": "A queuing phenomenon where a packet at an input port is blocked even though its target output port is idle, because the head-of-line packet ahead of it is waiting for a contended output port.",
+          "examNote": "تحدث في طوابير الدخل (Input Queues) داخل الراوتر.",
+          "examNoteEn": "Occurs at router input port queues.",
+          "page": 22
+        },
+        {
+          "term": "Longest Prefix Matching (LPM)",
+          "ar": "مطابقة أطول بادئة",
+          "meaning": "قاعدة بحث في جدول التمرير تختار الصف الذي يطابق أكبر عدد من البتات اليسرى لعنوان الوجهة عندما تتطابق عدة مداخل في الجدول.",
+          "meaningEn": "Forwarding-table lookup rule that chooses the matching address prefix with the greatest number of matching leading bits (most specific route).",
+          "examNote": "تُنفذ بسرعة فائقة في الهاردوير باستخدام ذاكرة TCAM.",
+          "examNoteEn": "Accelerated in router hardware using TCAMs.",
+          "page": 45
+        },
+        {
+          "term": "DHCP (Dynamic Host Configuration Protocol)",
+          "ar": "بروتوكول التهيئة الديناميكية للمضيف",
+          "meaning": "بروتوكول Plug-and-Play يمنح الجهاز تلقائياً عنوان IP و Subnet Mask و Default Gateway و DNS Server عبر 4 رسائل (Discover, Offer, Request, ACK).",
+          "meaningEn": "A plug-and-play protocol that dynamically assigns an IP address, subnet mask, default gateway, and DNS server via a 4-message DORA exchange.",
+          "examNote": "يعمل فوق UDP ببورتات 67 (Server) و 68 (Client).",
+          "examNoteEn": "Runs over UDP on ports 67 (server) and 68 (client).",
+          "page": 53
+        },
+        {
+          "term": "NAT (Network Address Translation)",
+          "ar": "ترجمة عناوين الشبكة",
+          "meaning": "آلية تسمح لعدة أجهزة بعناوين IP خاصة في شبكة محلية بمشاركة عنوان IP عام واحد عبر تبديل الـ IP ورقم البورت وحفظها في NAT Table.",
+          "meaningEn": "A mechanism allowing multiple hosts with private local IPs to share one public IPv4 address by rewriting IP addresses and port numbers using a NAT translation table.",
+          "examNote": "يخفف أزمة نفاد IPv4 لكنه ينتهك مبدأ استقلالية الطبقات.",
+          "examNoteEn": "Alleviates IPv4 exhaustion but is criticized as a layering violation.",
+          "page": 60
+        },
+        {
+          "term": "IPv6 Tunneling",
+          "ar": "نفق IPv6 داخل IPv4",
+          "meaning": "آلية انتقال تتيح مرور حزم IPv6 عبر شبكات لا تدعم إلا IPv4 عن طريق تغليف حزمة IPv6 كحمل (Payload) داخل حزمة IPv4.",
+          "meaningEn": "A transition technique carrying IPv6 datagrams across IPv4-only routers by encapsulating the entire IPv6 datagram as the payload of an IPv4 datagram.",
+          "examNote": "قيمة حقل Protocol في غلاف IPv4 الخارجي تكون 41.",
+          "examNoteEn": "The outer IPv4 header sets its Protocol field to 41.",
+          "page": 77
+        }
+      ],
+      "formulas": [
+        {
+          "name": "CIDR Address Block Size & Usable Hosts (حجم بلوك CIDR وعدد الأجهزة المتاحة)",
+          "expression": "Total Addresses = 2^(32 - x)\nUsable Host IPs = 2^(32 - x) - 2",
+          "variables": "x = prefix length in /x notation (e.g., /24 gives 2^8 = 256 total, 254 usable)",
+          "variablesEn": "x = prefix length in /x notation (e.g., /24 gives 2^8 = 256 total, 254 usable)",
+          "whenToUse": "لحساب عدد العناوين الكلي وعدد عناوين الأجهزة القابلة للتخصيص (بعد استبعاد عنوان الشبكة وعنوان الـ Broadcast) لأي شبكة CIDR.",
+          "whenToUseEn": "To compute total addresses and usable host IPs (excluding network and broadcast addresses) in any CIDR subnet.",
+          "page": 43
+        },
+        {
+          "name": "IPv4 Fragmentation Offset & Max Payload per Fragment (حساب إزاحة التجزئة وأقصى بيانات للجزء)",
+          "expression": "Max Payload = floor((MTU - 20) / 8) × 8\nFragment Offset = (Byte Start Index) / 8",
+          "variables": "MTU = Maximum Transmission Unit of outgoing link (bytes), 20 = standard IPv4 header size (bytes)",
+          "variablesEn": "MTU = Maximum Transmission Unit of outgoing link (bytes), 20 = standard IPv4 header size (bytes)",
+          "whenToUse": "لتحديد أقصى حجم بيانات في كل Fragment (يجب أن يقبل القسمة على 8 باستثناء الجزء الأخير) وحساب قيمة حقل Offset في هيدر IPv4.",
+          "whenToUseEn": "To determine the maximum payload bytes per non-final IPv4 fragment (must be a multiple of 8) and calculate the Fragment Offset field.",
+          "page": 35
+        },
+        {
+          "name": "Router Switching Fabric Speed Requirement (شرط سرعة نسيج التبديل في الراوتر)",
+          "expression": "Fabric Switching Rate >= N × R_line",
+          "variables": "N = number of input/output ports, R_line = line transmission speed of each port",
+          "variablesEn": "N = number of input/output ports, R_line = line transmission speed of each port",
+          "whenToUse": "لمعرفة السرعة اللازمة لنسيج التبديل (Switching Fabric) لمنع تراكم الطوابير في منافذ الدخل (Input Queuing).",
+          "whenToUseEn": "To determine the fabric speedup needed so input-port queuing does not occur even when all N input ports are saturated.",
+          "page": 21
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Data Plane (Forwarding) vs. Control Plane (Routing)",
+          "columns": [
+            "وجه المقارنة",
+            "Data Plane (Forwarding)",
+            "Control Plane (Routing)"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "Data Plane (Forwarding)",
+            "Control Plane (Routing)"
+          ],
+          "rows": [
+            [
+              "النطاق (Scope)",
+              "محلي داخل كل راوتر (Per-router local action)",
+              "شامل على مستوى الشبكة (Network-wide)"
+            ],
+            [
+              "المهمة الأساسية",
+              "نقل الحزمة من Input Port إلى Output Port",
+              "تحديد المسار وبناء جدول التمرير"
+            ],
+            [
+              "السرعة والمقياس الزمني",
+              "سريعة جداً (Nanoseconds) بالهاردوير",
+              "أبطأ نسبياً (Milliseconds to Seconds) بالسوفتوير"
+            ],
+            [
+              "أسلوب التنفيذ الحديث",
+              "Match + Action في ذاكرة سريعة (TCAM)",
+              "خوارزميات موزعة (OSPF/BGP) أو مركزي (SDN Controller)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Scope",
+              "Per-router local action",
+              "Network-wide path computation"
+            ],
+            [
+              "Primary Task",
+              "Move arriving packet from input port to output port",
+              "Compute routes and populate forwarding tables"
+            ],
+            [
+              "Timescale",
+              "Nanoseconds (hardware speed)",
+              "Milliseconds to seconds (software speed)"
+            ],
+            [
+              "Implementation",
+              "Match + Action tables (TCAM hardware)",
+              "Distributed routing (OSPF/BGP) or centralized SDN controller"
+            ]
+          ]
+        },
+        {
+          "title": "Router Switching Fabrics: Memory vs. Bus vs. Crossbar",
+          "columns": [
+            "وجه المقارنة",
+            "Switching via Memory",
+            "Switching via Bus",
+            "Switching via Crossbar / Interconnection"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "Switching via Memory",
+            "Switching via Bus",
+            "Switching via Crossbar / Interconnection"
+          ],
+          "rows": [
+            [
+              "آلية النقل",
+              "نسخ الحزمة لذاكرة المعالج ثم لمنفذ الخرج",
+              "ناقل مشترك واحد بين كل المنافذ",
+              "شبكة تقاطعات متوازية (2N buses)"
+            ],
+            [
+              "التوازي (Parallelism)",
+              "لا يوجد؛ محدود بعرض نطاق الذاكرة (عبورين)",
+              "لا يوجد؛ حزمة واحدة في كل لحظة (Bus Contention)",
+              "نعم؛ تمرير متوازٍ لعدة حزم لمنافذ خرج مختلفة"
+            ],
+            [
+              "السرعة والأداء",
+              "الأبطأ (مناسب للراوترات القديمة)",
+              "متوسط (محدود بسرعة الناقل)",
+              "الأعلى (يُستخدم في الراوترات عالية السرعة)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Mechanism",
+              "Packet copied to system memory, then to output port",
+              "Single shared bus connecting all ports",
+              "Grid of parallel internal buses (2N buses)"
+            ],
+            [
+              "Parallelism",
+              "None; bottlenecked by memory bandwidth (2 crossings)",
+              "None; only one packet crosses bus at a time",
+              "Yes; multiple packets transferred concurrently to distinct outputs"
+            ],
+            [
+              "Throughput",
+              "Lowest (early router designs)",
+              "Moderate (limited by bus bandwidth)",
+              "Highest (standard in high-speed core routers)"
+            ]
+          ]
+        },
+        {
+          "title": "IPv4 vs. IPv6 Datagram Header",
+          "columns": [
+            "وجه المقارنة",
+            "IPv4",
+            "IPv6"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "IPv4",
+            "IPv6"
+          ],
+          "rows": [
+            [
+              "طول العنوان",
+              "32-bit (صيغة عشرية منقوطة)",
+              "128-bit (صيغة Hexadecimal)"
+            ],
+            [
+              "حجم الهيدر",
+              "متغير: 20 Bytes إلى 60 Bytes",
+              "ثابت دائماً: 40 Bytes"
+            ],
+            [
+              "Checksum في الهيدر",
+              "موجود (ويُعاد حسابه في كل راوتر)",
+              "غير موجود (تم حذفه لتسريع الراوترات)"
+            ],
+            [
+              "التجزئة في الراوترات",
+              "مسموحة (في المصدر وفي الراوترات)",
+              "ممنوعة في الراوترات (تتم عند المصدر فقط)"
+            ],
+            [
+              "عدد القفزات",
+              "حقل Time-to-Live (TTL)",
+              "حقل Hop Limit"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Address Length",
+              "32-bit (dotted-decimal)",
+              "128-bit (hexadecimal)"
+            ],
+            [
+              "Header Length",
+              "Variable: 20 bytes to 60 bytes",
+              "Fixed: always 40 bytes"
+            ],
+            [
+              "Header Checksum",
+              "Present (recomputed at every hop)",
+              "Removed (accelerates per-hop forwarding)"
+            ],
+            [
+              "Router Fragmentation",
+              "Allowed at source and intermediate routers",
+              "Disallowed at routers (source-only via Path MTU)"
+            ],
+            [
+              "Hop Counter Field",
+              "Time-to-Live (TTL)",
+              "Hop Limit"
             ]
           ]
         }

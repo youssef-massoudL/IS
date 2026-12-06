@@ -39,6 +39,8 @@ const SECTION_ICONS = {
   questions: "question",
   summaries: "summary",
   "simplified-explanations": "simple",
+  sections: "science",
+  labs: "science",
   general: "folder",
 };
 
@@ -60,6 +62,7 @@ const state = {
   flashcardsSubject: null,
   guidesSubject: null,
   guidesUnit: null,
+  reviewSubject: null,
   facets: { subject: "all", lecture: "all", kind: "all" },
   searchIndex: null,
   questionIndex: null,
@@ -76,6 +79,7 @@ const state = {
 
 let pendingMistakesSort = null;
 let pendingCustomQuiz = null;
+let pendingQuickPracticeSubject = null;
 const loadedGuides = {};
 const guidePromises = {};
 
@@ -196,6 +200,7 @@ const KIND_LABELS = {
   solution: "الحل",
   review: "مراجعة شاملة",
   book: "كتاب شامل",
+  section: "السكاشن والعملي",
 };
 
 const KIND_SYNONYMS = {
@@ -227,6 +232,14 @@ const KIND_SYNONYMS = {
   "كتاب": ["book"],
   book: ["book"],
   books: ["book"],
+  "سكشن": ["section"],
+  "سكاشن": ["section"],
+  "معمل": ["section"],
+  "عملي": ["section"],
+  section: ["section"],
+  sections: ["section"],
+  lab: ["section"],
+  labs: ["section"],
 };
 
 function subjectSynonymsList() {
@@ -657,6 +670,7 @@ function renderFacets() {
     { value: "summary", label: "الملخص" },
     { value: "questions", label: "الأسئلة" },
     { value: "solution", label: "الحل" },
+    { value: "section", label: "السكاشن والعملي" },
     { value: "review", label: "مراجعات شاملة" },
   ];
 
@@ -812,6 +826,8 @@ function updateOfflineStatus() {
 }
 
 const isReviewSection = (section) => Boolean(section && (section.isReview || section.kind === "review"));
+const isSectionsSection = (section) =>
+  Boolean(section && (section.isSections || section.id === "sections" || section.id === "labs"));
 const isStudySubject = (subject) =>
   window.HubData?.isStudySubject
     ? window.HubData.isStudySubject(subject)
@@ -822,6 +838,7 @@ const isUnitsSubject = (subject) => Boolean(subject && subject.layout === "units
 const sectionIconKey = (section) =>
   (section?.icon && ICONS[section.icon] ? section.icon : null) ||
   (isReviewSection(section) ? "revision" : null) ||
+  (isSectionsSection(section) ? "science" : null) ||
   SECTION_ICONS[section?.id] ||
   "folder";
 const subjectById = (id) => state.data?.subjects?.find((subject) => subject.id === id) || null;
@@ -2318,6 +2335,28 @@ function renderReviewBlock(subject, files) {
   </section>`;
 }
 
+function renderSectionsBlock(subject, files) {
+  if (!files || !files.length) return "";
+  const sectionsSection = subject.sections?.find(isSectionsSection);
+  const open = store.get("section:sections") !== "closed";
+  return `<section class="section sections-block" id="sec-sections" data-section="sections" data-open="${open}" data-spy-section="sections" data-spy-label="السكاشن والعملي">
+    <button class="section-head" type="button" aria-expanded="${open}">
+      <span class="section-icon">${ICONS.science}</span>
+      <span class="section-titles">
+        <h3>السكاشن والعملي</h3>
+        <span class="en">${sectionsSection?.nameEn ? `${esc(sectionsSection.nameEn)} · ` : ""}${files.length} ملف</span>
+      </span>
+      <span class="section-badge">${files.length}</span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="section-body">
+      <div class="review-grid">${files
+        .map((file) => fileRow(file, subject, sectionIdOf(subject, file)))
+        .join("")}</div>
+    </div>
+  </section>`;
+}
+
 function renderMatrixSlot(files, subject) {
   if (!files.length) return `<span class="cell-empty">غير متاح حالياً</span>`;
   return `<div class="cell-files">${files
@@ -2331,6 +2370,7 @@ function renderLectureCard({
   badge,
   title,
   sub = "",
+  doctor = "",
   studied = false,
   studyHtml = "",
   open = false,
@@ -2362,6 +2402,7 @@ function renderLectureCard({
         <span class="lec-number">${esc(badge)}</span>
         <span class="lec-head-main">
           <span class="lec-title">${esc(title)}</span>
+          ${doctor ? `<span class="lec-doctor-badge">${esc(doctor)}</span>` : ""}
           ${sub ? `<span class="lec-sub" dir="ltr">${esc(sub)}</span>` : ""}
           <span class="lec-slot-pills">${pills}</span>
         </span>
@@ -2391,9 +2432,19 @@ function renderMatrix(subject) {
     reviewFiles.push(file);
   }
   const reviewSet = new Set(reviewFiles.map((file) => file.path));
+  const sectionsSection = subject.sections.find(isSectionsSection);
+  const sectionsFiles = [];
+  const seenSections = new Set();
+  for (const file of sectionsSection?.files || []) {
+    if (seenSections.has(file.path)) continue;
+    seenSections.add(file.path);
+    sectionsFiles.push(file);
+  }
+  const sectionsSet = new Set(sectionsFiles.map((file) => file.path));
   const extraFiles = files.filter(
     (file) =>
       !reviewSet.has(file.path) &&
+      !sectionsSet.has(file.path) &&
       !Number.isInteger(file.lecture) &&
       !(Array.isArray(file.lectureSpan) && file.lectureSpan.length),
   );
@@ -2458,6 +2509,7 @@ function renderMatrix(subject) {
 
   return `${studyProgressMarkup(subject, studiedCount)}
     ${table}
+    ${renderSectionsBlock(subject, sectionsFiles)}
     ${renderReviewBlock(subject, reviewFiles)}
     ${extraSection}`;
 }
@@ -2535,6 +2587,7 @@ function renderNetworksUnitTable(subject, section, units, colLabels, studiedMap,
         badge: unit.badge,
         title: unit.title,
         sub: unit.sub,
+        doctor: unit.doctor || "",
         studied: unit.trackStudy && studied,
         studyHtml,
         open: Boolean(openSet?.has(key)),
@@ -2555,6 +2608,8 @@ function renderUnitsHub(subject) {
   const tracks = Array.isArray(subject.tracks) ? subject.tracks : [];
   const reviewSec = subject.sections?.find(isReviewSection);
   const reviewFiles = reviewSec?.files || [];
+  const sectionsSec = subject.sections?.find(isSectionsSection);
+  const sectionsFiles = sectionsSec?.files || [];
 
   const studiedMap = getStudied();
   let studiedCount = 0;
@@ -2586,7 +2641,8 @@ function renderUnitsHub(subject) {
         countStudied,
         openSet,
       );
-      const trackOpen = store.get(`section:${track.id}`) !== "closed";
+      const savedTrack = store.get(`section:${track.id}`);
+      const trackOpen = savedTrack !== null ? savedTrack !== "closed" : !track.defaultCollapsed;
       const iconHtml = ICONS[track.icon] || ICONS.lecture;
       return `<section class="section net-track" id="sec-${esc(track.spyId || track.id)}" data-section="${esc(track.id)}" data-open="${trackOpen}" data-spy-section="${esc(track.spyId || track.id)}" data-spy-label="${esc(track.spyLabel || track.title)}">
         <button class="section-head" type="button" aria-expanded="${trackOpen}">
@@ -2613,6 +2669,7 @@ function renderUnitsHub(subject) {
 
   return `${studyProgressMarkup(subject, studiedCount, trackedUnitKeys.length)}
     ${tracksHtml}
+    ${renderSectionsBlock(subject, sectionsFiles)}
     ${renderReviewBlock(subject, reviewFiles)}`;
 }
 
@@ -3029,7 +3086,11 @@ function renderPractice() {
     window.HubQuiz.renderPractice($("#quiz-mount", viewEl), {
       subjectId: state.practiceSubject || "all",
     });
-    if (pendingCustomQuiz && window.HubQuiz.startCustomQuiz) {
+    if (pendingQuickPracticeSubject && window.HubQuiz.startQuickPractice) {
+      const quickSubjectId = pendingQuickPracticeSubject;
+      pendingQuickPracticeSubject = null;
+      window.HubQuiz.startQuickPractice(quickSubjectId);
+    } else if (pendingCustomQuiz && window.HubQuiz.startCustomQuiz) {
       const req = pendingCustomQuiz;
       pendingCustomQuiz = null;
       window.HubQuiz.startCustomQuiz(req);
@@ -3127,7 +3188,26 @@ async function ensureGuideLoaded(subjectId) {
         ? await window.HubData.loadSubjectGuide(undefined, subjectId)
         : (window.__SITE_GUIDES__?.[subjectId] || null);
       loadedGuides[subjectId] = doc || null;
+      if (!doc || !Array.isArray(doc.units) || !doc.units.length) {
+        window.HubAnalytics?.trackError?.({
+          error_code: doc ? "empty_guide" : "guide_load_failed",
+          context: "ensureGuideLoaded",
+          subject_id: subjectId,
+          message: doc ? "Guide loaded with 0 units" : "Guide returned null",
+          fatal: false,
+        });
+      }
       return loadedGuides[subjectId];
+    } catch (error) {
+      window.HubAnalytics?.trackError?.({
+        error_code: "guide_load_failed",
+        context: "ensureGuideLoaded",
+        subject_id: subjectId,
+        message: error?.message || "Failed to load guide",
+        fatal: false,
+      });
+      loadedGuides[subjectId] = null;
+      return null;
     } finally {
       delete guidePromises[subjectId];
     }
@@ -3196,6 +3276,7 @@ function renderGuides() {
           history.replaceState(null, "", location.pathname + location.search + nextHash);
           lastConfirmedHash = nextHash;
         }
+        trackCurrentRouteView();
       },
       onLaunchQuiz: (req) => {
         pendingCustomQuiz = req;
@@ -3217,12 +3298,106 @@ function renderGuides() {
   }
 }
 
+function renderReview() {
+  const studySubjects = (state.data?.subjects || []).filter(isStudySubject);
+  const validId = (id) => id && studySubjects.some((subject) => subject.id === id);
+  const storedReview = store.get("hub:lastReviewSubject", null);
+  const storedGuide = store.get("hub:lastGuideSubject", null);
+  const selectedId = validId(state.reviewSubject)
+    ? state.reviewSubject
+    : validId(storedReview)
+      ? storedReview
+      : validId(state.lastSubject)
+        ? state.lastSubject
+        : validId(storedGuide)
+          ? storedGuide
+          : studySubjects[0]?.id || null;
+
+  const selected = selectedId ? subjectById(selectedId) : null;
+  if (selected) {
+    state.reviewSubject = selected.id;
+    store.set("hub:lastReviewSubject", selected.id);
+  }
+
+  if (!selected) {
+    viewEl.innerHTML = `<div class="review-page"><div class="review-card"><div class="empty">${ICONS.summary}<strong>لا توجد مواد دراسية متاحة</strong><span>ستظهر المواد هنا فور إضافتها.</span></div></div></div>`;
+    return;
+  }
+
+  const subjectTiles = studySubjects
+    .map((subject) => {
+      const active = subject.id === selected.id;
+      const accent = subject.accent || "#4e8d9c";
+      return `<button class="review-subject-btn${active ? " is-active" : ""}" type="button" data-review-subject="${esc(subject.id)}" aria-pressed="${active ? "true" : "false"}" style="--accent:${esc(accent)}">
+        <span class="review-subject-dot" aria-hidden="true"></span>
+        <span>${esc(subject.nameAr)}</span>
+      </button>`;
+    })
+    .join("");
+
+  viewEl.innerHTML = `<div class="review-page" style="--accent:${esc(selected.accent || "#4e8d9c")}">
+    <div class="review-topbar">
+      <a class="review-back" href="#home">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>الرئيسية</span>
+      </a>
+    </div>
+    <section class="review-card" aria-label="ابدأ المراجعة">
+      <header class="review-head">
+        <h2>ابدأ المراجعة</h2>
+        <p>اختر المادة، ثم ابدأ بالطريقة التي تناسبك.</p>
+      </header>
+
+      <div class="review-step">
+        <span class="review-step-label">1. المادة</span>
+        <div class="review-subjects" role="group" aria-label="اختر المادة">${subjectTiles}</div>
+      </div>
+
+      <div class="review-step">
+        <span class="review-step-label">2. ابدأ بـ — ${esc(selected.nameAr)}</span>
+        <div class="review-actions">
+          <button class="review-action-card is-primary" type="button" data-review-quick="${esc(selected.id)}">
+            <span class="review-action-icon" aria-hidden="true">${ICONS.question}</span>
+            <span class="review-action-text">
+              <strong>تدريب سريع</strong>
+              <span>10 أسئلة بتصحيح فوري</span>
+            </span>
+          </button>
+          <a class="review-action-card" href="#guides/${esc(selected.id)}">
+            <span class="review-action-icon" aria-hidden="true">${ICONS.summary}</span>
+            <span class="review-action-text">
+              <strong>ملخص المادة</strong>
+              <span>أهم النقاط والتعريفات</span>
+            </span>
+          </a>
+          <a class="review-action-card" href="#flashcards/${esc(selected.id)}">
+            <span class="review-action-icon" aria-hidden="true">${ICONS.cards}</span>
+            <span class="review-action-text">
+              <strong>البطاقات</strong>
+              <span>مراجعة سريعة للمفاهيم</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <nav class="review-foot-links" aria-label="خيارات إضافية">
+        <a href="#practice/${esc(selected.id)}">امتحان مخصص</a>
+        <span aria-hidden="true">·</span>
+        <a href="#mistakes/${esc(selected.id)}">بنك أخطائي</a>
+        <span aria-hidden="true">·</span>
+        <a href="#${esc(selected.id)}">ملفات المادة</a>
+      </nav>
+    </section>
+  </div>`;
+}
+
 function activeTopMode() {
   const searching = searchActive() || state.filtersOpen;
   if (searching) return null;
   if (state.feature === "home") return "home";
   if (state.feature === "schedule") return "schedule";
   if (
+    state.feature === "review" ||
     state.feature === "practice" ||
     state.feature === "guides" ||
     state.feature === "mistakes" ||
@@ -3967,7 +4142,7 @@ function renderHomeSummarizerSpot() {
       ${chips ? `<div class="home-summarizer-chips">${chips}</div>` : ""}
     </div>
     <div class="home-summarizer-spot-actions">
-      <button class="btn btn-summarize-highlight home-summarizer-spot-cta" type="button" data-open-summarizer="">
+      <button class="btn btn-win7 home-summarizer-spot-cta" type="button" data-open-summarizer="">
         ${ICONS.summary}
         <span>ابدأ المراجعة الآن</span>
       </button>
@@ -4013,6 +4188,90 @@ function refreshReadiness() {
   );
 }
 
+function trackCurrentRouteView() {
+  if (!window.HubAnalytics || typeof window.HubAnalytics.trackPageView !== "function") return;
+  if (searchActive()) return;
+
+  if (state.feature === "home") {
+    window.HubAnalytics.trackPageView({
+      page_path: "/home",
+      hub_section: "home",
+      feature: "home",
+    });
+    return;
+  }
+  if (state.feature === "schedule") {
+    window.HubAnalytics.trackPageView({
+      page_path: "/schedule",
+      hub_section: "schedule",
+      feature: "schedule",
+    });
+    return;
+  }
+  if (state.feature === "review") {
+    const sid = state.reviewSubject || null;
+    window.HubAnalytics.trackPageView({
+      page_path: sid ? `/review/${sid}` : "/review",
+      hub_section: "exam_review",
+      feature: "review",
+      subject_id: sid || undefined,
+    });
+    return;
+  }
+  if (state.feature === "practice") {
+    const sid = state.practiceSubject && subjectById(state.practiceSubject) ? state.practiceSubject : null;
+    window.HubAnalytics.trackPageView({
+      page_path: sid ? `/exam/practice/${sid}` : "/exam/practice",
+      hub_section: "exam_review",
+      feature: "practice",
+      subject_id: sid || "all",
+    });
+    return;
+  }
+  if (state.feature === "guides") {
+    const sid = state.guidesSubject || null;
+    if (sid && !Object.prototype.hasOwnProperty.call(loadedGuides, sid)) return;
+    const uid = state.guidesUnit || null;
+    const pathParts = ["/exam/guides", sid, uid].filter(Boolean).join("/");
+    window.HubAnalytics.trackPageView({
+      page_path: pathParts,
+      hub_section: "exam_review",
+      feature: "guides",
+      subject_id: sid || undefined,
+      unit_id: uid || undefined,
+    });
+    return;
+  }
+  if (state.feature === "flashcards") {
+    const sid = state.flashcardsSubject || null;
+    window.HubAnalytics.trackPageView({
+      page_path: sid ? `/exam/flashcards/${sid}` : "/exam/flashcards",
+      hub_section: "exam_review",
+      feature: "flashcards",
+      subject_id: sid || "all",
+    });
+    return;
+  }
+  if (state.feature === "mistakes") {
+    const sid = state.mistakesSubject || null;
+    window.HubAnalytics.trackPageView({
+      page_path: sid ? `/exam/mistakes/${sid}` : "/exam/mistakes",
+      hub_section: "exam_review",
+      feature: "mistakes",
+      subject_id: sid || "all",
+    });
+    return;
+  }
+  if (state.subjectId) {
+    window.HubAnalytics.trackPageView({
+      page_path: `/materials/${state.subjectId}`,
+      hub_section: "materials",
+      feature: "materials",
+      subject_id: state.subjectId,
+    });
+  }
+}
+
 function render() {
   renderModeSwitcher();
   renderExamCountdown();
@@ -4031,6 +4290,7 @@ function render() {
     renderHome();
     scheduleLazyExamStats();
     document.title = `الرئيسية — ${state.data.title}`;
+    trackCurrentRouteView();
     return;
   }
   if (state.feature === "schedule") {
@@ -4041,29 +4301,41 @@ function render() {
       pendingCalendarScroll = false;
       document.getElementById("sec-calendar")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+    trackCurrentRouteView();
     return;
   }
   if (state.feature === "practice") {
     renderTabs();
     renderPractice();
     document.title = `امتحني — ${state.data.title}`;
+    trackCurrentRouteView();
+    return;
+  }
+  if (state.feature === "review") {
+    renderTabs();
+    renderReview();
+    document.title = `ابدأ المراجعة — ${state.data.title}`;
+    trackCurrentRouteView();
     return;
   }
   if (state.feature === "guides") {
     renderTabs();
     renderGuides();
+    trackCurrentRouteView();
     return;
   }
   if (state.feature === "mistakes") {
     renderTabs();
     renderMistakes();
     document.title = `بنك أخطائي — ${state.data.title}`;
+    trackCurrentRouteView();
     return;
   }
   if (state.feature === "flashcards") {
     renderTabs();
     renderFlashcards();
     document.title = `بطاقات المراجعة — ${state.data.title}`;
+    trackCurrentRouteView();
     return;
   }
 
@@ -4081,6 +4353,7 @@ function render() {
 
   renderSubject(subject);
   document.title = `${subject.nameAr} — ${state.data.title}`;
+  trackCurrentRouteView();
 }
 
 function parseHash() {
@@ -4110,6 +4383,10 @@ function routeTargetIdentity(parsed) {
   if (!parsed) return { feature: "home", subjectId: null };
   if (parsed.subjectId === "home") return { feature: "home", subjectId: null };
   if (parsed.subjectId === "schedule") return { feature: "schedule", subjectId: null };
+  if (parsed.subjectId === "review") {
+    const valid = (state.data?.subjects || []).some((s) => s.id === parsed.sectionId);
+    return { feature: "review", subjectId: valid ? parsed.sectionId : null };
+  }
   if (parsed.subjectId === "practice") {
     return { feature: "practice", subjectId: parsed.sectionId || null };
   }
@@ -4155,6 +4432,10 @@ function route() {
       renderTabs();
       return;
     }
+    window.HubAnalytics?.trackEvent?.("quiz_abandon", {
+      subject_id: state.practiceSubject || state.mistakesSubject || "all",
+      reason: "navigation",
+    });
   }
   const commitHash = () => {
     lastConfirmedHash = location.hash || "";
@@ -4215,6 +4496,23 @@ function route() {
     state.feature = "practice";
     state.practiceSubject = parsed.sectionId || null;
     window.HubQuiz?.reset();
+    clearSearch();
+    if (!modalEl.hidden) closePreview(false);
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    lastConfirmedHash = location.hash || "";
+    return;
+  }
+
+  pendingQuickPracticeSubject = null;
+
+  if (parsed.subjectId === "review") {
+    state.feature = "review";
+    const requested = parsed.sectionId;
+    const valid =
+      requested &&
+      (state.data?.subjects || []).some((subject) => subject.id === requested && isStudySubject(subject));
+    state.reviewSubject = valid ? requested : null;
     clearSearch();
     if (!modalEl.hidden) closePreview(false);
     render();
@@ -4451,8 +4749,35 @@ function toggleFileInfoPanel(infoBtn) {
 
 viewEl.addEventListener("click", (event) => {
   if (event.target.closest("[data-open-summarizer]")) {
-    const target = state.lastSubject || store.get("hub:lastGuideSubject", null);
-    navigate(target ? `guides/${target}` : "guides");
+    navigate("review");
+    return;
+  }
+
+  const reviewSubjectBtn = event.target.closest("[data-review-subject]");
+  if (reviewSubjectBtn) {
+    const sid = reviewSubjectBtn.dataset.reviewSubject;
+    const valid = (state.data?.subjects || []).some((subject) => subject.id === sid && isStudySubject(subject));
+    if (valid) {
+      state.reviewSubject = sid;
+      store.set("hub:lastReviewSubject", sid);
+      const nextHash = `#review/${sid}`;
+      if (location.hash !== nextHash) {
+        history.replaceState(null, "", location.pathname + location.search + nextHash);
+        lastConfirmedHash = nextHash;
+      }
+      renderReview();
+      trackCurrentRouteView();
+    }
+    return;
+  }
+
+  const reviewQuickBtn = event.target.closest("[data-review-quick]");
+  if (reviewQuickBtn) {
+    const sid = reviewQuickBtn.dataset.reviewQuick;
+    if (sid && subjectById(sid)) {
+      pendingQuickPracticeSubject = sid;
+      navigate(`practice/${sid}`);
+    }
     return;
   }
 
@@ -4572,8 +4897,14 @@ viewEl.addEventListener("click", (event) => {
   if (lecToggle) {
     const card = lecToggle.closest(".lec-card");
     if (card) {
-      setLecCardOpen(card, card.dataset.open !== "true", { persist: true });
+      const nextOpen = card.dataset.open !== "true";
+      setLecCardOpen(card, nextOpen, { persist: true });
       syncBulkLecturesButton();
+      window.HubAnalytics?.trackEvent?.("material_section_toggle", {
+        subject_id: state.subjectId || undefined,
+        section_id: card.dataset.unit || (card.dataset.lecture ? `lec-${card.dataset.lecture}` : card.dataset.lecCard),
+        is_open: nextOpen,
+      });
     }
     return;
   }
@@ -4614,6 +4945,11 @@ viewEl.addEventListener("click", (event) => {
     section.dataset.open = String(open);
     (reviewToggle || head).setAttribute("aria-expanded", String(open));
     store.set(`section:${section.dataset.section}`, open ? "open" : "closed");
+    window.HubAnalytics?.trackEvent?.("material_section_toggle", {
+      subject_id: state.subjectId || undefined,
+      section_id: section.dataset.section,
+      is_open: open,
+    });
     return;
   }
 
@@ -4632,7 +4968,33 @@ viewEl.addEventListener("click", (event) => {
     if (row) {
       row.classList.add("is-downloading");
       setTimeout(() => row.classList.remove("is-downloading"), 800);
+      const subject = state.data.subjects.find((entry) => entry.id === row.dataset.subject);
+      const file = subject && subjectFiles(subject).find((entry) => entry.path === row.dataset.file);
+      if (file) {
+        window.HubAnalytics?.trackEvent?.("file_download", {
+          subject_id: subject.id,
+          file_id: file.id,
+          file_name: file.title,
+          file_ext: (file.ext || "").toLowerCase(),
+          file_kind: file.kind,
+          lecture: file.lecture ?? undefined,
+          download_type: "single",
+        });
+      }
     }
+    return;
+  }
+
+  const zipLink = event.target.closest('a[href^="downloads/"][download]');
+  if (zipLink) {
+    const href = zipLink.getAttribute("href") || "";
+    const fileName = href.split("/").pop() || "subject.zip";
+    window.HubAnalytics?.trackEvent?.("file_download", {
+      subject_id: state.subjectId || fileName.replace(/\.zip$/i, ""),
+      file_name: fileName,
+      file_ext: "zip",
+      download_type: "subject_zip",
+    });
     return;
   }
 
@@ -4659,6 +5021,11 @@ viewEl.addEventListener("change", (event) => {
   const row = checkbox.closest(".lec-card, .matrix-row, .file");
   if (row) row.classList.toggle("is-studied", checkbox.checked);
   updateStudyProgress(subjectId);
+  window.HubAnalytics?.trackEvent?.("lecture_studied_toggle", {
+    subject_id: subjectId,
+    study_key: key,
+    studied: Boolean(checkbox.checked),
+  });
 });
 
 smartStripEl?.addEventListener("change", handleTaskDoneChange);
@@ -4676,12 +5043,24 @@ viewEl.addEventListener(
 );
 
 let searchTimer;
+let searchAnalyticsTimer;
 searchEl.addEventListener("input", () => {
   clearTimeout(searchTimer);
+  clearTimeout(searchAnalyticsTimer);
   searchTimer = setTimeout(() => {
     state.query = searchEl.value;
     render();
   }, 90);
+  searchAnalyticsTimer = setTimeout(() => {
+    const trimmed = String(searchEl.value || "").trim();
+    if (!trimmed) return;
+    window.HubAnalytics?.trackEvent?.("materials_search", {
+      search_term: trimmed.slice(0, 80),
+      facet_subject: state.facets.subject,
+      facet_lecture: state.facets.lecture,
+      facet_kind: state.facets.kind,
+    });
+  }, 700);
 });
 
 searchEl.addEventListener("keydown", (event) => {
@@ -5136,6 +5515,13 @@ async function openPdfViewer(file, body) {
     if (pdfViewer !== session) return;
     teardownPdfViewer();
     body.innerHTML = pdfFallbackMarkup(file, message);
+    window.HubAnalytics?.trackError?.({
+      error_code: "pdf_preview_failed",
+      context: "openPdfViewer",
+      subject_id: subjectForFile(file)?.id || state.subjectId || undefined,
+      message: `${file?.id || file?.path || "pdf"}: ${message || "load failed"}`,
+      fatal: false,
+    });
   };
 
   try {
@@ -5331,8 +5717,31 @@ function openPreview(file, options = {}) {
   $("#modal-download").href = file.path;
   $("#modal-download").setAttribute("download", "");
   $("#modal-download").hidden = false;
+  $("#modal-download").onclick = () => {
+    window.HubAnalytics?.trackEvent?.("file_download", {
+      subject_id: previewSubject?.id || undefined,
+      file_id: file.id,
+      file_name: file.title,
+      file_ext: ext,
+      file_kind: file.kind,
+      lecture: file.lecture ?? undefined,
+      download_type: "modal",
+    });
+  };
   $("#modal-open").href = file.path;
   $("#modal-open").hidden = false;
+
+  const previewSectionId = previewSubject ? sectionIdOf(previewSubject, file) : "";
+  window.HubAnalytics?.trackEvent?.("file_preview", {
+    subject_id: previewSubject?.id || undefined,
+    file_id: file.id,
+    file_name: file.title,
+    file_ext: ext,
+    file_kind: file.kind,
+    lecture: file.lecture ?? undefined,
+    section_id: previewSectionId || undefined,
+    preview_source: options.subject ? "guide" : searchActive() ? "search" : "materials",
+  });
 
   const body = $("#modal-body");
   const usePdfJs = ext === "pdf" && shouldUsePdfJsViewer();
@@ -5355,6 +5764,33 @@ function openPreview(file, options = {}) {
       })
       .catch(() => {
         body.innerHTML = note("تعذّر قراءة الملف", "يمكنك تحميله بدلًا من ذلك.", "file");
+        window.HubAnalytics?.trackError?.({
+          error_code: "file_preview_failed",
+          context: "openPreview.md",
+          subject_id: previewSubject?.id || undefined,
+          message: `Failed to preview ${file.path}`,
+          fatal: false,
+        });
+      });
+  } else if (ext === "sql") {
+    body.innerHTML = `<pre class="sql-preview" dir="ltr">جارٍ التحميل…</pre>`;
+    fetch(file.path)
+      .then((response) => {
+        if (!response.ok) throw new Error("fetch failed");
+        return response.text();
+      })
+      .then((text) => {
+        body.innerHTML = `<pre class="sql-preview" dir="ltr"><code>${esc(text)}</code></pre>`;
+      })
+      .catch(() => {
+        body.innerHTML = note("تعذّر قراءة الملف", "يمكنك تحميله بدلًا من ذلك.", "file");
+        window.HubAnalytics?.trackError?.({
+          error_code: "file_preview_failed",
+          context: "openPreview.sql",
+          subject_id: previewSubject?.id || undefined,
+          message: `Failed to preview ${file.path}`,
+          fatal: false,
+        });
       });
   } else if (ext === "txt") {
     body.innerHTML = `<pre>جارٍ التحميل…</pre>`;
@@ -5365,6 +5801,13 @@ function openPreview(file, options = {}) {
       })
       .catch(() => {
         body.innerHTML = note("تعذّر قراءة الملف", "يمكنك تحميله بدلًا من ذلك.", "file");
+        window.HubAnalytics?.trackError?.({
+          error_code: "file_preview_failed",
+          context: "openPreview.txt",
+          subject_id: previewSubject?.id || undefined,
+          message: `Failed to preview ${file.path}`,
+          fatal: false,
+        });
       });
   } else {
     body.innerHTML = note(
@@ -5692,6 +6135,24 @@ async function ensureQuestionsLoaded(subjectId = null) {
               : (window.__SITE_QUESTIONS__?.[subjectId] || null);
             if (bank) state.questions[subjectId] = bank;
             attemptedQuestionSubjects.add(subjectId);
+            const list = Array.isArray(bank) ? bank : bank?.questions;
+            if (isStudySubject(subjectById(subjectId)) && (!Array.isArray(list) || list.length === 0)) {
+              window.HubAnalytics?.trackError?.({
+                error_code: "empty_question_bank",
+                context: "ensureQuestionsLoaded",
+                subject_id: subjectId,
+                message: "Question bank served 0 questions",
+                fatal: true,
+              });
+            }
+          } catch (error) {
+            window.HubAnalytics?.trackError?.({
+              error_code: "question_bank_load_failed",
+              context: "ensureQuestionsLoaded",
+              subject_id: subjectId,
+              message: error?.message || "Failed to load question bank",
+              fatal: true,
+            });
           } finally {
             subjectQuestionPromises.delete(subjectId);
           }
@@ -5710,8 +6171,26 @@ async function ensureQuestionsLoaded(subjectId = null) {
           state.questions = Object.assign({}, state.questions, loaded);
           (state.data?.subjects || []).filter(isStudySubject).forEach((s) => {
             attemptedQuestionSubjects.add(s.id);
+            const bank = state.questions[s.id];
+            const list = Array.isArray(bank) ? bank : bank?.questions;
+            if (!Array.isArray(list) || list.length === 0) {
+              window.HubAnalytics?.trackError?.({
+                error_code: "empty_question_bank",
+                context: "ensureQuestionsLoaded.all",
+                subject_id: s.id,
+                message: "Question bank served 0 questions",
+                fatal: true,
+              });
+            }
           });
           allQuestionsAttempted = true;
+        } catch (error) {
+          window.HubAnalytics?.trackError?.({
+            error_code: "question_bank_load_failed",
+            context: "ensureQuestionsLoaded.all",
+            message: error?.message || "Failed to load question banks",
+            fatal: true,
+          });
         } finally {
           allQuestionsPromise = null;
         }
@@ -5735,6 +6214,12 @@ async function ensureQuestionsLoaded(subjectId = null) {
   try {
     [data, schedule] = await Promise.all([loadData(), loadSchedule()]);
   } catch (error) {
+    window.HubAnalytics?.trackError?.({
+      error_code: "manifest_load_failed",
+      context: "boot",
+      message: error?.message || "Failed to load manifest or schedule",
+      fatal: true,
+    });
     initSection();
     renderSectionPicker();
     viewEl.innerHTML = `<div class="empty">

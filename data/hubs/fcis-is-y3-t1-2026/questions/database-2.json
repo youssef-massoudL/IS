@@ -5633,5 +5633,3848 @@
     ],
     "answer": 0,
     "explanation": "Past midterm exam question. Correct answer: Transaction operations and states"
+  },
+  {
+    "id": "db-l7-365",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "0 | P a g e Database2 1 | P a g e Database2 Relational Algebra is ...?",
+    "options": [
+      "procedural",
+      "non procedural"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: procedural."
+  },
+  {
+    "id": "db-l7-366",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "it's closed to programming language?",
+    "options": [
+      "Relational calculus",
+      "Relational Algebra"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Relational Algebra."
+  },
+  {
+    "id": "db-l7-367",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Choose a subset of tuples?",
+    "options": [
+      "Select",
+      "Project",
+      "Join"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Select."
+  },
+  {
+    "id": "db-l7-368",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "the symbol ....... is used to denote the select?",
+    "options": [
+      "Sigma",
+      "Pi",
+      "Rho"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Sigma."
+  },
+  {
+    "id": "db-l7-369",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Select certain columns from the table?",
+    "options": [
+      "Select",
+      "Project",
+      "Join 2 | P a g e Database2"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Project."
+  },
+  {
+    "id": "db-l7-370",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Horizontal partition of the relation?",
+    "options": [
+      "Select",
+      "Project",
+      "Join"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Select."
+  },
+  {
+    "id": "db-l7-371",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Select operator is ......?",
+    "options": [
+      "Unary",
+      "Binary",
+      "Ternary 3 | P a g e Database2 In select operation,"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Unary."
+  },
+  {
+    "id": "db-l7-372",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The degree of the relation 》Number of tuples?",
+    "options": [
+      "True",
+      "False n select operation, The Num of tuples in the resulting relation is always"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False n select operation, The Num of tuples in the resulting relation is always."
+  },
+  {
+    "id": "db-l7-373",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "greater than or equal to the Num of tuples in R?",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False."
+  },
+  {
+    "id": "db-l7-374",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A sequence of SELECTs applied in specific order?",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False."
+  },
+  {
+    "id": "db-l7-375",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Select operation is commutative?",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "db-l7-376",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Project operation includes duplicate tuples?",
+    "options": [
+      "True",
+      "False 4 | P a g e Database2"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False 4 | P a g e Database2."
+  },
+  {
+    "id": "db-l7-377",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Project operation is a set of distinct tuples?",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "db-l7-378",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Rename operation can rename ......?",
+    "options": [
+      "Relation",
+      "Attribute",
+      "Both"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Both."
+  },
+  {
+    "id": "db-l7-379",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The symbol ........ is used to denote the Rename operator?",
+    "options": [
+      "Sigma",
+      "Pi",
+      "Rho 5 | P a g e Database2"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Rho 5 | P a g e Database2."
+  },
+  {
+    "id": "db-l7-380",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Relational set operators are ........?",
+    "options": [
+      "Unary",
+      "Binary",
+      "Ternary In order to set operators to work in DB it should have same number of columns & datatypes should be"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Binary."
+  },
+  {
+    "id": "db-l7-381",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Same number of columns & Datatypes hold be same?",
+    "options": [
+      "Union compatibility",
+      "Same compatibility",
+      "Intersection compatibility The result includes all tuples that are either in R or S"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Union compatibility."
+  },
+  {
+    "id": "db-l7-382",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "or in both R and S?",
+    "options": [
+      "Union",
+      "Intersection",
+      "Different 6 | P a g e Database2"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Union."
+  },
+  {
+    "id": "db-l7-383",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The result includes all tuples that are in both R and S?",
+    "options": [
+      "Union",
+      "Intersection",
+      "Different The result includes all tuples that are in R but not in"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Intersection."
+  },
+  {
+    "id": "db-l7-384",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": ".... are commutative operations?",
+    "options": [
+      "Union",
+      "Intersection",
+      "Different",
+      "Minus",
+      "A,B",
+      "C,D 7 | P a g e Database2"
+    ],
+    "answer": 4,
+    "explanation": "الإجابة الصحيحة: A,B."
+  },
+  {
+    "id": "db-l7-385",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Cartesian product also known as ...?",
+    "options": [
+      "Cartesian product",
+      "Cross join",
+      "Both"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Both."
+  },
+  {
+    "id": "db-l7-386",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Cartesian product is .....?",
+    "options": [
+      "Unary",
+      "Binary",
+      "Ternary Combining related tuples from two relations into"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Binary."
+  },
+  {
+    "id": "db-l7-387",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "single (longer) tuples?",
+    "options": [
+      "Cartesian product",
+      "join",
+      "Union",
+      "Intersection Combining every tuple from one relation with every"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: join."
+  },
+  {
+    "id": "db-l7-388",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "tuple from the other relation?",
+    "options": [
+      "Cartesian product",
+      "join",
+      "Union",
+      "Intersection 8 | P a g e Database2 R 》 3 attributes & 4 tuples S》 4 attributes & 5 tuples R×S Then degree of"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Cartesian product."
+  },
+  {
+    "id": "db-l7-389",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "generally meaningful?",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False."
+  },
+  {
+    "id": "db-l7-390",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Cartesian product useful when followed by ..?",
+    "options": [
+      "Union",
+      "Intersection",
+      "Different",
+      "Select"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Select."
+  },
+  {
+    "id": "db-l8-391",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "0 | P a g e Database2 1 | P a g e Database2 Query processing and optimization Query processing activities includes all of the following except ....?",
+    "options": [
+      "Scanning",
+      "Parsing",
+      "Validating",
+      "Optimizing",
+      "None of them"
+    ],
+    "answer": 4,
+    "explanation": "الإجابة الصحيحة: None of them."
+  },
+  {
+    "id": "db-l8-392",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Identifies the query tokens?",
+    "options": [
+      "Scanner",
+      "Parser",
+      "Optimizer",
+      "Validation"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Scanner."
+  },
+  {
+    "id": "db-l8-393",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Checks the query syntax (grammar)?",
+    "options": [
+      "Scanner",
+      "Parser",
+      "Optimizer",
+      "Validation 2 | P a g e Database2 The activity of choosing an efficient execution"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Parser."
+  },
+  {
+    "id": "db-l8-394",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "strategy for processing a query?",
+    "options": [
+      "Query processing",
+      "Query Validation",
+      "Query Optimizing The basic unit that can be translated into the"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Query Optimizing The basic unit that can be translated into the."
+  },
+  {
+    "id": "db-l8-395",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "algebraic operators and optimized?",
+    "options": [
+      "Query boundary",
+      "Query block",
+      "Query break Nested queries within a query are identified as"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Query block."
+  },
+  {
+    "id": "db-l8-396",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "separate query blocks?",
+    "options": [
+      "True",
+      "False The main heuristic in query optimization is to apply"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "db-l8-397",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Corresponds to a relational algebra expression?",
+    "options": [
+      "Query tree",
+      "Query graph In query tree ,"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Query tree."
+  },
+  {
+    "id": "db-l8-398",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Represent the input relations as ..... , and the operations as ......?",
+    "options": [
+      "Internal nodes , leaf nodes",
+      "leaf nodes , Internal nodes"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: leaf nodes , Internal nodes."
+  },
+  {
+    "id": "db-l8-399",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Corresponds to a relational calculus expression?",
+    "options": [
+      "Query tree",
+      "Query graph In query graph, It's indicate an order on which operations to perform"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Query graph In query graph, It's indicate an order on which operations to perform."
+  },
+  {
+    "id": "db-l8-400",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "There are many graphs corresponding to each query?",
+    "options": [
+      "True",
+      "False 4 | P a g e Database2 The same query could correspond to many different"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False 4 | P a g e Database2 The same query could correspond to many different."
+  },
+  {
+    "id": "db-l8-401",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "relational algebra expressions , and single query tree?",
+    "options": [
+      "True",
+      "False In steps of converting a query tree during heuristic optimization ,"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False In steps of converting a query tree during heuristic optimization ,."
+  },
+  {
+    "id": "db-l8-402",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Moving SELECT operation up the query tree?",
+    "options": [
+      "True",
+      "False In steps of converting a query tree during heuristic optimization ,"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False In steps of converting a query tree during heuristic optimization ,."
+  },
+  {
+    "id": "db-l8-403",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Appling the more restrictive SELECT operation last?",
+    "options": [
+      "True",
+      "False In steps of converting a query tree during heuristic optimization ,"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False In steps of converting a query tree during heuristic optimization ,."
+  },
+  {
+    "id": "db-l8-404",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Replacing JOIN with Cartesian Product and SELECT?",
+    "options": [
+      "True",
+      "False 5 | P a g e Database2 Integrity is referring to the accuracy of correctness of"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False 5 | P a g e Database2 Integrity is referring to the accuracy of correctness of."
+  },
+  {
+    "id": "db-l8-405",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "the data in database?",
+    "options": [
+      "True",
+      "False A conjunctive selection condition can be broken up"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "db-l8-406",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "into a cascade (sequence) of individual s operations.?",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "db-l8-407",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "project List1 (project List2 (...(project Listn(R))...) ) = project Listn(R) ,this is the correct form of cascading of project ?",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False."
+  },
+  {
+    "id": "db-l8-408",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "we can commuting select with project in all cases?",
+    "options": [
+      "True",
+      "False The join operation is commutative but the x operation"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False The join operation is commutative but the x operation."
+  },
+  {
+    "id": "db-l8-409",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "select C( R join S ) = (select C(R)) join S?",
+    "options": [
+      "True",
+      "False if the selection condition c can be written as (c1 and c2), where condition c1 involves only the attributes of R and condition c2 involves only the attributes of S,"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "db-l8-410",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "the operations commute as follows......?",
+    "options": [
+      "Select C (R JOIN S) = (SELECT C (R)) JOIN S",
+      "Select C (R JOIN S) = (SELECT C1 (R)) JOIN (SELECT C2 (S))."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Select C (R JOIN S) = (SELECT C1 (R)) JOIN (SELECT C2 (S)).."
+  },
+  {
+    "id": "db-l8-411",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "the set operations υ , ∩ and “–” are commutative?",
+    "options": [
+      "True",
+      "False ‘’_’’ not commutative 7 | P a g e Database2"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False ‘’_’’ not commutative 7 | P a g e Database2."
+  },
+  {
+    "id": "db-l8-412",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "[select c (R x S) ] = [R join cS]?",
+    "options": [
+      "True",
+      "False اللهم ابسط علينا من بركاتك ورحمتك وفضلك ورزقك اللهم إني أسألك النعيم المقيم الذي ل يحول ول يزول اللهم صل وسلم على نبينا محمد .. 8 | P a g e Database2"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "db-l9-413",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is NOT a major factor contributing to query cost?",
+    "options": [
+      "Disk access",
+      "CPU time",
+      "Communication cost",
+      "Ǫuery parsing"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Ǫuery parsing."
+  },
+  {
+    "id": "db-l9-414",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why is disk access considered the dominant cost in query execution?",
+    "options": [
+      "Disk operations are faster than CPU operations",
+      "Disk speed matches CPU speed",
+      "Disk operations are slower compared to in-memory operations",
+      "Disk access does not contribute to query cost"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Disk operations are slower compared to in-memory operations."
+  },
+  {
+    "id": "db-l9-415",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the formula to compute query cost based on disk access?",
+    "options": [
+      "b tT + S tS",
+      "b tS + S tT",
+      "b + tS + tT",
+      "b tT / S"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: b tT + S tS."
+  },
+  {
+    "id": "db-l9-416",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the query cost formula, what does ‘tT’ represent?",
+    "options": [
+      "Average block transfer time",
+      "Number of disk seeks",
+      "Average seek cost",
+      "Total CPU time"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Average block transfer time."
+  },
+  {
+    "id": "db-l9-417",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which selection algorithm involves scanning each block to test all records?",
+    "options": [
+      "Binary Search",
+      "Indexed Search",
+      "Linear Search",
+      "Hash Search 2 | P a g e Database2"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Linear Search."
+  },
+  {
+    "id": "db-l9-418",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the cost of a linear search for a selection operation?",
+    "options": [
+      "br block transfers + 1 seek",
+      "log2(br) tT",
+      "br / 2 block transfers",
+      "br block transfers only"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: br block transfers + 1 seek."
+  },
+  {
+    "id": "db-l9-419",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When is binary search applicable in selection operations?",
+    "options": [
+      "For unordered data",
+      "For ordered data with equality conditions",
+      "For all key attributes",
+      "For duplicate records"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: For ordered data with equality conditions."
+  },
+  {
+    "id": "db-l9-420",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the cost of locating the first tuple using binary search?",
+    "options": [
+      "br tT",
+      "log2(br) (tT + tS)",
+      "br tS",
+      "log10(br) (tT - tS)"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: log2(br) (tT + tS)."
+  },
+  {
+    "id": "db-l9-421",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "External sorting is used when:",
+    "options": [
+      "Data fits entirely in memory",
+      "Data resides on secondary storage",
+      "Data has duplicate keys",
+      "CPU time dominates disk access"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Data resides on secondary storage."
+  },
+  {
+    "id": "db-l9-422",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is a key step in external merge sort?",
+    "options": [
+      "Divide data into smaller chunks and sort in memory",
+      "Use hash tables for sorting",
+      "Perform binary search on unsorted data",
+      "Write all sorted data to a single file initially 3 | P a g e Database2"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Divide data into smaller chunks and sort in memory."
+  },
+  {
+    "id": "db-l9-423",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the purpose of intermediate files in external merge sort?",
+    "options": [
+      "To store unsorted records",
+      "To merge sorted chunks progressively",
+      "To avoid the use of secondary memory",
+      "To perform parallel computation"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: To merge sorted chunks progressively."
+  },
+  {
+    "id": "db-l9-424",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What technique merges ‘m’ sorted lists into one sorted list?",
+    "options": [
+      "Linear Search",
+      "Binary Merge",
+      "Multiway Merge",
+      "Indexed Merge"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Multiway Merge."
+  },
+  {
+    "id": "db-l9-425",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a two-way merge sort, how are records initially divided?",
+    "options": [
+      "Into unordered blocks of size N",
+      "Into ordered blocks of size M",
+      "Into unsorted lists of size M",
+      "Into randomly sized groups"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Into unsorted lists of size M."
+  },
+  {
+    "id": "db-l9-426",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which algorithm is most suitable for merging sorted blocks into one sorted list?",
+    "options": [
+      "Nested-loop Join",
+      "Two-way Merge Sort",
+      "Hash-join",
+      "Linear Sorting"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Two-way Merge Sort."
+  },
+  {
+    "id": "db-l9-427",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What determines the choice of a join algorithm?",
+    "options": [
+      "Ǫuery syntax",
+      "Data distribution",
+      "Cost estimates",
+      "Disk fragmentation 4 | P a g e Database2"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Cost estimates."
+  },
+  {
+    "id": "db-l9-428",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is NOT a join algorithm?",
+    "options": [
+      "Nested-loop join",
+      "Indexed nested-loop join",
+      "Binary join",
+      "Merge-join"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Binary join."
+  },
+  {
+    "id": "db-l9-429",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which join algorithm performs best for small data sets?",
+    "options": [
+      "Merge-join",
+      "Block nested-loop join",
+      "Nested-loop join",
+      "Hash-join"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Nested-loop join."
+  },
+  {
+    "id": "db-l9-430",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How does block nested-loop join differ from nested-loop join?",
+    "options": [
+      "It uses smaller block sizes",
+      "It processes one block at a time",
+      "It eliminates duplicates",
+      "It uses hashing to partition data"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It processes one block at a time."
+  },
+  {
+    "id": "db-l9-431",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the primary advantage of indexed nested-loop join?",
+    "options": [
+      "Reduced memory usage",
+      "Uses pre-existing indexes for efficient lookups",
+      "Eliminates disk seeks",
+      "Works on unordered data"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Uses pre-existing indexes for efficient lookups."
+  },
+  {
+    "id": "db-l9-432",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which algorithm is effective for joining pre-sorted relations?",
+    "options": [
+      "Nested-loop join",
+      "Merge-join",
+      "Hash-join",
+      "Block nested-loop join 5 | P a g e Database2"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Merge-join."
+  },
+  {
+    "id": "db-l9-433",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the key feature of a hash-join algorithm?",
+    "options": [
+      "It uses indexes",
+      "It creates hash partitions",
+      "It requires sorted data",
+      "It minimizes seek operations"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It creates hash partitions."
+  },
+  {
+    "id": "db-l9-434",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which sorting phase involves dividing records into blocks?",
+    "options": [
+      "Merging phase",
+      "Sorting phase",
+      "Hashing phase",
+      "Indexing phase"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Sorting phase."
+  },
+  {
+    "id": "db-l9-435",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which cost dominates when estimating query execution plans?",
+    "options": [
+      "CPU time",
+      "Disk seek and transfer time",
+      "Memory allocation",
+      "Network communication"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Disk seek and transfer time."
+  },
+  {
+    "id": "db-l9-436",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a “run” in the context of external sorting?",
+    "options": [
+      "A sequence of unsorted records",
+      "A sorted sequence of records",
+      "A binary search operation",
+      "A single join operation"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: A sorted sequence of records."
+  },
+  {
+    "id": "db-l9-437",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In query optimization, why is merge-join preferred for sorted inputs?",
+    "options": [
+      "It avoids sorting during execution",
+      "It uses hashing to locate tuples",
+      "It can handle duplicates efficiently",
+      "It minimizes disk I/O cost 6 | P a g e Database2"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: It avoids sorting during execution."
+  },
+  {
+    "id": "db-l9-438",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which join algorithm benefits most from pre-existing indexes?",
+    "options": [
+      "Nested-loop join",
+      "Indexed nested-loop join",
+      "Merge-join",
+      "Hash-join"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Indexed nested-loop join."
+  },
+  {
+    "id": "db-l9-439",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the output of a multiway merge sort?",
+    "options": [
+      "Multiple sorted lists",
+      "A single sorted list",
+      "An indexed file",
+      "Partitioned data"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: A single sorted list."
+  },
+  {
+    "id": "db-l9-440",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which metric is NOT used to estimate disk access cost?",
+    "options": [
+      "Number of blocks read",
+      "Average seek cost",
+      "CPU processing time",
+      "Average block write cost"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: CPU processing time."
+  },
+  {
+    "id": "db-l9-441",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does the number of seeks (S) indicate in disk access estimation?",
+    "options": [
+      "Blocks written to disk",
+      "Times disk head moves to a new location",
+      "Number of bytes read",
+      "Number of blocks transferred"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Times disk head moves to a new location."
+  },
+  {
+    "id": "db-l9-442",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a key disadvantage of linear search in selection operations?",
+    "options": [
+      "It requires sorted data",
+      "It involves high block transfer cost",
+      "It eliminates duplicates automatically",
+      "It depends on hashing functions 7 | P a g e Database2"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It involves high block transfer cost."
+  },
+  {
+    "id": "db-l9-443",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which join algorithm partitions relations into buckets using hash functions?",
+    "options": [
+      "Nested-loop join",
+      "Hash-join",
+      "Merge-join",
+      "Indexed join"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Hash-join."
+  },
+  {
+    "id": "db-l9-444",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why is block nested-loop join more efficient than basic nested-loop join?",
+    "options": [
+      "It uses larger blocks of memory for fewer disk I/O operations",
+      "It eliminates the need for indexes",
+      "It performs better on sorted data",
+      "It minimizes CPU usage"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: It uses larger blocks of memory for fewer disk I/O operations."
+  },
+  {
+    "id": "db-l9-445",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What determines the number of runs in an external sort?",
+    "options": [
+      "Block size and number of records",
+      "CPU processing speed",
+      "Disk seek time",
+      "The hash function used"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Block size and number of records."
+  },
+  {
+    "id": "db-l9-446",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a major advantage of merge-join for join operations?",
+    "options": [
+      "It avoids creating additional indexes",
+      "It works well with unsorted data",
+      "It reduces memory allocation needs",
+      "It guarantees zero disk I/O"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: It avoids creating additional indexes."
+  },
+  {
+    "id": "db-l9-447",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which cost metric involves verifying data integrity after a write operation?",
+    "options": [
+      "Average seek cost",
+      "Average block transfer time",
+      "Average block write cost",
+      "CPU processing time 8 | P a g e Database2"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Average block write cost."
+  },
+  {
+    "id": "db-l9-448",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does a hash-join algorithm require for efficient operation?",
+    "options": [
+      "Large memory allocation",
+      "Sorted input relations",
+      "Pre-existing indexes",
+      "Unique hash functions"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Unique hash functions."
+  },
+  {
+    "id": "db-l9-449",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which algorithm works best for equality conditions on indexed attributes?",
+    "options": [
+      "Linear search",
+      "Indexed nested-loop join",
+      "Binary search",
+      "Hash-join"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Indexed nested-loop join."
+  },
+  {
+    "id": "db-l9-450",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How does multiway merge sort handle large datasets?",
+    "options": [
+      "It sorts the entire dataset in memory",
+      "It merges multiple sorted runs simultaneously",
+      "It uses hash tables for faster sorting",
+      "It avoids creating intermediate files"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It merges multiple sorted runs simultaneously."
+  },
+  {
+    "id": "db-l9-451",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the first step in the two-way merge sort algorithm?",
+    "options": [
+      "Partitioning the dataset into sorted blocks",
+      "Hashing records into buckets",
+      "Performing a binary search for duplicates",
+      "Writing all records to a single output file"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Partitioning the dataset into sorted blocks."
+  },
+  {
+    "id": "db-l9-452",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which operation benefits most from reducing disk seeks?",
+    "options": [
+      "CPU-intensive calculations",
+      "Ǫuery parsing",
+      "Nested-loop join",
+      "Hashing 9 | P a g e Database2"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Nested-loop join."
+  },
+  {
+    "id": "db-l9-453",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How does external sorting optimize memory usage?",
+    "options": [
+      "By processing small chunks of data sequentially",
+      "By sorting directly on secondary storage",
+      "By eliminating intermediate files",
+      "By using hash tables for faster sorting"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: By processing small chunks of data sequentially."
+  },
+  {
+    "id": "db-l9-454",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which phase in external sorting combines multiple sorted runs?",
+    "options": [
+      "Partitioning",
+      "Merging",
+      "Hashing",
+      "Sorting"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Merging."
+  },
+  {
+    "id": "db-l9-455",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the primary factor in estimating the cost of a block nested-loop join?",
+    "options": [
+      "Disk seek operations",
+      "Memory allocation for intermediate files",
+      "Size of sorted input relations",
+      "Number of hash partitions"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Disk seek operations."
+  },
+  {
+    "id": "db-l9-456",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which join algorithm is preferred when both input relations are unsorted?",
+    "options": [
+      "Merge-join",
+      "Hash-join",
+      "Nested-loop join",
+      "Indexed nested-loop join"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Hash-join."
+  },
+  {
+    "id": "db-l9-457",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does the \"cost of communication\" refer to in distributed databases?",
+    "options": [
+      "The time spent in CPU processing",
+      "Data transfer between nodes",
+      "Disk seek and transfer costs",
+      "Writing blocks to disk 10 | P a g e Database2"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Data transfer between nodes."
+  },
+  {
+    "id": "db-l9-458",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which metric is most relevant for measuring I/O cost in query processing?",
+    "options": [
+      "Number of CPU cycles used",
+      "Number of blocks transferred",
+      "Time spent parsing the query",
+      "Number of records read"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Number of blocks transferred."
+  },
+  {
+    "id": "db-l9-459",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which algorithm uses fewer seeks by grouping blocks into partitions?",
+    "options": [
+      "Merge-join",
+      "Block nested-loop join",
+      "Indexed join",
+      "Multiway merge sort"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Block nested-loop join."
+  },
+  {
+    "id": "db-l9-460",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a two-way merge sort, what determines the merging order?",
+    "options": [
+      "Size of intermediate runs",
+      "Disk write speed",
+      "CPU processing capacity",
+      "Order of data in the input file"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Size of intermediate runs."
+  },
+  {
+    "id": "db-l9-461",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which type of join is most efficient for pre-hashed data?",
+    "options": [
+      "Nested-loop join",
+      "Merge-join",
+      "Hash-join",
+      "Indexed nested-loop join"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Hash-join."
+  },
+  {
+    "id": "db-l9-462",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the purpose of the merging step in external sorting?",
+    "options": [
+      "To combine multiple sorted runs into one sorted file",
+      "To eliminate duplicate records",
+      "To partition data into smaller groups",
+      "To optimize hash functions 11 | P a g e Database2"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: To combine multiple sorted runs into one sorted file."
+  },
+  {
+    "id": "db-l9-463",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which join algorithm minimizes disk I/O by using hash partitions?",
+    "options": [
+      "Merge-join",
+      "Indexed join",
+      "Hash-join",
+      "Nested-loop join"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Hash-join."
+  },
+  {
+    "id": "db-l9-464",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the primary disadvantage of binary search for selection operations?",
+    "options": [
+      "It only works for ordered data",
+      "It requires scanning all blocks",
+      "It depends on hash functions",
+      "It uses excessive memory"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: It only works for ordered data."
+  },
+  {
+    "id": "db-l9-465",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How does external sorting handle datasets larger than memory?",
+    "options": [
+      "By storing data in hash tables",
+      "By creating intermediate sorted runs",
+      "By avoiding disk I/O operations",
+      "By performing parallel sorting in memory"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: By creating intermediate sorted runs."
+  },
+  {
+    "id": "db-l9-466",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which join algorithm can be parallelized effectively?",
+    "options": [
+      "Nested-loop join",
+      "Merge-join",
+      "Hash-join",
+      "Indexed join"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Hash-join."
+  },
+  {
+    "id": "db-l9-467",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which operation requires fewer disk seeks when data is indexed?",
+    "options": [
+      "Binary search",
+      "Linear search",
+      "Indexed nested-loop join",
+      "Hash-join 12 | P a g e Database2"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Indexed nested-loop join."
+  },
+  {
+    "id": "db-l9-468",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which phase in external sorting involves writing sorted blocks back to disk?",
+    "options": [
+      "Sorting",
+      "Merging",
+      "Partitioning",
+      "Indexing"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Sorting."
+  },
+  {
+    "id": "db-l9-469",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which algorithm is least efficient for joining large, unsorted datasets?",
+    "options": [
+      "Merge-join",
+      "Hash-join",
+      "Nested-loop join",
+      "Block nested-loop join"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Nested-loop join."
+  },
+  {
+    "id": "db-l9-470",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which cost metric is ignored in most query cost estimations?",
+    "options": [
+      "Disk seek time",
+      "Communication cost",
+      "CPU processing time",
+      "Block transfer time"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: CPU processing time."
+  },
+  {
+    "id": "db-l9-471",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why are pre-sorted relations preferred for merge-join?",
+    "options": [
+      "It reduces memory usage",
+      "It eliminates the sorting step",
+      "It avoids hash collisions",
+      "It minimizes intermediate file creation"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It eliminates the sorting step."
+  },
+  {
+    "id": "db-l9-472",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which join algorithm is suitable for distributed databases with high communication cost?",
+    "options": [
+      "Nested-loop join",
+      "Hash-join",
+      "Merge-join",
+      "Block nested-loop join"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Hash-join."
+  },
+  {
+    "id": "db-l10-473",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "0 | P a g e Database2 1 | P a g e Database2 صل ي علي النبي محم د صلي هللا عليه وسلم Distributed database system A distributed is basically that is limited to one system,it is spread over different sites,such as over network of computer?",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False."
+  },
+  {
+    "id": "db-l10-474",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A distributed database system is located on ..... sites that...... physical components?",
+    "options": [
+      "Various && share",
+      "The same && share",
+      "The same && don’t share",
+      "Various && don’t share Distributed database need to be managed such that"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Various && don’t share Distributed database need to be managed such that."
+  },
+  {
+    "id": "db-l10-475",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "for the users it look like many database?",
+    "options": [
+      "True",
+      "False The type of distributed database system is"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False The type of distributed database system is."
+  },
+  {
+    "id": "db-l10-476",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "homozygous and heterogeneous?",
+    "options": [
+      "True",
+      "False 2 | P a g e Database2"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False 2 | P a g e Database2."
+  },
+  {
+    "id": "db-l10-477",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Heterogeneous is easy to manage?",
+    "options": [
+      "True",
+      "False In a homogeneous database all different sites store"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False In a homogeneous database all different sites store."
+  },
+  {
+    "id": "db-l10-478",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "data base not identically?",
+    "options": [
+      "True",
+      "False The operating system, database management system and the data structure used all are the same at all"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False The operating system, database management system and the data structure used all are the same at all."
+  },
+  {
+    "id": "db-l10-479",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "sites this consider.....?",
+    "options": [
+      "Homogeneous",
+      "Heterogeneous",
+      "Both",
+      "None of them In a heterogeneous distributed database different site"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Homogeneous."
+  },
+  {
+    "id": "db-l10-480",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "can use different schema and the same software?",
+    "options": [
+      "True",
+      "False 3 | P a g e Database2 Different computers may use different operating system, different database application,and they may"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False 3 | P a g e Database2 Different computers may use different operating system, different database application,and they may."
+  },
+  {
+    "id": "db-l10-481",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "even use different data model for the data base?",
+    "options": [
+      "True",
+      "False The translation in homogeneous are required different"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "db-l10-482",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "site to communicate?",
+    "options": [
+      "True",
+      "False There are ways in which data can be stored on"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False There are ways in which data can be stored on."
+  },
+  {
+    "id": "db-l10-483",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "different sites such as .....?",
+    "options": [
+      "Repetition",
+      "Replication",
+      "Fragmentation",
+      "A&&B",
+      "A&&C",
+      "B&&C In fragmentation the entire relationship is stored"
+    ],
+    "answer": 5,
+    "explanation": "الإجابة الصحيحة: B&&C In fragmentation the entire relationship is stored."
+  },
+  {
+    "id": "db-l10-484",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "redundantly at 2 or more sites?",
+    "options": [
+      "True",
+      "False 4 | P a g e Database2 In Repetition if the entire database is available at all sites it is fully redundant hence,in replication, system"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False 4 | P a g e Database2 In Repetition if the entire database is available at all sites it is fully redundant hence,in replication, system."
+  },
+  {
+    "id": "db-l10-485",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "maintain copies of data?",
+    "options": [
+      "True",
+      "False The advantages of replication as it increases the"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False The advantages of replication as it increases the."
+  },
+  {
+    "id": "db-l10-486",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "availability of data at the same site?",
+    "options": [
+      "True",
+      "False In replication the query request can be processed in"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False In replication the query request can be processed in."
+  },
+  {
+    "id": "db-l10-487",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "partsand each part is stored in different site?",
+    "options": [
+      "Replication",
+      "Fragmentation 5 | P a g e Database2 It must be made sure that the fragments are such that"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Fragmentation 5 | P a g e Database2 It must be made sure that the fragments are such that."
+  },
+  {
+    "id": "db-l10-488",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "they can be used to reconstruct the original relation?",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "db-l10-489",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Fragmentation of relations can be done in one way?",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False."
+  },
+  {
+    "id": "db-l10-490",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "............is advantageous as it doesn’t create copies of data, consistency is not a problem?",
+    "options": [
+      "Replication",
+      "Fragmentation The schema of the relation is divided into smaller schemas. Each fragment must contain a common"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Fragmentation The schema of the relation is divided into smaller schemas. Each fragment must contain a common."
+  },
+  {
+    "id": "db-l10-491",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "candidate key so as to ensure a lossless join?",
+    "options": [
+      "Horizontal Fragmentation",
+      "Vertical Fragmentation",
+      "Hybrid Fragmentation 6 | P a g e Database2 In Horizontal fragmentation The relation is fragmented into groups of tuples so that each tuple is"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Vertical Fragmentation."
+  },
+  {
+    "id": "db-l10-492",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "assigned to at most one fragment?",
+    "options": [
+      "True",
+      "False In some situations, the horizontal and the vertical fragmentation isn’t enough to distribute data for some applications and in that conditions, we need a"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False In some situations, the horizontal and the vertical fragmentation isn’t enough to distribute data for some applications and in that conditions, we need a."
+  },
+  {
+    "id": "db-l10-493",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "fragmentation called.....?",
+    "options": [
+      "Horizontal Fragmentation",
+      "Vertical Fragmentation",
+      "Hybrid Fragmentation",
+      "Mixed Fragmentation",
+      "A&&B",
+      "C&&D"
+    ],
+    "answer": 5,
+    "explanation": "الإجابة الصحيحة: C&&D."
+  },
+  {
+    "id": "db-l10-494",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Mixed fragmentation can be done in ..... different way(s)?",
+    "options": [
+      "1",
+      "2",
+      "3 7 | P a g e Database2 It is a type of database management system that stores data across multiple computers or sites that"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: 2."
+  },
+  {
+    "id": "db-l10-495",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "are connected by a network?",
+    "options": [
+      "Centralized database system",
+      "Distributed database system In a distributed database system, each site has its own database, and the databases are seperated from"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Distributed database system In a distributed database system, each site has its own database, and the databases are seperated from."
+  },
+  {
+    "id": "db-l10-496",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "than a distributed database system?",
+    "options": [
+      "True",
+      "False a distributed database system can provide better performance by distributing the data and processing"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False a distributed database system can provide better performance by distributing the data and processing."
+  },
+  {
+    "id": "db-l10-497",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "load across multiple sites?",
+    "options": [
+      "True",
+      "False 8 | P a g e Database2"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "db-l10-498",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The data at each site is under the control of...?",
+    "options": [
+      "DBA",
+      "DBMS The DBMS at each site can't handle local"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: DBMS The DBMS at each site can't handle local."
+  },
+  {
+    "id": "db-l10-499",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "applications, autonomously?",
+    "options": [
+      "True",
+      "False Each DBMS participates in at least one global"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False Each DBMS participates in at least one global."
+  },
+  {
+    "id": "db-l10-500",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "application?",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "db-l10-501",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The data is split into a number of fragments?",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "db-l10-502",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Fragments cannot be replicated?",
+    "options": [
+      "True",
+      "False 9 | P a g e Database2 In this architecture, each site in the distributed"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False 9 | P a g e Database2 In this architecture, each site in the distributed."
+  },
+  {
+    "id": "db-l10-503",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "database system is connected to all other sites?",
+    "options": [
+      "Clint-server architecture",
+      "Peer-to-peer architecture",
+      "Federated architecture In this architecture, clients connect to a central server, which manages the distributed database"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Peer-to-peer architecture."
+  },
+  {
+    "id": "db-l10-504",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "and providing access control?",
+    "options": [
+      "True",
+      "False In Federated architecture Each site is responsible for managing its own data and coordinating transactions"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False In Federated architecture Each site is responsible for managing its own data and coordinating transactions."
+  },
+  {
+    "id": "db-l10-505",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "with other sites?",
+    "options": [
+      "True",
+      "False In Federated architecture the databases are integrated through a middleware layer that provides a common interface for accessing and querying the"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False In Federated architecture the databases are integrated through a middleware layer that provides a common interface for accessing and querying the."
+  },
+  {
+    "id": "db-l10-506",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "replication, and consistency?",
+    "options": [
+      "True",
+      "False 11 | P a g e Database2 Reliability and availability in distributed database"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "db-l10-507",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "system is high?",
+    "options": [
+      "True",
+      "False The system in distributed database becomes easy to"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "db-l10-508",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "manage and control?",
+    "options": [
+      "True",
+      "False The system require deadlock handling during the transaction processing otherwise the entire system"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False The system require deadlock handling during the transaction processing otherwise the entire system."
+  },
+  {
+    "id": "db-l10-509",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": ".......is a database that stores information in the form of objects and classes?",
+    "options": [
+      "Related database",
+      "Object oriented database 12 | P a g e Database2 object-oriented databases follow many object- oriented programming paradigms, such as"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Object oriented database 12 | P a g e Database2 object-oriented databases follow many object- oriented programming paradigms, such as."
+  },
+  {
+    "id": "db-l10-510",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "inheritance, polymorphism, and encapsulation?",
+    "options": [
+      "True",
+      "False object-oriented databases are often built to interact with certain object-oriented programming languages, blurring the line between programming language and"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "db-l10-511",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "database solution?",
+    "options": [
+      "True",
+      "False Object-oriented databases directly deal with data as"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "db-l10-512",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "complete tables?",
+    "options": [
+      "True",
+      "False 13 | P a g e Database2"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False 13 | P a g e Database2."
+  },
+  {
+    "id": "db-l10-513",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": ".....are the basic building block and an instance of a class, where the type is either built-in or user- defined?",
+    "options": [
+      "Object",
+      "Attribute and method",
+      "Class"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Object."
+  },
+  {
+    "id": "db-l10-514",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Every object has certain...?",
+    "options": [
+      "Characteristics",
+      "Attribute",
+      "Method"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Characteristics."
+  },
+  {
+    "id": "db-l10-515",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "......is a collection of similar objects with shared structure i.e. attributes and behavior i.e. methods?",
+    "options": [
+      "Object",
+      "Attribute and method",
+      "Class"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Class."
+  },
+  {
+    "id": "db-l10-516",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": ".........is the ability to group data and mechanisms into a single object to provide access protection?",
+    "options": [
+      "Encapsulation",
+      "Inheritance",
+      "Polymorphism 14 | P a g e Database2"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Encapsulation."
+  },
+  {
+    "id": "db-l10-517",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "is the capability of an object to take multiple forms?",
+    "options": [
+      "Encapsulation",
+      "Inheritance",
+      "Polymorphism This ability allows the same program code to work"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Polymorphism This ability allows the same program code to work."
+  },
+  {
+    "id": "db-l10-518",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "with different data types?",
+    "options": [
+      "Encapsulation",
+      "Inheritance",
+      "Polymorphism"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Polymorphism."
+  },
+  {
+    "id": "db-l8-519",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In query processing, the query syntax is checked in the step",
+    "options": [
+      "scanning",
+      "parsing",
+      "validating",
+      "optimizing"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: parsing."
+  },
+  {
+    "id": "db-l8-520",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Query graph is a graph data structure that corresponds to __ expression.",
+    "options": [
+      "relational calculus",
+      "relational algebra",
+      "mathematical",
+      "SQL"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: relational algebra."
+  },
+  {
+    "id": "db-l8-521",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "One of the steps in converting a query tree during heuristic optimization is __ SELECT operations __ the query tree.",
+    "options": [
+      "deleting, from",
+      "moving, down",
+      "moving, up",
+      "inserting, in"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: moving, down."
+  },
+  {
+    "id": "db-l8-522",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "According to the heuristic rules, it's better to execute the __ operation first.",
+    "options": [
+      "join",
+      "select",
+      "insert",
+      "delete"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: select."
+  },
+  {
+    "id": "db-l8-523",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The main heuristic in query optimization is to apply first the operations that __ of the intermediate result.",
+    "options": [
+      "reduce the size",
+      "change the size",
+      "increase the size",
+      "doesn't change the size"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: reduce the size."
+  },
+  {
+    "id": "db-l8-524",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a query tree, the leaves are the __.",
+    "options": [
+      "operations",
+      "results",
+      "base relations",
+      "conditions"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: base relations."
+  },
+  {
+    "id": "db-l8-525",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In query processing: the validator is responsible for checking the __.",
+    "options": [
+      "All attribute and relation names are valid",
+      "Authorization",
+      "Query syntax",
+      "Query tokens"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: All attribute and relation names are valid."
+  },
+  {
+    "id": "db-l8-526",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In query processing: the scanner is responsible for checking the __.",
+    "options": [
+      "All attribute and relation names are valid",
+      "Authorization",
+      "Query syntax",
+      "Query tokens"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Query tokens."
+  },
+  {
+    "id": "db-l8-527",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In query processing: the parser is responsible for checking the __.",
+    "options": [
+      "All attribute and relation names are valid",
+      "Authorization",
+      "Query syntax",
+      "Query tokens"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Query syntax."
+  },
+  {
+    "id": "db-l8-528",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following factors contributes to query cost?",
+    "options": [
+      "Disk access",
+      "CPU time",
+      "Communication cost",
+      "All the mentioned"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: All the mentioned."
+  },
+  {
+    "id": "db-l8-529",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The file scan is an important activity for selection operation, and it is basically based on __ algorithms.",
+    "options": [
+      "searching",
+      "sorting",
+      "graph",
+      "backtracking"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: searching."
+  },
+  {
+    "id": "db-l8-530",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Cost to write a block in database is __ cost to read a block.",
+    "options": [
+      "equal to",
+      "less than",
+      "greater than",
+      "less or equal logging)."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: greater than."
+  },
+  {
+    "id": "db-l8-531",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Access data from disk is relatively __ as compared to in-memory operations.",
+    "options": [
+      "fast",
+      "slow",
+      "the same",
+      "high"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: slow."
+  },
+  {
+    "id": "db-l8-532",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "([log{2}(b{r})] \\times (t{r} + t{s})) is the cost of locating the first tuple on the blocks by the __ search algorithm.",
+    "options": [
+      "Linear",
+      "binary",
+      "hashing",
+      "None of them"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: binary."
+  },
+  {
+    "id": "db-l8-533",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In __, data is loaded in intermediate files, that are sorted independently and then combined to get the sorted data.",
+    "options": [
+      "Internal sort",
+      "Quick sort",
+      "External sort",
+      "Bubble sort"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: External sort."
+  },
+  {
+    "id": "db-l8-534",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In two-way merge sort technique, we merge __ sorted lists into single sorted list.",
+    "options": [
+      "two",
+      "three",
+      "four",
+      "more than four"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: two."
+  },
+  {
+    "id": "db-l8-535",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Query tree does not indicate a particular order to specify which operations to perform first.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False."
+  },
+  {
+    "id": "db-l8-536",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In query processing: the validation is responsible for evaluating the query result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False."
+  },
+  {
+    "id": "db-l8-537",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The relational algebra expressions (\\sigma{a \\rightarrow \\left(\\mathrm{R}\\right)} \\bowtie{a \\rightarrow \\left(\\mathrm{S}\\right)}) and ((\\sigma{a \\rightarrow \\left(\\mathrm{R}\\right)} \\bowtie{a\\rightarrow \\left(\\mathrm{S}\\right)})) are __.",
+    "options": [
+      "equivalent",
+      "equivalent and the first is the best",
+      "not equivalent",
+      "equivalent and the second is the best"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: equivalent."
+  },
+  {
+    "id": "db-l8-538",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "SELECT * FROM Student WHILE Student.Address = 'Mansoura'; if this query is submitted then __.",
+    "options": [
+      "it will be executed",
+      "validation error is raised",
+      "syntax error is raised",
+      "it will be modified"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: syntax error is raised."
+  },
+  {
+    "id": "db-l8-539",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a query tree, the root is the __.",
+    "options": [
+      "operation",
+      "result",
+      "base relation",
+      "condition"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: operation."
+  },
+  {
+    "id": "db-l8-540",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "There is only a single query tree corresponding to each query.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False."
+  },
+  {
+    "id": "db-l8-541",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Query Processing involves the activity of......",
+    "options": [
+      "Scanning and parsing",
+      "Validating",
+      "Optimizing & execution",
+      "All of them"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: All of them."
+  },
+  {
+    "id": "db-l8-542",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a Query tree, __ represent the input relations of the query.",
+    "options": [
+      "Root node",
+      "Internal nodes",
+      "leaf nodes",
+      "None of them"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: leaf nodes."
+  },
+  {
+    "id": "db-l8-543",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The basic unit that can be translated into the algebraic operators and optimized is called a query __.",
+    "options": [
+      "part",
+      "expression",
+      "statement",
+      "block"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: expression."
+  },
+  {
+    "id": "db-l8-544",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The activity of choosing an efficient execution strategy for processing a query is called query __.",
+    "options": [
+      "parsing",
+      "validation",
+      "execution",
+      "optimization"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: optimization."
+  },
+  {
+    "id": "db-l8-545",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The task of heuristic optimization of query trees is to find a final query tree that is __ to execute.",
+    "options": [
+      "available",
+      "fast",
+      "easy",
+      "efficient"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: efficient."
+  },
+  {
+    "id": "db-l8-546",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In Query Optimization, we must apply __ operations before applying other binary operations.",
+    "options": [
+      "Select and Join",
+      "Select and Project",
+      "Select, Project and Join",
+      "Project and Join"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Select and Project."
+  },
+  {
+    "id": "db-l8-547",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "According to heuristic optimization, we must replace CARTESIAN PRODUCT and SELECT with __ operation.",
+    "options": [
+      "Join",
+      "Project",
+      "Union",
+      "Difference"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Join."
+  },
+  {
+    "id": "db-l8-548",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Query tree represents the relational algebra operations as __ nodes.",
+    "options": [
+      "leaf",
+      "root",
+      "internal",
+      "external"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: internal."
+  },
+  {
+    "id": "db-l8-549",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "We can rebuild a table from the vertical fragments by __ operation.",
+    "options": [
+      "select",
+      "join",
+      "project",
+      "union"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: join."
+  },
+  {
+    "id": "db-l8-550",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The concurrent update problem Occurs when two database users submit conflicting SELECT statements.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: False."
+  },
+  {
+    "id": "db-l8-551",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Encapsulation means that we separate the external aspects of an object from its internal details.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "db-l8-552",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is not a property of transactions?",
+    "options": [
+      "Atomicity",
+      "Concurrency",
+      "Isolation",
+      "Durability"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Concurrency."
+  },
+  {
+    "id": "db-l8-553",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A transaction that completes its execution successfully is said to be ... .",
+    "options": [
+      "committed",
+      "rolled back",
+      "partially committed",
+      "Aborted"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: committed."
+  },
+  {
+    "id": "db-l8-554",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Isolation means __.",
+    "options": [
+      "transaction must not interfere with each other",
+      "transaction must interfere with each other",
+      "transaction must be in consistent state",
+      "transaction must be executed immediately"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: transaction must not interfere with each other."
+  },
+  {
+    "id": "db-l8-555",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "__ means that a transaction must make its changes permanent to the database ends.",
+    "options": [
+      "isolation",
+      "locking",
+      "durability",
+      "consistency"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: durability."
+  },
+  {
+    "id": "db-l8-556",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In __ problem one transaction overwrites the changes of another transaction.",
+    "options": [
+      "uncommitted read",
+      "lost update",
+      "Incorrect Summary",
+      "dirty read"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: lost update."
+  },
+  {
+    "id": "db-l8-557",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In dirty read problem one transaction __ another transaction.",
+    "options": [
+      "reads an uncommitted value of",
+      "reads the committed value for",
+      "reads",
+      "commits"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: reads an uncommitted value of."
+  },
+  {
+    "id": "db-l8-558",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What makes a relational database so effective?",
+    "options": [
+      "It can be used to share objects",
+      "Multiple tables can be linked together",
+      "Every object has a unique ID",
+      "It can be used to store video"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Multiple tables can be linked together."
+  },
+  {
+    "id": "db-l9-559",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "we use the natural join only when the two relations have two attributes have ............ a) the same domain [Source: Final 2022 (Solved) Q13]",
+    "options": [
+      "the same name",
+      "the same cardinality",
+      "the same index"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: the same name."
+  },
+  {
+    "id": "db-l9-560",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "if the select condition attribute has an index then the select operation will be implemented using ............ a) search using index [Source: Final 2022 (Solved) Q15]",
+    "options": [
+      "Linear search",
+      "Binary search",
+      "nested loop"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Linear search."
+  },
+  {
+    "id": "db-l9-561",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "σDno>=1000(πFname,Lname,Salary {Employee}) this expression is ............... a) valid [Source: Final 2022 (Solved) Q17]",
+    "options": [
+      "invalid",
+      "optimal",
+      "bad"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: invalid."
+  },
+  {
+    "id": "db-l9-562",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "the cardinality of the relation resulting from the operation pay x,y,z (S) equal the cardinality of S, can this statement be true ? a) No, never b) Yes, always [Source: Final 2022 (Solved) Q19]",
+    "options": [
+      "Yes, if x is a primary key",
+      "No, if x is a primary key"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Yes, if x is a primary key."
+  },
+  {
+    "id": "db-l9-563",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "if the cardinality of R = 1000 and selectivity of attribute x = 0.1, then cardinality of the operation σx=y(R) will be …………… a) 1 b) 10 [Source: Final 2022 (Solved) Q20]",
+    "options": [
+      "100",
+      "1000"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: 100."
+  },
+  {
+    "id": "db-l10-564",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In query tree the leaves are _______. a) operations b) results [Source: Final 2023 (Solved) Q33]",
+    "options": [
+      "base relations",
+      "conditions"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: base relations."
+  },
+  {
+    "id": "db-l10-565",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The Cardinality of the relation resulting from a Project operation is ________ the cardinality of R. a) = [Source: Final 2023 (Solved) Q34]",
+    "options": [
+      "≤",
+      "<",
+      ">"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: ≤."
+  },
+  {
+    "id": "db-l10-566",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The set operations ∪ and ∩ are ______ but “-” is not. a) valid b) correct [Source: Final 2023 (Solved) Q39]",
+    "options": [
+      "commutative",
+      "available"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: commutative."
+  },
+  {
+    "id": "db-l3-567",
+    "subjectId": "database-2",
+    "lecture": 3,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Concurrency Control Techniques which make transaction executed without restrictions is ............... Concurrency Control [Source: Final 2024 Q18]",
+    "options": [
+      "Pessimistic",
+      "LOCK",
+      "Optimistic",
+      "optimization"
+    ],
+    "answer": 2,
+    "explanation": "التحكم التفاؤلي في التزامن (Optimistic Concurrency Control) يسمح للمعاملات بالتنفيذ دون قيود ثم يتحقق من التعارضات عند الالتزام."
+  },
+  {
+    "id": "db-l5-568",
+    "subjectId": "database-2",
+    "lecture": 5,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "........................ means that users can access the database [Source: Final 2024 Q29]",
+    "options": [
+      "Authorization",
+      "Confidentiality",
+      "Integrity",
+      "Availability"
+    ],
+    "answer": 3,
+    "explanation": "التوافر (Availability) يعني أن المستخدمين المصرح لهم يمكنهم الوصول إلى قاعدة البيانات عند الحاجة."
+  },
+  {
+    "id": "db-l7-569",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Relational ............... describes the order of operations in the query that specifies how to retrieve the result of a query. [Source: Final 2024 Q32]",
+    "options": [
+      "calculus",
+      "algebra",
+      "A & B",
+      "None of them"
+    ],
+    "answer": 1,
+    "explanation": "الجبر العلائقي (Relational algebra) يحدد تسلسل العمليات الإجرائية لاسترجاع نتيجة الاستعلام."
+  },
+  {
+    "id": "db-l10-570",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "............... database is spread over different sites such as over a network of computers. [Source: Final 2024 Q33]",
+    "options": [
+      "Parallel",
+      "Centralized",
+      "Distributed",
+      "Object oriented"
+    ],
+    "answer": 2,
+    "explanation": "قاعدة البيانات الموزعة (Distributed database) تتوزع عبر عدة مواقع متصلة بشبكة حواسيب."
+  },
+  {
+    "id": "db-l7-571",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In Relational Algebra, the SELECT operation is denoted by ................... [Source: Final 2024 Q37]",
+    "options": [
+      "$\\Pi$",
+      "$\\times$",
+      "$\\bowtie$",
+      "$\\sigma$"
+    ],
+    "answer": 3,
+    "explanation": "يُرمز لعملية الاختيار SELECT في الجبر العلائقي بالرمز الإغريقي سيجما ($\\sigma$)."
+  },
+  {
+    "id": "db-l10-572",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In ............... Approach in distributed database, the relations are divided into smaller parts and each of these parts is stored in different sites where they're required. [Source: Final 2024 Q38]",
+    "options": [
+      "fragmentation",
+      "replication",
+      "allocation",
+      "concurrency"
+    ],
+    "answer": 0,
+    "explanation": "التجزئة (Fragmentation) تقسم العلاقات إلى أجزاء أصغر وتخزن كل جزء في المواقع التي تحتاجه."
+  },
+  {
+    "id": "db-l8-573",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In Query tree, ............... represents the input relations of the query. [Source: Final 2024 Q39]",
+    "options": [
+      "Root node",
+      "Internal nodes",
+      "leaf nodes",
+      "None of them"
+    ],
+    "answer": 2,
+    "explanation": "في شجرة الاستعلام (Query tree)، تمثل العقد الورقية (Leaf nodes) العلاقات المدخلة الأساسية."
+  },
+  {
+    "id": "db-l7-574",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In order to ..................... operators to work in database, it should be Union Compatibility. [Source: Final 2024 Q43]",
+    "options": [
+      "$\\sigma$",
+      "$\\cup$",
+      "$\\rho$",
+      "$\\pi$"
+    ],
+    "answer": 1,
+    "explanation": "تتطلب عمليات المجموعات مثل الاتحاد ($\\cup$) توافق الاتحاد (Union Compatibility) بين العلاقتين."
+  },
+  {
+    "id": "db-l10-575",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In ............... approach in distributed database, the entire relationship is stored redundantly at 2 or more sites. [Source: Final 2024 Q45]",
+    "options": [
+      "fragmentation",
+      "transparency",
+      "allocation",
+      "replication"
+    ],
+    "answer": 3,
+    "explanation": "النسخ المتماثل (Replication) يعني تخزين العلاقة بالكامل بشكل مكرر في موقعين أو أكثر."
+  },
+  {
+    "id": "db-l8-576",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In query processing, the scanner identifies the query ....................... [Source: Final 2024 Q46]",
+    "options": [
+      "parts",
+      "words",
+      "tokens",
+      "keys"
+    ],
+    "answer": 2,
+    "explanation": "المحلل اللفظي (Scanner) يتعرف على الرموز اللغوية (Tokens) في نص الاستعلام."
+  },
+  {
+    "id": "db-l8-577",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In query tree for SQL query Q, we must move SELECT operations ............... the query tree. [Source: Final 2024 Q47]",
+    "options": [
+      "up",
+      "right",
+      "down",
+      "left"
+    ],
+    "answer": 2,
+    "explanation": "في التحسين الإرشادي (Heuristic optimization) يجب دفع عمليات الاختيار SELECT إلى أسفل شجرة الاستعلام لتقليل حجم البيانات مبكراً."
+  },
+  {
+    "id": "db-l8-578",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "$\\pi_{<\\text{list1}>}(\\pi_{<\\text{list2}>}(\\pi_{<\\text{list3}>}(R)))$ is equivalent to ......................... [Source: Final 2024 Q48]",
+    "options": [
+      "$\\pi_{<\\text{list1}>}(R)$",
+      "$\\pi_{<\\text{list2}>}(R)$",
+      "$\\pi_{<\\text{list3}>}(R)$",
+      "None of them"
+    ],
+    "answer": 0,
+    "explanation": "حسب قاعدة تتابع الإسقاط (Cascade of $\\pi$)، يختزل الإسقاط المتداخل إلى الإسقاط الخارجي الأخير فقط ($\\pi_{<\\text{list1}>}(R)$)."
+  },
+  {
+    "id": "db-l10-579",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In ............... architecture, each site in the distributed database system is connected to all other sites. [Source: Final 2024 Q49]",
+    "options": [
+      "Client-server",
+      "Peer-to-Peer",
+      "Federated",
+      "A & B"
+    ],
+    "answer": 1,
+    "explanation": "في معمارية الند للند (Peer-to-Peer) يتصل كل موقع بجميع المواقع الأخرى في النظام الموزع."
+  },
+  {
+    "id": "db-l7-580",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The CARTESIAN PRODUCT operation is mostly useful when followed by ............... operation. [Source: Final 2024 Q52]",
+    "options": [
+      "project",
+      "join",
+      "select",
+      "union"
+    ],
+    "answer": 2,
+    "explanation": "يكون الضرب الديكارتي مفيداً غالباً عند إتباعه بعملية اختيار (Select) لتكوين عملية ربط (Join)."
+  },
+  {
+    "id": "db-l7-581",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "$\\sigma_{c1 \\text{ AND } c2 \\text{ AND } c3}(R) =$ .................... [Source: Final 2024 Q56]",
+    "options": [
+      "$\\sigma_{c1}(\\sigma_{c2}(\\sigma_{c3}(R)))$",
+      "$\\sigma_{c3}(\\sigma_{c2}(\\sigma_{c1}(R)))$",
+      "$\\sigma_{c1}(\\sigma_{c3}(\\sigma_{c2}(R)))$",
+      "All of them"
+    ],
+    "answer": 3,
+    "explanation": "بفضل خاصيتي تتابع الاختيار (Cascade) وإبدالية الاختيار (Commutativity)، فإن جميع الترتيبات متكافئة."
+  },
+  {
+    "id": "db-l6-582",
+    "subjectId": "database-2",
+    "lecture": 6,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "............... is the capability of an object to take multiple forms to allow the same program code to work with different data types. [Source: Final 2024 Q57]",
+    "options": [
+      "Inheritance",
+      "Polymorphism",
+      "Encapsulation",
+      "None of them"
+    ],
+    "answer": 1,
+    "explanation": "تعدد الأشكال (Polymorphism) هو قدرة الكائن أو الدالة على اتخاذ أشكال متعددة للعمل مع أنواع بيانات مختلفة."
+  },
+  {
+    "id": "db-l7-583",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "The general form of a JOIN operation on two relations R and S is ............... [Source: Final 2024 Q58]",
+    "options": [
+      "$R \\bowtie_{\\text{<join condition>}} S$",
+      "$R_{\\text{<join condition>}} \\bowtie S$",
+      "$R \\bowtie S_{\\text{<join condition>}}$",
+      "All of them"
+    ],
+    "answer": 0,
+    "explanation": "الصيغة العامة للربط هي وضع شرط الربط أسفل رمز الربط $\\bowtie$ بين العلاقتين R و S."
+  },
+  {
+    "id": "db-l4-584",
+    "subjectId": "database-2",
+    "lecture": 4,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In recovery, if the log contains the records <Ti start> and the record <Ti commit>, Transaction Ti needs to be... [Source: Final 2025 Q13]",
+    "options": [
+      "redone",
+      "undone",
+      "wait",
+      "wound"
+    ],
+    "answer": 0,
+    "explanation": "في استرجاع السجل عند وجود `<Ti start>` و `<Ti commit>` للمعاملة، يتم إعادة تطبيق عملياتها (redone) لضمان الديمومة."
+  },
+  {
+    "id": "db-l1-585",
+    "subjectId": "database-2",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which type of integrity ensures that no primary key value can be NULL? [Source: Final 2025 Q15]",
+    "options": [
+      "Referential integrity",
+      "Entity integrity",
+      "Semantic integrity",
+      "Domain integrity"
+    ],
+    "answer": 1,
+    "explanation": "سلامة الكيان (Entity integrity) تضمن عدم قبول المفتاح الأساسي للقيمة NULL."
+  },
+  {
+    "id": "db-l7-586",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "........... is prescriptive because it specifies how to retrieve the result of a query. [Source: Final 2025 Q23]",
+    "options": [
+      "Relational algebra",
+      "Relational calculus",
+      "a and b",
+      "None of them"
+    ],
+    "answer": 0,
+    "explanation": "الجبر العلائقي (Relational algebra) إجرائي/وصفي للخطوات (prescriptive) لأنه يحدد كيفية استرجاع النتيجة."
+  },
+  {
+    "id": "db-l8-587",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Query Processing involve the following activities ................... [Source: Final 2025 Q25]",
+    "options": [
+      "Scanning & parsing",
+      "Validating & optimizing",
+      "Executing a query",
+      "All the mentioned"
+    ],
+    "answer": 3,
+    "explanation": "تشمل معالجة الاستعلام جميع المراحل: المسح والتحليل، التحقق والتحسين، والتنفيذ."
+  },
+  {
+    "id": "db-l6-588",
+    "subjectId": "database-2",
+    "lecture": 6,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Object-oriented databases directly deal with data as ................. [Source: Final 2025 Q27]",
+    "options": [
+      "Objects",
+      "Tables",
+      "Classes",
+      "Tuples"
+    ],
+    "answer": 0,
+    "explanation": "تتعامل قواعد البيانات كائنية التوجه مع البيانات مباشرة ككائنات (Objects)."
+  },
+  {
+    "id": "db-l7-589",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "The following operations are binary except ............ [Source: Final 2025 Q29]",
+    "options": [
+      "Union",
+      "Select",
+      "Intersect",
+      "Join"
+    ],
+    "answer": 1,
+    "explanation": "الاختيار (Select) عملية أحادية (Unary) تُطبق على علاقة واحدة، بينما الباقي عمليات ثنائية."
+  },
+  {
+    "id": "db-l6-590",
+    "subjectId": "database-2",
+    "lecture": 6,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "While making parts of code reusable, we can use ....... to create a hierarchical relationship between related classes [Source: Final 2025 Q30]",
+    "options": [
+      "Encapsulation",
+      "Reliability",
+      "Polymorphism",
+      "Inheritance"
+    ],
+    "answer": 3,
+    "explanation": "الوراثة (Inheritance) تنشئ علاقة هرمية بين الفئات وتتيح إعادة استخدام الشيفرة."
+  },
+  {
+    "id": "db-l10-591",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In a ................... distributed database, different sites can use different schema and software. [Source: Final 2025 Q32]",
+    "options": [
+      "homogenous",
+      "heterogeneous",
+      "a and b",
+      "a or b"
+    ],
+    "answer": 1,
+    "explanation": "في قاعدة البيانات الموزعة غير المتجانسة (Heterogeneous)، قد تستخدم المواقع مخططات وبرمجيات إدارة قواعد بيانات مختلفة."
+  },
+  {
+    "id": "db-l7-592",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The following operations are commutative except ................ [Source: Final 2025 Q34]",
+    "options": [
+      "Select",
+      "Union",
+      "Intersect",
+      "Difference"
+    ],
+    "answer": 3,
+    "explanation": "عملية الفرق (Difference: $R - S$) ليست إبدالية بخلاف الاختيار والاتحاد والتقاطع."
+  },
+  {
+    "id": "db-l10-593",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "............. means that the entire relation is stored redundantly at 2 or more sites. [Source: Final 2025 Q37]",
+    "options": [
+      "Allocation",
+      "Fragmentation",
+      "Transparency",
+      "Replication"
+    ],
+    "answer": 3,
+    "explanation": "النسخ المتماثل (Replication) يعني تخزين العلاقة بالكامل في موقعين أو أكثر."
+  },
+  {
+    "id": "db-l6-594",
+    "subjectId": "database-2",
+    "lecture": 6,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "The ability to allow the same program code to work with different data types is called ............. [Source: Final 2025 Q39]",
+    "options": [
+      "Polymorphism",
+      "Inheritance",
+      "Encapsulation",
+      "Transparency"
+    ],
+    "answer": 0,
+    "explanation": "تعدد الأشكال (Polymorphism) يتيح لنفس الشيفرة البرمجية العمل مع أنواع بيانات مختلفة."
+  },
+  {
+    "id": "db-l7-595",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "......... operation is used to combine related tuples from two relations into single \"longer\" tuples. [Source: Final 2025 Q44]",
+    "options": [
+      "Select",
+      "Union",
+      "Join",
+      "Project"
+    ],
+    "answer": 2,
+    "explanation": "عملية الربط (Join) تدمج الصفوف المرتبطة من علاقتين في صفوف أطول."
+  },
+  {
+    "id": "db-l10-596",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "............. means that database relations are divided into smaller parts and each part is stored in different site. [Source: Final 2025 Q45]",
+    "options": [
+      "Replication",
+      "Fragmentation",
+      "Security",
+      "Consistency"
+    ],
+    "answer": 1,
+    "explanation": "التجزئة (Fragmentation) تقسم العلاقات إلى أجزاء أصغر تُخزن في مواقع مختلفة."
+  },
+  {
+    "id": "db-l7-597",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "If an operator is applied to a single relation, then it is called ........... [Source: Final 2025 Q46]",
+    "options": [
+      "Unary",
+      "Set",
+      "Union Compatibility",
+      "commutative"
+    ],
+    "answer": 0,
+    "explanation": "المعامل الذي يُطبق على علاقة واحدة فقط يُسمى معاملاً أحادياً (Unary)."
+  },
+  {
+    "id": "db-l7-598",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "......... is a variation of the Relational Calculus. [Source: Final 2025 Q49]",
+    "options": [
+      "Tuple",
+      "Domain",
+      "a and b",
+      "None of them"
+    ],
+    "answer": 2,
+    "explanation": "للحسبان العلائقي نوعان: حسبان الصفوف (Tuple) وحسبان النطاقات (Domain)."
+  },
+  {
+    "id": "db-l10-599",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Fragmentation of relations can be done in many ways such as.................. [Source: Final 2025 Q50]",
+    "options": [
+      "Hybrid",
+      "Horizontal",
+      "Vertical",
+      "All the mentioned"
+    ],
+    "answer": 3,
+    "explanation": "تشمل أنواع التجزئة: الأفقية، والعمودية، والهجينة/المختلطة."
+  },
+  {
+    "id": "db-l7-600",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The following operation is individually associative, ................. [Source: Final 2026 Q3]",
+    "options": [
+      "Join",
+      "Union",
+      "Intersect",
+      "All of them"
+    ],
+    "answer": 3,
+    "explanation": "عمليات الربط (Join) والاتحاد (Union) والتقاطع (Intersect) جميعها عمليات تجميعية (Associative)."
+  },
+  {
+    "id": "db-l8-601",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The sequence of the Select and Cartesian product operations can be converted into the operation of ...... [Source: Final 2026 Q4]",
+    "options": [
+      "Project",
+      "Join",
+      "Union",
+      "Set difference"
+    ],
+    "answer": 1,
+    "explanation": "تسلسل عمليتي الاختيار والضرب الديكارتي يُحوَّل إلى عملية ربط (Join)."
+  },
+  {
+    "id": "db-l8-602",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Each query could be corresponded to ..................query tree. [Source: Final 2026 Q5]",
+    "options": [
+      "One",
+      "Two",
+      "Many",
+      "Nothing"
+    ],
+    "answer": 2,
+    "explanation": "يمكن أن يقابل الاستعلام الواحد عدة أشجار استعلام (Many query trees) متكافئة وتختلف في الكفاءة."
+  },
+  {
+    "id": "db-l5-603",
+    "subjectId": "database-2",
+    "lecture": 5,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "The Mechanism for ensure the Authentication include ......... [Source: Final 2026 Q6]",
+    "options": [
+      "Biometrics",
+      "access controls",
+      "Encryption",
+      "recovery problem"
+    ],
+    "answer": 0,
+    "explanation": "تتضمن آليات المصادقة (Authentication) القياسات الحيوية (Biometrics) وكلمات المرور."
+  },
+  {
+    "id": "db-l7-604",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Relational Algebra is considered to be a .............. Language. [Source: Final 2026 Q7]",
+    "options": [
+      "Programming",
+      "Declarative",
+      "Procedural",
+      "Scripting"
+    ],
+    "answer": 2,
+    "explanation": "الجبر العلائقي لغة إجرائية (Procedural) لأنها تحدد خطوات استخراج النتيجة."
+  },
+  {
+    "id": "db-l7-605",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "The sequence of operations in which query will be evaluated is specified by ............... [Source: Final 2026 Q8]",
+    "options": [
+      "Relational Algebra",
+      "Relational Calculus",
+      "A and B",
+      "None of them"
+    ],
+    "answer": 0,
+    "explanation": "الجبر العلائقي يحدد تسلسل العمليات التي يُقيَّم بها الاستعلام."
+  },
+  {
+    "id": "db-l10-606",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "A database that is spread over different sites is called ............... Database. [Source: Final 2026 Q9]",
+    "options": [
+      "Object Oriented",
+      "Distributed",
+      "Parallel",
+      "Centralized"
+    ],
+    "answer": 1,
+    "explanation": "قاعدة البيانات الموزعة عبر عدة مواقع تُسمى Distributed Database."
+  },
+  {
+    "id": "db-l10-607",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "The approach of storing the entire relationship at 2 or more sites is called .......................... [Source: Final 2026 Q10]",
+    "options": [
+      "Fragmentation",
+      "Concurrency",
+      "Replication",
+      "Allocation"
+    ],
+    "answer": 2,
+    "explanation": "تخزين العلاقة بالكامل في موقعين أو أكثر يُسمى النسخ المتماثل (Replication)."
+  },
+  {
+    "id": "db-l10-608",
+    "subjectId": "database-2",
+    "lecture": 10,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "If the relation is fragmented into groups of tuples, then it is called .................. Fragmentation. [Source: Final 2026 Q25]",
+    "options": [
+      "Horizontal",
+      "Vertical",
+      "Mixed",
+      "Hybrid"
+    ],
+    "answer": 0,
+    "explanation": "تقسيم العلاقة إلى مجموعات من الصفوف (Tuples) يُسمى تجزئة أفقية (Horizontal Fragmentation)."
+  },
+  {
+    "id": "db-l8-609",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Base relations are represented in query tree by the ....................... [Source: Final 2026 Q26]",
+    "options": [
+      "Root",
+      "Leaves",
+      "Internal nodes",
+      "All of them"
+    ],
+    "answer": 1,
+    "explanation": "تمثَّل العلاقات الأساسية في شجرة الاستعلام بالعقد الورقية (Leaves)."
+  },
+  {
+    "id": "db-l7-610",
+    "subjectId": "database-2",
+    "lecture": 7,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "The Degree of the relation resulting from a Select operation is ................ The Degree of Base Relation. [Source: Final 2026 Q27]",
+    "options": [
+      "Equal to",
+      "Less than",
+      "Less or Equal",
+      "Greater than"
+    ],
+    "answer": 0,
+    "explanation": "الدرجة (Degree) تعني عدد الأعمدة/السمات، وعملية الاختيار Select تُبقي جميع الأعمدة كما هي فتكون مساوية (Equal to) لدرجة العلاقة الأساسية."
+  },
+  {
+    "id": "db-l6-611",
+    "subjectId": "database-2",
+    "lecture": 6,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "The object-oriented databases follow the following paradigm, ....................... [Source: Final 2026 Q28]",
+    "options": [
+      "Inheritance",
+      "Polymorphism",
+      "Encapsulation",
+      "All of them"
+    ],
+    "answer": 3,
+    "explanation": "تتبع قواعد البيانات كائنية التوجه مبادئ الوراثة وتعدد الأشكال والتغليف جميعها."
+  },
+  {
+    "id": "db-l8-612",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In query processing, the process that is responsible for identifying the query tokens is called .................... [Source: Final 2026 Q30]",
+    "options": [
+      "Scanning",
+      "Parsing",
+      "Validating",
+      "Optimizing"
+    ],
+    "answer": 0,
+    "explanation": "عملية المسح (Scanning) مسؤولة عن استخراج الرموز اللغوية (Tokens) في الاستعلام."
+  },
+  {
+    "id": "db-l8-613",
+    "subjectId": "database-2",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "$\\pi_{\\text{List1}}(\\pi_{\\text{List2}}(\\dots(\\pi_{\\text{Listn}}(R))\\dots)) =$ .................... [Source: Final 2026 Q31]",
+    "options": [
+      "$\\pi_{\\text{Listn}}(R)$",
+      "$\\pi_{\\text{List2}}(R)$",
+      "$\\pi_{\\text{List1}}(R)$",
+      "$\\pi_{\\text{Listn}}(R) (\\pi_{\\text{List2}}(R))$"
+    ],
+    "answer": 2,
+    "explanation": "بحسب قاعدة تتابع الإسقاط، يكافئ تداخل الإسقاطات تطبيق الإسقاط الخارجي الأول فقط ($\\pi_{\\text{List1}}(R)$)."
+  },
+  {
+    "id": "db-l9-614",
+    "subjectId": "database-2",
+    "lecture": 9,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Factor that contributes to query cost is ................. [Source: Final 2026 Q35]",
+    "options": [
+      "Disk access",
+      "CPU time",
+      "Communication cost",
+      "All of them"
+    ],
+    "answer": 3,
+    "explanation": "كل من الوصول للقرص ووقت المعالج وتكلفة الاتصال عوامل تدخل في تكلفة الاستعلام."
   }
 ]

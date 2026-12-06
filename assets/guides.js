@@ -3,8 +3,8 @@
 
   var LANG_STORAGE_KEY = "guides:lang";
   var EXAM_CIRCLE_ICON =
-    '<svg class="guide-inline-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-    '<circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.9"/>' +
+    '<svg class="guide-inline-icon guide-exam-circle" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+    '<circle cx="12" cy="12" r="9.5" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.9"/>' +
     '<path d="M12 7.5v5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
     '<circle cx="12" cy="16.4" r="1.05" fill="currentColor"/>' +
     "</svg>";
@@ -717,7 +717,7 @@
       '" data-guide-action="toggle-exam-only" aria-pressed="' +
       (ui.examOnly ? "true" : "false") +
       '">' +
-      (en ? "Previously in Exams " : "في الامتحانات السابقة ") +
+      (en ? "Previously in Exams Only " : "في الامتحانات السابقة فقط ") +
       EXAM_CIRCLE_ICON +
       "</button>" +
       "</div>";
@@ -1699,6 +1699,12 @@
     if (tabBtn) {
       ui.tab = tabBtn.dataset.guideTab || "summary";
       ui.statusMessage = "";
+      window.HubAnalytics?.trackEvent?.("guide_tab_switch", {
+        subject_id: subject.id,
+        tab: ui.tab,
+        mode: ui.mode,
+        unit_count: last.selectedUnits.length,
+      });
       renderView();
       return;
     }
@@ -1767,6 +1773,11 @@
         ui.unitId = value;
         ui.qaSectionId = null;
         ui.statusMessage = "";
+        window.HubAnalytics?.trackEvent?.("guide_unit_select", {
+          subject_id: subject.id,
+          unit_id: value,
+          nav_action: action,
+        });
         if (activeCtx.onUnitChange) activeCtx.onUnitChange(value);
         renderView();
       }
@@ -1785,6 +1796,11 @@
         ui.tocExpanded = false;
         ui.qaSectionId = null;
         ui.statusMessage = "";
+        window.HubAnalytics?.trackEvent?.("guide_unit_select", {
+          subject_id: subject.id,
+          unit_id: targetUnit.id,
+          nav_action: action,
+        });
         if (activeCtx.onUnitChange) activeCtx.onUnitChange(targetUnit.id);
         renderView();
       }
@@ -1853,6 +1869,11 @@
           ui.selectedUnitIds = preset.unitIds.slice();
         }
       }
+      window.HubAnalytics?.trackEvent?.("guide_preset_apply", {
+        subject_id: subject.id,
+        preset_id: value,
+        unit_count: ui.selectedUnitIds.length,
+      });
       renderView();
       return;
     }
@@ -1897,9 +1918,15 @@
       if (found && activeCtx.onLaunchQuiz) {
         var subjLbl = isEn() ? subject.name || subject.nameAr : subject.nameAr || subject.name;
         var secLbl = isEn() ? found.section.heading : found.section.headingAr || found.section.heading;
+        var secQIds = found.section.linkedQuestionIds || [];
+        window.HubAnalytics?.trackEvent?.("guide_quiz_launch", {
+          subject_id: subject.id,
+          launch_source: action,
+          question_count: secQIds.length,
+        });
         activeCtx.onLaunchQuiz({
           subjectId: subject.id,
-          questionIds: found.section.linkedQuestionIds || [],
+          questionIds: secQIds,
           title: (subjLbl || "") + " — " + secLbl,
           mode: "practice",
           revealMode: "instant",
@@ -1920,11 +1947,17 @@
               (enScope
                 ? " — Review (" + last.selectedUnits.length + " units)"
                 : " — مراجعة (" + last.selectedUnits.length + " وحدات)");
+        var scopeQIds = last.merged.questions.map(function (q) {
+          return q.id;
+        });
+        window.HubAnalytics?.trackEvent?.("guide_quiz_launch", {
+          subject_id: subject.id,
+          launch_source: action,
+          question_count: scopeQIds.length,
+        });
         activeCtx.onLaunchQuiz({
           subjectId: subject.id,
-          questionIds: last.merged.questions.map(function (q) {
-            return q.id;
-          }),
+          questionIds: scopeQIds,
           title: scopeTitle,
           mode: "practice",
           revealMode: "instant",
@@ -1970,6 +2003,11 @@
       if (ids.length && activeCtx.onLaunchQuiz) {
         var enFilt = isEn();
         var fSubjName = enFilt ? subject.name || subject.nameAr : subject.nameAr || subject.name;
+        window.HubAnalytics?.trackEvent?.("guide_quiz_launch", {
+          subject_id: subject.id,
+          launch_source: action,
+          question_count: ids.length,
+        });
         activeCtx.onLaunchQuiz({
           subjectId: subject.id,
           questionIds: ids,
@@ -2051,6 +2089,12 @@
         });
       }
       var res = window.HubFlashcards.addCustomCards(cards);
+      window.HubAnalytics?.trackEvent?.("guide_export", {
+        subject_id: subject.id,
+        export_type: action,
+        unit_count: last.selectedUnits.length,
+        items_count: res.added,
+      });
       ui.statusMessage =
         res.added > 0
           ? enFc
@@ -2081,6 +2125,11 @@
       setTimeout(function () {
         URL.revokeObjectURL(url);
       }, 1000);
+      window.HubAnalytics?.trackEvent?.("guide_export", {
+        subject_id: subject.id,
+        export_type: action,
+        unit_count: last.selectedUnits.length,
+      });
       ui.statusMessage = isEn()
         ? "Downloaded study guide as Markdown."
         : "تم تنزيل ملف الملخص بصيغة Markdown.";
@@ -2090,6 +2139,11 @@
 
     if (action === "copy-prompt") {
       var prompt = buildAiPrompt(subject, last.selectedUnits, last.merged);
+      window.HubAnalytics?.trackEvent?.("guide_export", {
+        subject_id: subject.id,
+        export_type: action,
+        unit_count: last.selectedUnits.length,
+      });
       copyText(prompt).then(function (ok) {
         ui.statusMessage = isEn()
           ? ok

@@ -1,14 +1,36 @@
 {
   "version": 1,
   "subjectId": "database-2",
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-06",
   "ignoredSourceIds": [
     "database-previous-exam-questions-first-6-lectures-midterm-youssef",
     "مراجعة-الأسئلة-المتكررة-is313p-database-system-ii-3",
     "database-system-ii-exam-questions-youssef-nageh",
-    "الاسئلة-اللي-جات-ف-امتحانات-السنين-اللي-فاتت-على-الجزء-المقرر-علينا"
+    "الاسئلة-اللي-جات-ف-امتحانات-السنين-اللي-فاتت-على-الجزء-المقرر-علينا",
+    "db2-final-2022-solved",
+    "db2-final-2023-solved",
+    "db2-mid-2025",
+    "db2-final-2026",
+    "db2-precedence-graph-essay-guide"
   ],
   "presets": [
+    {
+      "id": "all-units",
+      "label": "المقرر كاملًا (المحاضرات 1–10)",
+      "labelEn": "Full Course (Lectures 1–10)",
+      "unitIds": [
+        "lec-01",
+        "lec-02",
+        "lec-03",
+        "lec-04",
+        "lec-05",
+        "lec-06",
+        "lec-07",
+        "lec-08",
+        "lec-09",
+        "lec-10"
+      ]
+    },
     {
       "id": "midterm-1-6",
       "label": "مراجعة الميدترم (المحاضرات 1–6)",
@@ -20,6 +42,17 @@
         "lec-04",
         "lec-05",
         "lec-06"
+      ]
+    },
+    {
+      "id": "post-midterm-7-10",
+      "label": "ما بعد الميدترم (المحاضرات 7–10)",
+      "labelEn": "Post-Midterm (Lectures 7–10)",
+      "unitIds": [
+        "lec-07",
+        "lec-08",
+        "lec-09",
+        "lec-10"
       ]
     },
     {
@@ -40,6 +73,25 @@
         "lec-05",
         "lec-06"
       ]
+    },
+    {
+      "id": "query-and-relational",
+      "label": "الجبر العلائقي ومعالجة وتحسين الاستعلامات (Lec 7–9)",
+      "labelEn": "Relational Algebra & Query Optimization (Lec 7–9)",
+      "unitIds": [
+        "lec-07",
+        "lec-08",
+        "lec-09"
+      ]
+    },
+    {
+      "id": "distributed-and-oodb",
+      "label": "قواعد البيانات الموزعة وكائنية التوجه (Lec 9–10)",
+      "labelEn": "Distributed & Object-Oriented DBs (Lec 9–10)",
+      "unitIds": [
+        "lec-09",
+        "lec-10"
+      ]
     }
   ],
   "units": [
@@ -58,12 +110,16 @@
       "sources": [
         {
           "fileId": "database-ii-lecture-01",
+          "title": "المحاضرة 01",
           "kind": "lecture",
+          "lecture": 1,
           "sha256": "ccc8ec32ed6944f65a99bba804a7d38d2283106880ad4c57805e67173a09ee0a"
         },
         {
           "fileId": "database-midterm-summary-6-lectures-youssef-nageh",
+          "title": "Database Midterm Summary - 6 Lectures - Youssef Nageh",
           "kind": "review",
+          "lecture": null,
           "sha256": "dd82dd933b7bc8de56a28c3abfac5aaf77f12ba937527429c53defab5e3298c2"
         }
       ],
@@ -349,12 +405,16 @@
       "sources": [
         {
           "fileId": "database-ii-lecture-02",
+          "title": "المحاضرة 02",
           "kind": "lecture",
+          "lecture": 2,
           "sha256": "fc2564e0a7dc7507610fbe9113ccf7def80dbdf3f55da4a74e801a763892dcc8"
         },
         {
           "fileId": "database-midterm-summary-6-lectures-youssef-nageh",
+          "title": "Database Midterm Summary - 6 Lectures - Youssef Nageh",
           "kind": "review",
+          "lecture": null,
           "sha256": "dd82dd933b7bc8de56a28c3abfac5aaf77f12ba937527429c53defab5e3298c2"
         }
       ],
@@ -922,12 +982,16 @@
       "sources": [
         {
           "fileId": "database-ii-lecture-03",
+          "title": "المحاضرة 03",
           "kind": "lecture",
+          "lecture": 3,
           "sha256": "c10fdaaf30bebbf82bdb1a232a3d498fbf19e51d1ba08de4e6d68667c2809029"
         },
         {
           "fileId": "database-midterm-summary-6-lectures-youssef-nageh",
+          "title": "Database Midterm Summary - 6 Lectures - Youssef Nageh",
           "kind": "review",
+          "lecture": null,
           "sha256": "dd82dd933b7bc8de56a28c3abfac5aaf77f12ba937527429c53defab5e3298c2"
         }
       ],
@@ -1448,12 +1512,16 @@
       "sources": [
         {
           "fileId": "database-ii-lecture-04",
+          "title": "المحاضرة 04",
           "kind": "lecture",
+          "lecture": 4,
           "sha256": "9393d8b2a66cc2ee594c1664145004264a5216035439f7073795fdc01bdf1265"
         },
         {
           "fileId": "database-midterm-summary-6-lectures-youssef-nageh",
+          "title": "Database Midterm Summary - 6 Lectures - Youssef Nageh",
           "kind": "review",
+          "lecture": null,
           "sha256": "dd82dd933b7bc8de56a28c3abfac5aaf77f12ba937527429c53defab5e3298c2"
         }
       ],
@@ -1864,12 +1932,16 @@
       "sources": [
         {
           "fileId": "database-ii-lecture-05",
+          "title": "المحاضرة 05",
           "kind": "lecture",
+          "lecture": 5,
           "sha256": "d04b6620e2d98678d65d75e7662d6402eabe7a5001e6885df518a9f6da8709ea"
         },
         {
           "fileId": "database-midterm-summary-6-lectures-youssef-nageh",
+          "title": "Database Midterm Summary - 6 Lectures - Youssef Nageh",
           "kind": "review",
+          "lecture": null,
           "sha256": "dd82dd933b7bc8de56a28c3abfac5aaf77f12ba937527429c53defab5e3298c2"
         }
       ],
@@ -2152,7 +2224,7 @@
       "formulas": [
         {
           "name": "Bell-LaPadula Simple Security Property (Read Rule)",
-          "expression": "Subject S can READ Object O  <=>  class(S) >= class(O)   [No Read Up]",
+          "expression": "Subject S can READ Object O <=> class(S) >= class(O) [No Read Up]",
           "variables": "TS (4) >= S (3) >= C (2) >= U (1).",
           "variablesEn": "TS (4) >= S (3) >= C (2) >= U (1).",
           "whenToUse": "لتقييم قبول أو رفض أي عملية Read في نموذج MAC.",
@@ -2161,7 +2233,7 @@
         },
         {
           "name": "Bell-LaPadula Star (*) Property (Write Rule)",
-          "expression": "Subject S can WRITE Object O  <=>  class(S) <= class(O)   [No Write Down]",
+          "expression": "Subject S can WRITE Object O <=> class(S) <= class(O) [No Write Down]",
           "variables": "يمنع مستخدمًا ذو صلاحية عالية (مثل TS) من الكتابة في كائن ذو تصنيف أقل (مثل C) لتجنب تسريب الأسرار.",
           "variablesEn": "Prevents a high-clearance subject (such as TS) from writing into a lower-classification object (such as C) to avoid leaking secrets.",
           "whenToUse": "لتقييم قبول أو رفض أي عملية Write في نموذج MAC.",
@@ -2170,7 +2242,7 @@
         },
         {
           "name": "Multilevel Relation Tuple Classification (TC)",
-          "expression": "R(A1, C1, A2, C2, ..., An, Cn, TC)  where  TC = max(C1, C2, ..., Cn)",
+          "expression": "R(A1, C1, A2, C2, ..., An, Cn, TC) where TC = max(C1, C2, ..., Cn)",
           "variables": "Ci تصنيف القيمة Ai؛ و TC التصنيف الإجمالي للصف t.",
           "variablesEn": "Ci is the classification of value Ai; TC is the overall classification of tuple t.",
           "whenToUse": "عند تمثيل الجداول متعددة مستويات الأمان في MAC.",
@@ -2310,12 +2382,16 @@
       "sources": [
         {
           "fileId": "database-ii-lecture-06",
+          "title": "المحاضرة 06",
           "kind": "lecture",
+          "lecture": 6,
           "sha256": "1dd55915a13461e2ee4f5702be769e4213c5fe79f3dcb68ce9b7d230dc6fb476"
         },
         {
           "fileId": "database-midterm-summary-6-lectures-youssef-nageh",
+          "title": "Database Midterm Summary - 6 Lectures - Youssef Nageh",
           "kind": "review",
+          "lecture": null,
           "sha256": "dd82dd933b7bc8de56a28c3abfac5aaf77f12ba937527429c53defab5e3298c2"
         }
       ],
@@ -2680,6 +2756,1293 @@
               "Non-key attribute: usually none; PK or FK: same issues as Insert/Delete",
               "Reject or apply key policy (Restrict / Cascade / Set Null)",
               "Requires a WHERE clause to specify target rows"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lec-07",
+      "order": 7,
+      "track": null,
+      "lectureNumbers": [
+        7
+      ],
+      "questionIdPrefixes": [
+        "db-l7-"
+      ],
+      "label": "Lec 07 — Relational Algebra & Calculus",
+      "labelAr": "المحاضرة السابعة: الجبر العلائقي وحساب العلائق (Relational Algebra & Calculus)",
+      "sources": [
+        {
+          "fileId": "database-ii-lecture-07",
+          "title": "Database II - Lecture 07 (Relational Algebra)",
+          "kind": "lecture",
+          "lecture": 7,
+          "sha256": "2b5d7ba8b1999327a6b726656243772c3689f5d877f3b38327be1790d5bfd600"
+        },
+        {
+          "fileId": "database-ii-lecture-07-summary",
+          "title": "ملخص المحاضرة 07 — Relational Algebra",
+          "kind": "summary",
+          "lecture": 7,
+          "sha256": "e80befe55064aeb93f3f506a2a67f72208457639cb401af6929307bcd8ede8a0"
+        }
+      ],
+      "overviewAr": "تتناول المحاضرة السابعة لغات الاستعلام في النموذج العلائقي: التمييز بين DDL و DML، والفارق الجوهري بين اللغات الإجرائية (Procedural) مثل Relational Algebra واللغات التصريحية (Declarative / Nonprocedural) مثل Relational Calculus و SQL. ثم تشرح بالتفصيل عمليات الجبر العلائقي الأحادية (Select و Project و Rename)، وعمليات المجموعات الثنائية (Union و Intersection و Set Difference و Cartesian Product)، وأنواع الربط (Joins) وعملية القسمة (Division)، والدوال التجميعية والتجميع (Aggregate & Grouping)، وصولًا إلى حساب الصفوف (TRC) وحساب النطاقات (DRC).",
+      "overviewEn": "Lecture 7 covers query languages for the relational model: distinguishing DDL from DML and procedural languages (Relational Algebra) from declarative/nonprocedural languages (Relational Calculus and SQL). It then details unary Relational Algebra operations (Select, Project, Rename), binary set operations (Union, Intersection, Set Difference, Cartesian Product), join variants and Division, aggregate and grouping operations, and finishes with Tuple Relational Calculus (TRC) and Domain Relational Calculus (DRC).",
+      "sections": [
+        {
+          "id": "ddl-dml-and-query-language-classes",
+          "heading": "DDL vs. DML & Procedural vs. Declarative Query Languages",
+          "headingAr": "لغة التعريف (DDL) ولغة المعالجة (DML) والفرق بين الإجرائية والتصريحية",
+          "pages": "5–7",
+          "sourceFileId": "database-ii-lecture-07",
+          "summaryAr": "تُستخدم DDL لتعريف مخطط قاعدة البيانات (Schema) وتخزن مخرجاتها في Data Dictionary على هيئة Metadata (مثل أسماء الجداول والمفاتيح والقيود). أما DML فهي لغة الاستعلام والوصول للبيانات وتنقسم إلى إجرائية (تحدد ماذا نريد وكيف نحصل عليه) وتصريحية (تحدد ماذا نريد فقط).",
+          "summaryEn": "DDL specifies the database schema and compiles table templates into metadata stored in the Data Dictionary (schema definitions and integrity constraints). DML (query language) accesses and manipulates data and splits into procedural languages (specifying what data is needed and how to retrieve it) and declarative/nonprocedural languages (specifying what data is needed without specifying how).",
+          "points": [
+            "يقوم مترجم DDL بتوليد قوالب الجداول وحفظها في Data Dictionary الذي يحتوي على Metadata مثل Schema و Primary Key و Referential Integrity.",
+            "Relational Algebra هي لغة إجرائية (Procedural) يحدد فيها المستخدم تسلسل العمليات اللازم لاسترجاع النتيجة (Query evaluation sequence).",
+            "Relational Calculus (بنوعيها TRC و DRC) و SQL هما لغتان تصريحيتان (Declarative / Nonprocedural) تصفان النتيجة المطلوبة دون خطوات التنفيذ.",
+            "تُعد مجموعة عمليات Relational Algebra أساس تمثيل الاستعلامات داخليًا داخل محرك قواعد البيانات وتحسينها."
+          ],
+          "pointsEn": [
+            "The DDL compiler generates table templates stored in the Data Dictionary, which holds metadata such as the schema, primary keys, and referential integrity constraints.",
+            "Relational Algebra is a procedural language in which the user specifies the exact sequence of operations used to evaluate a query.",
+            "Relational Calculus (TRC and DRC) and SQL are declarative (nonprocedural) languages that specify what data is required without specifying how to obtain it.",
+            "Relational Algebra forms the foundational internal representation used by DBMS query optimizers."
+          ],
+          "examTrap": "الامتحانات تركز على تصنيف اللغة: Relational Algebra = Procedural؛ بينما Relational Calculus و SQL = Declarative / Nonprocedural. كما يُسأل عن أن تسلسل تنفيذ الاستعلام تحدده تعبيرات الـ Relational Algebra.",
+          "examTrapEn": "Exams frequently test language classification: Relational Algebra is Procedural, whereas Relational Calculus and SQL are Declarative/Nonprocedural. Also note that the sequence of operations to evaluate a query is specified by Relational Algebra.",
+          "linkedQuestionIds": [
+            "db-l7-604",
+            "db-l7-605"
+          ]
+        },
+        {
+          "id": "unary-relational-operations",
+          "heading": "Unary Operations: Select (σ), Project (π), and Rename (ρ)",
+          "headingAr": "العمليات الأحادية: الاختيار (Select σ) والإسقاط (Project π) وإعادة التسمية (Rename ρ)",
+          "pages": "7–11",
+          "sourceFileId": "database-ii-lecture-07",
+          "summaryAr": "العملية الأحادية (Unary Operator) تُطبق على علاقة واحدة فقط. تختار عملية Select (σ) صفوفًا تحقق شرطًا معينًا (تصفية أفقية)، بينما تختار Project (π) أعمدة محددة وتزيل التكرار تلقائيًا (تصفية رأسية)، وتغير Rename (ρ) اسم العلاقة أو أعمدتها.",
+          "summaryEn": "A unary operator applies to a single relation. Select (σ) filters rows satisfying a predicate (horizontal subset), Project (π) retains specified attributes and eliminates duplicate tuples (vertical subset), and Rename (ρ) assigns new names to a relation and/or its attributes.",
+          "points": [
+            "عملية Select (σ): درجة الناتج (Degree) تساوي تمامًا درجة العلاقة الأصلية، وعدد الصفوف (Cardinality) أقل من أو يساوي الأصل، وهي عملية تبديلية (Commutative): σ_c1(σ_c2(R)) = σ_c2(σ_c1(R)).",
+            "عملية Project (π): درجة الناتج تساوي عدد الأعمدة المختارة، وتزيل الصفوف المكررة تلقائيًا لأن العلاقة مجموعة (Set) وليست Multiset في الجبر العلائقي القياسي.",
+            "عملية Project غير تبديلية بشكل عام؛ لكن في التتابع المتداخل π_L1(π_L2(R)) = π_L1(R) بشرط أن تكون L1 مجموعة جزئية من L2.",
+            "عملية Rename (ρ_S(B1,...,Bn)(R)) تعيد تسمية العلاقة و/أو الأعمدة وتفيد عند ربط العلاقة بنفسها (Self-Join)."
+          ],
+          "pointsEn": [
+            "Select (σ): the resulting degree equals the base relation's degree, cardinality is at most |R|, and consecutive selects are commutative: σ_c1(σ_c2(R)) = σ_c2(σ_c1(R)).",
+            "Project (π): the resulting degree equals the number of projected attributes, and duplicate tuples are automatically eliminated under standard set semantics.",
+            "Project is not commutative in general; nested projections collapse via π_L1(π_L2(R)) = π_L1(R) provided L1 ⊆ L2.",
+            "Rename (ρ_S(B1,...,Bn)(R)) renames the relation and/or attributes and is essential for self-joins."
+          ],
+          "examTrap": "انتبه: Select يحافظ على الـ Degree (نفس عدد الأعمدة) ويقلل الـ Cardinality؛ بينما Project يقلل الـ Degree (أعمدة أقل) وقد يقلل الـ Cardinality بسبب إزالة التكرار!",
+          "examTrapEn": "Watch out: Select preserves the Degree (same number of columns) while reducing Cardinality; Project reduces the Degree (fewer columns) and may also reduce Cardinality due to duplicate elimination!",
+          "linkedQuestionIds": [
+            "db-l7-597",
+            "db-l7-610"
+          ]
+        },
+        {
+          "id": "set-operations-and-cartesian-product",
+          "heading": "Binary Set Operations & Cartesian Product (∪, ∩, −, ×)",
+          "headingAr": "عمليات المجموعات الثنائية والضرب الديكارتي (∪ و ∩ و − و ×)",
+          "pages": "12–16",
+          "sourceFileId": "database-ii-lecture-07",
+          "summaryAr": "تعمل عمليات المجموعات على علاقتين: يشترط Union (∪) و Intersection (∩) و Set Difference (−) توافق الاتحاد (Union Compatibility)، أي تساوي الـ Degree وتوافق الـ Domain لكل عمود مقابل. أما Cartesian Product (×) فيعرف أيضًا بـ Cross Product ولا يشترط توافق الاتحاد.",
+          "summaryEn": "Binary set operations act on two relations: Union (∪), Intersection (∩), and Set Difference (−) require union compatibility (same degree and compatible attribute domains). Cartesian Product (×), also called Cross Product, does not require union compatibility and pairs every tuple of R with every tuple of S.",
+          "points": [
+            "شروط Union Compatibility: أن يكون للعلاقتين نفس عدد الأعمدة (Same Degree) وأن يكون لكل زوج من الأعمدة المتقابلة نفس نوع البيانات (Compatible Domains).",
+            "Union (∪) و Intersection (∩) و Cartesian Product (×) و Join عمليات تبديلية وتجميعية كلٌ على حدة (Commutative and Associative individually).",
+            "Set Difference (R − S) ليست تبديلية (R − S ≠ S − R) وليست تجميعية ((R − S) − T ≠ R − (S − T)).",
+            "الضرب الديكارتي (R × S) يجمع كل صف من R مع كل صف من S في صف واحد أطول؛ درجة الناتج = deg(R) + deg(S) وعدد الصفوف = |R| × |S|."
+          ],
+          "pointsEn": [
+            "Union Compatibility requires both relations to have the same degree and compatible domains for each corresponding pair of attributes.",
+            "Union (∪), Intersection (∩), Cartesian Product (×), and Join are each individually commutative and associative.",
+            "Set Difference (R − S) is neither commutative (R − S ≠ S − R) nor associative ((R − S) − T ≠ R − (S − T)).",
+            "Cartesian Product (R × S) pairs every tuple of R with every tuple of S into single longer tuples; output degree = deg(R) + deg(S) and cardinality = |R| × |S|."
+          ],
+          "examTrap": "سؤال مكرر: الضرب الديكارتي (Cartesian Product) يُعرف أيضًا بـ Cross Product أو Cross Join، وينتج صفوفًا أطول (Single longer tuples) بدون شرط توافق الأعمدة. أما عملية الطرح (−) فهي الوحيدة بين عمليات المجموعات التي ليست تبديلية ولا تجميعية.",
+          "examTrapEn": "Recurring exam item: Cartesian Product is also known as Cross Product/Cross Join and combines pairs into single longer tuples without requiring union compatibility. Set Difference (−) is the set operation that is neither commutative nor associative.",
+          "linkedQuestionIds": [
+            "db-l7-600",
+            "db-l7-385",
+            "db-l7-386",
+            "db-l7-387"
+          ]
+        },
+        {
+          "id": "joins-division-and-aggregates",
+          "heading": "Joins (⋈), Division (÷), and Aggregate/Grouping Operations",
+          "headingAr": "عمليات الربط (Joins ⋈) والقسمة (Division ÷) والدوال التجميعية والتجميع",
+          "pages": "17–24",
+          "sourceFileId": "database-ii-lecture-07",
+          "summaryAr": "يُعد Join (⋈) اختصارًا للضرب الديكارتي متبوعًا بشرط اختيار، ويأتي في صور: Theta Join و Equijoin و Natural Join (∗ أو ⋈) و Outer Joins (Left/Right/Full). وتُستخدم القسمة R ÷ S للاستعلامات بصيغة «لكل» (For all)، وتُوسّع الدوال التجميعية (SUM, COUNT, AVG, MIN, MAX) الجبر العلائقي مع Grouping.",
+          "summaryEn": "Join (⋈) combines matching tuples from two relations and exists as Theta Join, Equijoin, Natural Join, and Outer Joins (Left, Right, Full). Division (R ÷ S) answers universal quantification ('for all') queries, while extended relational algebra adds Aggregate Functions (SUM, COUNT, AVG, MIN, MAX) with Grouping.",
+          "points": [
+            "Theta Join (R ⋈_θ S): يساوي σ_θ(R × S) ويسمح بأي شرط مقارنة (=, <, >, <=, >=, !=)؛ وإذا اقتصر الشرط على المساواة سُمي Equijoin.",
+            "Natural Join (R ∗ S أو R ⋈ S): يطابق تلقائيًا الأعمدة ذات الاسم المتشابه والـ Domain المتوافق ويزيل العمود المكرر من الناتج.",
+            "Outer Joins (Left ⟕, Right ⟖, Full ⟗): تحافظ على الصفوف غير المطابقة من أحد الجدولين أو كليهما بملء القيم المفقودة بـ NULL.",
+            "Division (R(Z) ÷ S(X) حيث X ⊆ Z و Y = Z − X): ترجع قيم Y في R المرتبطة بجميع صفوف X في S، وتُستخدم لأسئلة «الموظف الذي يعمل في كل المشاريع».",
+            "Aggregate & Grouping (<grouping attrs> ℱ <function list> (R)): تطبق دوال التجميع لكل مجموعة دون إزالة التكرار قبل التجميع."
+          ],
+          "pointsEn": [
+            "Theta Join (R ⋈_θ S) equals σ_θ(R × S) and supports arbitrary comparison operators; when restricted to equality, it is an Equijoin.",
+            "Natural Join (R ∗ S or R ⋈ S) automatically equates attributes sharing the same name and compatible domain, eliminating duplicate join columns.",
+            "Outer Joins (Left ⟕, Right ⟖, Full ⟗) preserve unmatched tuples from one or both relations by padding missing attributes with NULL.",
+            "Division (R(Z) ÷ S(X) where X ⊆ Z and Y = Z − X) returns Y-values in R associated with every X-tuple in S, answering universal ('for all') queries.",
+            "Aggregate & Grouping (<grouping attrs> ℱ <function list> (R)) computes aggregate functions per group in extended relational algebra."
+          ],
+          "examTrap": "الفرق بين Equijoin و Natural Join: في Equijoin يظهر عمودا الربط معًا في الناتج؛ أما في Natural Join فيُشترط تطابق الاسم ويُحذف العمود المكرر. كما أن Join عملية تجميعية (Associative) ويمكن تنفيذها بأي ترتيب.",
+          "examTrapEn": "Equijoin vs. Natural Join: Equijoin keeps both join columns in the output, whereas Natural Join matches same-named columns and removes the duplicate column. Join is associative.",
+          "linkedQuestionIds": [
+            "db-l7-600",
+            "db-l7-387",
+            "db-l7-388"
+          ]
+        },
+        {
+          "id": "relational-calculus-and-sql-blocks",
+          "heading": "Relational Calculus (TRC & DRC) and SQL Query Blocks",
+          "headingAr": "حساب العلائق (TRC و DRC) وكتل استعلامات SQL",
+          "pages": "25–30",
+          "sourceFileId": "database-ii-lecture-07-summary",
+          "summaryAr": "حساب العلائق لغة تصريحية غير إجرائية تستند إلى منطق الرتبة الأولى وتنقسم إلى شكلين: Tuple Relational Calculus (TRC) حيث المتغيرات تمثل صفوفًا، و Domain Relational Calculus (DRC) حيث المتغيرات تمثل قيم نطاقات الأعمدة. وعند ترجمة SQL إلى جبر علائقي يُقسّم الاستعلام إلى Query Blocks.",
+          "summaryEn": "Relational Calculus is a declarative, nonprocedural query language based on first-order predicate logic with two variants: Tuple Relational Calculus (TRC), where variables range over tuples, and Domain Relational Calculus (DRC), where variables range over attribute domains. When translating SQL for execution, queries are decomposed into Query Blocks.",
+          "points": [
+            "في TRC يُكتب الاستعلام على الصورة { t | P(t) } حيث t متغير صف (Tuple variable) و P(t) صيغة منطقية قد تستخدم المكممات ∀ و ∃.",
+            "في DRC يُكتب الاستعلام على الصورة { <x1, x2, ..., xn> | P(x1, ..., xn) } حيث المتغيرات تمثل قيم أعمدة فردية (Domain variables) وليس صفوفًا كاملة؛ وتعتمد عليه لغة QBE.",
+            "الاستعلام الآمن (Safe Expression) في حساب العلائق هو الذي ينتج عنه عدد محدود (Finite) من الصفوف من نطاق القيم الموجودة فعليًا في قاعدة البيانات.",
+            "عند ترجمة SQL إلى الجبر العلائقي، يمثل كل SELECT-FROM-WHERE (مع GROUP BY و HAVING) وحدة أساسية تُسمى Query Block، وتُفصل الاستعلامات المتداخلة (Nested queries) في كتل مستقلة."
+          ],
+          "pointsEn": [
+            "In TRC, queries have the form { t | P(t) }, where t is a tuple variable and P(t) is a predicate formula using logical connectives and quantifiers (∀, ∃).",
+            "In DRC, queries have the form { <x1, x2, ..., xn> | P(x1, ..., xn) }, where variables range over individual attribute domains rather than entire tuples (forming the basis of QBE).",
+            "A safe Relational Calculus expression is guaranteed to yield a finite number of tuples drawn from the domain of the database.",
+            "During SQL translation, each single SELECT-FROM-WHERE (plus GROUP BY/HAVING) unit forms a Query Block, with nested subqueries mapped to separate blocks."
+          ],
+          "examTrap": "إذا سُئلت عن نوعي (Variations) الـ Relational Calculus فهما: Tuple Relational Calculus (TRC) و Domain Relational Calculus (DRC). وكلاهما تصريحي غير إجرائي وبنفس القدرة التعبيرية للجبر العلائقي الآمن.",
+          "examTrapEn": "The two variations of Relational Calculus are Tuple Relational Calculus (TRC) and Domain Relational Calculus (DRC). Both are declarative (nonprocedural) and relationally complete.",
+          "linkedQuestionIds": [
+            "db-l7-598",
+            "db-l7-604"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Relational Algebra",
+          "ar": "الجبر العلائقي",
+          "meaning": "لغة استعلام إجرائية (Procedural) تتكون من مجموعة عمليات تأخذ علاقة أو علاقتين وتُنتج علاقة جديدة.",
+          "meaningEn": "A procedural query language consisting of a set of operations that take one or two relations as input and produce a new relation.",
+          "examNote": "تحدد تسلسل تنفيذ الاستعلام، وتُستخدم داخليًا لتمثيل خطط الاستعلام.",
+          "examNoteEn": "Specifies the evaluation sequence and serves as the internal representation for query execution.",
+          "page": 6
+        },
+        {
+          "term": "Relational Calculus (TRC & DRC)",
+          "ar": "حساب العلائق",
+          "meaning": "لغة استعلام تصريحية (Declarative / Nonprocedural) تصف البيانات المطلوبة بصيغة منطقية دون تحديد خطوات التنفيذ، ولها شكلان: TRC و DRC.",
+          "meaningEn": "A declarative (nonprocedural) query language specifying what data is retrieved using predicate logic without specifying how; has two variants: TRC and DRC.",
+          "examNote": "تذكر دائمًا أن TRC متغيراته صفوف، و DRC متغيراته قيم أعمدة (Domains).",
+          "examNoteEn": "Remember: TRC variables range over tuples, whereas DRC variables range over attribute domains.",
+          "page": 4
+        },
+        {
+          "term": "Data Dictionary",
+          "ar": "قاموس البيانات",
+          "meaning": "مستودع يحتوي على بيانات وصفية (Metadata) مثل مخطط قاعدة البيانات وقيود السلامة يولده مترجم DDL.",
+          "meaningEn": "A repository storing metadata such as database schema templates and integrity constraints generated by the DDL compiler.",
+          "examNote": "Metadata = Data about data.",
+          "examNoteEn": "Metadata = data about data.",
+          "page": 5
+        },
+        {
+          "term": "Cartesian Product (Cross Product)",
+          "ar": "الضرب الديكارتي",
+          "meaning": "عملية ثنائية تدمج كل صف من العلاقة الأولى مع كل صف من العلاقة الثانية لتكوين صفوف أطول.",
+          "meaningEn": "A binary operation that combines every tuple of the first relation with every tuple of the second relation into single longer tuples.",
+          "examNote": "درجة الناتج مجموع الدرجتين وعدد الصفوف حاصل ضرب العددين.",
+          "examNoteEn": "Output degree is the sum of degrees; cardinality is the product of cardinalities.",
+          "page": null
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Select & Project Output Dimensions",
+          "expression": "deg(σ_c(R)) = deg(R), |σ_c(R))| <= |R| | deg(π_A(R)) = |A|, |π_A(R)| <= |R|",
+          "variables": "deg هي درجة العلاقة (عدد الأعمدة)، |R| عدد الصفوف (Cardinality)، A قائمة الأعمدة المختارة.",
+          "variablesEn": "deg is relation degree (attribute count), |R| is cardinality (tuple count), and A is the projected attribute list.",
+          "whenToUse": "لتحديد عدد الأعمدة والصفوف الناتجة من عمليات Select و Project في أسئلة الاختياري.",
+          "whenToUseEn": "Use to determine output degree and cardinality bounds for Select and Project MCQs.",
+          "page": null
+        },
+        {
+          "name": "Cartesian Product & Division Rules",
+          "expression": "deg(R × S) = deg(R) + deg(S), |R × S| = |R| * |S| | R(Z) ÷ S(X) = π_Y(R) - π_Y((π_Y(R) × S) - R) where Y = Z - X",
+          "variables": "R و S علاقتان، X مجموعة جزئية من Z، و Y مكملة X في Z.",
+          "variablesEn": "R and S are relations, X ⊆ Z, and Y = Z − X.",
+          "whenToUse": "لحساب أبعاد الضرب الديكارتي أو التعبير عن القسمة باستخدام العمليات الأساسية الخمس.",
+          "whenToUseEn": "Use to compute Cartesian product dimensions or express Division using basic operators.",
+          "page": null
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Query Languages: Relational Algebra vs. TRC vs. DRC",
+          "columns": [
+            "اللغة",
+            "النوع",
+            "وحدة المتغير",
+            "يحدد خطوات التنفيذ؟"
+          ],
+          "columnsEn": [
+            "Language",
+            "Paradigm",
+            "Variable Unit",
+            "Specifies Execution Steps?"
+          ],
+          "rows": [
+            [
+              "Relational Algebra",
+              "إجرائية (Procedural)",
+              "علاقات كاملة (Relations)",
+              "نعم — تحدد تسلسل العمليات"
+            ],
+            [
+              "Tuple Relational Calculus (TRC)",
+              "تصريحية (Declarative)",
+              "متغير صف (Tuple Variable)",
+              "لا — تحدد النتيجة فقط"
+            ],
+            [
+              "Domain Relational Calculus (DRC)",
+              "تصريحية (Declarative)",
+              "متغير نطاق عمود (Domain Variable)",
+              "لا — تحدد النتيجة فقط"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Relational Algebra",
+              "Procedural",
+              "Whole relations",
+              "Yes — specifies sequence of operations"
+            ],
+            [
+              "Tuple Relational Calculus (TRC)",
+              "Declarative",
+              "Tuple variable",
+              "No — specifies what data is wanted only"
+            ],
+            [
+              "Domain Relational Calculus (DRC)",
+              "Declarative",
+              "Attribute domain variable",
+              "No — specifies what data is wanted only"
+            ]
+          ]
+        },
+        {
+          "title": "Relational Algebra Operators: Unary vs. Binary & Properties",
+          "columns": [
+            "العملية",
+            "التصنيف",
+            "شرط Union Compatible",
+            "تبديلية / تجميعية؟"
+          ],
+          "columnsEn": [
+            "Operation",
+            "Arity",
+            "Union Compatible Required?",
+            "Commutative / Associative?"
+          ],
+          "rows": [
+            [
+              "Select (σ) / Project (π) / Rename (ρ)",
+              "أحادية (Unary)",
+              "لا ينطبق",
+              "Select تبديلية؛ Project غير تبديلية"
+            ],
+            [
+              "Union (∪) / Intersection (∩)",
+              "ثنائية (Binary)",
+              "نعم (نفس الـ Degree والـ Domains)",
+              "تبديلية وتجميعية"
+            ],
+            [
+              "Set Difference (−)",
+              "ثنائية (Binary)",
+              "نعم (نفس الـ Degree والـ Domains)",
+              "ليست تبديلية ولا تجميعية"
+            ],
+            [
+              "Cartesian Product (×) / Join (⋈)",
+              "ثنائية (Binary)",
+              "لا",
+              "تبديلية وتجميعية كلٌ على حدة"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Select (σ) / Project (π) / Rename (ρ)",
+              "Unary",
+              "N/A",
+              "Select is commutative; Project is not"
+            ],
+            [
+              "Union (∪) / Intersection (∩)",
+              "Binary",
+              "Yes (same degree & domains)",
+              "Both commutative and associative"
+            ],
+            [
+              "Set Difference (−)",
+              "Binary",
+              "Yes (same degree & domains)",
+              "Neither commutative nor associative"
+            ],
+            [
+              "Cartesian Product (×) / Join (⋈)",
+              "Binary",
+              "No",
+              "Individually commutative and associative"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lec-08",
+      "order": 8,
+      "track": null,
+      "lectureNumbers": [
+        8
+      ],
+      "questionIdPrefixes": [
+        "db-l8-"
+      ],
+      "label": "Lec 08 — Query Processing & Optimization (Part 1)",
+      "labelAr": "المحاضرة الثامنة: معالجة الاستعلامات وتحسينها — الجزء الأول (Query Processing & Optimization)",
+      "sources": [
+        {
+          "fileId": "database-ii-lecture-08",
+          "title": "Database II - Lecture 08 (Query Processing & Optimization)",
+          "kind": "lecture",
+          "lecture": 8,
+          "sha256": "834b18304eda842df7cbaefe580cf5b12166517cb2562d8dbff0e683e4f38d8e"
+        }
+      ],
+      "overviewAr": "تبدأ المحاضرة الثامنة في شرح خطوات معالجة الاستعلام (Query Processing) من لحظة كتابة استعلام SQL حتى تنفيذه: المسح المعجمي (Scanning)، والتحليل النحوي (Parsing)، والتحقق الدلالي (Validating)، ثم الترجمة إلى تعبير جبر علائقي وشجرة استعلام (Query Tree). وتوضح قواعد التحسين الاستدلالي (Heuristic Optimization) لتقليل أحجام النتائج الوسيطة عبر دفع عمليات Select و Project لأسفل الشجرة وتحويل تتابع Select و Cartesian Product إلى Join، مع استعراض استراتيجيات التنفيذ مثل الفرز الخارجي والأنابيب (Pipelining) مقابل التخزين المؤقت (Materialization).",
+      "overviewEn": "Lecture 8 introduces Query Processing and Optimization from SQL submission to execution: scanning, parsing, validating, translating into relational algebra and query trees, and applying heuristic optimization rules. It explains how pushing Select and Project operations down the query tree shrinks intermediate results, how Select followed by Cartesian Product converts into Join, and compares execution strategies including external sorting, selection/join algorithms, and pipelining versus materialization.",
+      "sections": [
+        {
+          "id": "query-processing-pipeline-steps",
+          "heading": "Query Processing Steps: Scanning, Parsing, Validating & Optimization",
+          "headingAr": "مراحل معالجة الاستعلام: Scanning و Parsing و Validating والتحسين",
+          "pages": "3–6",
+          "sourceFileId": "database-ii-lecture-08",
+          "summaryAr": "تمر معالجة استعلام SQL بسلسلة أنشطة منظمة تبدأ بتفكيك النص إلى وحدات لغوية (Scanning)، ثم فحص صحة القواعد النحوية (Parsing)، ثم التحقق من وجود الجداول والأعمدة في الـ Catalog (Validating)، وبعدها اختيار أفضل خطة تنفيذ (Query Optimization) وتوليد الكود وتنفيذه.",
+          "summaryEn": "SQL query processing follows a structured pipeline: the scanner extracts query tokens, the parser checks syntactic grammar, the validator verifies attribute and relation names against the system catalog, the query optimizer selects an efficient execution strategy, and code generation/runtime executes the plan.",
+          "points": [
+            "Scanner (المحلل المعجمي): يتعرف على الكلمات والرموز الأساسية في الاستعلام (Identifies query tokens) مثل SELECT و FROM وأسماء الأعمدة.",
+            "Parser (المحلل النحوي): يفحص البنية النحوية للاستعلام (Checks query grammar/syntax) ويبني شجرة التحليل الأولية.",
+            "Validator (المدقق): يتحقق من أن جميع أسماء العلاقات (Relations) والأعمدة (Attributes) موجودة فعلًا ومصرّح بها في الـ Data Dictionary.",
+            "Query Optimizer (محسن الاستعلام): يختار أكثر استراتيجية تنفيذ كفاءة وأقل تكلفة من بين عدة خطط مكافئة قبل توليد الكود التنفيذي (Code Generation)."
+          ],
+          "pointsEn": [
+            "Scanner: identifies the individual query tokens (keywords, identifiers, operators) from the SQL string.",
+            "Parser: verifies the query syntax against the SQL grammar and produces an initial parse structure.",
+            "Validator: checks that all referenced relation and attribute names exist and are valid according to the metadata catalog.",
+            "Query Optimizer: chooses an efficient execution strategy among equivalent alternatives before code generation and runtime execution."
+          ],
+          "examTrap": "التمييز بين الثلاثي الأول في الأسئلة: Scanner مسؤول عن Tokens، و Parser مسؤول عن Syntax/Grammar، و Validator مسؤول عن التحقق من أسماء Attributes & Relations.",
+          "examTrapEn": "Keep the front-end trio distinct: Scanner identifies tokens, Parser checks grammar/syntax, and Validator checks attribute and relation names.",
+          "linkedQuestionIds": [
+            "db-l8-587",
+            "db-l8-612"
+          ]
+        },
+        {
+          "id": "query-trees-and-representation",
+          "heading": "Translating Queries into Relational Algebra & Query Trees",
+          "headingAr": "ترجمة الاستعلامات إلى شجرة الاستعلام (Query Tree / Evaluation Tree)",
+          "pages": "5–6",
+          "sourceFileId": "database-ii-lecture-08",
+          "summaryAr": "تُمثل شجرة الاستعلام (Query Tree أو Query Execution Tree) الاستعلام داخليًا كشجرة بيانات؛ حيث تمثل العقد الطرفية (Leaf Nodes) جداول قاعدة البيانات الأساسية (Base Relations)، بينما تمثل العقد الداخلية (Internal Nodes) عمليات الجبر العلائقي، ويكون التنفيذ من الأسفل للأعلى.",
+          "summaryEn": "A Query Tree (also called a query evaluation or execution tree) represents a relational algebra expression internally: leaf nodes represent the base relations, internal nodes represent relational algebra operators, and execution flows bottom-up toward the root.",
+          "points": [
+            "كل استعلام SQL يمكن أن يقابله العديد من أشجار الاستعلام المكافئة منطقيًا (Many equivalent query trees) والتي تعطي نفس النتيجة النهائية بتكلفة مختلفة.",
+            "العقد الطرفية (Leaf Nodes) في شجرة الاستعلام تمثل دائمًا العلاقات الأساسية (Base Relations) المخزنة.",
+            "العقد الداخلية (Internal Nodes) تمثل عمليات الجبر العلائقي (مثل σ و π و ⋈ و ×) التي تُطبق على مخرجات العقد الأبناء.",
+            "تُنفّذ الشجرة من الأسفل إلى الأعلى (Bottom-up) حتى نصل للجذر الذي يُخرج نتيجة الاستعلام النهائية."
+          ],
+          "pointsEn": [
+            "Each SQL query can correspond to many logically equivalent query trees that yield identical results at vastly different costs.",
+            "Leaf nodes in a query tree always represent the base relations of the database.",
+            "Internal nodes represent relational algebra operations (such as σ, π, ⋈, ×) applied to the results of their child subtrees.",
+            "Execution proceeds bottom-up from the leaf relations to the root node producing the final query result."
+          ],
+          "examTrap": "نقطتان ثابتتان في الصح والغلط والاختياري: (1) الجداول الأساسية (Base relations) تُمثّل في الـ Leaf nodes، و(2) الاستعلام الواحد له أشجار استعلام كثيرة مكافئة (Many/Multiple query trees) وليس شجرة واحدة فقط!",
+          "examTrapEn": "Two classic exam checks: (1) Base relations are represented by Leaf nodes, and (2) Each query corresponds to many equivalent query trees (not just a single unique tree).",
+          "linkedQuestionIds": [
+            "db-l8-602",
+            "db-l8-609"
+          ]
+        },
+        {
+          "id": "heuristic-optimization-and-equivalence",
+          "heading": "Heuristic Optimization & Algebraic Equivalence Rules",
+          "headingAr": "التحسين الاستدلالي (Heuristic Optimization) وقواعد التكافؤ الجبري",
+          "pages": "4–6",
+          "sourceFileId": "database-ii-lecture-08",
+          "summaryAr": "القاعدة الذهبية في التحسين الاستدلالي هي تنفيذ العمليات التي تقلل حجم النتائج الوسيطة أولًا؛ أي دفع عمليات Select (σ) و Project (π) لأسفل الشجرة قبل عمليات Join أو Cartesian Product، مع دمج Select مع Cartesian Product لتحويلهما إلى Join.",
+          "summaryEn": "The core heuristic rule is to execute operations that shrink intermediate result sizes as early as possible—pushing Select (σ) and Project (π) down the query tree before binary operations like Join or Cartesian Product, and replacing Select-over-Cartesian-Product sequences with Join operations.",
+          "points": [
+            "الضرب الديكارتي وحده (R × S) مكلف وعديم الفائدة غالبًا إلا إذا تبعه اختيار يطابق قيم الأعمدة، وعندها يُدمجان فورًا إلى Join: σ_c(R × S) ≡ R ⋈_c S.",
+            "تجزئة الاختيارات (Cascade of σ): σ_{c1 ∧ c2}(R) ≡ σ_{c1}(σ_{c2}(R)) لتمرير كل شرط إلى الفرع الخاص بجدوله أسفل الشجرة.",
+            "اختزال الإسقاطات المتتالية (Cascade of π): π_{List1}(π_{List2}(...π_{Listn}(R))) ≡ π_{List1}(R) بشرط احتواء القوائم الأعلى على القوائم الأدنى.",
+            "تنفيذ الاختيار الأكثر تقييدًا (Most restrictive selection) أولًا يقلل عدد الصفوف المنقولة للعمليات التالية."
+          ],
+          "pointsEn": [
+            "Cartesian Product alone is rarely useful; a sequence of Select followed by Cartesian Product converts directly into a Join: σ_c(R × S) ≡ R ⋈_c S.",
+            "Cascade of Selections: σ_{c1 ∧ c2}(R) ≡ σ_{c1}(σ_{c2}(R)), allowing individual predicates to be pushed down to their respective base relations.",
+            "Cascade of Projections: π_{List1}(π_{List2}(...π_{Listn}(R))) ≡ π_{List1}(R) when List1 ⊆ List2 ⊆ ... ⊆ Listn, keeping only needed attributes.",
+            "Applying the most restrictive selections and projections early dramatically reduces intermediate tuple counts."
+          ],
+          "examTrap": "انتبه في تبسيط تتابع الإسقاطات: π_List1(π_List2(...(π_Listn(R)))) تساوي دائمًا الإسقاط الخارجي الأخير π_List1(R) فقط (وليس Listn)؛ كما أن تتابع Select بعد Cartesian Product يتحول إلى Join.",
+          "examTrapEn": "In nested projections, π_List1(π_List2(...(π_Listn(R)))) simplifies to the outermost projection π_List1(R) (not Listn). Also, Select over Cartesian Product converts into Join.",
+          "linkedQuestionIds": [
+            "db-l8-601",
+            "db-l8-613"
+          ]
+        },
+        {
+          "id": "execution-strategies-and-transactional-context",
+          "heading": "Execution Strategies: External Sort, Pipelining vs. Materialization & Transactional Guarantees",
+          "headingAr": "استراتيجيات التنفيذ: الفرز الخارجي، Pipelining مقابل Materialization، وسياق المعاملات",
+          "pages": "—",
+          "sourceFileId": "database-ii-lecture-08",
+          "summaryAr": "بعد بناء شجرة الاستعلام المحسنة، يختار المحسن خوارزميات التنفيذ (كالفرز الخارجي External Sort-Merge وخوارزميات الاختيار والربط) وأسلوب تمرير البيانات بين العقد: Pipelining لتمرير الصفوف مباشرة في الذاكرة مقابل Materialization لحفظ الجداول الوسيطة، مع التزام التنفيذ بخصائص ACID للمعاملات.",
+          "summaryEn": "Once the optimized query tree is formed, the engine selects physical algorithms (external sorting, indexed/scan selection, join methods) and dataflow strategy—Pipelining (streaming tuples directly between operators) vs. Materialization (writing intermediate results to temporary storage)—while execution respects ACID transactional guarantees.",
+          "points": [
+            "External Sorting (الفرز الخارجي): يُستخدم لفرز بيانات أكبر من الذاكرة الرئيسية عبر مرحلتين (توليد أجزاء مرتبة Sorted Runs ثم دمجها Merging)، ويخدم عمليات ORDER BY و Sort-Merge Join وإزالة التكرار.",
+            "Pipelining vs. Materialization: يمرر Pipelining صفوف الناتج مباشرة للعملية التالية في الذاكرة لتقليل قراءة وكتابة القرص، بينما يكتب Materialization الناتج الوسيط مؤقتًا على القرص.",
+            "Cost-Based Optimization: يقارن بين البدائل باستخدام إحصائيات الكتالوج (حجم الجداول، الفهارس، الانتقائية) لاختيار أقل خطة تكلفة.",
+            "سياق المعاملات أثناء تنفيذ الاستعلامات: المعاملة التي تنفذ عملياتها بنجاح تصل لحالة Committed وتضمن Isolation عدم تداخل التعديلات المتزامنة، وتضمن Durability بقاء التغييرات دائمة بعد الانتهاء، مع منع مشكلة Lost Update."
+          ],
+          "pointsEn": [
+            "External Sorting sorts datasets exceeding RAM in two phases (creating sorted runs and merging them), supporting ORDER BY, Sort-Merge Join, and duplicate elimination.",
+            "Pipelining streams output tuples directly to the parent operator in memory to avoid disk I/O, whereas Materialization buffers intermediate tables on disk.",
+            "Cost-Based Optimization compares physical plans using catalog statistics (relation sizes, indexes, selectivity) to pick the minimum-cost execution plan.",
+            "Transactional execution context: a transaction completing successfully becomes Committed, Isolation keeps concurrent executions separated, Durability ensures committed changes persist permanently, and concurrency control prevents Lost Update overwrites."
+          ],
+          "examTrap": "فرق مهم: التحسين الاستدلالي (Heuristic) يعيد ترتيب الشجرة بقواعد عامة ثابتة (دفع σ و π لأسفل)، بينما التحسين المبني على التكلفة (Cost-Based) يقدّر تكلفة القرص والخوارزميات الفعلية. وفي مراجعة ACID، إتمام المعاملة بنجاح = Committed، والكتابة فوق تعديل معاملة أخرى = Lost Update.",
+          "examTrapEn": "Heuristic optimization restructures the query tree via general rules (pushing σ and π down), whereas Cost-Based optimization estimates I/O cost across physical algorithms. In ACID review: successful completion = Committed, and overwriting another transaction's changes = Lost Update.",
+          "linkedQuestionIds": [
+            "db-l8-553",
+            "db-l8-554",
+            "db-l8-555",
+            "db-l8-556"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Scanner & Parser",
+          "ar": "المحلل المعجمي والمحلل النحوي",
+          "meaning": "يمثلان أول مرحلتين في معالجة الاستعلام: يتعرف Scanner على الرموز (Tokens) ويتحقق Parser من صحة الصياغة النحوية (Grammar).",
+          "meaningEn": "The first two stages of query processing: the Scanner identifies query tokens and the Parser validates syntactic grammar.",
+          "examNote": "يليهما Validator لفحص أسماء الجداول والأعمدة في الكتالوج.",
+          "examNoteEn": "Followed by the Validator to check relation and attribute names in the catalog.",
+          "page": null
+        },
+        {
+          "term": "Query Tree",
+          "ar": "شجرة الاستعلام",
+          "meaning": "بنية شجرية تمثل تعبير الجبر العلائقي داخليًا؛ أوراقها (Leaves) الجداول الأساسية وعقدها الداخلية العمليات العلائقية.",
+          "meaningEn": "A tree data structure representing a relational algebra query internally, with base relations at leaf nodes and relational operators at internal nodes.",
+          "examNote": "تُعرف أيضًا بـ Query Evaluation Tree أو Query Execution Tree.",
+          "examNoteEn": "Also known as a query evaluation tree or query execution tree.",
+          "page": 5
+        },
+        {
+          "term": "Heuristic Optimization",
+          "ar": "التحسين الاستدلالي",
+          "meaning": "تعديل شجرة الاستعلام باستخدام قواعد تحويل جبري لتقليل حجم النتائج الوسيطة مثل تنفيذ Select و Project مبكرًا.",
+          "meaningEn": "Transforming a query tree using algebraic equivalence rules to minimize intermediate result sizes, such as pushing Select and Project downward.",
+          "examNote": "القاعدة الرئيسية: تقليل حجم النتائج الوسيطة قبل العمليات الثنائية كالربط.",
+          "examNoteEn": "Main heuristic: apply size-reducing operations before joins or Cartesian products.",
+          "page": null
+        },
+        {
+          "term": "Pipelining vs. Materialization",
+          "ar": "التمرير المتدفق مقابل التخزين الوسيط",
+          "meaning": "في Pipelining تُمرّر الصفوف مباشرة من عملية لأخرى دون حفظها على القرص؛ أما Materialization فتُكتب النتائج الوسيطة على القرص قبل قراءتها في الخطوة التالية.",
+          "meaningEn": "In pipelining, tuples stream directly from one operator to the next without disk writes; in materialization, intermediate results are written to temporary storage.",
+          "examNote": "Pipelining يقلل عمليات القرص I/O.",
+          "examNoteEn": "Pipelining significantly reduces disk I/O.",
+          "page": null
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Select + Cartesian Product to Join",
+          "expression": "σ_c(R × S) = R ⋈_c S",
+          "variables": "c شرط ربط بين أعمدة العلاقة R وأعمدة العلاقة S.",
+          "variablesEn": "c is a join condition comparing attributes of R and S.",
+          "whenToUse": "عند تحويل شجرة استعلام أولية تحتوي على ضرب ديكارتي متبوع باختيار إلى شجرة محسنة.",
+          "whenToUseEn": "Use when optimizing an initial query tree containing a Cartesian Product followed by a Selection.",
+          "page": 4
+        },
+        {
+          "name": "Cascade of Projections",
+          "expression": "π_List1(π_List2(...(π_Listn(R))...)) = π_List1(R), where List1 ⊆ List2 ⊆ ... ⊆ Listn",
+          "variables": "List1..Listn قوائم أعمدة متداخلة حيث القائمة الخارجية هي الأضيق.",
+          "variablesEn": "List1..Listn are nested attribute lists where the outermost list is a subset of inner lists.",
+          "whenToUse": "لتبسيط الإسقاطات المتتالية في قواعد التكافؤ الجبري.",
+          "whenToUseEn": "Use to collapse cascaded projections during algebraic optimization.",
+          "page": null
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Query Processing Pipeline Stages",
+          "columns": [
+            "المرحلة",
+            "المسؤولية الأساسية",
+            "المدخل",
+            "المخرج"
+          ],
+          "columnsEn": [
+            "Stage",
+            "Primary Responsibility",
+            "Input",
+            "Output"
+          ],
+          "rows": [
+            [
+              "Scanner",
+              "استخراج وتحديد الكلمات والرموز (Query tokens)",
+              "نص استعلام SQL",
+              "سلسلة Tokens"
+            ],
+            [
+              "Parser",
+              "فحص القواعد النحوية (Syntax / Grammar)",
+              "سلسلة Tokens",
+              "Parse Tree"
+            ],
+            [
+              "Validator",
+              "التحقق من وجود الجداول والأعمدة في الكتالوج",
+              "Parse Tree",
+              "Validated Query Tree"
+            ],
+            [
+              "Optimizer",
+              "إعادة الهيكلة الاستدلالية واختيار خطة أقل تكلفة",
+              "Initial Relational Algebra Tree",
+              "Execution Plan"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Scanner",
+              "Identify query tokens from raw SQL text",
+              "SQL query string",
+              "Token stream"
+            ],
+            [
+              "Parser",
+              "Verify syntactic grammar rules",
+              "Token stream",
+              "Parse tree"
+            ],
+            [
+              "Validator",
+              "Verify relation and attribute names against catalog",
+              "Parse tree",
+              "Validated query tree"
+            ],
+            [
+              "Optimizer",
+              "Apply heuristics and select lowest-cost physical plan",
+              "Initial relational algebra tree",
+              "Execution plan"
+            ]
+          ]
+        },
+        {
+          "title": "Pipelining vs. Materialization",
+          "columns": [
+            "وجه المقارنة",
+            "Pipelining",
+            "Materialization"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "Pipelining",
+            "Materialization"
+          ],
+          "rows": [
+            [
+              "تخزين النتائج الوسيطة",
+              "لا تُحفظ على القرص؛ تُمرر في الذاكرة فورًا",
+              "تُكتب في جداول مؤقتة على القرص"
+            ],
+            [
+              "تكلفة القرص (Disk I/O)",
+              "منخفضة جدًا",
+              "مرتفعة بسبب القراءة والكتابة الوسيطة"
+            ],
+            [
+              "ملاءمة العمليات",
+              "عمليات البث الصفّي مثل Select و Project",
+              "العمليات المجمعة أو التي تحتاج فرزًا كاملًا"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Intermediate Storage",
+              "Not stored on disk; streamed in memory",
+              "Written to temporary disk relations"
+            ],
+            [
+              "Disk I/O Cost",
+              "Very low",
+              "Higher due to intermediate writes and reads"
+            ],
+            [
+              "Best Suited For",
+              "Tuple-at-a-time operators (Select, Project)",
+              "Blocking operators (full Sort, certain Joins)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lec-09",
+      "order": 9,
+      "track": null,
+      "lectureNumbers": [
+        9
+      ],
+      "questionIdPrefixes": [
+        "db-l9-"
+      ],
+      "label": "Lec 09 — Query Cost, Optimization (Part 2) & Distributed Foundations",
+      "labelAr": "المحاضرة التاسعة: قياس تكلفة الاستعلام وتحسينها (الجزء الثاني) وأسس التوزيع",
+      "sources": [
+        {
+          "fileId": "database-ii-lecture-09",
+          "title": "Database II - Lecture 09 (Distributed Databases I)",
+          "kind": "lecture",
+          "lecture": 9,
+          "sha256": "bf664bddeae120a0f295e57c665f522e502a15d7ca8bc1d1517e884ad900694e"
+        },
+        {
+          "fileId": "database-ii-lecture-09-summary",
+          "title": "ملخص المحاضرة 09 — Distributed Databases I",
+          "kind": "summary",
+          "lecture": 9,
+          "sha256": "43db72eaad8258a0fc54324825b5e160add0ea6537dbb19ad8e8435d1a77c65d"
+        }
+      ],
+      "overviewAr": "تستكمل المحاضرة التاسعة موضوع معالجة الاستعلامات وتحسينها (الجزء الثاني) بالتركيز على قياس تكلفة خطط التنفيذ (Query Cost) والعوامل المؤثرة فيها: الوصول للقرص (Disk Access) كعامل مهيمن، ووقت المعالج (CPU Time) الذي يُتجاهل عادة في التقدير، وتكلفة الاتصال (Communication Cost) في قواعد البيانات الموزعة والمتوازية. ثم تغطي خوارزميات التنفيذ (Index Scan مقابل Linear Scan، والفرز الخارجي، وخوارزميات Join)، وحسابات الانتقائية وحجم الناتج (Selectivity & Cardinality)، مع التمهيد للامتدادات المعمارية في قواعد البيانات الموزعة.",
+      "overviewEn": "Lecture 9 continues Query Processing and Optimization (Part 2), focusing on measuring query evaluation cost across disk access (the dominant factor), CPU time (typically ignored in cost models), and communication cost in distributed and parallel databases. It also covers execution algorithms (index scans, external sorting phases, and join efficiency), selectivity and cardinality estimation, and how these cost models extend to distributed architectures with fragmentation, replication, and transparency.",
+      "sections": [
+        {
+          "id": "query-cost-components-and-disk-access",
+          "heading": "Measure of Query Cost: Disk Access, CPU Time & Communication Cost",
+          "headingAr": "مكونات تكلفة الاستعلام: الوصول للقرص (Disk Access) ووقت المعالج والاتصال",
+          "pages": "4–6",
+          "sourceFileId": "database-ii-lecture-09",
+          "summaryAr": "توجد عدة خطط تنفيذ (Evaluation Plans) لنفس الاستعلام، وتقارن التكلفة عبر 3 عوامل رئيسية: الوصول للقرص (Disk Access)، ووقت المعالج (CPU Time)، وتكلفة الاتصال عبر الشبكة (Communication Cost). وبما أن القرص أبطأ بكثير من الذاكرة والمعالج، فإن وقت القرص هو العامل المهيمن.",
+          "summaryEn": "Multiple evaluation plans exist for a single query, and optimizers compare them using three cost factors: disk access, CPU execution time, and communication cost in distributed/parallel systems. Because disk I/O is far slower than RAM and CPU, disk access dominates query cost, while CPU time is typically ignored in centralized cost models.",
+          "points": [
+            "العوامل الثلاثة لتكلفة الاستعلام: (1) Disk access (قراءة/كتابة البلوكات)، (2) CPU time (وقت المعالجة)، (3) Cost of communication (تكلفة نقل البيانات في الأنظمة الموزعة والمتوازية).",
+            "يُعد Disk access العامل المهيمن (Dominant factor) لأن سرعة المعالج والذاكرة (RAM) أسرع بمراحل من سرعة القرص الصلب.",
+            "يُتجاهل CPU time عادةً في تقدير التكلفة لصعوبة حسابه بدقة وصغر أثره مقارنة بعمليات الإدخال والإخراج من القرص.",
+            "تكلفة الاتصال (Communication cost) لا تظهر في قواعد البيانات المركزية البسيطة، لكنها تصبح مؤثرة جدًا في الأنظمة الموزعة."
+          ],
+          "pointsEn": [
+            "Three factors contribute to query cost: (1) Disk access, (2) CPU time to execute the query, and (3) Communication cost in distributed and parallel database systems.",
+            "Disk access is the dominant cost factor in query execution because CPU and memory speeds are orders of magnitude faster than disk I/O.",
+            "CPU time is comparatively harder to estimate and is ignored in most standard query cost estimations.",
+            "Communication cost does not apply to simple centralized databases, though it becomes critical in distributed architectures."
+          ],
+          "examTrap": "سؤال مكرر: العامل الأكثر سيطرة في تكلفة الاستعلام هو Disk Access، بينما العامل الذي يُتجاهل في أغلب التقديرات هو CPU Time (وتكلفة الاتصال لا تهم في الأنظمة المركزية).",
+          "examTrapEn": "Frequent MCQ: Disk access is the dominant query cost factor, while CPU time is the metric ignored in most query cost estimations (and communication cost does not matter in centralized DBs).",
+          "linkedQuestionIds": [
+            "db-l9-614",
+            "db-l9-470"
+          ]
+        },
+        {
+          "id": "selection-sorting-and-join-algorithms",
+          "heading": "Physical Execution Algorithms: Index Scan, External Sort & Join Methods",
+          "headingAr": "خوارزميات التنفيذ الفيزيائية: الفهارس والفرز الخارجي وخوارزميات الربط",
+          "pages": "6–14",
+          "sourceFileId": "database-ii-lecture-09-summary",
+          "summaryAr": "تنخفض عمليات القرص بشدة عند استخدام الفهارس (Index Scan) بدل المسح الخطي. وفي الفرز الخارجي تُقسّم العملية لمرحلتين: توليد السلاسل المرتبة وكتابتها على القرص (Run Generation) ثم الدمج (Merging). أما في الربط فـ Nested-Loop Join هو الأقل كفاءة للبيانات الكبيرة غير المفهرسة وغير المرتبة.",
+          "summaryEn": "Disk seeks drop sharply when selection predicates match indexed attributes (Index Scan). External sorting splits into run generation (sorting memory-sized chunks and writing sorted blocks back to disk) and merging. For joining large, unsorted datasets without indexes, Nested-Loop Join is the least efficient strategy.",
+          "points": [
+            "Selection مع وجود فهرس (Index): إذا كان للعمود في شرط الاختيار فهرس (B+-tree أو Hash)، تُنفذ العملية باستخدام Index Scan مما يتطلب Disk seeks أقل بكثير من Linear Search.",
+            "External Sorting (الفرز الخارجي): في مرحلة Run Generation (Sorting phase) تُقرأ كتل بحجم الذاكرة وتُفرز ثم تُكتب كـ Sorted runs على القرص؛ ثم تأتي مرحلة Merging لدمجها.",
+            "Join Algorithms: خوارزمية Nested-Loop Join البسيطة تقارن كل صف من الجدول الخارجي مع كل صف من الجدول الداخلي، لذا فهي الأقل كفاءة للبيانات الكبيرة غير المرتبة (مقارنة بـ Sort-Merge Join و Hash Join).",
+            "Natural Join: لا يُستخدم إلا إذا كان للجدولين عمودان لهما نفس الاسم (Same name) ونفس الـ Domain المتوافق."
+          ],
+          "pointsEn": [
+            "Indexed Selection: when the selection condition attribute has an index, an Index Scan requires far fewer disk seeks than a sequential scan.",
+            "External Sorting: the Run Generation phase sorts memory-sized chunks and writes sorted runs back to disk, followed by the Merging phase.",
+            "Join Algorithms: simple Nested-Loop Join is the least efficient choice for large, unsorted datasets compared to Sort-Merge Join or Hash Join.",
+            "Natural Join: applies only when the two relations share attributes with the exact same name and compatible domain."
+          ],
+          "examTrap": "ثلاث أسئلة ثابتة: (1) شرط Select عليه فهرس -> Index Scan (أقل Disk seeks). (2) المرحلة التي تكتب فيها الكتل المرتبة على القرص في الفرز الخارجي -> Run generation (Sorting phase). (3) أضعف خوارزمية ربط للبيانات الكبيرة غير المرتبة -> Nested-Loop Join.",
+          "examTrapEn": "Three classic exam items: (1) Indexed selection uses Index Scan (fewer disk seeks). (2) Writing sorted runs back to disk occurs in Run Generation. (3) Least efficient join for large unsorted data is Nested-Loop Join.",
+          "linkedQuestionIds": [
+            "db-l9-559",
+            "db-l9-560",
+            "db-l9-467",
+            "db-l9-468",
+            "db-l9-469"
+          ]
+        },
+        {
+          "id": "selectivity-cardinality-and-expression-validity",
+          "heading": "Selectivity, Cardinality Estimation & Valid Relational Expressions",
+          "headingAr": "تقدير الانتقائية (Selectivity) وعدد الصفوف (Cardinality) وصحة التعبيرات",
+          "pages": "10–15",
+          "sourceFileId": "database-ii-lecture-09",
+          "summaryAr": "لتقدير تكلفة خطة التنفيذ يحسب المحسن عدد الصفوف المتوقع (Cardinality) باستخدام الانتقائية (Selectivity): |σ_c(R)| = s × |R|. كما يتحقق من صحة تعبيرات الجبر العلائقي، لأن إسقاط عمود ثم تطبيق Select عليه لاحقًا يجعل التعبير غير صالح (Invalid).",
+          "summaryEn": "To estimate plan cost, the optimizer predicts output cardinality from attribute selectivity: |σ_c(R)| = selectivity × |R|. It also verifies expression validity—for instance, projecting out an attribute before applying a selection on it produces an invalid expression.",
+          "points": [
+            "حساب الـ Cardinality عبر Selectivity: إذا كان |R| = 1000 وكانت انتقائية الشرط s = 0.1، فإن عدد الصفوف المتوقع = 1000 × 0.1 = 100 صف.",
+            "تقدير Cardinality لعملية Project π_{x,y,z}(S): قد يساوي |S| (عند تضمين مفتاح أو عدم وجود تكرار) أو يكون أقل من |S| بعد إزالة التكرار؛ لذا يجب فهم دلالة السؤال حول تضمين المفتاح أو عدمه.",
+            "صحة التعبير الجبري: التعبير σ_{Dno>=1000}(π_{Fname,Lname,Salary}(Employee)) غير صالح (Invalid) لأن عمود Dno تم حذفه في عملية Project الداخلية قبل وصوله إلى Select الخارجية.",
+            "قواعد التحسين تحافظ على وجود كل الأعمدة المطلوبة للشروط والربط قبل تنفيذ أي إسقاط مبكر."
+          ],
+          "pointsEn": [
+            "Selectivity-based Cardinality: if |R| = 1000 and selectivity of condition x is 0.1, estimated output cardinality = 1000 × 0.1 = 100 tuples.",
+            "Projection Cardinality π_{x,y,z}(S): equals |S| when a key is included (or under multiset/duplicate-preserving evaluation), and is at most |S| when duplicate elimination applies.",
+            "Expression Validity: σ_{Dno>=1000}(π_{Fname,Lname,Salary}(Employee)) is INVALID because Dno was projected away before the outer selection could reference it.",
+            "Query tree transformations must preserve every attribute referenced by ancestor operators before pushing projections downward."
+          ],
+          "examTrap": "افحص ترتيب الأقواس في أسئلة صحة التعبير الجبري: لو Project الداخلية لا تحتوي العمود المستخدم في Select الخارجية فالتعبير Invalid فورًا! وفي مسائل الانتقائية اضرب Cardinality × Selectivity.",
+          "examTrapEn": "Always check parentheses in expression-validity questions: if an inner Project drops an attribute needed by an outer Select, the expression is immediately Invalid! For selectivity problems, multiply Cardinality × Selectivity.",
+          "linkedQuestionIds": [
+            "db-l9-561",
+            "db-l9-562",
+            "db-l9-563"
+          ]
+        },
+        {
+          "id": "distributed-architecture-and-cost-extensions",
+          "heading": "Distributed Architecture Extensions: Communication Cost, Fragmentation, Replication & Transparency",
+          "headingAr": "امتدادات الأنظمة الموزعة: تكلفة الاتصال والتجزئة والنسخ والشفافية",
+          "pages": "4–5",
+          "sourceFileId": "database-ii-lecture-09-summary",
+          "summaryAr": "عند انتقال نظام قاعدة البيانات من البيئة المركزية إلى الموزعة، يتغير نموذج التكلفة ليضم تكلفة نقل البيانات عبر الشبكة (Communication Cost)، ويعتمد المخطط الموزع على ثلاثة مفاهيم معمارية أساسية: التجزئة (Fragmentation)، والنسخ المتماثل (Replication)، والشفافية (Transparency).",
+          "summaryEn": "Extending database systems from centralized to distributed architectures introduces network communication cost into query optimization and relies on three core design pillars: data fragmentation (splitting relations across sites), replication (redundant copies at multiple sites for availability and local reads), and distribution transparency (hiding physical placement from users).",
+          "points": [
+            "Communication Cost (تكلفة الاتصال): حجم البيانات المنقولة بين المواقع عبر الشبكة وزمن التأخير يصبحان جزءًا أساسيًا من دالة تكلفة الاستعلام الموزع.",
+            "Fragmentation (التجزئة): تقسيم العلاقة إلى أجزاء أصغر تُخزن في مواقع مختلفة (أفقيًا بالصفوف، أو رأسيًا بالأعمدة، أو مختلطًا) لتقريب البيانات من مستخدميها وتقليل النقل.",
+            "Replication (النسخ المتماثل): تخزين نسخة من العلاقة أو الجزء في موقعين أو أكثر لزيادة التوافر (Availability) وتسريع القراءة المحلية على حساب تكلفة تحديث النسخ.",
+            "Distribution Transparency (شفافية التوزيع): جعل المستخدم يتعامل مع قاعدة البيانات الموزعة وكأنها قاعدة بيانات واحدة متصلة دون معرفة موقع كل جدول أو نسخه."
+          ],
+          "pointsEn": [
+            "Communication Cost: network transfer volume and latency between sites become critical terms in distributed query cost estimation.",
+            "Fragmentation: dividing relations into smaller horizontal, vertical, or hybrid fragments placed near the sites that access them most.",
+            "Replication: storing redundant copies at two or more sites to improve read locality and fault tolerance, trading off higher update coordination cost.",
+            "Distribution Transparency: hiding fragmentation, replication, and physical site locations so users perceive one unified logical database."
+          ],
+          "examTrap": "في القاعدة المركزية تُهمل تكلفة الاتصال (Communication cost)، بينما في الأنظمة الموزعة والمتوازية تصبح عنصرًا أساسيًا يحدد مكان تنفيذ عمليات Join ونقل النتائج.",
+          "examTrapEn": "Communication cost is ignored in centralized databases, whereas in distributed and parallel systems it strongly influences where joins and data transfers occur.",
+          "linkedQuestionIds": [
+            "db-l9-614"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Query Cost",
+          "ar": "تكلفة الاستعلام",
+          "meaning": "مقياس تقديري للموارد اللازمة لتنفيذ خطة استعلام، ويشمل الوصول للقرص ووقت المعالج وتكلفة الاتصال الشبكي.",
+          "meaningEn": "An estimated measure of resources required to execute a query evaluation plan, comprising disk access, CPU time, and communication cost.",
+          "examNote": "الوصول للقرص هو العامل المهيمن و CPU Time يُتجاهل غالبًا.",
+          "examNoteEn": "Disk access dominates; CPU time is generally ignored in cost estimates.",
+          "page": 4
+        },
+        {
+          "term": "Selectivity",
+          "ar": "الانتقائية",
+          "meaning": "نسبة الصفوف من العلاقة التي يُتوقع أن تحقق شرط الاختيار (قيمة بين 0 و 1).",
+          "meaningEn": "The fraction of tuples in a relation expected to satisfy a selection predicate (a value between 0 and 1).",
+          "examNote": "عدد الصفوف الناتجة المتوقع = |R| × Selectivity.",
+          "examNoteEn": "Expected output cardinality = |R| × Selectivity.",
+          "page": null
+        },
+        {
+          "term": "External Sorting",
+          "ar": "الفرز الخارجي",
+          "meaning": "خوارزمية لفرز ملفات أكبر من سعة الذاكرة عبر مرحلتين: توليد أجزاء مرتبة على القرص (Run Generation) ثم دمجها (Merging).",
+          "meaningEn": "A two-phase algorithm for sorting datasets larger than main memory: Run Generation (writing sorted blocks to disk) followed by Merging.",
+          "examNote": "تُستخدم في ORDER BY و Sort-Merge Join.",
+          "examNoteEn": "Used by ORDER BY and Sort-Merge Join.",
+          "page": null
+        },
+        {
+          "term": "Index Scan",
+          "ar": "المسح بالفهرس",
+          "meaning": "تنفيذ عملية Select بالاستفادة من فهرس مبني على عمود الشرط لتقليل عدد عمليات البحث على القرص (Disk Seeks).",
+          "meaningEn": "Implementing a selection operation by traversing an index on the condition attribute to minimize disk seeks.",
+          "examNote": "يتطلب Disk seeks أقل بكثير من المسح التتابعي.",
+          "examNoteEn": "Requires far fewer disk seeks than a linear scan.",
+          "page": null
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Estimated Selection Cardinality",
+          "expression": "Estimated_Cardinality(σ_c(R)) = |R| * Selectivity(c)",
+          "variables": "|R| عدد صفوف العلاقة الأصلية، Selectivity(c) نسبة تحقق الشرط (بين 0 و 1).",
+          "variablesEn": "|R| is the cardinality of relation R; Selectivity(c) is the fraction of tuples satisfying predicate c.",
+          "whenToUse": "لحساب عدد الصفوف المتوقع بعد تطبيق شرط اختيار.",
+          "whenToUseEn": "Use to compute estimated output tuple count after a selection predicate.",
+          "page": null
+        },
+        {
+          "name": "Query Cost Composition",
+          "expression": "Total_Cost = Disk_Access_Cost + CPU_Cost + Communication_Cost (Centralized: ≈ Disk_Access_Cost)",
+          "variables": "Disk_Access_Cost عدد عمليات نقل البلوكات والـ Seeks؛ Communication_Cost تكلفة الشبكة في الأنظمة الموزعة.",
+          "variablesEn": "Disk_Access_Cost covers block transfers and seeks; Communication_Cost applies in distributed/parallel setups.",
+          "whenToUse": "لمقارنة خطط تنفيذ الاستعلام في الأنظمة المركزية مقابل الموزعة.",
+          "whenToUseEn": "Use to compare evaluation plans in centralized vs. distributed systems.",
+          "page": 4
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Query Cost Components & Their Treatment",
+          "columns": [
+            "عامل التكلفة",
+            "الأهمية في الأنظمة المركزية",
+            "الأهمية في الأنظمة الموزعة",
+            "سبب الأهمية / التجاهل"
+          ],
+          "columnsEn": [
+            "Cost Component",
+            "Centralized DB Role",
+            "Distributed DB Role",
+            "Reason"
+          ],
+          "rows": [
+            [
+              "Disk Access",
+              "العامل المهيمن الأساسي",
+              "عامل رئيسي",
+              "القرص أبطأ بكثير من الذاكرة والمعالج"
+            ],
+            [
+              "CPU Time",
+              "يُتجاهل غالبًا في التقدير",
+              "يُتجاهل غالبًا",
+              "أسرع جدًا من القرص وصعب التقدير بدقة"
+            ],
+            [
+              "Communication Cost",
+              "لا ينطبق (غير موجود)",
+              "عامل حاسم",
+              "نقل البيانات عبر الشبكة بين المواقع مكلف"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Disk Access",
+              "Dominant primary factor",
+              "Major factor",
+              "Disk I/O is far slower than RAM and CPU"
+            ],
+            [
+              "CPU Time",
+              "Typically ignored",
+              "Typically ignored",
+              "Much faster than disk and harder to estimate"
+            ],
+            [
+              "Communication Cost",
+              "Not applicable",
+              "Critical factor",
+              "Network transfer across remote sites is expensive"
+            ]
+          ]
+        },
+        {
+          "title": "Join Algorithms Comparison",
+          "columns": [
+            "الخوارزمية",
+            "المتطلب",
+            "الأداء على بيانات كبيرة غير مرتبة",
+            "ملاحظة امتحانية"
+          ],
+          "columnsEn": [
+            "Join Algorithm",
+            "Prerequisite",
+            "Large Unsorted Data Performance",
+            "Exam Note"
+          ],
+          "rows": [
+            [
+              "Nested-Loop Join",
+              "لا يوجد",
+              "الأقل كفاءة (بطيء جدًا)",
+              "يفحص أزواج الصفوف/البلوكات تكراريًا"
+            ],
+            [
+              "Sort-Merge Join",
+              "فرز الجدولين على عمود الربط",
+              "فعال بعد الفرز الخارجي",
+              "ممتاز للربط بالمساواة على جداول كبيرة"
+            ],
+            [
+              "Hash Join",
+              "دالة Hash على عمود الربط",
+              "عالي الكفاءة للـ Equijoin",
+              "يتجنب الفرز الكامل عبر تقسيم Buckets"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Nested-Loop Join",
+              "None",
+              "Least efficient (slowest)",
+              "Iteratively scans inner relation per outer tuple/block"
+            ],
+            [
+              "Sort-Merge Join",
+              "Inputs sorted on join key",
+              "Efficient after external sort",
+              "Well suited for large equijoins"
+            ],
+            [
+              "Hash Join",
+              "Hash partitioning on join key",
+              "Highly efficient for equijoins",
+              "Avoids full sorting via hash buckets"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lec-10",
+      "order": 10,
+      "track": null,
+      "lectureNumbers": [
+        10
+      ],
+      "questionIdPrefixes": [
+        "db-l10-"
+      ],
+      "label": "Lec 10 — Distributed & Object-Oriented Database Systems",
+      "labelAr": "المحاضرة العاشرة: قواعد البيانات الموزعة وقواعد البيانات كائنية التوجه (Distributed & OODBMS)",
+      "sources": [
+        {
+          "fileId": "database-ii-lecture-10",
+          "title": "Database II - Lecture 10 (Distributed Databases II & 2PC)",
+          "kind": "lecture",
+          "lecture": 10,
+          "sha256": "bec25cedc6e2e1039cf363d641e38b34590c611f48d6a98d5573e111aa321fd3"
+        },
+        {
+          "fileId": "database-ii-lecture-10-summary",
+          "title": "ملخص المحاضرة 10 — Distributed Databases II",
+          "kind": "summary",
+          "lecture": 10,
+          "sha256": "70d735460245ba03bb32c6227d1056aa3a2e62d925cf0cf5a68023fda36ec7c0"
+        }
+      ],
+      "overviewAr": "تغطي المحاضرة العاشرة مدخلًا إلى قواعد البيانات الموزعة (Distributed Databases) وقواعد البيانات كائنية التوجه (Object-Oriented Databases). في الجزء الموزع تشرح تعريف قاعدة البيانات الموزعة المنتشرة عبر مواقع متعددة لا تتشارك مكونات فيزيائية، والفرق بين المتجانسة (Homogeneous) وغير المتجانسة (Heterogeneous)، واستراتيجيات توزيع البيانات: النسخ المتماثل (Replication) والتجزئة (Fragmentation: أفقية ورأسية ومختلطة)، بالإضافة إلى معالجة الاستعلامات الموزعة، والتحكم في التزامن الموزع، وبروتوكول الالتزام ثنائي الطور (2PC)، والاسترداد والجمود الموزع. وفي الجزء الكائني تشرح مفاهيم الكائنات (Objects) والفئات (Classes) والتغليف (Encapsulation).",
+      "overviewEn": "Lecture 10 introduces Distributed Database Systems and Object-Oriented Database Systems (OODBMS). For distributed databases, it covers the definition of a database spread across non-shared physical sites appearing as one unified database, Homogeneous vs. Heterogeneous architectures, data storage strategies via Replication and Fragmentation (horizontal, vertical, hybrid), as well as distributed query processing, distributed concurrency control, Two-Phase Commit (2PC), recovery, and deadlocks. For OODBMS, it covers core object-oriented modeling concepts: Objects, Classes, attributes/methods, and Encapsulation.",
+      "sections": [
+        {
+          "id": "distributed-database-concepts-and-types",
+          "heading": "Distributed Database Concepts & Types: Homogeneous vs. Heterogeneous",
+          "headingAr": "مفهوم قواعد البيانات الموزعة وأنواعها: المتجانسة مقابل غير المتجانسة",
+          "pages": "3–5",
+          "sourceFileId": "database-ii-lecture-10",
+          "summaryAr": "قاعدة البيانات الموزعة هي قاعدة بيانات لا تقتصر على جهاز واحد بل تنتشر عبر مواقع مختلفة مرتبطة بشبكة حاسبات لا تتشارك مكونات فيزيائية (Shared-nothing)، لكنها تُدار بحيث تبدو للمستخدمين كقاعدة بيانات واحدة موحدة، وتنقسم إلى متجانسة وغير متجانسة.",
+          "summaryEn": "A distributed database is spread across multiple sites connected by a network without sharing physical components, yet managed so that users perceive a single logical database. Distributed databases are classified into Homogeneous and Heterogeneous systems.",
+          "points": [
+            "تعريف Distributed Database: قاعدة بيانات منتشرة عبر عدة مواقع (Spread over different sites) ولا تتشارك في المكونات الفيزيائية، لكنها تبدو للمستخدم كقاعدة بيانات واحدة.",
+            "Homogeneous Distributed Database (المتجانسة): تستخدم جميع المواقع نفس نظام التشغيل (OS)، ونفس نظام إدارة قواعد البيانات (DBMS)، ونفس هياكل البيانات والمخطط، لذا يسهل إدارتها.",
+            "Heterogeneous Distributed Database (غير المتجانسة): قد تستخدم المواقع المختلفة أنظمة تشغيل مختلفة، وبرامج DBMS مختلفة، ومخططات أو نماذج بيانات مختلفة مما يتطلب طبقة ترجمة وتكامل.",
+            "الحاجة للتوزيع: تمكين المستخدمين عالميًا من الوصول السريع للبيانات المحلية وزيادة الاعتمادية والتوسع الأفقي."
+          ],
+          "pointsEn": [
+            "Distributed Database definition: a database spread over different sites that do not share physical components, managed so it appears as one single database to users.",
+            "Homogeneous Database: all sites run identical operating systems, DBMS software, and data structures/schemas, making them easy to manage.",
+            "Heterogeneous Database: different sites may use different schemas, operating systems, DBMS applications, and data models, requiring translation middleware.",
+            "Motivation: global access across distributed sites, improved local autonomy, availability, and scalability."
+          ],
+          "examTrap": "احفظ تعريفين مهمين حرفيًا: قاعدة البيانات المنتشرة عبر مواقع مختلفة تسمى Distributed Database؛ والنوع الذي تتطابق فيه أنظمة التشغيل والـ DBMS وهياكل البيانات في كل المواقع يسمى Homogeneous.",
+          "examTrapEn": "Memorize two exact definitions: a database spread over different sites is a Distributed Database; one where all sites share identical OS, DBMS, and data structures is Homogeneous.",
+          "linkedQuestionIds": [
+            "db-l10-606"
+          ]
+        },
+        {
+          "id": "replication-and-fragmentation",
+          "heading": "Data Storage Strategies: Replication & Fragmentation (Horizontal, Vertical, Hybrid)",
+          "headingAr": "تخزين البيانات الموزعة: النسخ المتماثل (Replication) والتجزئة (Fragmentation)",
+          "pages": "6–10",
+          "sourceFileId": "database-ii-lecture-10-summary",
+          "summaryAr": "تُوزع العلاقات في قواعد البيانات الموزعة بطريقتين رئيسيتين: النسخ المتماثل (Replication) أي تخزين العلاقة كاملة بشكل متكرر في موقعين أو أكثر، والتجزئة (Fragmentation) أي تقسيم العلاقة إلى أجزاء أصغر تُخزن في مواقع مختلفة (أفقيًا، رأسيًا، أو مختلطًا).",
+          "summaryEn": "Relations are distributed across sites using two core strategies: Data Replication, where an entire relation is stored redundantly at two or more sites, and Data Fragmentation, where relations are divided into smaller fragments stored at different sites via Horizontal, Vertical, or Hybrid (Mixed) fragmentation.",
+          "points": [
+            "Data Replication (النسخ المتماثل): تخزين العلاقة كاملة بشكل متكرر (Redundantly) في موقعين أو أكثر؛ يسرّع القراءة المحلية ويزيد التوافر عند تعطل موقع.",
+            "Data Fragmentation (التجزئة): تقسيم العلاقة إلى أجزاء أصغر (Smaller parts) وتخزين كل جزء في الموقع الأنسب لاستخدامه.",
+            "Horizontal Fragmentation (التجزئة الأفقية): تقسيم العلاقة إلى مجموعات من الصفوف (Groups of tuples) باستخدام عملية Select (σ)، وإعادة تجميعها بـ Union (∪).",
+            "Vertical Fragmentation (التجزئة الرأسية): تقسيم العلاقة إلى مجموعات من الأعمدة (Subsets of attributes) مع الاحتفاظ بالمفتاح الرئيسي (PK) في كل جزء لإعادة التجميع بـ Natural Join.",
+            "Mixed / Hybrid Fragmentation (التجزئة المختلطة): دمج التجزئة الأفقية والرأسية معًا على نفس العلاقة."
+          ],
+          "pointsEn": [
+            "Data Replication: storing the entire relation redundantly at two or more sites, accelerating local reads and increasing fault tolerance.",
+            "Data Fragmentation: dividing database relations into smaller fragments and storing each part at an appropriate site.",
+            "Horizontal Fragmentation: splitting a relation into groups of tuples (subsets of rows) using Select (σ); reconstructed via Union (∪).",
+            "Vertical Fragmentation: splitting a relation into subsets of attributes (columns) while retaining the Primary Key in every fragment for reconstruction via Natural Join.",
+            "Mixed / Hybrid Fragmentation: combining horizontal and vertical fragmentation on the same relation."
+          ],
+          "examTrap": "تفرقة مضمونة في الامتحانات: تخزين العلاقة كاملة في موقعين أو أكثر = Replication؛ تقسيم العلاقة لأجزاء أصغر = Fragmentation؛ تقسيمها إلى مجموعات صفوف (Groups of tuples) = Horizontal Fragmentation.",
+          "examTrapEn": "Guaranteed exam distinctions: storing the entire relation at 2+ sites = Replication; dividing relations into smaller parts = Fragmentation; splitting into groups of tuples = Horizontal Fragmentation.",
+          "linkedQuestionIds": [
+            "db-l10-593",
+            "db-l10-596",
+            "db-l10-599",
+            "db-l10-607",
+            "db-l10-608"
+          ]
+        },
+        {
+          "id": "distributed-query-concurrency-2pc-and-recovery",
+          "heading": "Distributed Query Processing, Concurrency Control, Two-Phase Commit (2PC) & Deadlocks",
+          "headingAr": "معالجة الاستعلام الموزع والتزامن وبروتوكول الالتزام ثنائي الطور (2PC) والاسترداد",
+          "pages": "—",
+          "sourceFileId": "database-ii-lecture-10",
+          "summaryAr": "تتطلب المعاملات الموزعة آليات تنسيق عبر الشبكة: تقليل نقل البيانات في معالجة الاستعلام الموزع (مثل Semi-Join)، والتحكم في التزامن الموزع عبر الأقفال أو الطوابع الزمنية الموزعة، وضمان ذرية المعاملة الموزعة عبر بروتوكول Two-Phase Commit (2PC)، واكتشاف الجمود الموزع (Global Wait-For Graph).",
+          "summaryEn": "Distributed transactions require cross-site coordination: distributed query processing minimizes network traffic (e.g., semi-joins), distributed concurrency control coordinates locks or timestamps across sites, Two-Phase Commit (2PC) enforces atomic commit/abort across all participating sites, and distributed deadlock detection resolves global wait-for cycles.",
+          "points": [
+            "Distributed Query Processing: يوازن بين تكلفة القرص وتكلفة الاتصال الشبكي، ويستخدم تقنيات مثل Semi-Join لنقل مفاتيح الربط فقط بدل إرسال الجداول كاملة عبر الشبكة.",
+            "Distributed Concurrency Control: يمدد 2PL (مثل Primary-Site 2PL أو Distributed 2PL) أو Timestamp Ordering للتنسيق بين المواقع مع إدارة نسخ البيانات المكررة.",
+            "Two-Phase Commit (2PC): يضمن أن جميع المواقع المشاركة في المعاملة الموزعة إما أن تنفذ COMMIT معًا أو ABORT معًا عبر مرحلتين: (1) Phase 1 Voting/Prepare (يرسل المنسق Prepare، ويرد المشاركون بـ Ready أو Abort)، و(2) Phase 2 Decision/Commit (يرسل المنسق Global Commit أو Global Abort بعد تسجيله في الـ Log).",
+            "Recovery & Distributed Deadlocks: تتعافى المواقع باستخدام سجلات 2PC في الـ Log (مع احتمال انتظار Participants إذا تعطل Coordinator — Blocking)، وتُكتشف حالات الجمود الموزع عبر دمج رسوم الانتظار المحلية في Global Wait-For Graph أو باستخدام Timeouts."
+          ],
+          "pointsEn": [
+            "Distributed Query Processing: minimizes network communication alongside disk I/O, using techniques like Semi-Join to ship only join keys instead of full relations.",
+            "Distributed Concurrency Control: extends locking (Primary-Site 2PL, Distributed 2PL) or timestamp ordering across sites while keeping replicated copies consistent.",
+            "Two-Phase Commit (2PC): enforces distributed atomicity across all participants via Phase 1 (Prepare/Voting: coordinator asks Prepare, participants log and reply Ready or Abort) and Phase 2 (Decision: coordinator logs and sends Global Commit or Global Abort).",
+            "Recovery & Distributed Deadlocks: sites recover using forced log records (noting 2PC can block if the coordinator crashes during Phase 2), and cross-site deadlocks are detected via a Global Wait-For Graph or timeouts."
+          ],
+          "examTrap": "تذكر مرحلتي 2PC: المرحلة الأولى التصويت/التحضير (Prepare / Voting)، والمرحلة الثانية القرار (Commit / Abort). وإذا رفض مشارك واحد فقط في المرحلة الأولى، يصبح القرار النهائي لكل المواقع Global Abort.",
+          "examTrapEn": "Remember the two 2PC phases: Phase 1 is Prepare/Voting, Phase 2 is Decision (Commit/Abort). If even one participant votes Abort in Phase 1, the coordinator must issue Global Abort to all sites.",
+          "linkedQuestionIds": [
+            "db-l10-606"
+          ]
+        },
+        {
+          "id": "object-oriented-database-concepts",
+          "heading": "Object-Oriented Database Systems (OODBMS): Objects, Classes & Encapsulation",
+          "headingAr": "قواعد البيانات كائنية التوجه (OODBMS): الكائنات والفئات والتغليف",
+          "pages": "—",
+          "sourceFileId": "database-ii-lecture-10-summary",
+          "summaryAr": "تجمع قواعد البيانات كائنية التوجه (OODBMS) بين قدرات قواعد البيانات ومفاهيم البرمجة كائنية التوجه: الكائن (Object) كوحدة بناء أساسية له حالة وسلوك وهوية مستقلة (OID)، والفئة (Class) التي تجمع الكائنات المتشابهة في البنية والسلوك، والتغليف (Encapsulation) لحماية البيانات وآليات التعامل معها داخل وحدة واحدة.",
+          "summaryEn": "Object-Oriented Database Management Systems (OODBMS) integrate database persistence with object-oriented concepts: Objects as fundamental building blocks with state, behavior, and unique identity (OID); Classes grouping similar objects sharing attributes and methods; and Encapsulation bundling data and operations together for access protection.",
+          "points": [
+            "Object (الكائن): وحدة البناء الأساسية (Basic building block) ومثال فعلي لفئة (Instance of a class)، ويمتلك كل كائن خصائص/سمات (Attributes/State)، وسلوكًا/دوالًا (Methods/Behavior)، ومعرّفًا فريدًا غير قابل للتغيير (OID).",
+            "Class (الفئة): تجميع للكائنات المتشابهة التي تتشارك نفس البنية (Attributes) ونفس السلوك (Methods).",
+            "Encapsulation (التغليف): القدرة على تجميع البيانات (Data) وآليات التعامل معها (Methods/Mechanisms) داخل كائن واحد لتوفير الحماية والتحكم في الوصول (Access protection).",
+            "Inheritance & Polymorphism: تتيح الوراثة إنشاء فئات فرعية (Subclasses) ترث خصائص وسلوك الفئات الأب (Superclasses) وإعادة استخدامها في نمذجة البيانات المعقدة."
+          ],
+          "pointsEn": [
+            "Object: the basic building block and an instance of a class (built-in or user-defined); every object has attributes (state), methods (behavior), and a unique Object Identifier (OID).",
+            "Class: a collection of similar objects sharing the same structure (attributes) and behavior (methods).",
+            "Encapsulation: the ability to group data and mechanisms into a single object to provide access protection and hide internal implementation.",
+            "Inheritance & Polymorphism: subclasses inherit attributes and methods from superclasses, supporting complex multimedia, CAD, and engineering schemas."
+          ],
+          "examTrap": "تذكر التعريفات الثلاثية الدقيقة في OODBMS: (1) الكائن (Object) = Basic building block and instance of a class. (2) الفئة (Class) = Collection of similar objects with shared attributes and methods. (3) التغليف (Encapsulation) = Grouping data and mechanisms into a single object for access protection.",
+          "examTrapEn": "Memorize the three exact OODBMS definitions: (1) Object = basic building block and instance of a class; (2) Class = collection of similar objects with shared attributes and methods; (3) Encapsulation = grouping data and mechanisms into a single object for access protection.",
+          "linkedQuestionIds": [
+            "db-l10-513",
+            "db-l10-514",
+            "db-l10-515",
+            "db-l10-516"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Distributed Database",
+          "ar": "قاعدة البيانات الموزعة",
+          "meaning": "قاعدة بيانات منتشرة عبر مواقع جغرافية أو حاسبات متعددة دون مشاركة مكونات فيزيائية، وتُدار لتبدو للمستخدم كقاعدة بيانات واحدة.",
+          "meaningEn": "A database spread over multiple sites that do not share physical components, managed so it looks like one single database to users.",
+          "examNote": "توجد في صورة Homogeneous أو Heterogeneous.",
+          "examNoteEn": "Exists in Homogeneous or Heterogeneous forms.",
+          "page": 3
+        },
+        {
+          "term": "Data Replication & Fragmentation",
+          "ar": "النسخ المتماثل والتجزئة",
+          "meaning": "Replication هو تخزين العلاقة كاملة بشكل متكرر في موقعين أو أكثر؛ أما Fragmentation فهو تقسيم العلاقة لأجزاء أصغر (أفقية/رأسية/مختلطة) تُخزن في مواقع مختلفة.",
+          "meaningEn": "Replication stores an entire relation redundantly at 2+ sites; Fragmentation divides relations into smaller horizontal, vertical, or mixed parts across sites.",
+          "examNote": "Horizontal = مجموعات صفوف (Tuples)؛ Vertical = مجموعات أعمدة (Attributes).",
+          "examNoteEn": "Horizontal = groups of tuples; Vertical = subsets of attributes.",
+          "page": null
+        },
+        {
+          "term": "Two-Phase Commit (2PC)",
+          "ar": "الالتزام ثنائي الطور",
+          "meaning": "بروتوكول ذرية موزع ينفذ الالتزام على مرحلتين (Prepare/Voting ثم Commit/Abort) لضمان اتفاق جميع المواقع.",
+          "meaningEn": "A distributed atomic commit protocol executing in two phases (Prepare/Voting then Decision Commit/Abort) so all sites reach a consistent outcome.",
+          "examNote": "يحتاج لتصويت Ready من كل المشاركين لإصدار Global Commit.",
+          "examNoteEn": "Requires Ready votes from every participant to issue Global Commit.",
+          "page": null
+        },
+        {
+          "term": "Object, Class & Encapsulation (OODBMS)",
+          "ar": "الكائن والفئة والتغليف",
+          "meaning": "Object هو وحدة البناء الأساسية ومثال لـ Class؛ الفئة هي مجموعة كائنات متشابهة البنية والسلوك؛ التغليف يجمع البيانات والعمليات معًا لحماية الوصول.",
+          "meaningEn": "Object is the basic building block and class instance; Class is a collection of similar objects sharing attributes and methods; Encapsulation bundles data and mechanisms together for access protection.",
+          "examNote": "كل Object يملك Attributes و Methods و OID.",
+          "examNoteEn": "Every object has attributes, methods, and an Object Identifier (OID).",
+          "page": null
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Fragmentation Reconstruction Rules",
+          "expression": "Horizontal: R = R1 ∪ R2 ∪ ... ∪ Rn | Vertical: R = R1 ⋈ R2 ⋈ ... ⋈ Rn (via shared Primary Key)",
+          "variables": "R العلاقة الأصلية، Ri الأجزاء المخزنة في المواقع المختلفة.",
+          "variablesEn": "R is the original relation; Ri are fragments stored at distributed sites.",
+          "whenToUse": "للتحقق من صحة واكتمال إعادة بناء العلاقة المجزأة (Completeness & Reconstruction).",
+          "whenToUseEn": "Use to verify completeness and lossless reconstruction of fragmented relations.",
+          "page": null
+        },
+        {
+          "name": "Two-Phase Commit (2PC) Decision Rule",
+          "expression": "Decision = COMMIT <=> (∀ site i: vote_i == READY); otherwise GLOBAL ABORT",
+          "variables": "vote_i رد الموقع المشارك في المرحلة الأولى (Prepare).",
+          "variablesEn": "vote_i is the Phase 1 vote returned by participant site i.",
+          "whenToUse": "لتحديد قرار المنسق في بروتوكول الالتزام الموزع.",
+          "whenToUseEn": "Use to determine the coordinator decision in distributed atomic commit.",
+          "page": null
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Homogeneous vs. Heterogeneous Distributed Databases",
+          "columns": [
+            "وجه المقارنة",
+            "Homogeneous Database",
+            "Heterogeneous Database"
+          ],
+          "columnsEn": [
+            "Feature",
+            "Homogeneous Database",
+            "Heterogeneous Database"
+          ],
+          "rows": [
+            [
+              "نظام التشغيل والـ DBMS",
+              "متطابق تمامًا في جميع المواقع",
+              "قد يختلف من موقع لآخر"
+            ],
+            [
+              "المخطط وهياكل البيانات",
+              "موحدة ومتطابقة",
+              "مختلفة وتحتاج طبقة ترجمة"
+            ],
+            [
+              "سهولة الإدارة",
+              "سهلة الإدارة والتنسيق",
+              "أكثر تعقيدًا في التكامل والاستعلام"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "OS & DBMS Software",
+              "Identical across all sites",
+              "May differ across sites"
+            ],
+            [
+              "Schema & Data Structures",
+              "Uniform and identical",
+              "Different; requires translation layer"
+            ],
+            [
+              "Management Complexity",
+              "Easy to manage and coordinate",
+              "More complex integration and querying"
+            ]
+          ]
+        },
+        {
+          "title": "Data Replication vs. Fragmentation Types",
+          "columns": [
+            "الاستراتيجية",
+            "الوحدة المخزنة",
+            "الهدف الرئيسي",
+            "إعادة البناء / التحديث"
+          ],
+          "columnsEn": [
+            "Strategy",
+            "Stored Unit",
+            "Primary Benefit",
+            "Reconstruction / Update Cost"
+          ],
+          "rows": [
+            [
+              "Replication",
+              "العلاقة كاملة في موقعين أو أكثر",
+              "توافر عالٍ وقراءة محلية سريعة",
+              "تحديث جميع النسخ المتكررة مكلف"
+            ],
+            [
+              "Horizontal Fragmentation",
+              "مجموعات من الصفوف (Tuples)",
+              "تخزين الصفوف قرب مستخدميها",
+              "إعادة البناء بـ Union (∪)"
+            ],
+            [
+              "Vertical Fragmentation",
+              "مجموعات من الأعمدة (Attributes) + PK",
+              "فصل الأعمدة المستخدمة في مواقع مختلفة",
+              "إعادة البناء بـ Natural Join (⋈)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Replication",
+              "Entire relation at 2 or more sites",
+              "High availability and fast local reads",
+              "Higher update propagation cost across replicas"
+            ],
+            [
+              "Horizontal Fragmentation",
+              "Groups of tuples (rows)",
+              "Places rows close to local users",
+              "Reconstructed via Union (∪)"
+            ],
+            [
+              "Vertical Fragmentation",
+              "Subsets of attributes (columns) + PK",
+              "Separates columns accessed by different sites",
+              "Reconstructed via Natural Join (⋈)"
             ]
           ]
         }

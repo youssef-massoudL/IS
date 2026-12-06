@@ -13667,5 +13667,3252 @@
     ],
     "answer": 3,
     "explanation": "A centralized DNS would suffer from a single point of failure, high traffic volume, distant database latency, and maintenance issues. يتم توزيع قاعدة بيانات DNS لتجنب نقطة الفشل الواحدة وضغط الزحام والبعد الجغرافي."
+  },
+  {
+    "id": "cn-l8-856",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the primary purpose of the transport layer in the Internet protocol stack?",
+    "options": [
+      "To route packets between different networks based on IP addresses.",
+      "To provide logical communication between application processes running on different hosts.",
+      "To define the electrical and physical specifications for data transmission.",
+      "To detect and correct bit errors in frames transmitted over a link."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: To provide logical communication between application processes running on different hosts.."
+  },
+  {
+    "id": "cn-l8-857",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the household analogy used in the chapter, what do the \"kids\" represent?",
+    "options": [
+      "Hosts",
+      "Application processes",
+      "Letters (application messages)",
+      "The postal service (network layer)"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Application processes."
+  },
+  {
+    "id": "cn-l8-858",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is NOT a core service provided by the transport layer?",
+    "options": [
+      "Multiplexing/Demultiplexing",
+      "Reliable data transfer",
+      "Congestion control",
+      "Physical addressing"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Physical addressing."
+  },
+  {
+    "id": "cn-l8-859",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "At the sender side, which transport layer action involves determining header field values and creating a segment?",
+    "options": [
+      "Demultiplexing",
+      "Multiplexing",
+      "Flow control",
+      "Congestion avoidance"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Multiplexing."
+  },
+  {
+    "id": "cn-l8-860",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "For demultiplexing at the receiver, a UDP socket is identified by:",
+    "options": [
+      "Destination IP address only",
+      "Destination port number only",
+      "A two-tuple: (Destination IP Address, Destination Port Number)",
+      "A four-tuple: (Source IP, Source Port, Destination IP, Destination Port)"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: A two-tuple: (Destination IP Address, Destination Port Number)."
+  },
+  {
+    "id": "cn-l8-861",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In connection-oriented demultiplexing (TCP), if multiple segments arrive at a server (IP address B, port 80) from different clients, how does the server distinguish them?",
+    "options": [
+      "By the destination port number only.",
+      "By the source port number only.",
+      "By the combination of source IP address and source port number for each client.",
+      "By the sequence number in each segment."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: By the combination of source IP address and source port number for each client.."
+  },
+  {
+    "id": "cn-l8-862",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is a characteristic of UDP?",
+    "options": [
+      "It performs handshaking before data transfer.",
+      "It guarantees in-order delivery of segments.",
+      "It has a small header size and no connection state.",
+      "It implements congestion control to regulate sending rate."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: It has a small header size and no connection state.."
+  },
+  {
+    "id": "cn-l8-863",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why might an application choose to use UDP over TCP?",
+    "options": [
+      "It requires guaranteed, ordered delivery of a data stream.",
+      "It cannot tolerate any packet loss.",
+      "It needs to minimize connection establishment delay.",
+      "It requires the network to provide bandwidth guarantees."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: It needs to minimize connection establishment delay.."
+  },
+  {
+    "id": "cn-l8-864",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The UDP checksum provides which of the following?",
+    "options": [
+      "Guaranteed protection against all bit errors in a segment.",
+      "Strong encryption for the segment payload.",
+      "Detection of errors (flipped bits) in the transmitted segment.",
+      "A guarantee that the segment will not be lost."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Detection of errors (flipped bits) in the transmitted segment.."
+  },
+  {
+    "id": "cn-l8-865",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a known weakness of the Internet checksum used by UDP?",
+    "options": [
+      "It is computationally too expensive.",
+      "It requires too much header space.",
+      "It may fail to detect certain patterns of bit errors.",
+      "It only works for segments smaller than 512 bytes."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: It may fail to detect certain patterns of bit errors.."
+  },
+  {
+    "id": "cn-l8-866",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the context of reliable data transfer (rdt), what is the purpose of the rdt_rcv() function?",
+    "options": [
+      "It is called by the application to pass data down for delivery.",
+      "It is called by the protocol to transfer a packet over the unreliable channel.",
+      "It is called when a packet arrives on the receiver-side channel.",
+      "It is called to deliver data to the upper layer application."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: It is called when a packet arrives on the receiver-side channel.."
+  },
+  {
+    "id": "cn-l8-867",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In rdt2.0, what mechanism is introduced to recover from bit errors detected via a checksum?",
+    "options": [
+      "Sequence numbers and retransmission on timeout.",
+      "Acknowledgements (ACKs) and Negative Acknowledgements (NAKs).",
+      "A sliding window for pipelining.",
+      "A timer for each transmitted packet."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Acknowledgements (ACKs) and Negative Acknowledgements (NAKs).."
+  },
+  {
+    "id": "cn-l8-868",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What fatal flaw did rdt2.0 have, and how was it addressed in rdt2.1?",
+    "options": [
+      "It couldn't handle packet loss; addressed by adding a timer.",
+      "It couldn't handle corrupted ACK/NAK packets; addressed by adding sequence numbers (0,1).",
+      "It was too slow; addressed by implementing pipelining.",
+      "It assumed a perfectly reliable channel; addressed by adding a checksum."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It couldn't handle corrupted ACK/NAK packets; addressed by adding sequence numbers (0,1).."
+  },
+  {
+    "id": "cn-l8-869",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In rdt2.2, a NAK-free protocol, how does the receiver signal that it detected an error in a packet?",
+    "options": [
+      "By sending a NAK.",
+      "By not sending any ACK.",
+      "By sending a duplicate ACK for the last correctly received packet.",
+      "By resetting the connection."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: By sending a duplicate ACK for the last correctly received packet.."
+  },
+  {
+    "id": "cn-l8-870",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What crucial mechanism did rdt3.0 add to handle a channel that can lose packets?",
+    "options": [
+      "Sequence numbers",
+      "A countdown timer and retransmission on timeout",
+      "Negative Acknowledgements",
+      "Pipelining"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: A countdown timer and retransmission on timeout."
+  },
+  {
+    "id": "cn-l8-871",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the primary performance limitation of the stop-and-wait protocol (rdt3.0)?",
+    "options": [
+      "It cannot handle packet corruption.",
+      "It has very low sender utilization, as the sender is idle most of the time.",
+      "It requires infinite buffer space at the receiver.",
+      "It uses overly complex sequence numbers."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It has very low sender utilization, as the sender is idle most of the time.."
+  },
+  {
+    "id": "cn-l8-872",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a pipelined reliable data transfer protocol, why must the range of sequence numbers be increased compared to stop-and-wait?",
+    "options": [
+      "To allow for larger packet sizes.",
+      "To accommodate multiple in-flight, unacknowledged packets.",
+      "To improve the strength of the checksum.",
+      "To make the header smaller."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: To accommodate multiple in-flight, unacknowledged packets.."
+  },
+  {
+    "id": "cn-l8-873",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the Go-Back-N (GBN) protocol, what does the sender do when a timeout occurs for packet n?",
+    "options": [
+      "It retransmits only packet n.",
+      "It retransmits packet n and all packets with a sequence number higher than n.",
+      "It closes the connection and starts over.",
+      "It sends a NAK for packet n."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It retransmits packet n and all packets with a sequence number higher than n.."
+  },
+  {
+    "id": "cn-l8-874",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the Selective Repeat (SR) protocol, how does the receiver handle an out-of-order but error-free packet?",
+    "options": [
+      "It discards it and sends a NAK.",
+      "It discards it but re-sends an ACK for the last in-order packet.",
+      "It sends an individual ACK for that packet and buffers it.",
+      "It immediately delivers it to the application."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: It sends an individual ACK for that packet and buffers it.."
+  },
+  {
+    "id": "cn-l8-875",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "To avoid the \"Selective Repeat dilemma,\" what is the required relationship between the window size (N) and the sequence number range?",
+    "options": [
+      "N must be less than or equal to half the sequence number range.",
+      "N must be greater than the sequence number range.",
+      "N must be an odd number.",
+      "N must be exactly equal to the sequence number range."
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: N must be less than or equal to half the sequence number range.."
+  },
+  {
+    "id": "cn-l8-876",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is a characteristic of TCP?",
+    "options": [
+      "It is connectionless.",
+      "It provides a message boundary preservation service.",
+      "It is full-duplex.",
+      "It does not perform flow control."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: It is full-duplex.."
+  },
+  {
+    "id": "cn-l8-877",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a TCP segment header, what does the 32-bit sequence number field represent?",
+    "options": [
+      "The number of the segment being sent.",
+      "The byte stream number of the first byte of data in the segment.",
+      "The number of bytes the receiver is willing to accept.",
+      "The number of the last byte of data in the segment."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The byte stream number of the first byte of data in the segment.."
+  },
+  {
+    "id": "cn-l8-878",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In TCP, a cumulative ACK of value 450 indicates:",
+    "options": [
+      "All bytes up to and including byte 449 have been received correctly.",
+      "Byte 450 has been received correctly.",
+      "All bytes up to and including byte 450 have been received correctly.",
+      "The segment with sequence number 450 was lost."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: All bytes up to and including byte 450 have been received correctly.."
+  },
+  {
+    "id": "cn-l8-879",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How does TCP estimate the round-trip time (RTT) for setting the timeout interval?",
+    "options": [
+      "It uses a simple average of the last two SampleRTTs.",
+      "It uses an exponential weighted moving average (EWMA) of SampleRTT.",
+      "It uses a fixed value defined in the protocol standard.",
+      "It uses the minimum RTT ever observed."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It uses an exponential weighted moving average (EWMA) of SampleRTT.."
+  },
+  {
+    "id": "cn-l8-880",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the purpose of TCP's fast retransmit mechanism?",
+    "options": [
+      "To speed up the initial connection handshake.",
+      "To retransmit a segment upon receiving three duplicate ACKs, before the timeout expires.",
+      "To increase the congestion window more aggressively during slow start.",
+      "To inform the sender about the receiver's available buffer space."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: To retransmit a segment upon receiving three duplicate ACKs, before the timeout expires.."
+  },
+  {
+    "id": "cn-l8-881",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "TCP flow control is achieved by having the receiver advertise its free buffer space in which header field?",
+    "options": [
+      "Sequence Number",
+      "Acknowledgement Number",
+      "Window Size (rwnd)",
+      "Checksum"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Window Size (rwnd)."
+  },
+  {
+    "id": "cn-l8-882",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following sequences correctly describes the TCP three-way handshake for connection establishment?",
+    "options": [
+      "SYN, ACK, SYN-ACK",
+      "SYN, SYN-ACK, ACK",
+      "SYN, ACK, FIN",
+      "SYN, SYN, ACK"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: SYN, SYN-ACK, ACK."
+  },
+  {
+    "id": "cn-l8-883",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What problem does the three-way handshake solve that a two-way handshake might not?",
+    "options": [
+      "It prevents data corruption.",
+      "It prevents the establishment of half-open connections and accepts of duplicate connection requests.",
+      "It encrypts the initial sequence numbers.",
+      "It negotiates the maximum segment size (MSS)."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It prevents the establishment of half-open connections and accepts of duplicate connection requests.."
+  },
+  {
+    "id": "cn-l8-884",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How is a TCP connection typically closed?",
+    "options": [
+      "One side sends a RST segment.",
+      "Both sides simultaneously send FIN segments.",
+      "Each side independently closes by sending a FIN and receiving an ACK for it.",
+      "The connection times out after a period of inactivity."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Each side independently closes by sending a FIN and receiving an ACK for it.."
+  },
+  {
+    "id": "cn-l8-885",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Congestion in a network is best described as:",
+    "options": [
+      "A sender transmitting data faster than one receiver can process it.",
+      "Too many sources sending too much data too fast for the network to handle.",
+      "A router failing due to hardware malfunction.",
+      "Packets taking different paths and arriving out of order."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Too many sources sending too much data too fast for the network to handle.."
+  },
+  {
+    "id": "cn-l8-886",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which scenario is a \"cost\" of congestion?",
+    "options": [
+      "Increased effective throughput due to retransmissions.",
+      "Wasted upstream transmission capacity for packets that are later dropped.",
+      "Guaranteed reduction in packet delay.",
+      "Automatic increase in link bandwidth."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Wasted upstream transmission capacity for packets that are later dropped.."
+  },
+  {
+    "id": "cn-l8-887",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "TCP's approach to congestion control is an example of:",
+    "options": [
+      "Network-assisted congestion control.",
+      "Link-layer congestion control.",
+      "End-end congestion control (inferred from loss/delay).",
+      "Router-based explicit rate control."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: End-end congestion control (inferred from loss/delay).."
+  },
+  {
+    "id": "cn-l8-888",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does the AIMD algorithm stand for in TCP congestion control?",
+    "options": [
+      "Additive Increase, Multiplicative Decrease",
+      "Automatic Increase, Manual Decrease",
+      "Aggregate Increase, Minimum Decrease",
+      "Average Increase, Maximum Decrease"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Additive Increase, Multiplicative Decrease."
+  },
+  {
+    "id": "cn-l8-889",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "During the TCP slow start phase, how does the congestion window (cwnd) change each RTT?",
+    "options": [
+      "It increases by 1 MSS.",
+      "It doubles.",
+      "It increases linearly.",
+      "It remains constant at 1 MSS."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It doubles.."
+  },
+  {
+    "id": "cn-l8-890",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What event typically causes TCP to exit the slow start phase and enter the congestion avoidance phase?",
+    "options": [
+      "The first packet loss is detected.",
+      "cwnd exceeds the receiver's advertised window (rwnd).",
+      "cwnd reaches the slow start threshold (ssthresh).",
+      "An ACK is received with the ECE flag set."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: cwnd reaches the slow start threshold (ssthresh).."
+  },
+  {
+    "id": "cn-l8-891",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Upon a triple duplicate ACK event, what does a TCP sender using fast recovery do?",
+    "options": [
+      "Sets cwnd to 1 MSS and restarts slow start.",
+      "Sets ssthresh = cwnd/2, sets cwnd = ssthresh + 3, and retransmits the missing segment.",
+      "Immediately closes the connection.",
+      "Doubles the congestion window."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Sets ssthresh = cwnd/2, sets cwnd = ssthresh + 3, and retransmits the missing segment.."
+  },
+  {
+    "id": "cn-l8-892",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How does TCP CUBIC differ from classic TCP Reno in its window growth after a loss event?",
+    "options": [
+      "It uses a linear increase function.",
+      "It uses a cubic function of time since the last loss event to guide window growth.",
+      "It does not reduce the window on loss.",
+      "It uses a constant window size."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It uses a cubic function of time since the last loss event to guide window growth.."
+  },
+  {
+    "id": "cn-l8-893",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The goal of delay-based congestion control (e.g., BBR) is to:",
+    "options": [
+      "Keep the bottleneck link full and the queue short, avoiding loss as a primary signal.",
+      "Induce packet loss frequently to probe for bandwidth.",
+      "Always operate in the slow start phase for maximum speed.",
+      "Prioritize certain flows over others."
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Keep the bottleneck link full and the queue short, avoiding loss as a primary signal.."
+  },
+  {
+    "id": "cn-l8-894",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In Explicit Congestion Notification (ECN), how is congestion signaled from the network to the sender?",
+    "options": [
+      "Routers drop packets, and the sender infers loss.",
+      "Routers mark the IP header, and the receiver echoes this back in TCP ACKs.",
+      "Routers send a special ICMP \"source quench\" message.",
+      "Routers reduce the TTL field to zero."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Routers mark the IP header, and the receiver echoes this back in TCP ACKs.."
+  },
+  {
+    "id": "cn-l8-895",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Under idealized conditions, what does TCP AIMD converge to, regarding fairness?",
+    "options": [
+      "The flow with the smallest RTT gets all the bandwidth.",
+      "K flows sharing a bottleneck link each get an average rate of R/K.",
+      "UDP flows are prioritized over TCP flows.",
+      "The first flow to start gets all the bandwidth."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: K flows sharing a bottleneck link each get an average rate of R/K.."
+  },
+  {
+    "id": "cn-l8-896",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is a challenge to TCP fairness?",
+    "options": [
+      "All applications use the same RTT.",
+      "UDP flows are responsive to congestion signals.",
+      "Applications can open multiple parallel TCP connections to get a larger share.",
+      "TCP flows always have the same window size."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Applications can open multiple parallel TCP connections to get a larger share.."
+  },
+  {
+    "id": "cn-l8-897",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "QUIC is designed to improve web performance by implementing reliable transport:",
+    "options": [
+      "As a modification to the core TCP protocol.",
+      "As an application-layer protocol on top of UDP.",
+      "As a new network-layer protocol replacing IP.",
+      "As a link-layer protocol."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: As an application-layer protocol on top of UDP.."
+  },
+  {
+    "id": "cn-l8-898",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a key advantage of QUIC's connection establishment compared to TCP+TLS?",
+    "options": [
+      "It requires more round trips.",
+      "It combines transport and cryptographic handshakes, often requiring only 1 RTT.",
+      "It does not provide encryption.",
+      "It is slower due to more complex headers."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It combines transport and cryptographic handshakes, often requiring only 1 RTT.."
+  },
+  {
+    "id": "cn-l8-899",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How does QUIC handle head-of-line (HOL) blocking at the transport layer?",
+    "options": [
+      "It uses a single byte stream like TCP.",
+      "It multiplexes multiple independent streams over one connection, so loss in one doesn't block others.",
+      "It increases the initial congestion window to 10.",
+      "It disables reliability for faster delivery."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It multiplexes multiple independent streams over one connection, so loss in one doesn't block others.."
+  },
+  {
+    "id": "cn-l8-900",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The primary motivation for developing different \"flavors\" of TCP (like CUBIC, BBR) is to:",
+    "options": [
+      "Replace UDP for all applications.",
+      "Optimize performance for specific network scenarios (e.g., long-fat networks, data centers).",
+      "Make TCP less fair to other flows.",
+      "Simplify the protocol header."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Optimize performance for specific network scenarios (e.g., long-fat networks, data centers).."
+  },
+  {
+    "id": "cn-l9-901",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the context of the network layer, what does the term \"forwarding\" refer to?",
+    "options": [
+      "The network-wide process of determining the path packets take from source to destination.",
+      "The router-local action of moving a packet from an input link to an appropriate output link.",
+      "The process of encapsulating a transport layer segment with a network layer header.",
+      "The function of managing routing table updates between routers."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The router-local action of moving a packet from an input link to an appropriate output link.."
+  },
+  {
+    "id": "cn-l9-902",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which component of a router operates in nanosecond timeframes and is responsible for moving datagrams from input to output ports?",
+    "options": [
+      "Routing processor",
+      "Control plane",
+      "Switching fabric",
+      "Operating system"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Switching fabric."
+  },
+  {
+    "id": "cn-l9-903",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a router's input port, the process of determining the output port by examining header fields is best described as:",
+    "options": [
+      "Switching",
+      "Buffer management",
+      "Match plus action",
+      "Packet scheduling"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Match plus action."
+  },
+  {
+    "id": "cn-l9-904",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Given the forwarding table below, to which interface would a packet with destination address 11001000 00010111 00011000 10101010 be forwarded using longest prefix matching? Destination Address Range Link Interface 11001000 00010111 00010* * 0 11001000 00010111 00011000 *** 1 11001000 00010111 00011* * 2 otherwise 3",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: 1."
+  },
+  {
+    "id": "cn-l9-905",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which type of switching fabric architecture copies packets to the router's system memory under CPU control, making speed limited by memory bandwidth?",
+    "options": [
+      "Switching via interconnection network",
+      "Switching via a bus",
+      "Switching via memory",
+      "Switching via crossbar"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Switching via memory."
+  },
+  {
+    "id": "cn-l9-906",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What problem occurs when a queued datagram at the front of an input queue cannot be transferred to the switching fabric, blocking other datagrams in the queue?",
+    "options": [
+      "Output port contention",
+      "Tail drop",
+      "Head-of-the-Line (HOL) blocking",
+      "Buffer overflow"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Head-of-the-Line (HOL) blocking."
+  },
+  {
+    "id": "cn-l9-907",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "According to more recent recommendations, how should buffering be sized for a link with capacity C, average RTT, and N concurrent TCP flows?",
+    "options": [
+      "RTT C",
+      "RTT C / N",
+      "RTT * C / √N",
+      "C / √N"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: RTT * C / √N."
+  },
+  {
+    "id": "cn-l9-908",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which packet scheduling discipline cycles through multiple class queues, sending one complete packet from each class that has a packet queued?",
+    "options": [
+      "First-Come-First-Served (FCFS)",
+      "Priority Scheduling",
+      "Round Robin (RR)",
+      "Weighted Fair Queuing (WFQ)"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Round Robin (RR)."
+  },
+  {
+    "id": "cn-l9-909",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The debate on \"network neutrality\" primarily concerns which technical mechanisms within routers?",
+    "options": [
+      "Switching fabric design and routing processor speed.",
+      "Packet scheduling and buffer management policies.",
+      "IP header format and addressing schemes.",
+      "Forwarding table lookup algorithms."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Packet scheduling and buffer management policies.."
+  },
+  {
+    "id": "cn-l9-910",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the IP datagram header, what is the purpose of the Time-to-Live (TTL) field?",
+    "options": [
+      "It specifies the maximum number of routers the datagram can pass through before being discarded.",
+      "It indicates the total length of the datagram in bytes.",
+      "It identifies the transport layer protocol to which the payload should be delivered.",
+      "It provides error checking for the header fields."
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: It specifies the maximum number of routers the datagram can pass through before being discarded.."
+  },
+  {
+    "id": "cn-l9-911",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If an IP datagram is 4000 bytes and the Maximum Transmission Unit (MTU) for a link is 1500 bytes, how many fragments will be created, and where will reassembly occur?",
+    "options": [
+      "3 fragments; reassembled at the next router.",
+      "3 fragments; reassembled at the final destination.",
+      "2 fragments; reassembled at the final destination.",
+      "2 fragments; reassembled at the next router."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: 3 fragments; reassembled at the final destination.."
+  },
+  {
+    "id": "cn-l9-912",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In CIDR notation, what does the /24 in the address 200.23.16.0/24 signify?",
+    "options": [
+      "The first 24 bytes are the network portion.",
+      "The first 24 bits are the host portion.",
+      "The first 24 bits are the subnet (network) portion.",
+      "The total length of the address is 24 bits."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: The first 24 bits are the subnet (network) portion.."
+  },
+  {
+    "id": "cn-l9-913",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which protocol allows a host to dynamically obtain an IP address, subnet mask, default gateway, and DNS server address?",
+    "options": [
+      "NAT",
+      "ICMP",
+      "DHCP",
+      "ARP"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: DHCP."
+  },
+  {
+    "id": "cn-l9-914",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the correct sequence of messages in the DHCP process when a client first joins a network?",
+    "options": [
+      "DHCP Request, DHCP ACK, DHCP Discover, DHCP Offer",
+      "DHCP Discover, DHCP Offer, DHCP Request, DHCP ACK",
+      "DHCP Offer, DHCP Discover, DHCP ACK, DHCP Request",
+      "DHCP ACK, DHCP Request, DHCP Offer, DHCP Discover"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: DHCP Discover, DHCP Offer, DHCP Request, DHCP ACK."
+  },
+  {
+    "id": "cn-l9-915",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Hierarchical IP addressing allows ISPs to efficiently advertise routes by:",
+    "options": [
+      "Assigning random addresses to all customers.",
+      "Aggregating multiple customer address blocks into a single, larger prefix advertisement.",
+      "Using NAT for all customer addresses.",
+      "Requiring all customers to use the same subnet mask."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Aggregating multiple customer address blocks into a single, larger prefix advertisement.."
+  },
+  {
+    "id": "cn-l9-916",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the primary purpose of Network Address Translation (NAT)?",
+    "options": [
+      "To fragment large IP datagrams into smaller pieces.",
+      "To translate domain names into IP addresses.",
+      "To allow multiple devices in a local network to share a single public IP address.",
+      "To provide encryption for IP datagrams."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: To allow multiple devices in a local network to share a single public IP address.."
+  },
+  {
+    "id": "cn-l9-917",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When an internal host with IP address 10.0.0.1 and source port 3345 sends a packet to the Internet through a NAT router, what does the NAT router do?",
+    "options": [
+      "It forwards the packet unchanged.",
+      "It replaces the source IP and port with its own public IP and a new port, and records this mapping.",
+      "It replaces the destination IP and port with a local address.",
+      "It drops the packet because it uses a private address."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It replaces the source IP and port with its own public IP and a new port, and records this mapping.."
+  },
+  {
+    "id": "cn-l9-918",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is NOT a cited advantage of NAT?",
+    "options": [
+      "It conserves public IP addresses.",
+      "It can change ISP without changing internal device addresses.",
+      "It provides inherent, strong security against all external attacks.",
+      "It makes internal devices less directly visible from the outside."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: It provides inherent, strong security against all external attacks.."
+  },
+  {
+    "id": "cn-l9-919",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a key motivation for the development of IPv6?",
+    "options": [
+      "To reduce the IP header size for faster processing.",
+      "To reintroduce header checksums for better error detection.",
+      "To provide a larger address space than IPv4.",
+      "To make fragmentation by routers a core feature."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: To provide a larger address space than IPv4.."
+  },
+  {
+    "id": "cn-l9-920",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is a field present in the IPv6 header but NOT in the standard IPv4 header?",
+    "options": [
+      "Time-to-Live",
+      "Header Checksum",
+      "Flow Label",
+      "Fragment Offset"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Flow Label."
+  },
+  {
+    "id": "cn-l9-921",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The technique of carrying an IPv6 datagram as the payload within an IPv4 datagram to traverse IPv4 networks is called:",
+    "options": [
+      "Encapsulation",
+      "Fragmentation",
+      "Tunneling",
+      "Translation"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Tunneling."
+  },
+  {
+    "id": "cn-l9-922",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The generalized forwarding abstraction in SDN and OpenFlow is based on which concept?",
+    "options": [
+      "Longest prefix matching only.",
+      "Match plus action on various header fields.",
+      "Destination-based forwarding only.",
+      "Buffer scheduling algorithms."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Match plus action on various header fields.."
+  },
+  {
+    "id": "cn-l9-923",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In an OpenFlow flow table entry, what does the \"action\" field specify?",
+    "options": [
+      "Only the output port to forward the packet to.",
+      "What to do with a packet that matches the rule (e.g., forward, drop, modify, send to controller).",
+      "The priority of the rule compared to others.",
+      "The counters for the number of bytes matched."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: What to do with a packet that matches the rule (e.g., forward, drop, modify, send to controller).."
+  },
+  {
+    "id": "cn-l9-924",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "According to RFC 3234, what is a middlebox?",
+    "options": [
+      "A router that only performs standard IP forwarding.",
+      "An intermediary device that performs functions apart from normal IP routing on the data path.",
+      "The central switch in a data center network.",
+      "A device that connects two different types of physical links."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: An intermediary device that performs functions apart from normal IP routing on the data path.."
+  },
+  {
+    "id": "cn-l9-925",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The \"thin waist\" of the Internet hourglass model refers to:",
+    "options": [
+      "The large number of application protocols.",
+      "The single network-layer protocol, IP.",
+      "The variety of link-layer technologies.",
+      "The role of middleboxes."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The single network-layer protocol, IP.."
+  },
+  {
+    "id": "cn-l9-926",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The end-to-end argument suggests that certain functions (like reliable data transfer) are best implemented:",
+    "options": [
+      "In the core routers of the network.",
+      "At the end hosts (the endpoints of communication).",
+      "In middleboxes scattered throughout the network.",
+      "By the ISP at the network edge."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: At the end hosts (the endpoints of communication).."
+  },
+  {
+    "id": "cn-l9-927",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the main purpose of a dynamic routing protocol?",
+    "options": [
+      "To encapsulate data into IP datagrams.",
+      "To manage queues in router buffers.",
+      "To discover remote networks and maintain up-to-date routing information.",
+      "To perform Network Address Translation."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: To discover remote networks and maintain up-to-date routing information.."
+  },
+  {
+    "id": "cn-l9-928",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is a component of a dynamic routing protocol?",
+    "options": [
+      "Switching fabric",
+      "Buffer manager",
+      "Algorithm for path determination and message exchange",
+      "Packet scheduler"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Algorithm for path determination and message exchange."
+  },
+  {
+    "id": "cn-l9-929",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "An Autonomous System (AS) is best defined as:",
+    "options": [
+      "A single router.",
+      "A group of routers and networks under the control of a single authority.",
+      "The global Internet.",
+      "A local area network (LAN)."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: A group of routers and networks under the control of a single authority.."
+  },
+  {
+    "id": "cn-l9-930",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Routing protocols used within an Autonomous System are called:",
+    "options": [
+      "Exterior Gateway Protocols (EGPs)",
+      "Interior Gateway Protocols (IGPs)",
+      "Border Gateway Protocols",
+      "Path Vector Protocols"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Interior Gateway Protocols (IGPs)."
+  },
+  {
+    "id": "cn-l9-931",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which type of routing protocol advertises routes as vectors of distance and direction and typically uses periodic updates?",
+    "options": [
+      "Link-state",
+      "Path-vector",
+      "Distance vector",
+      "Hybrid"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Distance vector."
+  },
+  {
+    "id": "cn-l9-932",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A classful routing protocol, such as RIPv1, has which key characteristic?",
+    "options": [
+      "It sends subnet masks in its routing updates.",
+      "It does not send subnet masks in its routing updates.",
+      "It uses cost as its primary metric.",
+      "It converges very quickly."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It does not send subnet masks in its routing updates.."
+  },
+  {
+    "id": "cn-l9-933",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Convergence in the context of routing protocols is defined as:",
+    "options": [
+      "The point when a router's CPU usage reaches 100%.",
+      "When all routers' routing tables are at a state of consistency.",
+      "The process of a router switching from one ISP to another.",
+      "The aggregation of multiple IP prefixes into one advertisement."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: When all routers' routing tables are at a state of consistency.."
+  },
+  {
+    "id": "cn-l9-934",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a metric in a routing protocol?",
+    "options": [
+      "The administrative authority governing the protocol.",
+      "A value used to determine the best path to a destination.",
+      "The maximum number of hops a packet can take.",
+      "The time it takes for a protocol to converge."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: A value used to determine the best path to a destination.."
+  },
+  {
+    "id": "cn-l9-935",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following metrics is used by the RIP routing protocol?",
+    "options": [
+      "Bandwidth",
+      "Delay",
+      "Hop count",
+      "Load"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Hop count."
+  },
+  {
+    "id": "cn-l9-936",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If a routing table shows the entry R 192.168.1.0/24 [120/3] via 10.0.0.1 , what does the number '3' represent?",
+    "options": [
+      "The administrative distance",
+      "The metric (e.g., hop count)",
+      "The TTL value",
+      "The interface number"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The metric (e.g., hop count)."
+  },
+  {
+    "id": "cn-l9-937",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Load balancing, as performed by a router, refers to:",
+    "options": [
+      "Distributing packets among multiple paths with equal cost.",
+      "Prioritizing voice traffic over web traffic.",
+      "Dropping packets when the buffer is full.",
+      "Translating multiple private IPs to one public IP."
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Distributing packets among multiple paths with equal cost.."
+  },
+  {
+    "id": "cn-l9-938",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the purpose of Administrative Distance (AD)?",
+    "options": [
+      "To measure the physical distance between two routers.",
+      "To indicate the number of hops to a destination.",
+      "To specify the preference or trustworthiness of a route source.",
+      "To calculate the bandwidth of a link."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: To specify the preference or trustworthiness of a route source.."
+  },
+  {
+    "id": "cn-l9-939",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "According to the table, which route source has the most preferred (lowest) default Administrative Distance?",
+    "options": [
+      "RIP",
+      "OSPF",
+      "EIGRP (internal)",
+      "Connected interface"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Connected interface."
+  },
+  {
+    "id": "cn-l9-940",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A static route configured on a router has a default Administrative Distance of:",
+    "options": [
+      "0",
+      "1",
+      "90",
+      "120"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: 1."
+  },
+  {
+    "id": "cn-l9-941",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When a router learns about the same destination network via both OSPF (AD 110) and RIP (AD 120), which route will be installed in the routing table?",
+    "options": [
+      "The OSPF route, because it has a lower AD.",
+      "The RIP route, because it has a higher AD.",
+      "Both routes will be installed for load balancing.",
+      "The route with the better metric."
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: The OSPF route, because it has a lower AD.."
+  },
+  {
+    "id": "cn-l9-942",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is an Exterior Gateway Protocol (EGP)?",
+    "options": [
+      "OSPF",
+      "EIGRP",
+      "BGP",
+      "RIP"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: BGP."
+  },
+  {
+    "id": "cn-l9-943",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which statement correctly compares link-state and distance vector protocols?",
+    "options": [
+      "Distance vector protocols have a complete view of the network topology; link-state protocols have an incomplete view.",
+      "Link-state protocols use periodic updates; distance vector protocols only update on changes.",
+      "Link-state protocols create a complete network topology map; distance vector protocols know only distance and direction to neighbors.",
+      "OSPF is a distance vector protocol; RIP is a link-state protocol."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Link-state protocols create a complete network topology map; distance vector protocols know only distance and direction to neighbors.."
+  },
+  {
+    "id": "cn-l9-944",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The ability of a router to distribute packets among multiple paths to the same destination that have different costs is known as:",
+    "options": [
+      "Equal-cost load balancing",
+      "Unequal-cost load balancing",
+      "Administrative Distance selection",
+      "Path vector routing"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Unequal-cost load balancing."
+  },
+  {
+    "id": "cn-l9-945",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the IP hourglass model with \"middle age love handles,\" what do the love handles represent?",
+    "options": [
+      "The variety of transport protocols like TCP and UDP.",
+      "The proliferation of middleboxes operating inside the network.",
+      "The many different physical link types.",
+      "The wide range of application protocols."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The proliferation of middleboxes operating inside the network.."
+  },
+  {
+    "id": "cn-l9-946",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The shift from proprietary hardware middleboxes to \"whitebox\" hardware running open software is associated with which trend?",
+    "options": [
+      "Network Functions Virtualization (NFV)",
+      "The end-to-end argument",
+      "Classful addressing",
+      "Tunneling"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Network Functions Virtualization (NFV)."
+  },
+  {
+    "id": "cn-l9-947",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A router's routing table entry shows: D 10.1.1.0/24 [90/2172416] via 192.168.1.1 . What does the 'D' at the beginning signify?",
+    "options": [
+      "The route was learned via DHCP.",
+      "The route is directly connected.",
+      "The route was learned via the EIGRP routing protocol.",
+      "The route is a default route."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: The route was learned via the EIGRP routing protocol.."
+  },
+  {
+    "id": "cn-l9-948",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The three \"clear, bright line\" rules of the 2015 US FCC Open Internet Order included all EXCEPT:",
+    "options": [
+      "No blocking.",
+      "No throttling.",
+      "No paid prioritization.",
+      "No usage-based pricing."
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: No usage-based pricing.."
+  },
+  {
+    "id": "cn-l8-949",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does ATM stand for? [Source: Final 2025 IT (Solved) Q1]",
+    "options": [
+      "Automated Teller Machine",
+      "Advanced Transmission Mode",
+      "All-Time Money",
+      "Asynchronous Transfer Mode"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Asynchronous Transfer Mode (page 174)."
+  },
+  {
+    "id": "cn-l8-950",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which protocol is used to determine the logical address when the physical address is known? [Source: Final 2025 IT (Solved) Q2]",
+    "options": [
+      "ARP",
+      "RARP",
+      "ICMP",
+      "UDP"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: RARP."
+  },
+  {
+    "id": "cn-l8-951",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is X.25? ( [Source: Final 2025 IT (Solved) Q4]",
+    "options": [
+      "A network protocol for local area networks",
+      "A network protocol for wide area networks",
+      "A file transfer protocol",
+      "An email communication protocol"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: A network protocol for wide area networks."
+  },
+  {
+    "id": "cn-l8-952",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What are the services provided by the data link layer? [Source: Final 2025 IT (Solved) Q5]",
+    "options": [
+      "Framing, error detection and correction, flow control",
+      "Logical addressing, routing",
+      "Segmentation, reassembly, error checking",
+      "Session establishment, maintenance, synchronization"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Framing, error detection and correction, flow control."
+  },
+  {
+    "id": "cn-l8-953",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which protocol is used by the Novell Netware operating system for data transfer within networks? [Source: Final 2025 IT (Solved) Q7]",
+    "options": [
+      "ARP",
+      "RARP",
+      "IPX/SPX",
+      "ICMP"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: IPX/SPX."
+  },
+  {
+    "id": "cn-l8-954",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which protocol is an example of a dynamic routing protocol? [Source: Final 2025 IT (Solved) Q9]",
+    "options": [
+      "RIP",
+      "OSPF",
+      "EIGRP",
+      "All of the above"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: All of the above."
+  },
+  {
+    "id": "cn-l8-955",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which standard is commonly used for Gigabit Ethernet over copper wire? (A) 1000BaseSX [Source: Final 2025 IT (Solved) Q10]",
+    "options": [
+      "1000BaseLX",
+      "1000BaseCX",
+      "1000BaseT"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: 1000BaseT."
+  },
+  {
+    "id": "cn-l8-956",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the advantage of a tree network topology? [Source: Final 2025 IT (Solved) Q11]",
+    "options": [
+      "Point-to-point wiring for individual segments",
+      "Direct connectivity between devices without relying on a central device (",
+      "Easy to install and wire",
+      "Scalability for future network expansion"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Scalability for future network expansion."
+  },
+  {
+    "id": "cn-l8-957",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does MAN stand for? [Source: Final 2025 IT (Solved) Q12]",
+    "options": [
+      "Metropolitan Access Network",
+      "Multiple Area Network",
+      "Mobile Area Network",
+      "Metropolitan Area Network"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Metropolitan Area Network."
+  },
+  {
+    "id": "cn-l8-958",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which routing protocol is an exterior gateway protocol used for routing between different Autonomous Systems (ASes)? [Source: Final 2025 IT (Solved) Q13]",
+    "options": [
+      "RIP",
+      "OSPF",
+      "BGP",
+      "EIGRP"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: BGP."
+  },
+  {
+    "id": "cn-l8-959",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which protocol is used for retrieving emails from a mail server? [Source: Final 2025 IT (Solved) Q14]",
+    "options": [
+      "SMTP",
+      "POP3",
+      "IMAP",
+      "FTP"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: POP3."
+  },
+  {
+    "id": "cn-l8-960",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which routing approach is used in large networks with complex topologies? [Source: Final 2025 IT (Solved) Q15]",
+    "options": [
+      "Dynamic routing",
+      "Static routing",
+      "Unicast routing",
+      "Anycast routing"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Dynamic routing."
+  },
+  {
+    "id": "cn-l8-961",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the purpose of a loopback address in IP addressing? [Source: Final 2025 IT (Solved) Q16]",
+    "options": [
+      "To identify the network to which a device belongs",
+      "To encrypt data",
+      "To assign unique IP addresses to devices",
+      "To test network connectivity of a device"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: To test network connectivity of a device."
+  },
+  {
+    "id": "cn-l8-962",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the purpose of routing metrics? [Source: Final 2025 IT (Solved) Q17]",
+    "options": [
+      "To calculate the shortest path between nodes",
+      "To determine the network type",
+      "To prioritize types of traffic",
+      "To prevent routing loops"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: To calculate the shortest path between nodes."
+  },
+  {
+    "id": "cn-l8-963",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the purpose of DNS in a computer network? [Source: Final 2025 IT (Solved) Q18]",
+    "options": [
+      "To convert domain names to IP addresses",
+      "To encrypt data transmission",
+      "To manage sessions",
+      "To establish wireless connections"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: To convert domain names to IP addresses."
+  },
+  {
+    "id": "cn-l8-964",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which layer handles the formatting, encryption, and compression of data in the OSI model? [Source: Final 2025 IT (Solved) Q19]",
+    "options": [
+      "Physical layer",
+      "Presentation layer",
+      "Data link layer",
+      "Session layer"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Presentation layer."
+  },
+  {
+    "id": "cn-l8-965",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What type of model does HTTP follow? [Source: Final 2025 IT (Solved) Q21]",
+    "options": [
+      "Client-server model",
+      "Peer-to-peer model",
+      "Broadcast model",
+      "Hybrid model"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Client-server model."
+  },
+  {
+    "id": "cn-l8-966",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How do nodes in a distance vector algorithm update their routing tables? [Source: Final 2025 IT (Solved) Q22]",
+    "options": [
+      "By sending broadcast messages",
+      "By exchanging routing tables periodically",
+      "By using multicast delivery",
+      "By manually configuring routes"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: By exchanging routing tables periodically."
+  },
+  {
+    "id": "cn-l8-967",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does a distance vector algorithm assign to each link in the network? [Source: Final 2025 IT (Solved) Q23]",
+    "options": [
+      "IP addresses",
+      "Bandwidth values",
+      "Cost numbers",
+      "MAC addresses"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Cost numbers."
+  },
+  {
+    "id": "cn-l8-968",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How many bits are used to represent the host portion of an IP address in Class B? [Source: Final 2025 IT (Solved) Q24]",
+    "options": [
+      "8 bits",
+      "24 bits",
+      "32 bits",
+      "16 bits"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: 16 bits."
+  },
+  {
+    "id": "cn-l8-969",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which mode of operation involves the output of data from the sender being received by all other receivers? [Source: Final 2025 IT (Solved) Q27]",
+    "options": [
+      "Simplex",
+      "Broadcast",
+      "Half Duplex",
+      "Full Duplex"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Broadcast."
+  },
+  {
+    "id": "cn-l8-970",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What are the four phases of DHCP communication known as? [Source: Final 2025 IT (Solved) Q28]",
+    "options": [
+      "ABCD",
+      "DORA",
+      "DHCP",
+      "IPAD"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: DORA."
+  },
+  {
+    "id": "cn-l8-971",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which algorithm is commonly used in link-state routing protocols like OSPF? [Source: Final 2025 IT (Solved) Q31]",
+    "options": [
+      "Bellman-Ford algorithm",
+      "Floyd-Warshall algorithm",
+      "Dijkstra's algorithm",
+      "Prim's algorithm"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Dijkstra's algorithm."
+  },
+  {
+    "id": "cn-l8-972",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "UDP is suitable for applications that prioritize: [Source: Final 2025 IT (Solved) Q32]",
+    "options": [
+      "Low latency and real-time data transmission",
+      "Reliability",
+      "Flow control",
+      "Ordered data transmission"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Low latency and real-time data transmission."
+  },
+  {
+    "id": "cn-l8-973",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the role of the session layer in the OSI model? [Source: Final 2025 IT (Solved) Q34]",
+    "options": [
+      "Reliable delivery and end-to-end communication of data",
+      "Logical addressing and routing of data packets",
+      "Establishing, managing, and terminating sessions or connections",
+      "Formatting, encryption, and compression of data"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Establishing, managing, and terminating sessions or connections."
+  },
+  {
+    "id": "cn-l8-974",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the purpose of the Border Gateway Protocol (BGP)? [Source: Final 2025 IT (Solved) Q35]",
+    "options": [
+      "Routing within an Autonomous System (AS)",
+      "Routing between different Autonomous Systems (ASes)",
+      "Load balancing within a network",
+      "Prioritizing certain types of traffic"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Routing between different Autonomous Systems (ASes)."
+  },
+  {
+    "id": "cn-l8-975",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does FDDI stand for? [Source: Final 2025 IT (Solved) Q39]",
+    "options": [
+      "Fiber Data Distribution Interface",
+      "Fiber Distributed Data Interchange",
+      "Fiber Data Distribution Interchange",
+      "Fiber Distributed Data Interface"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Fiber Distributed Data Interface."
+  },
+  {
+    "id": "cn-l8-976",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the reserved IP address class? [Source: Final 2025 IT (Solved) Q41]",
+    "options": [
+      "Class E",
+      "Class B",
+      "Class A",
+      "Class C"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Class E."
+  },
+  {
+    "id": "cn-l8-977",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which protocol supports packets containing error messages, control, and information? [Source: Final 2025 IT (Solved) Q42]",
+    "options": [
+      "ARP",
+      "UDP",
+      "ICMP",
+      "RARP"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: ICMP."
+  },
+  {
+    "id": "cn-l8-978",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What are the two types of packet-switched networks? [Source: Final 2025 IT (Solved) Q43]",
+    "options": [
+      "Broadcast and Multicast",
+      "Simplex and Duplex",
+      "Circuit Switching and Packet Switching",
+      "Connection-Oriented and Connectionless"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Connection-Oriented and Connectionless."
+  },
+  {
+    "id": "cn-l8-979",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which layer handles addressing and routing in TCP/IP? [Source: Final 2025 IT (Solved) Q44]",
+    "options": [
+      "Network interface layer",
+      "Transport layer",
+      "Internet layer",
+      "Application layer"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Internet layer."
+  },
+  {
+    "id": "cn-l8-980",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which network devices are typically involved in packet forwarding? [Source: Final 2025 IT (Solved) Q45]",
+    "options": [
+      "Servers and workstations",
+      "Routers and switches",
+      "Modems and gateways",
+      "Firewalls and bridges"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Routers and switches."
+  },
+  {
+    "id": "cn-l8-981",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does the throughput rate represent in a network? [Source: Final 2025 IT (Solved) Q49]",
+    "options": [
+      "The highest and lowest frequencies in the network",
+      "The rate of incoming data at a specific point in the network",
+      "The capacity of the network's servers and workstations",
+      "The speed at which information can be sent between devices"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: The speed at which information can be sent between devices."
+  },
+  {
+    "id": "cn-l8-982",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In …… transmission order of requested objects based on client specified object priority. It pushes unrequested objects to client, divide them into frames, and then schedule them. [Source: Final 2025 (CS&IS) Q4]",
+    "options": [
+      "HTTP 1.1",
+      "HTTP 1.2",
+      "HTTP 2.1",
+      "HTTP 2 No Encryption cleartext passwords sent into socket traverse Internet in cleartext (!) provides encrypted TCP connections data integrity end-point authentication 20 | P a g e Network"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: HTTP 2 No Encryption cleartext passwords sent into socket traverse Internet in cleartext (!) provides encrypted TCP connections data integrity end-point authentication 20 | P a g e Network."
+  },
+  {
+    "id": "cn-l8-983",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "…… provides retrieval, deletion and folders of stored messages on the Email server. [Source: Final 2025 (CS&IS) Q9]",
+    "options": [
+      "IMAP",
+      "ICANN",
+      "POP",
+      "SMTP"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: IMAP."
+  },
+  {
+    "id": "cn-l8-984",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The following are fields in RR format in DNS records, except….. [Source: Final 2025 (CS&IS) Q16]",
+    "options": [
+      "TTL",
+      "URL",
+      "Type",
+      "Value"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: URL."
+  },
+  {
+    "id": "cn-l8-985",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "…….. Handles data from multiple sockets and adds a transport header [Source: Final 2025 (CS&IS) Q9]",
+    "options": [
+      "Multiplexing",
+      "Demultiplexing",
+      "Routing",
+      "Forwarding"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Multiplexing."
+  },
+  {
+    "id": "cn-l9-986",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "All of the following are the main features of SMTP, except ……….. [Source: Exam Makeup (Solved) Q1]",
+    "options": [
+      "Each object encapsulated in its response message",
+      "It uses persistent connections",
+      "Client push",
+      "It requires the message (header and body) to be in 7-bit ASCII"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Each object encapsulated in its response message."
+  },
+  {
+    "id": "cn-l9-987",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The UDP segment header consists of ……… bytes. [Source: Exam Makeup (Solved) Q4]",
+    "options": [
+      "24",
+      "16",
+      "32",
+      "20"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: 16."
+  },
+  {
+    "id": "cn-l9-988",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In TCP, the sender will not overwhelm the receiver. It is called ………. [Source: Exam Makeup (Solved) Q6]",
+    "options": [
+      "connection-oriented",
+      "pipelining",
+      "full duplex data",
+      "flow controlled"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: flow controlled."
+  },
+  {
+    "id": "cn-l9-989",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The UDP segment header contains the following information ………. [Source: Exam Makeup (Solved) Q7]",
+    "options": [
+      "Source IP address, Source port number, Destination IP address, Destination port number",
+      "Source port number, Destination port number, Seq. Number, Length",
+      "Source port number, Destination port number, Length, Checksum",
+      "Source IP address, Source port number, Destination IP address, Destination port number, Length, Checksum"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Source port number, Destination port number, Length, Checksum."
+  },
+  {
+    "id": "cn-l9-990",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "For the Intserv Guaranteed service model, the quality of service guarantees the following values for bandwidth, loss, order, and timing, respectively. [Source: Exam Makeup (Solved) Q8]",
+    "options": [
+      "possible, possibly, possibly, no",
+      "guaranteed min, no, yes, no",
+      "yes, yes, yes, yes",
+      "constant rate, yes, yes, yes"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: guaranteed min, no, yes, no."
+  },
+  {
+    "id": "cn-l9-991",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In ……… data and TV are transmitted at different frequencies over a shared cable distribution network using ………. [Source: Exam Makeup (Solved) Q14]",
+    "options": [
+      "digital subscriber line, DSLAM",
+      "cable-based access, DSLAM",
+      "cable-based access, CMTS",
+      "digital subscriber line, CMTS"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: cable-based access, CMTS."
+  },
+  {
+    "id": "cn-l9-992",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which cable type is known for having two concentric copper conductors? [Source: Exam Makeup (Solved) Q15]",
+    "options": [
+      "Fiber optic",
+      "Coaxial",
+      "Twisted pair category 6",
+      "Twisted pair category 5"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Coaxial."
+  },
+  {
+    "id": "cn-l9-993",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "HTTP uses port number: [Source: Exam Makeup (Solved) Q16]",
+    "options": [
+      "50, 20",
+      "00, 21",
+      "28, 80",
+      "90, 20"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: 28, 80."
+  },
+  {
+    "id": "cn-l9-994",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The following are reflections on best-effort services, except: [Source: Exam Makeup (Solved) Q20]",
+    "options": [
+      "The simplicity of the mechanism has allowed the internet to be widely deployed and adopted.",
+      "Sufficient bandwidth provisioning allows for the performance of real-time applications.",
+      "Application-layer distributed services connecting close to clients' networks allow services from multiple locations.",
+      "Customized delivery with less than 60 ms delay."
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Customized delivery with less than 60 ms delay.."
+  },
+  {
+    "id": "cn-l9-995",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In ……… the underlying channel may flip bits in the packet. The receiver explicitly tells the sender that 'pkt received OK' (ACKs) or 'pkt had error' (NAKs). [Source: Exam Makeup (Solved) Q22]",
+    "options": [
+      "rdt2.1",
+      "rdt2.2",
+      "rdt2.0",
+      "rdt3.0"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: rdt2.2."
+  },
+  {
+    "id": "cn-l9-996",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Using ……… the host dynamically obtains the IP address from the network server when it joins the network. [Source: Exam Makeup (Solved) Q29]",
+    "options": [
+      "DHCP",
+      "CIDR",
+      "WFQ",
+      "NAT"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: DHCP."
+  },
+  {
+    "id": "cn-l9-997",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "TCP congestion and flow control set window size. This is called ………. [Source: Exam Makeup (Solved) Q30]",
+    "options": [
+      "flow controlled",
+      "connection-oriented",
+      "pipelining",
+      "full duplex data"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: pipelining."
+  },
+  {
+    "id": "cn-l9-998",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "……… is a formal document outlining technical specifications, organizational notes and standards relevant to Internet and networking technologies, including routing, addressing, and transport technologies. [Source: Exam Makeup (Solved) Q31]",
+    "options": [
+      "ISP",
+      "RFC",
+      "DSLAM",
+      "IETF"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: RFC."
+  },
+  {
+    "id": "cn-l1-999",
+    "subjectId": "computer-networks",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is the primary advantage of wireless networks for mobile users? [Source: Final 2024 Q5]",
+    "options": [
+      "Faster data transmission",
+      "Accessibility and convenience",
+      "Greater security",
+      "Lower cost"
+    ],
+    "answer": 1,
+    "explanation": "الميزة الأساسية للشبكات اللاسلكية للمستخدمين المتنقلين هي سهولة الوصول والراحة (Accessibility and convenience) دون التقيد بكابلات."
+  },
+  {
+    "id": "cn-l1-1000",
+    "subjectId": "computer-networks",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which type of network involves the establishment of a connection before transmitting data? [Source: Final 2024 Q6]",
+    "options": [
+      "Packet Switching",
+      "Half Duplex",
+      "Full Duplex",
+      "Circuit Switching"
+    ],
+    "answer": 3,
+    "explanation": "في تبديل الدوائر (Circuit Switching) يتم حجز مسار/دائرة مخصصة قبل بدء إرسال البيانات."
+  },
+  {
+    "id": "cn-l1-1001",
+    "subjectId": "computer-networks",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which type of transmission media is resistant to interference and supports long cable lengths? [Source: Final 2024 Q8]",
+    "options": [
+      "Shielded twisted pair (STP) Cable",
+      "Unshielded twisted pair (UTP) Cable",
+      "Coaxial Cable",
+      "Fiber Optic Cable"
+    ],
+    "answer": 3,
+    "explanation": "الألياف الضوئية (Fiber Optic) تقاوم التداخل الكهرومغناطيسي وتدعم مسافات إرسال طويلة جداً."
+  },
+  {
+    "id": "cn-l1-1002",
+    "subjectId": "computer-networks",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is the measurement unit used for bandwidth? [Source: Final 2024 Q9]",
+    "options": [
+      "Mbps",
+      "GB",
+      "MHz",
+      "KB"
+    ],
+    "answer": 0,
+    "explanation": "في شبكات الحاسب الرقمية يُقاس عرض النطاق الترددي (Bandwidth / data rate) بوحدة bps أو Mbps."
+  },
+  {
+    "id": "cn-l1-1003",
+    "subjectId": "computer-networks",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which layer of the OSI model is responsible for error detection and correction? [Source: Final 2024 Q10]",
+    "options": [
+      "Physical layer",
+      "Network layer",
+      "Data link layer",
+      "Transport layer"
+    ],
+    "answer": 2,
+    "explanation": "طبقة ربط البيانات (Data Link Layer) مسؤولة عن اكتشاف الأخطاء وتصحيحها على مستوى الوصلة."
+  },
+  {
+    "id": "cn-l9-1004",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is one of the primary functions of a router? [Source: Final 2024 Q14]",
+    "options": [
+      "To manage network traffic",
+      "To examine destination IP addresses and make forwarding decisions",
+      "To amplify network signals",
+      "To connect devices to a network"
+    ],
+    "answer": 1,
+    "explanation": "الوظيفة الأساسية للموجه (Router) هي فحص عنوان IP الوجهة واتخاذ قرار التوجيه والتمرير (Forwarding)."
+  },
+  {
+    "id": "cn-l3-1005",
+    "subjectId": "computer-networks",
+    "lecture": 3,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which type of cable is used to connect a router to a switch or hub in Ethernet networks? [Source: Final 2024 Q15]",
+    "options": [
+      "Rolled cable",
+      "Crossover cable",
+      "Straight-through cable",
+      "all the Above"
+    ],
+    "answer": 2,
+    "explanation": "لتوصيل جهازين مختلفين في النوع مثل Router مع Switch نستخدم كابل Straight-through."
+  },
+  {
+    "id": "cn-l1-1006",
+    "subjectId": "computer-networks",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In which mode of operation does data flow in both directions alternately? [Source: Final 2024 Q28]",
+    "options": [
+      "Half Duplex",
+      "Full Duplex",
+      "Simplex",
+      "Broadcast"
+    ],
+    "answer": 0,
+    "explanation": "في وضع Half Duplex تتدفق البيانات في الاتجاهين ولكن بالتناوب (ليس في نفس الوقت)."
+  },
+  {
+    "id": "cn-l7-1007",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which protocol is used for transferring web pages from a web server to a client browser? [Source: Final 2024 Q32]",
+    "options": [
+      "FTP",
+      "SMTP",
+      "HTTP",
+      "POP3"
+    ],
+    "answer": 2,
+    "explanation": "بروتوكول HTTP هو المسؤول عن نقل صفحات الويب من الخادم إلى المتصفح."
+  },
+  {
+    "id": "cn-l9-1008",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which protocols are commonly used in the network layer? [Source: Final 2024 Q35]",
+    "options": [
+      "Ethernet, Point-to-Point Protocol (PPP), Wi-Fi",
+      "Internet Protocol (IP)",
+      "Ethernet, Point-to-Point Protocol (PPP), Wi-Fi",
+      "HTTP, FTP, SMTP"
+    ],
+    "answer": 1,
+    "explanation": "بروتوكول الإنترنت (IP) يعمل في طبقة الشبكة، بينما Ethernet/PPP/Wi-Fi في طبقة ربط البيانات وHTTP/FTP/SMTP في طبقة التطبيقات."
+  },
+  {
+    "id": "cn-l1-1009",
+    "subjectId": "computer-networks",
+    "lecture": 1,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which layers of the OSI model are responsible for the communications between network devices? [Source: Final 2024 Q37]",
+    "options": [
+      "Layers 1-3",
+      "Layers 2-4",
+      "Layers 3-5",
+      "Layer 1"
+    ],
+    "answer": 0,
+    "explanation": "الطبقات 1 إلى 3 (Physical, Data Link, Network) تُعرف بطبقات دعم الشبكة المسؤولة عن الاتصال الفعلي بين الأجهزة."
+  },
+  {
+    "id": "cn-l1-1010",
+    "subjectId": "computer-networks",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which type of transmission media is suitable for environments with electrical noise and interference? [Source: Final 2024 Q38]",
+    "options": [
+      "Coaxial Cable",
+      "Shielded twisted pair (STP) Cable",
+      "Unshielded twisted pair (UTP) Cable",
+      "Fiber Optic Cable"
+    ],
+    "answer": 3,
+    "explanation": "الألياف الضوئية (Fiber Optic) تنقل الضوء لا الكهرباء، لذا لا تتأثر بالضوضاء والتداخل الكهرومغناطيسي."
+  },
+  {
+    "id": "cn-l4-1011",
+    "subjectId": "computer-networks",
+    "lecture": 4,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which network device is responsible for assigning IP addresses to devices on a network? [Source: Final 2024 Q40]",
+    "options": [
+      "DNS server",
+      "File server",
+      "DHCP server",
+      "Web server"
+    ],
+    "answer": 2,
+    "explanation": "خادم DHCP مسؤول عن توزيع وتخصيص عناوين IP تلقائياً للأجهزة على الشبكة."
+  },
+  {
+    "id": "cn-l9-1012",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "............... is an example service for individual datagrams. [Source: Final 2025 Credit Q14]",
+    "options": [
+      "guaranteed delivery with less than 40 msec delay",
+      "in-order datagram delivery",
+      "guaranteed minimum bandwidth to flow",
+      "restrictions on changes in inter-packet spacing"
+    ],
+    "answer": 0,
+    "explanation": "ضمان التسليم بزمن تأخير أقل من 40 مللي ثانية مثال على خدمة حزمة فردية، بينما باقي الخيارات أمثلة على خدمات التدفق (Flow of datagrams)."
+  },
+  {
+    "id": "cn-l7-1013",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "............... manages root DNS domain. [Source: Final 2025 Credit Q23]",
+    "options": [
+      "ICANN",
+      "DNSSEC",
+      "Comcast",
+      "Akamai"
+    ],
+    "answer": 0,
+    "explanation": "منظمة ICANN تدير نطاق الجذر (Root DNS domain)."
+  },
+  {
+    "id": "cn-l7-1014",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is the purpose of the HTTP protocol? [Source: Final 2023 Q2]",
+    "options": [
+      "To transfer files over the internet",
+      "To format web pages",
+      "To provide a way for web browsers and servers to communicate",
+      "To encrypt web traffic"
+    ],
+    "answer": 2,
+    "explanation": "الهدف من بروتوكول HTTP هو تنظيم التواصل بين متصفحات الويب وخوادم الويب."
+  },
+  {
+    "id": "cn-l7-1015",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is persistent HTTP? [Source: Final 2023 Q5]",
+    "options": [
+      "A version of HTTP that uses persistent connections between the client and server",
+      "A version of HTTP that support multi-connections per one request",
+      "A version of HTTP that only supports secure connections",
+      "A version of HTTP that only supports certain types of content"
+    ],
+    "answer": 0,
+    "explanation": "HTTP المستمر (Persistent HTTP) يبقي اتصال TCP مفتوحاً لإرسال عدة طلبات واستجابات عبر نفس الاتصال."
+  },
+  {
+    "id": "cn-l7-1016",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What does SMTP stand for? [Source: Final 2023 Q7]",
+    "options": [
+      "Simple Mail Transfer Protocol",
+      "Secure Mail Transfer Protocol",
+      "Simple Message Transfer Protocol",
+      "Secure Message Transfer Protocol"
+    ],
+    "answer": 0,
+    "explanation": "اختصار SMTP هو Simple Mail Transfer Protocol (بروتوكول نقل البريد البسيط)."
+  },
+  {
+    "id": "cn-l9-1017",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which of the following routing protocols is used primarily for routing between different autonomous systems (inter-AS routing)? [Source: Final 2023 Q9]",
+    "options": [
+      "OSPF",
+      "BGP",
+      "EIGRP",
+      "RIP"
+    ],
+    "answer": 1,
+    "explanation": "بروتوكول BGP (Border Gateway Protocol) هو البروتوكول القياسي للتوجيه بين الأنظمة المستقلة (Inter-AS)."
+  },
+  {
+    "id": "cn-l9-1018",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is a forwarding table on a router? [Source: Final 2023 Q10]",
+    "options": [
+      "A table that lists all the interfaces and their IP addresses on the router.",
+      "A table that lists all the routing protocols used on the router.",
+      "A table that lists the next-hop IP address or outgoing interface for each destination network.",
+      "None of them."
+    ],
+    "answer": 2,
+    "explanation": "جدول التمرير (Forwarding Table) يحدد واجهة الخرج أو القفزة التالية لكل شبكة وجهة."
+  },
+  {
+    "id": "cn-l9-1019",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is Dijkstra's algorithm used for? [Source: Final 2023 Q11]",
+    "options": [
+      "Finding the shortest path between two nodes",
+      "Finding the longest path between two nodes",
+      "Finding the minimum spanning tree of a graph",
+      "Finding the maximum flow in a graph"
+    ],
+    "answer": 0,
+    "explanation": "خوارزمية ديكسترا تُستخدم لإيجاد أقصر مسار (أقل تكلفة) من عقدة مصدر إلى باقي العقد في الرسم البياني."
+  },
+  {
+    "id": "cn-l7-1020",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is the role of a DNS resolver? [Source: Final 2023 Q13]",
+    "options": [
+      "To store DNS records for a domain",
+      "To authenticate users on a network",
+      "To translate domain names into IP addresses",
+      "To manage network traffic flow"
+    ],
+    "answer": 2,
+    "explanation": "يقوم محلل DNS (DNS resolver) بترجمة أسماء النطاقات إلى عناوين IP."
+  },
+  {
+    "id": "cn-l7-1021",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is a DNS cache? [Source: Final 2023 Q14]",
+    "options": [
+      "A temporary storage location for DNS records",
+      "A type of DNS record used for load balancing",
+      "An encrypted tunnel for transmitting DNS requests and responses",
+      "A secure DNS server used for storing sensitive information"
+    ],
+    "answer": 0,
+    "explanation": "ذاكرة التخزين المؤقت لـ DNS تحفظ السجلات مؤقتاً (وفق TTL) لتسريع الاستعلامات المتكررة."
+  },
+  {
+    "id": "cn-l8-1022",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is the primary difference between UDP and TCP? [Source: Final 2023 Q15]",
+    "options": [
+      "UDP is connection-oriented while TCP is connectionless.",
+      "UDP is faster than TCP but less reliable.",
+      "UDP provides error-checking and flow control while TCP does not.",
+      "UDP is more secure than TCP."
+    ],
+    "answer": 1,
+    "explanation": "بروتوكول UDP أسرع وأقل عبئاً لكنه غير موثوق مقارنة بـ TCP الموثوق والموجه بالاتصال."
+  },
+  {
+    "id": "cn-l8-1023",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "The purpose of UDP is to provide _______ [Source: Final 2023 Q16]",
+    "options": [
+      "reliable, ordered delivery of packets",
+      "network security by blocking malicious traffic",
+      "data encryption while transmitted on a network",
+      "quick data transmission with minimal overhead"
+    ],
+    "answer": 3,
+    "explanation": "الهدف من UDP هو توفير إرسال سريع للبيانات بأقل حمل إضافي (Minimal overhead)."
+  },
+  {
+    "id": "cn-l8-1024",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which of the following applications is likely to use UDP? [Source: Final 2023 Q17]",
+    "options": [
+      "Email",
+      "Web browsing",
+      "Video streaming",
+      "File transfer"
+    ],
+    "answer": 2,
+    "explanation": "بث الفيديو (Video streaming) يفضل السرعة والزمن المنخفض عبر UDP على إعادة الإرسال في TCP."
+  },
+  {
+    "id": "cn-l8-1025",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How does TCP ensure reliable delivery of packets? [Source: Final 2023 Q19]",
+    "options": [
+      "By using error correction codes",
+      "By retransmitting lost packets",
+      "By using flow control and congestion control mechanisms",
+      "By encrypting packets"
+    ],
+    "answer": 1,
+    "explanation": "يضمن TCP الموثوقية عبر الإشعارات (ACKs) والمؤقتات وإعادة إرسال الحزم المفقودة."
+  },
+  {
+    "id": "cn-l8-1026",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which of the following is not a header field in a TCP segment? [Source: Final 2023 Q20]",
+    "options": [
+      "Sequence number",
+      "Acknowledgment number",
+      "Time-to-live",
+      "Window size"
+    ],
+    "answer": 2,
+    "explanation": "حقل Time-to-live (TTL) موجود في ترويسة IP (طبقة الشبكة) وليس في ترويسة TCP."
+  },
+  {
+    "id": "cn-l8-1027",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "How does TCP establish a connection between two devices? [Source: Final 2023 Q21]",
+    "options": [
+      "By using a three-way handshake",
+      "By broadcasting a connection request to all devices on the network",
+      "By sending a connection request to the default gateway",
+      "By using a four-way handshake"
+    ],
+    "answer": 0,
+    "explanation": "ينشئ TCP الاتصال باستخدام المصافحة الثلاثية (Three-way handshake: SYN, SYN-ACK, ACK)."
+  },
+  {
+    "id": "cn-l9-1028",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a graph with edges (u-v=2, u-x=1, u-w=5, v-x=2, v-w=3, x-w=3, x-y=1, w-y=1, w-z=5, y-z=2), if we use Dijkstra's algorithm and N'=u at step 0, then D(v) = [Source: Final 2023 Q22]",
+    "options": [
+      "4",
+      "2",
+      "5",
+      "∞"
+    ],
+    "answer": 1,
+    "explanation": "عند الخطوة 0 من العقدة u، المسافة المباشرة إلى v هي $c(u, v) = 2$."
+  },
+  {
+    "id": "cn-l8-1029",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "TCP provides the following service [Source: Final 2023 Q27]",
+    "options": [
+      "Congestion control",
+      "connection setup",
+      "Flow control",
+      "all are true"
+    ],
+    "answer": 3,
+    "explanation": "يوفر TCP جميع هذه الخدمات: إنشاء الاتصال، والتحكم في التدفق، والتحكم في الازدحام."
+  },
+  {
+    "id": "cn-l7-1030",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is true about IMAP? [Source: Final 2023 Q28]",
+    "options": [
+      "provides retrieval, deletion, folders of stored messages on server",
+      "port 260",
+      "provides retrieval, deletion, folders of stored messages on local host",
+      "all are true"
+    ],
+    "answer": 0,
+    "explanation": "يتيح IMAP استرجاع الرسائل وحذفها وتنظيمها في مجلدات محفوظة على خادم البريد (ويعمل على منفذ 143)."
+  },
+  {
+    "id": "cn-l8-1031",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "UDP provides the following services [Source: Final 2023 Q29]",
+    "options": [
+      "Congestion control",
+      "connection setup",
+      "Flow control",
+      "un-ordered delivery"
+    ],
+    "answer": 3,
+    "explanation": "يقدم UDP توصيلاً غير مرتب وغير مضمون دون إنشاء اتصال أو تحكم بالتدفق أو الازدحام."
+  },
+  {
+    "id": "cn-l8-1032",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "what is true about multiplexing process? [Source: Final 2023 Q31]",
+    "options": [
+      "done at sender side",
+      "based on socket number",
+      "based on packet header",
+      "All are true"
+    ],
+    "answer": 3,
+    "explanation": "عملية Multiplexing تتم عند المرسل وتجمع البيانات من المقابس وتضيف ترويسة النقل."
+  },
+  {
+    "id": "cn-l8-1033",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "UDP socket identified by ______ [Source: Final 2023 Q32]",
+    "options": [
+      "source/destination port numbers",
+      "source/destination IP address",
+      "destination IP address/port number",
+      "source IP address/port number"
+    ],
+    "answer": 2,
+    "explanation": "في UDP يُعرّف المقبس بثنائية: عنوان IP الوجهة ورقم منفذ الوجهة."
+  },
+  {
+    "id": "cn-l8-1034",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "To check the correctness of data received, ______ is used [Source: Final 2023 Q34]",
+    "options": [
+      "ACK",
+      "Checksum",
+      "Socket number",
+      "Port number"
+    ],
+    "answer": 1,
+    "explanation": "يُستخدم المجموع الاختباري (Checksum) للتحقق من سلامة البيانات المستلمة واكتشاف الأخطاء."
+  },
+  {
+    "id": "cn-l8-1035",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is a checksum? [Source: Final 2023 Q35]",
+    "options": [
+      "A unique identifier for a file",
+      "A method of detecting errors in data transmission",
+      "A password used to encrypt data",
+      "A type of compression algorithm"
+    ],
+    "answer": 1,
+    "explanation": "الـ Checksum هو آلية لاكتشاف أخطاء البتات أثناء نقل البيانات."
+  },
+  {
+    "id": "cn-l7-1036",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is the purpose of IMAP? [Source: Final 2023 Q36]",
+    "options": [
+      "To send emails",
+      "To receive emails",
+      "To encrypt emails",
+      "To block spam emails"
+    ],
+    "answer": 1,
+    "explanation": "يُستخدم بروتوكول IMAP لاستقبال والوصول إلى رسائل البريد الإلكتروني من الخادم."
+  },
+  {
+    "id": "cn-l7-1037",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the main difference between IMAP and POP3? [Source: Final 2023 Q37]",
+    "options": [
+      "IMAP is used for sending emails, while POP3 is used for receiving emails",
+      "IMAP allows users to access their emails from multiple devices, while POP3 does not",
+      "IMAP is more secure than POP3",
+      "IMAP is faster than POP3"
+    ],
+    "answer": 1,
+    "explanation": "يبقي IMAP الرسائل على الخادم مما يتيح الوصول إليها ومزامنتها من عدة أجهزة، بعكس POP3 الذي ينزلها ويحذفها عادةً."
+  },
+  {
+    "id": "cn-l9-1038",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is a routing table? [Source: Final 2023 Q38]",
+    "options": [
+      "A list of all the devices on a network",
+      "A list of all the IP addresses on a network",
+      "A list of the network paths and their associated costs",
+      "A list of all the protocols used on a network"
+    ],
+    "answer": 2,
+    "explanation": "جدول التوجيه (Routing table) يحتوي على مسارات الشبكة وتكاليفها للوصول إلى الوجهات."
+  },
+  {
+    "id": "cn-l9-1039",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What device is responsible for forwarding? [Source: Final 2023 Q39]",
+    "options": [
+      "Switch",
+      "Router",
+      "Hub",
+      "Modem"
+    ],
+    "answer": 1,
+    "explanation": "الموجه (Router) هو الجهاز المسؤول عن تمرير الحزم بين الشبكات."
+  },
+  {
+    "id": "cn-l7-1040",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which protocols operate at the application layer? [Source: Final 2023 Q43]",
+    "options": [
+      "HTTP, FTP, SMTP",
+      "TCP, UDP, IP",
+      "DNS, DHCP, ARP",
+      "SSL, TLS, SSH"
+    ],
+    "answer": 0,
+    "explanation": "بروتوكولات HTTP وFTP وSMTP تعمل جميعها في طبقة التطبيقات (Application Layer)."
+  },
+  {
+    "id": "cn-l9-1041",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is fragmentation in the network layer? [Source: Final 2023 Q45]",
+    "options": [
+      "The process of breaking a large packet into smaller packets for transmission",
+      "The process of encrypting data for secure transmission",
+      "The process of compressing data for faster transmission",
+      "The process of routing data packets between networks"
+    ],
+    "answer": 0,
+    "explanation": "التجزئة (Fragmentation) هي تقسيم حزمة كبيرة إلى أجزاء أصغر لتناسب حجم MTU للرابط."
+  },
+  {
+    "id": "cn-l9-1042",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What happens if a packet size exceeds the MTU of a network? [Source: Final 2023 Q46]",
+    "options": [
+      "The packet is dropped",
+      "The packet is fragmented into smaller packets",
+      "The packet is sent to a different network",
+      "The packet is encrypted for secure transmission"
+    ],
+    "answer": 1,
+    "explanation": "عندما يتجاوز حجم الحزمة وحدة النقل القصوى (MTU) يتم تجزئتها إلى حزم أصغر (ما لم يكن علم DF مفعلاً)."
+  },
+  {
+    "id": "cn-l9-1043",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What happens if a fragmented packet is lost during transmission? [Source: Final 2023 Q47]",
+    "options": [
+      "The entire packet is dropped",
+      "Only the lost fragment is retransmitted",
+      "The entire packet is retransmitted",
+      "The lost fragment is ignored"
+    ],
+    "answer": 2,
+    "explanation": "عند فقدان أحد الأجزاء لا يمكن إعادة تجميع الحزمة عند المستقبل، فتضطر الطبقة العليا لإعادة إرسال الحزمة بالكامل."
+  },
+  {
+    "id": "cn-l9-1044",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "_______ means routing among hosts, routers in same network [Source: Final 2023 Q48]",
+    "options": [
+      "intra-AS routing",
+      "inter-AS routing",
+      "Static routing",
+      "Decentralized routing"
+    ],
+    "answer": 0,
+    "explanation": "التوجيه داخل النظام المستقل (intra-AS routing) يدير التوجيه بين المضيفين والموجهات داخل نفس الشبكة أو النظام المستقل."
+  },
+  {
+    "id": "cn-l9-1045",
+    "subjectId": "computer-networks",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is true about forwarding table? [Source: Final 2023 Q49]",
+    "options": [
+      "forwarding table is configured by both intra- and inter-AS routing algorithms",
+      "intra-AS routing determine entries for destinations within AS",
+      "inter-AS & intra-AS determine entries for external destinations",
+      "All are true"
+    ],
+    "answer": 3,
+    "explanation": "تتعاون خوارزميات intra-AS وinter-AS في بناء جدول التمرير للوجهات الداخلية والخارجية."
+  },
+  {
+    "id": "cn-l8-1046",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In demultiplexing process, Host uses _______ to direct segment to appropriate socket [Source: Final 2023 Q50]",
+    "options": [
+      "IP addresses",
+      "port numbers",
+      "IP addresses & port numbers",
+      "MAC addresses & port numbers"
+    ],
+    "answer": 2,
+    "explanation": "يستخدم المضيف عناوين IP وأرقام المنافذ (Port numbers) لتوجيه المقطع إلى المقبس الصحيح."
+  },
+  {
+    "id": "cn-l8-1047",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "............... provide(s) no encryption and cleartext passwords sent into socket traverse Internet in cleartext. [Source: Exam Quiz 01 Q1]",
+    "options": [
+      "TLS",
+      "TCP sockets",
+      "UDP sockets",
+      "Vanilla TCP & UDP sockets"
+    ],
+    "answer": 3,
+    "explanation": "مقابس TCP وUDP العادية (Vanilla) لا توفر تشفيراً، فتنتقل البيانات وكلمات المرور كنص واضح."
+  },
+  {
+    "id": "cn-l7-1048",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In DNS records, if the type is MX, the name is ..............., and the value is ............... [Source: Exam Quiz 01 Q5]",
+    "options": [
+      "domain, the hostname of the authoritative name server",
+      "hostname, name of SMTP mail server associated with it",
+      "hostname, IP address",
+      "alias name, canonical name"
+    ],
+    "answer": 1,
+    "explanation": "في سجل DNS من نوع MX يكون الاسم هو اسم النطاق/المضيف والقيمة هي اسم خادم بريد SMTP المرتبط به."
+  },
+  {
+    "id": "cn-l8-1049",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "............... uses header info to deliver received segments to the correct socket. [Source: Exam Quiz 01 Q9]",
+    "options": [
+      "Multiplexing",
+      "Demultiplexing",
+      "Routing",
+      "Forwarding"
+    ],
+    "answer": 1,
+    "explanation": "فك الإرسال المتعدد (Demultiplexing) يستخدم معلومات الترويسة لتسليم المقاطع للمقبس الصحيح."
+  },
+  {
+    "id": "cn-l7-1050",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Once any name server learns mapping, it caches mapping and immediately returns a cached mapping in response to a query. It will do the following, except ............... [Source: Exam Quiz 02 Q1]",
+    "options": [
+      "Caching improves response time",
+      "Cache entries timeout after some time (TTL)",
+      "TLD servers are typically cached in local name servers",
+      "Average response time equals 2RTT"
+    ],
+    "answer": 3,
+    "explanation": "التخزين المؤقت يسرع الاستجابة وتنتهي صلاحيته بعد مدة TTL، لكن متوسط زمن الاستجابة لا يساوي 2RTT."
+  },
+  {
+    "id": "cn-l7-1051",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "............... method is used when the web page often includes form input and the user input sent from client to server in the entity-body of HTTP request message. [Source: Exam Quiz 02 Q4]",
+    "options": [
+      "GET",
+      "POST",
+      "HEAD",
+      "PUT"
+    ],
+    "answer": 1,
+    "explanation": "طريقة POST ترسل مدخلات النماذج من العميل إلى الخادم داخل جسم رسالة الطلب (Entity-body)."
+  },
+  {
+    "id": "cn-l8-1052",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In ..............., demultiplexing using destination port number only. [Source: Exam Quiz 02 Q10]",
+    "options": [
+      "UDP",
+      "TCP",
+      "IP",
+      "Socket"
+    ],
+    "answer": 0,
+    "explanation": "في UDP يعتمد فك الإرسال المتعدد على رقم منفذ الوجهة (مع عنوان IP الوجهة) بغض النظر عن المصدر."
+  },
+  {
+    "id": "cn-l7-1053",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In DNS records, if the type is NS, the name is ..............., and the value is ............... [Source: Exam Quiz 03 Q3]",
+    "options": [
+      "hostname, IP address",
+      "alias name, canonical name",
+      "hostname, name of SMTP mail server associated with it",
+      "domain, the hostname of the authoritative name server"
+    ],
+    "answer": 3,
+    "explanation": "في سجل DNS من نوع NS يكون الاسم هو النطاق (domain) والقيمة هي اسم المضيف لخادم الأسماء المعتمد (Authoritative name server)."
+  },
+  {
+    "id": "cn-l8-1054",
+    "subjectId": "computer-networks",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In ..............., it uses only ACKs. Instead of NAK, the receiver sends ACK for the last pkt that was received OK. [Source: Exam Quiz 03 Q9]",
+    "options": [
+      "rdt2.0",
+      "rdt2.2",
+      "rdt3.0",
+      "rdt2.1"
+    ],
+    "answer": 1,
+    "explanation": "بروتوكول rdt2.2 خالٍ من NAK ويعتمد فقط على ACK المكرر لآخر حزمة وصلت سليمة."
+  },
+  {
+    "id": "cn-l7-1055",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "The three main phases of E-mail transfer are the following, except SMTP ............... [Source: Exam Quiz 04 Q2]",
+    "options": [
+      "handshaking",
+      "transfer of messages",
+      "acknowledgment",
+      "closure"
+    ],
+    "answer": 2,
+    "explanation": "المراحل الثلاث الرئيسية لنقل البريد في SMTP هي: المصافحة (handshaking)، ونقل الرسائل، والإغلاق (closure)."
+  },
+  {
+    "id": "cn-l7-1056",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "............... permit sites to learn a lot about the user on their site. [Source: Exam Quiz 04 Q3]",
+    "options": [
+      "Sessions",
+      "Databases",
+      "Cookies",
+      "Web caches"
+    ],
+    "answer": 2,
+    "explanation": "تتيح ملفات الـ Cookies للمواقع تتبع نشاط المستخدم ومعرفة الكثير عنه."
+  },
+  {
+    "id": "cn-l7-1057",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "All of the following are DNS services, except ............... [Source: Exam Quiz 04 Q4]",
+    "options": [
+      "Centralize hostname-to-IP-address translation database",
+      "host aliasing",
+      "mail server aliasing",
+      "load distribution"
+    ],
+    "answer": 0,
+    "explanation": "نظام DNS موزع (Distributed) وليس قاعدة بيانات مركزية، ويوفر خدمات host aliasing وmail server aliasing وتوزيع الحمل."
+  },
+  {
+    "id": "cn-l7-1058",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Cookies can be used for all of the following, except ............... [Source: Exam Quiz 04 Q5]",
+    "options": [
+      "authorization",
+      "shopping carts",
+      "content integrity",
+      "recommendations"
+    ],
+    "answer": 2,
+    "explanation": "تُستخدم الـ Cookies في التفويض وعربات التسوق والتوصيات وجلسات المستخدم، وليس لضمان سلامة المحتوى (content integrity)."
   }
 ]

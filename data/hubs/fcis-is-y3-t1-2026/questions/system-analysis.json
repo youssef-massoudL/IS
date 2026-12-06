@@ -6224,5 +6224,3725 @@
     ],
     "answer": 0,
     "explanation": "UML is language-independent, object-oriented, and includes diagrams like Use Case and Sequence diagrams. تستخدم UML مفاهيم البرمجة كائنية التوجه بشكل مستقل عن لغة برمجة معينة."
+  },
+  {
+    "id": "sa-l7-411",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the main purpose of fact-finding in system analysis?",
+    "options": [
+      "To design user interfaces",
+      "To collect information about business requirements",
+      "To write program code",
+      "To train employees"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: To collect information about business requirements."
+  },
+  {
+    "id": "sa-l7-412",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which frameworks are commonly used for enterprise fact-finding?",
+    "options": [
+      "Zachman Framework & TOGAF Framework",
+      "Agile & Scrum",
+      "UML & DFD",
+      "Lean & Kanban"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Zachman Framework & TOGAF Framework."
+  },
+  {
+    "id": "sa-l7-413",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is NOT a fact-finding technique?",
+    "options": [
+      "Interviews",
+      "Document review",
+      "Code refactoring",
+      "Questionnaires"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Code refactoring."
+  },
+  {
+    "id": "sa-l7-414",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "According to Henry Ford’s famous quote, what should designers focus on?",
+    "options": [
+      "The latest technology trends",
+      "Customer pain points and real needs",
+      "Faster production methods",
+      "Market research only"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Customer pain points and real needs."
+  },
+  {
+    "id": "sa-l7-415",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In enterprise fact-finding, what type of questions should analysts ask?",
+    "options": [
+      "Only yes/no questions",
+      "How, where, when, why, and what questions",
+      "Programming questions",
+      "Questions about competitor salaries"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: How, where, when, why, and what questions."
+  },
+  {
+    "id": "sa-l7-416",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which step in interviews involves selecting the right people to interview?",
+    "options": [
+      "Step 1 – Determine the people to interview",
+      "Step 2 – Establish objectives",
+      "Step 3 – Develop interview questions",
+      "Step 4 – Prepare for the interview"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Step 1 – Determine the people to interview."
+  },
+  {
+    "id": "sa-l7-417",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the main purpose of sending interview topics in advance?",
+    "options": [
+      "To make the interview casual",
+      "To allow interviewee to prepare and reduce follow-ups",
+      "To test the interviewee’s knowledge",
+      "To confuse competitors"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: To allow interviewee to prepare and reduce follow-ups."
+  },
+  {
+    "id": "sa-l7-418",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following best describes “engaged listening” during interviews?",
+    "options": [
+      "Listening passively",
+      "Concentrating on what is said and observing nonverbal cues",
+      "Only taking notes",
+      "Asking irrelevant questions"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Concentrating on what is said and observing nonverbal cues."
+  },
+  {
+    "id": "sa-l7-419",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a common bias an interviewee might have?",
+    "options": [
+      "Giving incomplete answers to protect their area",
+      "Providing too much detailed documentation",
+      "Skipping all questions",
+      "Talking about competitors"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Giving incomplete answers to protect their area."
+  },
+  {
+    "id": "sa-l7-420",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which fact-finding technique involves directly seeing the system in action?",
+    "options": [
+      "Document review",
+      "Observation",
+      "Questionnaires",
+      "Research"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Observation."
+  },
+  {
+    "id": "sa-l7-421",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What effect should analysts consider when observing employees?",
+    "options": [
+      "Moore’s Law",
+      "Hawthorne Effect",
+      "Newton’s Law",
+      "Murphy’s Law"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Hawthorne Effect."
+  },
+  {
+    "id": "sa-l7-422",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Questionnaires and surveys are mainly used to:",
+    "options": [
+      "Write programming logic",
+      "Gather standardized information from multiple individuals",
+      "Schedule interviews",
+      "Perform business process modeling"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Gather standardized information from multiple individuals."
+  },
+  {
+    "id": "sa-l7-423",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Sampling is used to:",
+    "options": [
+      "Randomly guess answers",
+      "Collect representative data or documents for analysis",
+      "Perform code testing",
+      "Train new employees"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Collect representative data or documents for analysis."
+  },
+  {
+    "id": "sa-l7-424",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Research in fact-finding can include:",
+    "options": [
+      "Internet searches, IT magazines, books, professional meetings",
+      "Drawing UML diagrams",
+      "Writing source code",
+      "Only interviews"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Internet searches, IT magazines, books, professional meetings."
+  },
+  {
+    "id": "sa-l7-425",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the purpose of a fact-finding plan?",
+    "options": [
+      "To define coding standards",
+      "To organize how information will be collected",
+      "To assign team members tasks",
+      "To create UI mockups"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: To organize how information will be collected."
+  },
+  {
+    "id": "sa-l7-426",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the Zachman Framework, which perspective shows “Process Model” at the conceptual level?",
+    "options": [
+      "Contextual",
+      "Conceptual",
+      "Logical",
+      "Physical"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Conceptual."
+  },
+  {
+    "id": "sa-l7-427",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does TOGAF help businesses achieve?",
+    "options": [
+      "Align IT goals with business goals and organize cross-departmental IT efforts",
+      "Perform unit testing",
+      "Train employees in programming",
+      "Manage marketing campaigns"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Align IT goals with business goals and organize cross-departmental IT efforts."
+  },
+  {
+    "id": "sa-l7-428",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which tools can help with documentation during fact-finding?",
+    "options": [
+      "Visual Paradigm, Word, Excel, Microsoft Visio",
+      "Python, Java, C++",
+      "Git, Jenkins, Docker",
+      "Postman, Burp Suite"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Visual Paradigm, Word, Excel, Microsoft Visio."
+  },
+  {
+    "id": "sa-l7-429",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why is accurate documentation critical in systems development?",
+    "options": [
+      "To impress stakeholders",
+      "To maintain records of interviews, facts, observations, and ideas for later analysis",
+      "To fill office space",
+      "To practice writing skills"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: To maintain records of interviews, facts, observations, and ideas for later analysis."
+  },
+  {
+    "id": "sa-l8-430",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the primary purpose of using personas in Agile?",
+    "options": [
+      "To create fictional stories unrelated to users",
+      "To represent different user types and guide design decisions",
+      "To replace user research completely",
+      "To document system architecture"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: To represent different user types and guide design decisions."
+  },
+  {
+    "id": "sa-l8-431",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is NOT a perspective of personas described by Lene Nielsen?",
+    "options": [
+      "Goal-Directed Persona",
+      "Role-Based Persona",
+      "Engaging Persona",
+      "Process-Directed Persona"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Process-Directed Persona."
+  },
+  {
+    "id": "sa-l8-432",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A Goal-Directed Persona primarily focuses on:",
+    "options": [
+      "The user’s organizational role",
+      "The user’s process, goals, and workflow to achieve objectives",
+      "Storytelling and engagement",
+      "Fictional assumptions from the UX team"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The user’s process, goals, and workflow to achieve objectives."
+  },
+  {
+    "id": "sa-l8-433",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Role-Based Personas are:",
+    "options": [
+      "Fictional and do not rely on data",
+      "Data-driven and focus on user behavior in organizational roles",
+      "Only used for marketing purposes",
+      "Designed for creating storyboards"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Data-driven and focus on user behavior in organizational roles."
+  },
+  {
+    "id": "sa-l8-434",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Engaging Personas combine:",
+    "options": [
+      "Goal-directed, role-based, and story-based characteristics",
+      "Only fictional assumptions",
+      "Technical specifications and architecture diagrams",
+      "None of the above"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Goal-directed, role-based, and story-based characteristics."
+  },
+  {
+    "id": "sa-l8-435",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Fictional Personas differ from other personas because:",
+    "options": [
+      "They are based on quantitative data",
+      "They are created from UX team experience, not direct user research",
+      "They are only used for testing software",
+      "They are more detailed than all other personas"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: They are created from UX team experience, not direct user research."
+  },
+  {
+    "id": "sa-l8-436",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is a tip for creating Agile personas?",
+    "options": [
+      "Include as much personal detail as possible",
+      "Keep personas concise and focused on relevant information",
+      "Base personas solely on assumptions",
+      "Use only one persona for all user types"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Keep personas concise and focused on relevant information."
+  },
+  {
+    "id": "sa-l8-437",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why should user and buyer personas be distinguished?",
+    "options": [
+      "They are always the same people",
+      "To capture distinct needs and identify conflicting goals",
+      "To simplify documentation",
+      "To avoid creating primary personas"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: To capture distinct needs and identify conflicting goals."
+  },
+  {
+    "id": "sa-l8-438",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In Agile, what is the purpose of connecting personas to user stories?",
+    "options": [
+      "To identify stakeholders for documentation",
+      "To ensure the primary persona guides scenarios, workflows, and features",
+      "To create fictional product requirements",
+      "To avoid interaction with real users"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: To ensure the primary persona guides scenarios, workflows, and features."
+  },
+  {
+    "id": "sa-l8-439",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which tool is suggested for visualizing and managing Agile personas and user stories?",
+    "options": [
+      "Microsoft Word",
+      "Azure DevOps Boards",
+      "Photoshop",
+      "MySQL"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Azure DevOps Boards."
+  },
+  {
+    "id": "sa-l8-440",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "According to Roman Pichler, what is important when focusing on a persona?",
+    "options": [
+      "Include multiple goals without prioritization",
+      "Focus on one main benefit or problem",
+      "Make the persona fictional only",
+      "Avoid connecting personas to scenarios"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Focus on one main benefit or problem."
+  },
+  {
+    "id": "sa-l8-441",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the recommended size for a persona description?",
+    "options": [
+      "A full book",
+      "One A4 page",
+      "Half a paragraph",
+      "One sentence"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: One A4 page."
+  },
+  {
+    "id": "sa-l8-442",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is Agile Modeling (AM)?",
+    "options": [
+      "A heavyweight documentation methodology",
+      "A practice-based methodology for effective software modeling and documentation",
+      "A tool for creating personas only",
+      "A process to replace software testing"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: A practice-based methodology for effective software modeling and documentation."
+  },
+  {
+    "id": "sa-l8-443",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is a key modeling technique in Agile?",
+    "options": [
+      "Active stakeholder participation",
+      "Only creating detailed diagrams",
+      "Ignoring user feedback",
+      "Delaying documentation indefinitely"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Active stakeholder participation."
+  },
+  {
+    "id": "sa-l8-444",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of these is an example of a user persona?",
+    "options": [
+      "Mary, a working mom juggling errands and personal time",
+      "An abstract UML diagram",
+      "A system architecture blueprint",
+      "A product backlog item"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Mary, a working mom juggling errands and personal time."
+  },
+  {
+    "id": "sa-l8-445",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What are personas in Agile used for?",
+    "options": [
+      "To make design decisions based on actual or hypothetical users",
+      "To track project schedules",
+      "To define software architecture only",
+      "To evaluate team performance"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: To make design decisions based on actual or hypothetical users."
+  },
+  {
+    "id": "sa-l8-446",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Who is the creator of the 8 tips for Agile personas?",
+    "options": [
+      "Jonathan Ive",
+      "Alan Cooper",
+      "Roman Pichler",
+      "Scott W. Ansler"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Roman Pichler."
+  },
+  {
+    "id": "sa-l8-447",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of these is NOT one of the four perspectives of personas?",
+    "options": [
+      "Goal-Directed",
+      "Engaging",
+      "Technical",
+      "Fictional"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Technical."
+  },
+  {
+    "id": "sa-l8-448",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does a Role-Based Persona focus on?",
+    "options": [
+      "User’s role in the organization and behavior",
+      "Storytelling engagement only",
+      "User’s fictional characteristics",
+      "Visual representation of the system"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: User’s role in the organization and behavior."
+  },
+  {
+    "id": "sa-l8-449",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why are Engaging Personas important?",
+    "options": [
+      "They simplify technical documentation",
+      "They create involvement and insight through stories",
+      "They replace user interviews",
+      "They focus only on goals, ignoring user behavior"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: They create involvement and insight through stories."
+  },
+  {
+    "id": "sa-l8-450",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which type of persona is based on assumptions from the UX team?",
+    "options": [
+      "Goal-Directed",
+      "Role-Based",
+      "Fictional",
+      "Engaging"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Fictional."
+  },
+  {
+    "id": "sa-l8-451",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A primary persona is:",
+    "options": [
+      "The least important persona",
+      "The main character the product is designed for",
+      "A fictional persona not based on research",
+      "Used only for marketing materials"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The main character the product is designed for."
+  },
+  {
+    "id": "sa-l8-452",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the main benefit of visualizing personas?",
+    "options": [
+      "Makes personas accessible and visible to everyone on the team",
+      "Eliminates the need for user stories",
+      "Replaces Agile modeling practices",
+      "Reduces the number of meetings required"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Makes personas accessible and visible to everyone on the team."
+  },
+  {
+    "id": "sa-l8-453",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When connecting personas to user stories, the template starts with:",
+    "options": [
+      "“As a …”",
+      "“When the system…”",
+      "“For technical purposes…”",
+      "“Based on market research…”"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: “As a …”."
+  },
+  {
+    "id": "sa-l8-454",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is recommended for creating believable personas?",
+    "options": [
+      "Base personas on first-hand user research",
+      "Avoid naming personas",
+      "Keep them secret from development teams",
+      "Focus only on technical details"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Base personas on first-hand user research."
+  },
+  {
+    "id": "sa-l8-455",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Agile personas should help teams:",
+    "options": [
+      "Empathize with users and understand their perspective",
+      "Focus on internal company politics",
+      "Ignore user feedback",
+      "Replace requirement modeling"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Empathize with users and understand their perspective."
+  },
+  {
+    "id": "sa-l8-456",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which Agile persona type is described as cutting straight to the “nitty-gritty”?",
+    "options": [
+      "Role-Based",
+      "Goal-Directed",
+      "Engaging",
+      "Fictional"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Goal-Directed."
+  },
+  {
+    "id": "sa-l8-457",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In Role-Based Personas, the data comes from:",
+    "options": [
+      "Only qualitative sources",
+      "Both qualitative and quantitative sources",
+      "Assumptions only",
+      "Fictional storytelling"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Both qualitative and quantitative sources."
+  },
+  {
+    "id": "sa-l8-458",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What should personas focus on according to Roman Pichler’s tips?",
+    "options": [
+      "Only secondary goals",
+      "Main problem or benefit the user wants to solve",
+      "Detailed life history of the user",
+      "Technical specifications of the product"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Main problem or benefit the user wants to solve."
+  },
+  {
+    "id": "sa-l8-459",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Agile Modeling encourages:",
+    "options": [
+      "Just-in-time modeling and lightweight documentation",
+      "Heavy upfront documentation",
+      "Avoiding stakeholder participation",
+      "Creating detailed diagrams before any requirement is gathered"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Just-in-time modeling and lightweight documentation."
+  },
+  {
+    "id": "sa-l9-460",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does a Data Flow Diagram (DFD) primarily show?",
+    "options": [
+      "Program logic and algorithms",
+      "How data moves through a system",
+      "Physical network topology",
+      "User interface design"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: How data moves through a system."
+  },
+  {
+    "id": "sa-l9-461",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following distinguishes a logical DFD from a physical DFD?",
+    "options": [
+      "Logical DFD shows system structure, physical DFD shows implementation details",
+      "Logical DFD shows programming code, physical DFD shows workflows",
+      "Logical DFD is used in deployment, physical DFD is used in analysis",
+      "Logical DFD contains no symbols, physical DFD contains symbols"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Logical DFD shows system structure, physical DFD shows implementation details."
+  },
+  {
+    "id": "sa-l9-462",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is a correct symbol used in DFDs?",
+    "options": [
+      "Process, Data Flow, Data Store, External Entity",
+      "Database, Table, Query, Form",
+      "Class, Object, Method, Attribute",
+      "Node, Edge, Weight, Label"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Process, Data Flow, Data Store, External Entity."
+  },
+  {
+    "id": "sa-l9-463",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In DFDs, what does a data store represent?",
+    "options": [
+      "External user input",
+      "Data that the system stores for later use",
+      "Physical server location",
+      "Data flow direction"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Data that the system stores for later use."
+  },
+  {
+    "id": "sa-l9-464",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of these is an example of a correct data flow?",
+    "options": [
+      "Apply Insurance Premium with no input",
+      "Calculate Gross Pay producing no output",
+      "Submit Work → Grade Student Work",
+      "External Entity → External Entity"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Submit Work → Grade Student Work."
+  },
+  {
+    "id": "sa-l9-465",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a “black hole” in DFD terminology?",
+    "options": [
+      "Process with output but no input",
+      "Process with input but no output",
+      "Data store with no connected process",
+      "External entity with no data flow"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Process with input but no output."
+  },
+  {
+    "id": "sa-l9-466",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a “gray hole” in DFDs?",
+    "options": [
+      "A process with no input",
+      "A process with input and output but insufficient input to produce the output",
+      "A data store with multiple outputs",
+      "An external entity with both input and output"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: A process with input and output but insufficient input to produce the output."
+  },
+  {
+    "id": "sa-l9-467",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which DFD diagram shows the highest-level overview of the system?",
+    "options": [
+      "DFD 0",
+      "Context Diagram",
+      "Level 1 Diagram",
+      "Level 2 Diagram"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Context Diagram."
+  },
+  {
+    "id": "sa-l9-468",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a DFD context diagram, what is usually used as the process name?",
+    "options": [
+      "The main system name",
+      "“Process 0”",
+      "The first external entity",
+      "The primary data store"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: The main system name."
+  },
+  {
+    "id": "sa-l9-469",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the purpose of DFD Diagram 0?",
+    "options": [
+      "To show implementation details",
+      "To zoom into major internal processes, data flows, and data stores",
+      "To define external entities only",
+      "To replace the context diagram entirely"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: To zoom into major internal processes, data flows, and data stores."
+  },
+  {
+    "id": "sa-l9-470",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is meant by “leveling” in DFDs?",
+    "options": [
+      "Drawing diagrams on the same page",
+      "Creating increasingly detailed diagrams until all functional primitives are identified",
+      "Assigning numerical levels to data stores",
+      "Avoiding crossing lines in a DFD"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Creating increasingly detailed diagrams until all functional primitives are identified."
+  },
+  {
+    "id": "sa-l9-471",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the purpose of “balancing” in DFDs?",
+    "options": [
+      "Ensuring input and output data flows are consistent across DFD levels",
+      "Equalizing the number of processes per diagram",
+      "Distributing data flows evenly",
+      "Converting logical DFDs into physical DFDs"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Ensuring input and output data flows are consistent across DFD levels."
+  },
+  {
+    "id": "sa-l9-472",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is a correct example of an external entity in a DFD?",
+    "options": [
+      "Customer submitting payment",
+      "Data store holding invoices",
+      "Internal grading process",
+      "Server hardware"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Customer submitting payment."
+  },
+  {
+    "id": "sa-l9-473",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which tool is commonly used for drawing DFDs?",
+    "options": [
+      "draw.io",
+      "Visual Studio Code",
+      "Eclipse IDE",
+      "Microsoft Excel"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: draw.io."
+  },
+  {
+    "id": "sa-l9-474",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which version of DFD symbols is widely used?",
+    "options": [
+      "Gane and Sarson, Yourdon and Coad",
+      "UML Class Diagram only",
+      "Flowchart Symbols only",
+      "ERD Symbols only"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Gane and Sarson, Yourdon and Coad."
+  },
+  {
+    "id": "sa-l9-475",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a DFD, what is the purpose of an external entity?",
+    "options": [
+      "Represents data origins or final destinations outside the system",
+      "Stores data for later use",
+      "Performs processing within the system",
+      "Represents system reports"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Represents data origins or final destinations outside the system."
+  },
+  {
+    "id": "sa-l9-476",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why should unique names be used for symbols in a DFD?",
+    "options": [
+      "To avoid ambiguity and improve clarity",
+      "To make diagrams look professional",
+      "To satisfy software tool requirements only",
+      "To reduce the number of data flows"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: To avoid ambiguity and improve clarity."
+  },
+  {
+    "id": "sa-l9-477",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which DFD process must have at least one input and one output?",
+    "options": [
+      "Black Hole Process",
+      "Gray Hole Process",
+      "Correct Process",
+      "External Entity"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Correct Process."
+  },
+  {
+    "id": "sa-l9-478",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the main focus of a physical DFD compared to a logical DFD?",
+    "options": [
+      "Focuses on implementation and construction details",
+      "Focuses on system requirements",
+      "Focuses on business rules only",
+      "Focuses on user interface design"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Focuses on implementation and construction details."
+  },
+  {
+    "id": "sa-l9-479",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is a correct data store example?",
+    "options": [
+      "Customer Payment",
+      "Apply Insurance Premium",
+      "Calculate Gross Pay",
+      "Student → Submit Work"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Customer Payment."
+  },
+  {
+    "id": "sa-l9-480",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the key benefit of creating a set of DFDs?",
+    "options": [
+      "To graphically model how people, departments, data, and processes fit together",
+      "To implement the system physically",
+      "To replace user interviews",
+      "To avoid balancing and leveling"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: To graphically model how people, departments, data, and processes fit together."
+  },
+  {
+    "id": "sa-l9-481",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What should be avoided when drawing DFDs?",
+    "options": [
+      "Crossing lines",
+      "Unique process numbers",
+      "Obtaining user feedback",
+      "Using multiple levels"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Crossing lines."
+  },
+  {
+    "id": "sa-l9-482",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which DFD diagram is referred to as a “child” diagram?",
+    "options": [
+      "Higher-level overview diagram",
+      "Lower-level exploded diagram of a parent process",
+      "Context diagram",
+      "Any diagram with external entities"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Lower-level exploded diagram of a parent process."
+  },
+  {
+    "id": "sa-l9-483",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How many main symbols are there in a DFD?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: 4."
+  },
+  {
+    "id": "sa-l9-484",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which process in a grading system DFD might be considered a functional primitive?",
+    "options": [
+      "Grade Student Work",
+      "Student",
+      "Class Roster",
+      "Instructor"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Grade Student Work."
+  },
+  {
+    "id": "sa-l9-485",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following statements about data flows is correct?",
+    "options": [
+      "Data flows represent one or more data items moving between processes, stores, or entities",
+      "Data flows can exist without connecting to any process",
+      "Data flows show physical network connections",
+      "Data flows replace processes entirely"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Data flows represent one or more data items moving between processes, stores, or entities."
+  },
+  {
+    "id": "sa-l9-486",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the purpose of reference numbers in DFD processes?",
+    "options": [
+      "To identify processes uniquely and link them across DFD levels",
+      "To indicate the number of data flows",
+      "To represent the complexity of the process",
+      "To count external entities"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: To identify processes uniquely and link them across DFD levels."
+  },
+  {
+    "id": "sa-l9-487",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which type of error occurs when a process produces output without any input?",
+    "options": [
+      "Black Hole",
+      "Gray Hole",
+      "Spontaneous Generation",
+      "Incorrect Data Store"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Spontaneous Generation."
+  },
+  {
+    "id": "sa-l9-488",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why is it important to focus on logical DFDs before physical implementation?",
+    "options": [
+      "To ensure system design is not restricted by implementation issues",
+      "To generate the final software code automatically",
+      "To replace requirement interviews",
+      "To minimize user involvement"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: To ensure system design is not restricted by implementation issues."
+  },
+  {
+    "id": "sa-l10-489",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the primary purpose of a Data Dictionary in structured analysis?",
+    "options": [
+      "To create graphical process models",
+      "To store information about the system’s data, including data flows, stores, and elements",
+      "To replace Data Flow Diagrams (DFDs)",
+      "To document only physical database tables"
+    ],
+    "answer": 1,
+    "explanation": "A data dictionary is a central repository that documents details about data flows, data stores, entities, and data elements, supporting the logical model created by DFDs."
+  },
+  {
+    "id": "sa-l10-490",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a data dictionary, what does the “Data Format” field specify?",
+    "options": [
+      "The number of bytes used",
+      "The display or input format, such as DD/MM/YYYY",
+      "The description of the data element",
+      "The table where the data is stored"
+    ],
+    "answer": 1,
+    "explanation": "Data Format defines the presentation or validation format, e.g., date formats, numeric patterns, or text masks."
+  },
+  {
+    "id": "sa-l10-491",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which term describes the smallest piece of meaningful data in an information system?",
+    "options": [
+      "Domain",
+      "Record",
+      "Data Element",
+      "Repository"
+    ],
+    "answer": 2,
+    "explanation": "A data element (or attribute/field) is the smallest unit of meaningful data, such as “Customer Name” or “License ID.”"
+  },
+  {
+    "id": "sa-l10-492",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a “Domain” in the context of data management?",
+    "options": [
+      "A website where data is stored",
+      "The smallest piece of data in a system",
+      "A repository that provides definitions and allowed values for data elements",
+      "A type of decision table"
+    ],
+    "answer": 2,
+    "explanation": "A domain defines the data type, length, format, and acceptable values for data elements, serving as a source for consistent data definitions."
+  },
+  {
+    "id": "sa-l10-493",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is NOT typically stored in a data dictionary?",
+    "options": [
+      "Data flow descriptions",
+      "Process logic details",
+      "Data element definitions",
+      "Entity relationships"
+    ],
+    "answer": 1,
+    "explanation": "Process logic is documented using process description tools (e.g., Structured English), not in the data dictionary, which focuses on data definitions."
+  },
+  {
+    "id": "sa-l10-494",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How does a data dictionary support data consistency?",
+    "options": [
+      "By preventing changes to data definitions",
+      "By providing a single, authoritative source for data definitions",
+      "By encrypting data",
+      "By automating data entry"
+    ],
+    "answer": 1,
+    "explanation": "A data dictionary ensures all parts of the system use the same definitions for data elements, preventing inconsistencies."
+  },
+  {
+    "id": "sa-l10-495",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the given driver details table, what is the data type for “License ID”?",
+    "options": [
+      "Text",
+      "Integer",
+      "Date/Time",
+      "Decimal"
+    ],
+    "answer": 1,
+    "explanation": "The table shows “License ID” with Data Type: Integer."
+  },
+  {
+    "id": "sa-l10-496",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is NOT a benefit of using CASE tools for documentation?",
+    "options": [
+      "Automatic synchronization of documentation from diagrams to repository",
+      "Ensuring data consistency across multiple systems",
+      "Eliminating the need for data dictionaries",
+      "Simplifying documentation maintenance for complex systems"
+    ],
+    "answer": 2,
+    "explanation": "CASE tools enhance documentation but do not eliminate the need for data dictionaries; instead, they integrate and manage dictionary content within a repository."
+  },
+  {
+    "id": "sa-l10-497",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How do CASE tools support data consistency?",
+    "options": [
+      "By preventing changes to data definitions",
+      "By allowing multiple definitions for the same data element",
+      "By storing data definitions in a repository accessible to all system components",
+      "By eliminating the need for data flows"
+    ],
+    "answer": 2,
+    "explanation": "CASE repositories provide a single source for data definitions, ensuring all system parts use consistent data elements."
+  },
+  {
+    "id": "sa-l10-498",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a CASE repository, what does an “Alias” refer to?",
+    "options": [
+      "A backup copy of the repository",
+      "An alternative name for a data element (e.g., SSN for Social Security Number)",
+      "A type of decision tree",
+      "A graphical model"
+    ],
+    "answer": 1,
+    "explanation": "An alias is another name for a data element, used for cross-referencing."
+  },
+  {
+    "id": "sa-l10-499",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a key advantage of using a CASE repository in large organizations?",
+    "options": [
+      "It reduces the need for system analysts",
+      "It ensures different departments use consistent data definitions",
+      "It automatically writes code",
+      "It replaces the need for testing"
+    ],
+    "answer": 1,
+    "explanation": "A CASE repository maintains a central, consistent set of data definitions accessible across departments, ensuring uniformity."
+  },
+  {
+    "id": "sa-l10-500",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In modular design, which control structure is represented by repeating a process step until a condition changes?",
+    "options": [
+      "Sequence",
+      "Selection",
+      "Iteration",
+      "Modularization"
+    ],
+    "answer": 2,
+    "explanation": "Iteration (looping) involves repeating one or more steps until a specified condition is met, such as processing records until end-of-file."
+  },
+  {
+    "id": "sa-l10-501",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What must each logical structure in modular design have?",
+    "options": [
+      "Multiple entry and exit points",
+      "At least two conditions",
+      "A single entry and a single exit point",
+      "Graphical representation only"
+    ],
+    "answer": 2,
+    "explanation": "Each control structure (sequence, selection, iteration) must have one entry and one exit point to maintain clear, manageable logic."
+  },
+  {
+    "id": "sa-l10-502",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is a characteristic of the “Selection” structure?",
+    "options": [
+      "Steps are executed in order",
+      "One of two or more steps is executed based on a test",
+      "A step is repeated until a condition changes",
+      "It uses only graphical tools"
+    ],
+    "answer": 1,
+    "explanation": "Selection involves choosing between alternative paths based on a condition (e.g., IF-THEN-ELSE)."
+  },
+  {
+    "id": "sa-l10-503",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Structured English is best described as:",
+    "options": [
+      "A programming language like Java or C#",
+      "A subset of English used to describe logical processes using sequence, selection, and iteration",
+      "A graphical tool for decision analysis",
+      "A method for documenting physical database schemas"
+    ],
+    "answer": 1,
+    "explanation": "Structured English uses limited vocabulary and logical structures (sequence, selection, iteration) to clearly describe process logic, similar to pseudocode."
+  },
+  {
+    "id": "sa-l10-504",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which guideline should be followed when writing Structured English?",
+    "options": [
+      "Use programming language syntax",
+      "Use indentation for readability and a limited vocabulary",
+      "Avoid using conditions and loops",
+      "Write in paragraph form without structure"
+    ],
+    "answer": 1,
+    "explanation": "Structured English uses indentation to show structure and a limited vocabulary (including terms from the data dictionary) for clarity."
+  },
+  {
+    "id": "sa-l10-505",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A “functional primitive” in process modeling refers to:",
+    "options": [
+      "A process that is not decomposed further",
+      "The oldest process in the system",
+      "A data store with minimal attributes",
+      "A type of decision tree"
+    ],
+    "answer": 0,
+    "explanation": "A functional primitive is a lowest-level process in a DFD that is not broken down further and is described using process description tools."
+  },
+  {
+    "id": "sa-l10-506",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which tool would be most appropriate for documenting the logic of a discount policy based on customer status, order amount, and payment method?",
+    "options": [
+      "Data Dictionary",
+      "Structured English",
+      "Decision Table",
+      "Entity-Relationship Diagram"
+    ],
+    "answer": 2,
+    "explanation": "Decision tables excel at modeling complex business rules with multiple conditions, such as discount policies."
+  },
+  {
+    "id": "sa-l10-507",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the main advantage of a decision table?",
+    "options": [
+      "It is easy to code directly from the table",
+      "It shows every combination of conditions and outcomes, ensuring completeness",
+      "It is the most graphical tool",
+      "It is used only for simple decisions"
+    ],
+    "answer": 1,
+    "explanation": "Decision tables systematically map every combination of conditions to corresponding actions, ensuring completeness in logic analysis."
+  },
+  {
+    "id": "sa-l10-508",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How does a decision tree differ from a decision table?",
+    "options": [
+      "Decision trees are textual; decision tables are graphical",
+      "Decision trees show logic horizontally like a tree; decision tables use a matrix format",
+      "Decision trees cannot handle multiple conditions",
+      "Decision trees are used only for data dictionary documentation"
+    ],
+    "answer": 1,
+    "explanation": "Decision trees present logic graphically in a tree-like structure, while decision tables use a tabular format; both represent the same logic but in different forms."
+  },
+  {
+    "id": "sa-l10-509",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is a characteristic of a logical model?",
+    "options": [
+      "Includes column data types and table names",
+      "Focuses on how the system will be implemented",
+      "Describes what the system does, independent of technology",
+      "Defines hardware and network specifications"
+    ],
+    "answer": 2,
+    "explanation": "A logical model describes business requirements and processes without specifying technical implementation details."
+  },
+  {
+    "id": "sa-l10-510",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When transforming a logical model to a physical model, which of the following is added?",
+    "options": [
+      "Entity relationships",
+      "Business rules",
+      "Table names and column data types",
+      "Process descriptions"
+    ],
+    "answer": 2,
+    "explanation": "Physical models include implementation details like table names, column data types, keys, and other database-specific attributes."
+  },
+  {
+    "id": "sa-l10-511",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the context of data modeling, which component is present in a logical model but NOT in a conceptual model?",
+    "options": [
+      "Entity Names",
+      "Entity Relationships",
+      "Attributes",
+      "Primary Keys"
+    ],
+    "answer": 2,
+    "explanation": "According to the table in the lecture, attributes are added in the logical model, not in the conceptual model."
+  },
+  {
+    "id": "sa-l10-512",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why might an analyst create a physical model of the current system before its logical model?",
+    "options": [
+      "Because physical models are easier to develop",
+      "To understand how existing tasks are actually performed",
+      "Because logical models are not part of structured analysis",
+      "To skip the need for a new system model"
+    ],
+    "answer": 1,
+    "explanation": "Studying the current physical system helps analysts understand actual workflows before abstracting them into a logical model."
+  },
+  {
+    "id": "sa-l10-513",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is true about the relationship between logical and physical models?",
+    "options": [
+      "Physical models are created before logical models in the SDLC",
+      "Logical models are derived from physical models",
+      "Physical models implement the requirements specified in logical models",
+      "They are identical in content"
+    ],
+    "answer": 2,
+    "explanation": "The physical model is a technical implementation of the business requirements captured in the logical model."
+  },
+  {
+    "id": "sa-l10-514",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the Four-Model Approach, which model is developed last?",
+    "options": [
+      "Physical Model of the Current System",
+      "Logical Model of the New System",
+      "Physical Model of the New System",
+      "Logical Model of the Current System"
+    ],
+    "answer": 2,
+    "explanation": "The sequence is: Physical Current → Logical Current → Logical New → Physical New."
+  },
+  {
+    "id": "sa-l10-515",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a key disadvantage of the Four-Model Approach?",
+    "options": [
+      "It does not produce a logical model",
+      "It is only usable for small systems",
+      "It requires extra time and cost to model the current system",
+      "It skips physical modeling entirely"
+    ],
+    "answer": 2,
+    "explanation": "Creating both logical and physical models of the current system adds time and cost, though it improves understanding of requirements."
+  },
+  {
+    "id": "sa-l10-516",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the given decision table example, what action is taken if a customer is preferred, orders over 1,000, but does not use the charge card?",
+    "options": [
+      "5% discount only",
+      "5% discount + additional 5% discount",
+      "25 bonus coupon",
+      "5 bonus coupon"
+    ],
+    "answer": 0,
+    "explanation": "Referring to the table: Preferred=Y, Ordered≥1000=Y, Charge Card=N corresponds to column 2, which shows only a 5% discount."
+  },
+  {
+    "id": "sa-l10-517",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following scenarios best illustrates the use of iteration?",
+    "options": [
+      "Calculating overtime pay if hours > 40",
+      "Verifying product code, price, and stock level in sequence",
+      "Printing paychecks until the end of the payroll file is reached",
+      "Choosing a discount based on customer type"
+    ],
+    "answer": 2,
+    "explanation": "Iteration involves repeating an action (printing paychecks) until a condition (end of file) is met."
+  },
+  {
+    "id": "sa-l10-518",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why is a decision tree sometimes preferred over a decision table when presenting to management?",
+    "options": [
+      "Decision trees are more detailed",
+      "Decision trees are easier to code from",
+      "Decision trees provide a visual, intuitive representation",
+      "Decision trees contain more information"
+    ],
+    "answer": 2,
+    "explanation": "Decision trees are graphical and often easier for non-technical stakeholders to understand compared to tabular decision tables."
+  },
+  {
+    "id": "sa-l11-519",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the primary focus of Object-Oriented Analysis (O-O-A)?",
+    "options": [
+      "Separating data and processes into distinct models",
+      "Viewing a system as a collection of interacting objects",
+      "Creating detailed data flow diagrams",
+      "Focusing only on system processes"
+    ],
+    "answer": 1,
+    "explanation": "O-O-A sees a system from the viewpoint of objects (which combine data and processes) as they function and interact."
+  },
+  {
+    "id": "sa-l11-520",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is NOT a popular O-O programming language mentioned in the lecture?",
+    "options": [
+      "C#",
+      "Java",
+      "COBOL",
+      "Python"
+    ],
+    "answer": 2,
+    "explanation": "The lecture mentions C#, Java, VB.Net, Python, and Dart. COBOL is a procedural language, not object-oriented."
+  },
+  {
+    "id": "sa-l11-521",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the end product of Object-Oriented Analysis?",
+    "options": [
+      "Data Flow Diagram",
+      "Decision Table",
+      "Object Model",
+      "Entity-Relationship Diagram"
+    ],
+    "answer": 2,
+    "explanation": "O-O analysis produces an object model that represents the system in terms of objects and O-O concepts."
+  },
+  {
+    "id": "sa-l11-522",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In O-O analysis, an object represents:",
+    "options": [
+      "Only data structures",
+      "Only processes",
+      "A real person, place, event, or transaction",
+      "Only graphical user interfaces"
+    ],
+    "answer": 2,
+    "explanation": "Objects represent real-world entities: people, places, events, or transactions."
+  },
+  {
+    "id": "sa-l11-523",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a key advantage of O-O code?",
+    "options": [
+      "It is harder to maintain",
+      "It is modular, reusable, and easy to maintain",
+      "It requires no documentation",
+      "It cannot be integrated with databases"
+    ],
+    "answer": 1,
+    "explanation": "O-O code is modular, reusable, and easier to maintain compared to procedural code."
+  },
+  {
+    "id": "sa-l11-524",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How does O-O methodology differ from structured analysis?",
+    "options": [
+      "O-O treats data and processes separately",
+      "O-O integrates data and processes within objects",
+      "O-O does not support modeling",
+      "O-O cannot represent real-world entities"
+    ],
+    "answer": 1,
+    "explanation": "Unlike structured analysis which separates data and processes, O-O combines them within objects."
+  },
+  {
+    "id": "sa-l11-525",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the zoo example, which of the following is NOT an object?",
+    "options": [
+      "Animal",
+      "Visitor",
+      "Database table",
+      "Zoo"
+    ],
+    "answer": 2,
+    "explanation": "Animal, Visitor, and Zoo are objects representing real entities. A database table is an implementation detail, not a business object."
+  },
+  {
+    "id": "sa-l11-526",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why is O-O methodology popular in systems development?",
+    "options": [
+      "It is incompatible with modern programming languages",
+      "It integrates easily with O-O programming languages",
+      "It avoids the need for analysis",
+      "It only works with legacy systems"
+    ],
+    "answer": 1,
+    "explanation": "O-O methodology integrates seamlessly with O-O programming languages like C# and Java, making implementation straightforward."
+  },
+  {
+    "id": "sa-l11-527",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In UML, how is an object typically represented?",
+    "options": [
+      "As a circle",
+      "As a diamond",
+      "As a rectangle with object name, attributes, and methods",
+      "As a triangle"
+    ],
+    "answer": 2,
+    "explanation": "UML represents objects as rectangles with three compartments: object name, attributes, and methods."
+  },
+  {
+    "id": "sa-l11-528",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What are attributes in object-oriented analysis?",
+    "options": [
+      "Tasks that objects perform",
+      "Commands sent to objects",
+      "Characteristics that describe an object",
+      "Groups of similar objects"
+    ],
+    "answer": 2,
+    "explanation": "Attributes are characteristics (like color, size, age) that describe an object, similar to adjectives."
+  },
+  {
+    "id": "sa-l11-529",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When are an object's attributes typically defined?",
+    "options": [
+      "During systems implementation",
+      "During systems design process",
+      "During testing phase",
+      "During requirements gathering only"
+    ],
+    "answer": 1,
+    "explanation": "Systems analysts define an object's attributes during the systems design process based on requirements."
+  },
+  {
+    "id": "sa-l11-530",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What determines how many attributes an object needs?",
+    "options": [
+      "The programmer's preference",
+      "The programming language used",
+      "The business requirements of the system",
+      "The hardware limitations"
+    ],
+    "answer": 2,
+    "explanation": "The number and type of attributes depend on the business requirements and what users need from the system."
+  },
+  {
+    "id": "sa-l11-531",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a \"state\" in the context of object attributes?",
+    "options": [
+      "The country where the object was created",
+      "An adjective describing the object's current status",
+      "The object's memory address",
+      "The object's inheritance hierarchy"
+    ],
+    "answer": 1,
+    "explanation": "An object's state describes its current condition or status (e.g., \"active\", \"inactive\", \"pending\")."
+  },
+  {
+    "id": "sa-l11-532",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What are methods in object-oriented analysis?",
+    "options": [
+      "Characteristics of objects",
+      "Groups of similar objects",
+      "Specific tasks or functions that objects perform",
+      "Links between objects"
+    ],
+    "answer": 2,
+    "explanation": "Methods are tasks or functions that an object performs when it receives a message, similar to verbs."
+  },
+  {
+    "id": "sa-l11-533",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the fast-food restaurant example, what does the \"MORE FRIES\" method represent?",
+    "options": [
+      "An attribute of the server",
+      "A specific sequence of steps to prepare fries",
+      "A message sent to the customer",
+      "A class of food items"
+    ],
+    "answer": 1,
+    "explanation": "\"MORE FRIES\" is a method that encapsulates the specific steps needed to prepare fries."
+  },
+  {
+    "id": "sa-l11-534",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If objects are similar to nouns and attributes to adjectives, what part of speech do methods resemble?",
+    "options": [
+      "Adverbs",
+      "Prepositions",
+      "Verbs",
+      "Conjunctions"
+    ],
+    "answer": 2,
+    "explanation": "Methods resemble verbs as they describe actions that objects perform."
+  },
+  {
+    "id": "sa-l11-535",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is an \"instance\" of a class?",
+    "options": [
+      "A blueprint for objects",
+      "A specific member of a class",
+      "A method within a class",
+      "A relationship between classes"
+    ],
+    "answer": 1,
+    "explanation": "An instance is a specific, concrete example of a class (e.g., a specific Toyota Camry is an instance of the CAR class)."
+  },
+  {
+    "id": "sa-l11-536",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following best describes a class?",
+    "options": [
+      "A specific object",
+      "A group of similar objects sharing common attributes and methods",
+      "A method that multiple objects perform",
+      "A relationship between objects"
+    ],
+    "answer": 1,
+    "explanation": "A class is a blueprint or template that defines common attributes and methods for all objects of that type."
+  },
+  {
+    "id": "sa-l11-537",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the PARENT object example, how many instances are shown?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "The diagram shows three instances: Mary Smith, Ahmed Ali, and Anthony Greene."
+  },
+  {
+    "id": "sa-l11-538",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the relationship between a class and its objects?",
+    "options": [
+      "Objects are templates for classes",
+      "Classes are specific examples of objects",
+      "A class defines the structure for its objects",
+      "They are unrelated concepts"
+    ],
+    "answer": 2,
+    "explanation": "A class serves as a template or blueprint that defines the structure (attributes and methods) for all objects belonging to that class."
+  },
+  {
+    "id": "sa-l11-539",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a message in object-oriented systems?",
+    "options": [
+      "An attribute of an object",
+      "A command that tells an object to perform a method",
+      "A type of class relationship",
+      "A graphical representation of an object"
+    ],
+    "answer": 1,
+    "explanation": "A message is a command or request sent to an object, triggering it to perform one of its methods."
+  },
+  {
+    "id": "sa-l11-540",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is polymorphism?",
+    "options": [
+      "Objects having multiple attributes",
+      "The same message producing different results for different objects",
+      "Objects inheriting from multiple classes",
+      "Methods having multiple steps"
+    ],
+    "answer": 1,
+    "explanation": "Polymorphism means that the same message can be interpreted differently by different objects, producing different results."
+  },
+  {
+    "id": "sa-l11-541",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the GOOD NIGHT message example, what does polymorphism demonstrate?",
+    "options": [
+      "All objects perform the same method",
+      "Different objects respond to the same message differently",
+      "Messages must be unique for each object",
+      "Only parent objects can receive messages"
+    ],
+    "answer": 1,
+    "explanation": "The GOOD NIGHT message causes the PARENT to read a story, the CHILD to get ready for bed, and the DOG to go to sleep."
+  },
+  {
+    "id": "sa-l11-542",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the \"black box\" concept in object-oriented design?",
+    "options": [
+      "An object with no methods",
+      "An object whose internal workings are hidden",
+      "An object that cannot receive messages",
+      "A class with no attributes"
+    ],
+    "answer": 1,
+    "explanation": "The black box concept means an object's internal implementation is hidden; only its interface (messages it responds to) is visible."
+  },
+  {
+    "id": "sa-l11-543",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is encapsulation?",
+    "options": [
+      "Sending messages between objects",
+      "Grouping objects into classes",
+      "Hiding an object's internal details and exposing only necessary interfaces",
+      "Creating multiple instances of a class"
+    ],
+    "answer": 2,
+    "explanation": "Encapsulation means bundling data and methods within an object and restricting access to internal details."
+  },
+  {
+    "id": "sa-l11-544",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How does encapsulation contribute to system reliability?",
+    "options": [
+      "By allowing unlimited access to object internals",
+      "By preventing external alteration of an object's internal code",
+      "By making all objects identical",
+      "By eliminating the need for messages"
+    ],
+    "answer": 1,
+    "explanation": "Encapsulation protects an object's internal state from unintended interference, making systems more reliable and maintainable."
+  },
+  {
+    "id": "sa-l11-545",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a major advantage of encapsulation?",
+    "options": [
+      "Objects become dependent on each other",
+      "Objects can be used as modular, reusable components",
+      "Objects must be recreated for each use",
+      "Objects cannot be tested independently"
+    ],
+    "answer": 1,
+    "explanation": "Encapsulation allows objects to be self-contained modules that can be reused in different parts of the system."
+  },
+  {
+    "id": "sa-l11-546",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the gas pump example, what does the black box concept illustrate?",
+    "options": [
+      "The user needs to understand internal pump mechanics",
+      "The pump's internal processes are hidden from the user",
+      "The pump cannot function without user intervention",
+      "The pump has no internal state"
+    ],
+    "answer": 1,
+    "explanation": "Users select fuel grade without knowing how the pump internally determines price and selects fuel—a classic black box."
+  },
+  {
+    "id": "sa-l11-547",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which O-O concept is demonstrated when a CAR object performs \"OPERATE WIPERS\" when sent a message?",
+    "options": [
+      "Inheritance",
+      "Polymorphism",
+      "Method execution",
+      "Class definition"
+    ],
+    "answer": 2,
+    "explanation": "The CAR object executing a specific method (\"OPERATE WIPERS\") in response to a message demonstrates method execution."
+  },
+  {
+    "id": "sa-l11-548",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What happens when an object receives a message it doesn't understand?",
+    "options": [
+      "It ignores the message",
+      "It crashes the system",
+      "It creates a new method automatically",
+      "It passes the message to all other objects"
+    ],
+    "answer": 0,
+    "explanation": "Objects typically ignore messages they don't understand, though some systems might generate an error."
+  },
+  {
+    "id": "sa-l11-549",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a superclass?",
+    "options": [
+      "A specific instance of a class",
+      "A more general category to which a class belongs",
+      "A class with no methods",
+      "A class that cannot have instances"
+    ],
+    "answer": 1,
+    "explanation": "A superclass is a broader, more general category (e.g., BOOK) that contains more specific subclasses (e.g., NOVEL)."
+  },
+  {
+    "id": "sa-l11-550",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the example, what is the superclass of NOVEL?",
+    "options": [
+      "HARDCOVER",
+      "BOOK",
+      "PAPERBACK",
+      "DIGITAL"
+    ],
+    "answer": 1,
+    "explanation": "NOVEL is a subclass of BOOK, making BOOK its superclass."
+  },
+  {
+    "id": "sa-l11-551",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is inheritance?",
+    "options": [
+      "Objects sending messages to each other",
+      "Objects acquiring attributes and methods from other objects",
+      "Objects changing their state",
+      "Objects being encapsulated"
+    ],
+    "answer": 1,
+    "explanation": "Inheritance allows objects/classes to acquire (inherit) attributes and methods from parent classes."
+  },
+  {
+    "id": "sa-l11-552",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the EMPLOYEE-INSTRUCTOR example, what does the INSTRUCTOR class inherit?",
+    "options": [
+      "Only methods from EMPLOYEE",
+      "Only attributes from EMPLOYEE",
+      "Both attributes and methods from EMPLOYEE",
+      "Nothing; it's unrelated"
+    ],
+    "answer": 2,
+    "explanation": "INSTRUCTOR inherits all attributes and methods from EMPLOYEE and adds its own specific attributes (Type of Instructor)."
+  },
+  {
+    "id": "sa-l11-553",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the purpose of relationships in object-oriented systems?",
+    "options": [
+      "To make objects identical",
+      "To enable objects to communicate and interact",
+      "To hide object attributes",
+      "To eliminate methods"
+    ],
+    "answer": 1,
+    "explanation": "Relationships define how objects interact, communicate, and depend on each other within the system."
+  },
+  {
+    "id": "sa-l11-554",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does an object relationship diagram provide?",
+    "options": [
+      "Detailed code implementation",
+      "An overview of system objects and their interactions",
+      "Data dictionary definitions",
+      "Physical database schema"
+    ],
+    "answer": 1,
+    "explanation": "An object relationship diagram gives a high-level view of key objects and their relationships in the system."
+  },
+  {
+    "id": "sa-l11-555",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the fitness center diagram, what is the relationship between INSTRUCTOR and FITNESS-CLASS?",
+    "options": [
+      "INSTRUCTOR inherits from FITNESS-CLASS",
+      "INSTRUCTOR teaches FITNESS-CLASS",
+      "FITNESS-CLASS administers INSTRUCTOR",
+      "They are unrelated"
+    ],
+    "answer": 1,
+    "explanation": "The diagram shows INSTRUCTOR \"teaches\" FITNESS-CLASS."
+  },
+  {
+    "id": "sa-l11-556",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a subclass?",
+    "options": [
+      "A more general category",
+      "A specific category within a superclass",
+      "An instance of a class",
+      "A method within a class"
+    ],
+    "answer": 1,
+    "explanation": "A subclass is a more specific category that inherits from a superclass (e.g., HARDCOVER is a subclass of NOVEL)."
+  },
+  {
+    "id": "sa-l11-557",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How does inheritance promote code reusability?",
+    "options": [
+      "By forcing code duplication",
+      "By allowing new classes to use existing attributes and methods",
+      "By making all classes identical",
+      "By eliminating the need for testing"
+    ],
+    "answer": 1,
+    "explanation": "Inheritance allows subclasses to reuse code from parent classes, reducing duplication and development time."
+  },
+  {
+    "id": "sa-l11-558",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the relationship between a class and its superclass?",
+    "options": [
+      "\"Is a\" relationship",
+      "\"Has a\" relationship",
+      "\"Uses a\" relationship",
+      "\"Creates a\" relationship"
+    ],
+    "answer": 0,
+    "explanation": "The relationship between a subclass and its superclass is an \"is a\" relationship (e.g., \"NOVEL is a BOOK\")."
+  },
+  {
+    "id": "sa-l12-559",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does UML stand for?",
+    "options": [
+      "Unified Model Language",
+      "Universal Modeling Language",
+      "Unified Modeling Language",
+      "Universal Model Language"
+    ],
+    "answer": 2,
+    "explanation": "UML is the Unified Modeling Language, a standard visual modeling language for software systems."
+  },
+  {
+    "id": "sa-l12-560",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the primary purpose of UML?",
+    "options": [
+      "To write executable code",
+      "To graphically document and model system components and relationships",
+      "To replace programming languages",
+      "To manage project timelines"
+    ],
+    "answer": 1,
+    "explanation": "UML uses graphical symbols to visualize and document system structure, behavior, and interactions."
+  },
+  {
+    "id": "sa-l12-561",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In use case modeling, what is an \"actor\"?",
+    "options": [
+      "A class in the system",
+      "An external entity that initiates a use case",
+      "A graphical symbol",
+      "A method within a class"
+    ],
+    "answer": 1,
+    "explanation": "An actor is an external entity (person, system, or device) that interacts with the system by initiating a use case."
+  },
+  {
+    "id": "sa-l12-562",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does a use case represent?",
+    "options": [
+      "A class diagram",
+      "A sequence of steps in a specific business function or process",
+      "A system boundary",
+      "A state of an object"
+    ],
+    "answer": 1,
+    "explanation": "A use case describes the sequence of actions a system performs to yield a result for an actor."
+  },
+  {
+    "id": "sa-l12-563",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a use case diagram, what does the rectangle (system boundary) represent?",
+    "options": [
+      "The physical hardware of the system",
+      "The scope of the system (what is included/excluded)",
+      "The user interface",
+      "The database schema"
+    ],
+    "answer": 1,
+    "explanation": "The system boundary rectangle separates internal system components from external actors."
+  },
+  {
+    "id": "sa-l12-564",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When one use case incorporates the outcome of another use case, how is this shown in UML?",
+    "options": [
+      "With a dashed line",
+      "With an arrow pointing to the used use case",
+      "With a solid line without arrows",
+      "With a dotted line and a circle"
+    ],
+    "answer": 1,
+    "explanation": "A directed arrow (often labeled <<uses>> ) indicates that one use case incorporates another."
+  },
+  {
+    "id": "sa-l12-565",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the \"Add New Student\" use case description, who is the actor?",
+    "options": [
+      "Student only",
+      "Manager only",
+      "Both Student and Manager",
+      "Fitness-Class Schedule"
+    ],
+    "answer": 2,
+    "explanation": "The use case description lists the actor as \"Student/Manager\"."
+  },
+  {
+    "id": "sa-l12-566",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a precondition in a use case description?",
+    "options": [
+      "The steps of the use case",
+      "The condition that must be true before the use case starts",
+      "The result after the use case completes",
+      "An alternative scenario"
+    ],
+    "answer": 1,
+    "explanation": "A precondition is a condition that must be satisfied before the use case can begin."
+  },
+  {
+    "id": "sa-l12-567",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the auto service department use case diagram, who prepares the work order?",
+    "options": [
+      "Customer",
+      "Mechanic",
+      "Service Writer",
+      "All of the above"
+    ],
+    "answer": 2,
+    "explanation": "The \"Create Work Order\" use case is linked to the Service Writer actor."
+  },
+  {
+    "id": "sa-l12-568",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does a use case description document?",
+    "options": [
+      "Only the actor's name",
+      "The step-by-step tasks required for successful completion of the use case",
+      "The programming code",
+      "The database schema"
+    ],
+    "answer": 1,
+    "explanation": "A use case description details the name, actor, steps, preconditions, postconditions, and alternatives."
+  },
+  {
+    "id": "sa-l12-569",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does a class diagram show?",
+    "options": [
+      "The dynamic interaction between objects",
+      "The object classes and relationships in a system",
+      "The flow of activities",
+      "State changes of objects"
+    ],
+    "answer": 1,
+    "explanation": "A class diagram is a static structure diagram that shows classes, attributes, methods, and relationships."
+  },
+  {
+    "id": "sa-l12-570",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is a structural diagram in UML?",
+    "options": [
+      "Sequence Diagram",
+      "Use Case Diagram",
+      "Class Diagram",
+      "Activity Diagram"
+    ],
+    "answer": 2,
+    "explanation": "Class diagrams are structural; others (sequence, use case, activity) are behavioral diagrams."
+  },
+  {
+    "id": "sa-l12-571",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does cardinality describe in a class diagram?",
+    "options": [
+      "The number of methods in a class",
+      "How instances of one class relate to instances of another class",
+      "The order of operations",
+      "The inheritance hierarchy"
+    ],
+    "answer": 1,
+    "explanation": "Cardinality defines the numerical relationship between instances of classes (e.g., one-to-many)."
+  },
+  {
+    "id": "sa-l12-572",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does the notation \"0..*\" mean?",
+    "options": [
+      "Zero or one",
+      "One and only one",
+      "Zero or many",
+      "One or many"
+    ],
+    "answer": 2,
+    "explanation": "\"0..*\" means zero or more (any number including zero)."
+  },
+  {
+    "id": "sa-l12-573",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the bank class diagram, what is the relationship between Customer and Account?",
+    "options": [
+      "One customer can have zero or one account",
+      "One customer can have exactly one account",
+      "One customer can have one or many accounts",
+      "One customer can have zero or many accounts"
+    ],
+    "answer": 2,
+    "explanation": "The diagram shows a \"1\" on Customer side and \"1..*\" on Account side, meaning one customer can have one or more accounts."
+  },
+  {
+    "id": "sa-l12-574",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which class in the bank diagram is associated with ATM?",
+    "options": [
+      "Customer",
+      "Account",
+      "Bank",
+      "Account Transaction"
+    ],
+    "answer": 2,
+    "explanation": "The Bank class has an association with the ATM class."
+  },
+  {
+    "id": "sa-l12-575",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does a class diagram evolve into during implementation?",
+    "options": [
+      "A use case diagram",
+      "Code modules, data objects, and system components",
+      "A sequence diagram",
+      "A state transition diagram"
+    ],
+    "answer": 1,
+    "explanation": "Class diagrams serve as blueprints that are transformed into code and database structures."
+  },
+  {
+    "id": "sa-l12-576",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the sales order example, how many sales reps can a sales manager have?",
+    "options": [
+      "Exactly one",
+      "Zero or one",
+      "One or many",
+      "Zero or many"
+    ],
+    "answer": 3,
+    "explanation": "The cardinality between Sales Manager and Sales Rep is \"0..*\" (zero to many)."
+  },
+  {
+    "id": "sa-l12-577",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the purpose of a structural diagram?",
+    "options": [
+      "To show object interactions over time",
+      "To model the system's dynamic behavior",
+      "To describe the system's static structure",
+      "To document use cases"
+    ],
+    "answer": 2,
+    "explanation": "Structural diagrams (like class diagrams) represent the static architecture of the system."
+  },
+  {
+    "id": "sa-l12-578",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does a sequence diagram model?",
+    "options": [
+      "The static class structure",
+      "The interaction among classes over time",
+      "The flow of activities",
+      "The state changes of an object"
+    ],
+    "answer": 1,
+    "explanation": "Sequence diagrams are dynamic models showing how objects interact in a time-ordered sequence."
+  },
+  {
+    "id": "sa-l12-579",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a sequence diagram, what does a lifeline represent?",
+    "options": [
+      "A class attribute",
+      "The time period an object is active",
+      "A message between objects",
+      "A state of an object"
+    ],
+    "answer": 1,
+    "explanation": "A lifeline (dashed vertical line) shows the existence of an object over time."
+  },
+  {
+    "id": "sa-l12-580",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does a \"focus\" (activation bar) indicate in a sequence diagram?",
+    "options": [
+      "When an object is created",
+      "When an object sends or receives a message",
+      "The end of an object's life",
+      "A conditional branch"
+    ],
+    "answer": 1,
+    "explanation": "The focus (thin vertical rectangle) shows when an object is active in sending/receiving messages."
+  },
+  {
+    "id": "sa-l12-581",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the fitness-class sequence diagram, who sends the \"Check\" message?",
+    "options": [
+      "Student",
+      "Manager",
+      "FITNESS-CLASS SCHEDULE",
+      "REGISTRATION RECORD"
+    ],
+    "answer": 1,
+    "explanation": "The Manager sends \"Check\" to FITNESS-CLASS SCHEDULE."
+  },
+  {
+    "id": "sa-l12-582",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does a state transition diagram show?",
+    "options": [
+      "Class relationships",
+      "How an object changes states in response to events",
+      "The sequence of messages",
+      "Activity flow"
+    ],
+    "answer": 1,
+    "explanation": "State transition diagrams model an object's lifecycle and state changes triggered by events."
+  },
+  {
+    "id": "sa-l12-583",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How is a state represented in a state transition diagram?",
+    "options": [
+      "Rectangle",
+      "Diamond",
+      "Rounded rectangle",
+      "Circle"
+    ],
+    "answer": 2,
+    "explanation": "States are shown as rounded rectangles."
+  },
+  {
+    "id": "sa-l12-584",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does the small circle at the left of a state diagram represent?",
+    "options": [
+      "Final state",
+      "Initial state",
+      "A transition",
+      "An event"
+    ],
+    "answer": 1,
+    "explanation": "The filled circle is the initial state (starting point)."
+  },
+  {
+    "id": "sa-l12-585",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does an activity diagram resemble?",
+    "options": [
+      "A vertical flowchart",
+      "A horizontal flowchart",
+      "A tree structure",
+      "A network diagram"
+    ],
+    "answer": 1,
+    "explanation": "Activity diagrams are horizontal flowcharts showing actions and control flow."
+  },
+  {
+    "id": "sa-l12-586",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the ATM activity diagram, what happens if sufficient funds are not available?",
+    "options": [
+      "ATM adjusts balance",
+      "ATM provides cash",
+      "ATM notifies customer",
+      "ATM confiscates the card"
+    ],
+    "answer": 2,
+    "explanation": "The \"Sufficient funds not available\" branch leads to \"ATM notifies customer\"."
+  },
+  {
+    "id": "sa-l12-587",
+    "subjectId": "system-analysis",
+    "lecture": 12,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a key benefit of using CASE tools for UML modeling?",
+    "options": [
+      "They eliminate the need for testing",
+      "They automatically generate full system code",
+      "They ensure consistency and enable reuse of model components",
+      "They replace the need for analysts"
+    ],
+    "answer": 2,
+    "explanation": "CASE tools help maintain consistency, provide links between diagrams, and promote reuse of defined elements."
+  },
+  {
+    "id": "sa-l7-588",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Fact-finding:",
+    "options": [
+      "collecting Data",
+      "collecting information 2 | P a g e System Analysis"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: collecting information 2 | P a g e System Analysis."
+  },
+  {
+    "id": "sa-l7-589",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Fact-finding techniques are only necessary for analysts working part of a JAD",
+    "options": [
+      "TRUE",
+      "FALSE"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: FALSE."
+  },
+  {
+    "id": "sa-l8-590",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "“We believe that technology is at its very best; at its most empowering when it disappears true - a",
+    "options": [
+      "false 2 | P a g e System Analysis 7-which term describes powerful technique to describe the users and customers of a product in order to make the right product decisions.",
+      "Agile Modeling personas - B"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Agile Modeling personas - B."
+  },
+  {
+    "id": "sa-l8-591",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "a goal-directed persona contains of (persona-goal-senario) true - a",
+    "options": [
+      "false 3 | P a g e System Analysis 14-……………………… perspective is also goal directed and it also focusses on behavior.",
+      "Goal-Directed Person Based Personas - Role - b 15-The role-based perspective focusses on the user’s role in the organization. true - a",
+      "false"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Goal-Directed Person Based Personas - Role - b 15-The role-based perspective focusses on the user’s role in the organization. true - a."
+  },
+  {
+    "id": "sa-l8-592",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Any persona description should be based on knowledge gained from direct interaction with the target customers and users to understand their current wants, needs, and circumstances. GET TO KNOW THE USERS - a",
+    "options": [
+      "KEEP YOUR PERSONAS CONCISE 22-Roman recommends keeping personas concise to fit on an A4 sheet, avoiding unnecessary details, and only including information that aids analyst decision-making",
+      "GET TO KNOW THE USERS KEEP YOUR PERSONAS CONCISE - b"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: GET TO KNOW THE USERS KEEP YOUR PERSONAS CONCISE - b."
+  },
+  {
+    "id": "sa-l8-593",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "what should we do To make personas must be believable.",
+    "options": [
+      "base personas on first-hand user research (primary persona).",
+      "Choose a representative name and picture.",
+      "formulate personas together with the development team. all of the following - d"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: formulate personas together with the development team. all of the following - d."
+  },
+  {
+    "id": "sa-l9-594",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following elements is typically included in a physical model?",
+    "options": [
+      "Class Diagram and DFD",
+      "ERD, System Architecture, and Network Architecture",
+      "Analysis Phase"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: ERD, System Architecture, and Network Architecture."
+  },
+  {
+    "id": "sa-l9-595",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following elements is typically included in a Logical model?",
+    "options": [
+      "Class Diagram and DFD",
+      "ERD, System Architecture, and Network Architecture",
+      "Design Phase",
+      "A&B"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Class Diagram and DFD."
+  },
+  {
+    "id": "sa-l9-596",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "…………uses various symbols to show how the system transforms input data into useful information.",
+    "options": [
+      "OOP",
+      "ERD",
+      "DFD",
+      "Class Diagram"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: DFD."
+  },
+  {
+    "id": "sa-l9-597",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a DFD, what does a rectangle represent?",
+    "options": [
+      "A process",
+      "A data store",
+      "An external entity",
+      "A data flow"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: An external entity."
+  },
+  {
+    "id": "sa-l9-598",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does a circle or rounded rectangle typically represent in a DFD?",
+    "options": [
+      "A data flow",
+      "A process",
+      "A data store",
+      "An external entity"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: A process."
+  },
+  {
+    "id": "sa-l9-599",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "……….is a path for data to move from one part of the information system To another.",
+    "options": [
+      "UML",
+      "Squence",
+      "DFD",
+      "Class Diagram"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: DFD."
+  },
+  {
+    "id": "sa-l9-600",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "what does a data flow represent?",
+    "options": [
+      "only one data item",
+      "one or more data items."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: one or more data items.."
+  },
+  {
+    "id": "sa-l9-601",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does any process or service in the world offer?",
+    "options": [
+      "It consists only of a data entry component.",
+      "It consists of a data entry component and an output result component.",
+      "It does not require an output result component."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It consists of a data entry component and an output result component.."
+  },
+  {
+    "id": "sa-l9-602",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the relationship between the data store and the process in DFD?",
+    "options": [
+      "Both are independent of each other",
+      "A data store must be linked to a process through a data flow."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: A data store must be linked to a process through a data flow.."
+  },
+  {
+    "id": "sa-l9-603",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What are DFD entities also referred to as?",
+    "options": [
+      "Components",
+      "Terminators",
+      "Processes",
+      "Data store"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Terminators."
+  },
+  {
+    "id": "sa-l9-604",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is an essential rule when naming the central process in a context diagram?",
+    "options": [
+      "Use a specific department's name",
+      "Use the same name as the information system",
+      "Use Different name than information system"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Use the same name as the information system."
+  },
+  {
+    "id": "sa-l9-605",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does Diagram 0 show compared to the context diagram?",
+    "options": [
+      "Less detail than the context diagram",
+      "More detail than the context diagram",
+      "The same level of detail as the context diagram 5 | P a g e System Analysis"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: More detail than the context diagram."
+  },
+  {
+    "id": "sa-l9-606",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How is Diagram 0 related to process 0?",
+    "options": [
+      "Diagram 0 is a simplified version of process 0",
+      "Diagram 0 is an exploded version of process 0",
+      "Diagram 0 is a completely separate process",
+      "Diagram 0 contains only context-level information"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Diagram 0 is an exploded version of process 0."
+  },
+  {
+    "id": "sa-l9-607",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which term can also be used to describe Diagram 0?",
+    "options": [
+      "Overview diagram",
+      "Partitioned or decomposed view",
+      "Simplified version of process 0",
+      "Generalized representation"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Partitioned or decomposed view."
+  },
+  {
+    "id": "sa-l5-608",
+    "subjectId": "system-analysis",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "It is a problem solving technique that improves the system and ensures that all the components of the system work efficiently to accomplish their purpose. [Source: Midterm 2023 (Solved) Q6]",
+    "options": [
+      "Design",
+      "Planning",
+      "Implementation",
+      "Analysis"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Analysis."
+  },
+  {
+    "id": "sa-l5-609",
+    "subjectId": "system-analysis",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "JAD is more expensive and can be cumbersome if the group is too large relative to the size of the project. [Source: Midterm 2023 (Solved) Q7]",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "sa-l5-610",
+    "subjectId": "system-analysis",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The project management phase that project manager can create of a specific timetable and use Gantt charts and PERT/CPM charts. [Source: Midterm 2023 (Solved) Q8]",
+    "options": [
+      "Scheduling",
+      "Planning",
+      "Monitoring",
+      "Reporting"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Scheduling."
+  },
+  {
+    "id": "sa-l5-611",
+    "subjectId": "system-analysis",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Fact finding means collecting information using interviewes or other techniques. [Source: Midterm 2023 (Solved) Q13]",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: True."
+  },
+  {
+    "id": "sa-l10-612",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "It's a methodology for addressing issues, enhancing the system and gurantiing the efficient functionality of all system to achieve their intended objectives. [Source: Final 2024 (Solved) Q1]",
+    "options": [
+      "Implementation",
+      "Design",
+      "Analysis",
+      "Planning"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Analysis."
+  },
+  {
+    "id": "sa-l10-613",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Project management for IT professionals incorporates everything mentioned above except for ________. [Source: Final 2024 (Solved) Q4]",
+    "options": [
+      "Planning",
+      "Scheduling 2 | P a g e System Analysis",
+      "Monitoring",
+      "Merging code"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Merging code."
+  },
+  {
+    "id": "sa-l10-614",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If you require it inexpensively and quickly, you would make it _______. [Source: Final 2024 (Solved) Q5]",
+    "options": [
+      "Not good",
+      "Good",
+      "Scaled",
+      "Not scaled"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Not good."
+  },
+  {
+    "id": "sa-l10-615",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If you need it to be of high quality and delivered quickly, you would make it _______. [Source: Final 2024 (Solved) Q6]",
+    "options": [
+      "Scaled",
+      "Cheap",
+      "Expensive",
+      "Not scaled"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Expensive."
+  },
+  {
+    "id": "sa-l10-616",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If you require it to be both of high quality and inexpensive, you would make it _______. [Source: Final 2024 (Solved) Q7]",
+    "options": [
+      "Not fast",
+      "Fast",
+      "Scaled",
+      "Not scaled"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Not fast."
+  },
+  {
+    "id": "sa-l10-617",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The project management phase that project manager can identity all project tasks and estimate the completion time and cost of each. [Source: Final 2024 (Solved) Q8]",
+    "options": [
+      "Planning",
+      "Scheduling",
+      "Monitoring",
+      "Reporting 3 | P a g e System Analysis"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Planning."
+  },
+  {
+    "id": "sa-l10-618",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The project management phase during which a project manager can establish a specific timetable and utilize Gantt charts and PERT/CPM charts is known as the planning phase. [Source: Final 2024 (Solved) Q9]",
+    "options": [
+      "Planning",
+      "Scheduling",
+      "Monitoring",
+      "Reporting"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Scheduling."
+  },
+  {
+    "id": "sa-l10-619",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The outcome of the systems analysis phase is the………… [Source: Final 2024 (Solved) Q20]",
+    "options": [
+      "system requirements document",
+      "Fully operational system",
+      "system design specification",
+      "Functioning system 6 | P a g e System Analysis"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: system requirements document."
+  },
+  {
+    "id": "sa-l10-620",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The output of the systems design phase is the………… [Source: Final 2024 (Solved) Q21]",
+    "options": [
+      "system requirements document",
+      "Fully operational system",
+      "system design specification",
+      "Functioning system"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: system design specification."
+  },
+  {
+    "id": "sa-l10-621",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Programmers will use it to transform the logical design into program modules and code. [Source: Final 2024 (Solved) Q22]",
+    "options": [
+      "UML",
+      "Use case diagram",
+      "Application architecture",
+      "Sequence diagram"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Application architecture."
+  },
+  {
+    "id": "sa-l10-622",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "the person responsible for updating the product backlog and ensuring the refinement of user storied is the……………. [Source: Final 2024 (Solved) Q27]",
+    "options": [
+      "project manager",
+      "Scrum master",
+      "development team",
+      "product owner"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: product owner."
+  },
+  {
+    "id": "sa-l10-623",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "in o-o design,object possess characteristics called ……….. possesses on its own and built-in processes called ………….. [Source: Final 2024 (Solved) Q35]",
+    "options": [
+      "properties, properties",
+      "properties, methods",
+      "Mehods, properties",
+      "methods , methods"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: properties, methods."
+  },
+  {
+    "id": "sa-l10-624",
+    "subjectId": "system-analysis",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A…. describes the information that a system must provide and the value that provided to the customers in 9 blocks to show a brief information and viable to know to convey concise info about the organizion [Source: Final 2024 (Solved) Q37]",
+    "options": [
+      "swot analysis",
+      "Bussiness model canvas",
+      "usedcase model 10 | P a g e System Analysis",
+      "stagatic model 38)……..which describe the static relationships between components while…… dynamic relationships between components",
+      "Structural diagram, Structural diagram",
+      "behavioral diagram , Structural diagram",
+      "behavioral diagram, behavioral diagram",
+      "Structural diagram , behavioral diagram 39)communicatiom between an………..and a,……………represented by a solid line.",
+      "use case, use case",
+      "object, object",
+      "actor, use case",
+      "actor, actor ٌلَّقَدْ كَانَ لَكُمْ فِي رَسُولِ َّللاَِّ أُسْوَةٌ حَسَنَة True and false"
+    ],
+    "answer": 11,
+    "explanation": "الإجابة الصحيحة: actor, actor ٌلَّقَدْ كَانَ لَكُمْ فِي رَسُولِ َّللاَِّ أُسْوَةٌ حَسَنَة True and false."
+  },
+  {
+    "id": "sa-l11-625",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The deliverable for the system analysis phase is the …………. [Source: Final 2022-2023 (Solved) Q11]",
+    "options": [
+      "System requirements document",
+      "System Design Specification",
+      "Functioning system",
+      "Fully operational system"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: System requirements document."
+  },
+  {
+    "id": "sa-l11-626",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Describe the static relationships between components. [Source: Final 2022-2023 (Solved) Q19]",
+    "options": [
+      "Behavioral diagrams",
+      "Structural diagram",
+      "Static diagram",
+      "Dynamic diagram"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Structural diagram."
+  },
+  {
+    "id": "sa-l11-627",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Class diagram is type of => لالطالع فقط [Source: Final 2022-2023 (Solved) Q24]",
+    "options": [
+      "O-O diagrams",
+      "Behavioral diagrams",
+      "Structural diagrams System Analysis 5 | Page",
+      "Static diagram"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Structural diagrams System Analysis 5 | Page."
+  },
+  {
+    "id": "sa-l11-628",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Sequence diagram is type of => لالطالع فقط [Source: Final 2022-2023 (Solved) Q25]",
+    "options": [
+      "O-O diagrams",
+      "Behavioral diagrams",
+      "Structural diagrams",
+      "Static diagram"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Behavioral diagrams."
+  },
+  {
+    "id": "sa-l11-629",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "…………. Is a bottom-up technique because it analysis a large, complex project as a series tasks. [Source: Final 2022-2023 (Solved) Q26]",
+    "options": [
+      "WBS",
+      "Pert/CPM",
+      "Gantt chart",
+      "Fishbone"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Pert/CPM."
+  },
+  {
+    "id": "sa-l11-630",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If you need it good and cheap, you would make it ……………. [Source: Final 2022-2023 (Solved) Q34]",
+    "options": [
+      "Not fast",
+      "Fast",
+      "Scaled",
+      "Not scaled"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Not fast."
+  },
+  {
+    "id": "sa-l11-631",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If you need it good and fast, you would make it ……………. [Source: Final 2022-2023 (Solved) Q35]",
+    "options": [
+      "scaled",
+      "cheap",
+      "expensive",
+      "Not scaled"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: expensive."
+  },
+  {
+    "id": "sa-l11-632",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Project management for IT professionals includes all of the above except …………. System Analysis 7 | Page [Source: Final 2022-2023 (Solved) Q37]",
+    "options": [
+      "Planning",
+      "Scheduling",
+      "Monitoring",
+      "Merging code"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Merging code."
+  },
+  {
+    "id": "sa-l11-633",
+    "subjectId": "system-analysis",
+    "lecture": 11,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If you need it cheap and fast, you would make it……….. [Source: Final 2022-2023 (Solved) Q10]",
+    "options": [
+      "Not good",
+      "Good",
+      "Scaled",
+      "Not scaled"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Not good."
+  },
+  {
+    "id": "sa-l3-634",
+    "subjectId": "system-analysis",
+    "lecture": 3,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "An individual responsible for overseeing all relevant duties is referred to as a.................... [Source: Final 2025 Q2]",
+    "options": [
+      "Tester",
+      "project manager",
+      "Analyst",
+      "Developer"
+    ],
+    "answer": 1,
+    "explanation": "مدير المشروع (Project manager) هو الشخص المسؤول عن الإشراف على جميع المهام والأنشطة ذات الصلة بالمشروع."
+  },
+  {
+    "id": "sa-l7-635",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Preliminary investigation is an essential fact-finding method in the systems analysis phase. It includes a planned meeting where the analyst collects information from another individual. [Source: Final 2025 Q5]",
+    "options": [
+      "TRUE",
+      "FALSE"
+    ],
+    "answer": 1,
+    "explanation": "خطأ (FALSE)؛ الاجتماع المخطط الذي يجمع فيه المحلل المعلومات من فرد آخر يُسمى المقابلة (Interview) وليس التحقيق الأولي."
+  },
+  {
+    "id": "sa-l1-636",
+    "subjectId": "system-analysis",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Top managers develop long-term plans, referred to as .................., which define the company's overall mission and goals. [Source: Final 2025 Q7]",
+    "options": [
+      "Current Plan",
+      "Business Model Canvas",
+      "Strategic Plan",
+      "Routine Plan"
+    ],
+    "answer": 2,
+    "explanation": "الإدارة العليا تضع الخطط طويلة المدى التي تُسمى الخطة الاستراتيجية (Strategic Plan) لتحديد رسالة الشركة وأهدافها."
+  },
+  {
+    "id": "sa-l7-637",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "The interviewer should avoid asking leading questions that suggest or favor a specific answer. [Source: Final 2025 Q10]",
+    "options": [
+      "TRUE",
+      "FALSE"
+    ],
+    "answer": 0,
+    "explanation": "صحيح (TRUE)؛ يجب على المُحاوِر تجنب الأسئلة الإيحائية التي توجه المُجاب نحو إجابة محددة."
+  },
+  {
+    "id": "sa-l3-638",
+    "subjectId": "system-analysis",
+    "lecture": 3,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "If you need it done cheaply and quickly, you would make it ....................... [Source: Final 2025 Q13]",
+    "options": [
+      "not good",
+      "good",
+      "scaled",
+      "not scaled"
+    ],
+    "answer": 0,
+    "explanation": "الجمع بين التكلفة المنخفضة والسرعة العالية يكون على حساب الجودة (not good)."
+  },
+  {
+    "id": "sa-l2-639",
+    "subjectId": "system-analysis",
+    "lecture": 2,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "....... is a traditional systems development approach that has proven reliable over time and is easy to understand. [Source: Final 2025 Q15]",
+    "options": [
+      "Structured Analysis",
+      "OOA",
+      "Agile Analysis",
+      "RAD"
+    ],
+    "answer": 0,
+    "explanation": "التحليل المهيكل (Structured Analysis) منهجية تقليدية موثوقة عبر الزمن وسهلة الفهم."
+  },
+  {
+    "id": "sa-l2-640",
+    "subjectId": "system-analysis",
+    "lecture": 2,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "A logical model shows what the system must do, regardless of how it will be implemented physically. [Source: Final 2025 Q16]",
+    "options": [
+      "TRUE",
+      "FALSE"
+    ],
+    "answer": 0,
+    "explanation": "صحيح (TRUE)؛ النموذج المنطقي يوضح ما يجب أن يفعله النظام بغض النظر عن تفاصيل التنفيذ الفيزيائي."
+  },
+  {
+    "id": "sa-l1-641",
+    "subjectId": "system-analysis",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "The result of the systems analysis phase is the .................... [Source: Final 2025 Q17]",
+    "options": [
+      "system requirements document",
+      "System Design Specification",
+      "Functioning System",
+      "Fully Operational System"
+    ],
+    "answer": 0,
+    "explanation": "مخرج مرحلة تحليل النظم هو وثيقة متطلبات النظام (System requirements document)."
+  },
+  {
+    "id": "sa-l9-642",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Leveling involves creating a sequence of diagrams with increasing detail until all functional primitives are identified. [Source: Final 2025 Q25]",
+    "options": [
+      "TRUE",
+      "FALSE"
+    ],
+    "answer": 0,
+    "explanation": "صحيح (TRUE)؛ التسوية (Leveling) في DFD تعني إنشاء تسلسل من المخططات بتفصيل متزايد حتى الوصول للعمليات الأولية (Functional primitives)."
+  },
+  {
+    "id": "sa-l9-643",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Make sure to assign unique names to each symbol within every set when designing the DFD. [Source: Final 2025 Q29]",
+    "options": [
+      "TRUE",
+      "FALSE"
+    ],
+    "answer": 0,
+    "explanation": "صحيح (TRUE)؛ من قواعد تصميم DFD إعطاء أسماء فريدة لكل رمز داخل كل مجموعة لعدم الالتباس."
+  },
+  {
+    "id": "sa-l3-644",
+    "subjectId": "system-analysis",
+    "lecture": 3,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "If you need it to be both high quality and affordable, you would make it ............... [Source: Final 2025 Q32]",
+    "options": [
+      "not fast",
+      "fast",
+      "scaled",
+      "not scaled"
+    ],
+    "answer": 0,
+    "explanation": "لتحقيق جودة عالية بتكلفة مناسبة، يجب التضحية بالسرعة (not fast)."
   }
 ]

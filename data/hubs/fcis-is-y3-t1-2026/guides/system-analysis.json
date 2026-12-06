@@ -1,12 +1,17 @@
 {
   "version": 1,
   "subjectId": "system-analysis",
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-06",
   "ignoredSourceIds": [
     "system-analysis-logical-design-is312p-solved-exams-1",
     "previous-exam-questions-first-5-lectures-midterm-youssef-nageh",
     "mid-and-oral-solved-system-analysis",
-    "mid-and-oral-unsolved-system-analysis"
+    "mid-and-oral-unsolved-system-analysis",
+    "sa-final-2024-solved",
+    "sa-final-2025-solved",
+    "sa-final-2022-2023-solved",
+    "sa-important-comparisons",
+    "sa-important-essay-questions"
   ],
   "presets": [
     {
@@ -22,18 +27,23 @@
       ]
     },
     {
-      "id": "post-midterm-6-7",
-      "label": "التصميم والاختبار والـ Agile (Lec 6–7)",
-      "labelEn": "Design, Testing & Agile (Lectures 6–7)",
+      "id": "post-midterm-6-12",
+      "label": "ما بعد الميدترم: Agile والنمذجة والـ UML (المحاضرات 6–12)",
+      "labelEn": "Post-Midterm: Agile, Modeling & UML (Lectures 6–12)",
       "unitIds": [
         "lec-06",
-        "lec-07"
+        "lec-07",
+        "lec-08",
+        "lec-09",
+        "lec-10",
+        "lec-11",
+        "lec-12"
       ]
     },
     {
       "id": "all-units",
-      "label": "كل الوحدات (المحاضرات 1–7)",
-      "labelEn": "All Units (Lectures 1–7)",
+      "label": "كل الوحدات (المحاضرات 1–12)",
+      "labelEn": "All Units (Lectures 1–12)",
       "unitIds": [
         "lec-01",
         "lec-02",
@@ -41,7 +51,12 @@
         "lec-04",
         "lec-05",
         "lec-06",
-        "lec-07"
+        "lec-07",
+        "lec-08",
+        "lec-09",
+        "lec-10",
+        "lec-11",
+        "lec-12"
       ]
     }
   ],
@@ -61,17 +76,23 @@
       "sources": [
         {
           "fileId": "systemanalysis-lecture-01",
+          "title": "المحاضرة 01",
           "kind": "lecture",
+          "lecture": 1,
           "sha256": "87c8d8fc50da636918d8f62f2505ae8dd343e6b07f44f8aa203aad43b21f2c54"
         },
         {
           "fileId": "system-analysis-lecture01-sammary",
+          "title": "ملخص المحاضرة 01",
           "kind": "summary",
+          "lecture": 1,
           "sha256": "bebfdc74ea8466831cf1ec5fbdd98744c747147f38e0e92b4ab135ca2f32a9e8"
         },
         {
           "fileId": "midterm-summary-5-lectures-youssef-nageh",
+          "title": "Midterm Summary - 5 Lectures - Youssef Nageh",
           "kind": "review",
+          "lecture": null,
           "sha256": "eb7e9f506071f5c76af1a2ed562c9c01e3755f04c1acbbde4d81f175703cda1c"
         }
       ],
@@ -557,17 +578,23 @@
       "sources": [
         {
           "fileId": "system-analysis-lecture-02",
+          "title": "المحاضرة 02",
           "kind": "lecture",
+          "lecture": 2,
           "sha256": "522be7b21efe5b58c0ccda7cee6f9869905f071bbd5173cccfe5531bc3a831d4"
         },
         {
           "fileId": "system-analysis-lecture02-sammary",
+          "title": "ملخص المحاضرة 02",
           "kind": "summary",
+          "lecture": 2,
           "sha256": "c10335b87df591e66cb38425714f4680c1dfa6e3b96761c3d9e801947a2b78a2"
         },
         {
           "fileId": "midterm-summary-5-lectures-youssef-nageh",
+          "title": "Midterm Summary - 5 Lectures - Youssef Nageh",
           "kind": "review",
+          "lecture": null,
           "sha256": "eb7e9f506071f5c76af1a2ed562c9c01e3755f04c1acbbde4d81f175703cda1c"
         }
       ],
@@ -1150,17 +1177,23 @@
       "sources": [
         {
           "fileId": "systemanalysis-lecture-03",
+          "title": "المحاضرة 03",
           "kind": "lecture",
+          "lecture": 3,
           "sha256": "9370c26d997a427c2c2753b8d27f8760c1a1d22b22fe6bcb35166d3a32d0e662"
         },
         {
           "fileId": "system-analysis-lecture03-sammary",
+          "title": "ملخص المحاضرة 03",
           "kind": "summary",
+          "lecture": 3,
           "sha256": "43336c807e5ed7f83fdc83205ba489d7367ea92caa1a799a66f550db7b6cdf0d"
         },
         {
           "fileId": "midterm-summary-5-lectures-youssef-nageh",
+          "title": "Midterm Summary - 5 Lectures - Youssef Nageh",
           "kind": "review",
+          "lecture": null,
           "sha256": "eb7e9f506071f5c76af1a2ed562c9c01e3755f04c1acbbde4d81f175703cda1c"
         }
       ],
@@ -1563,17 +1596,23 @@
       "sources": [
         {
           "fileId": "system-analysis-lecture-04",
+          "title": "المحاضرة 04",
           "kind": "lecture",
+          "lecture": 4,
           "sha256": "2d2481dca489d8a914fa390bcbadd780604fcc97c59356b11f2db1322db5c96c"
         },
         {
           "fileId": "system-analysis-lecture04-sammary",
+          "title": "ملخص المحاضرة 04",
           "kind": "summary",
+          "lecture": 4,
           "sha256": "2086b987089a0978c4ca6aa84a63ce5cc14fef49477f3ed93c4262fd9caee38b"
         },
         {
           "fileId": "midterm-summary-5-lectures-youssef-nageh",
+          "title": "Midterm Summary - 5 Lectures - Youssef Nageh",
           "kind": "review",
+          "lecture": null,
           "sha256": "eb7e9f506071f5c76af1a2ed562c9c01e3755f04c1acbbde4d81f175703cda1c"
         }
       ],
@@ -1965,17 +2004,23 @@
       "sources": [
         {
           "fileId": "system-analysis-lecture-05",
+          "title": "المحاضرة 05",
           "kind": "lecture",
+          "lecture": 5,
           "sha256": "903f4fdf105c78a13c3fb20b72da43a9a038a2e19f6ae0c7c96d6f0009c8e90d"
         },
         {
           "fileId": "system-analysis-lecture05-sammary",
+          "title": "ملخص المحاضرة 05",
           "kind": "summary",
+          "lecture": 5,
           "sha256": "335f4814e90012a1846e3d42942cef8f8fd1a1023e4122783498550bcc5fb283"
         },
         {
           "fileId": "midterm-summary-5-lectures-youssef-nageh",
+          "title": "Midterm Summary - 5 Lectures - Youssef Nageh",
           "kind": "review",
+          "lecture": null,
           "sha256": "eb7e9f506071f5c76af1a2ed562c9c01e3755f04c1acbbde4d81f175703cda1c"
         }
       ],
@@ -2348,8 +2393,17 @@
       "sources": [
         {
           "fileId": "lecture-6",
+          "title": "المحاضرة 06",
           "kind": "lecture",
+          "lecture": 6,
           "sha256": "e3bed1d1b110c87ff0d96fd810b3d1f027da737de9f76389e0f501f7af721129"
+        },
+        {
+          "fileId": "system-analysis-lecture-06-summary",
+          "title": "ملخص المحاضرة 06",
+          "kind": "summary",
+          "lecture": 6,
+          "sha256": "6df9aee904727a61097de5d689bfe36ab8bdc63ebed840b65790ba7b5a1dce50"
         }
       ],
       "overviewAr": "تغوص المحاضرة السادسة في عصر Agile: فلسفة العمل بالـ Sticky Notes والسبورة، وأبرز أطر Agile السبعة (Scrum, Lean, Kanban, XP, Crystal, DSDM, FDD)، ثم تفصيل إطار Scrum بالكامل (الأدوار الثلاثة، والمهام والـ Sprints، ولوحة المهام Task Board، ومخطط Sprint Burndown، ومقياس Velocity، والـ Increment)، والمقارنة الدقيقة بين Scrum و Kanban، وأخيرًا أدوات النمذجة الرسومية الأربع (FDD, BPMN, DFD, UML).",
@@ -2785,14 +2839,25 @@
       "lectureNumbers": [
         7
       ],
-      "questionIdPrefixes": [],
+      "questionIdPrefixes": [
+        "sa-l7-"
+      ],
       "label": "Lecture 07 — Requirements Modeling in Practice (Fact-Finding)",
       "labelAr": "المحاضرة السابعة: نمذجة المتطلبات عمليًا وتقنيات تقصي الحقائق",
       "sources": [
         {
           "fileId": "lecture-7",
+          "title": "المحاضرة 07",
           "kind": "lecture",
+          "lecture": 7,
           "sha256": "0325672465d4dc457e33e48cf3b2f49b12b7f39ad88aec6b7e5c096f6eb26a17"
+        },
+        {
+          "fileId": "system-analysis-lecture-07-summary",
+          "title": "ملخص المحاضرة 07",
+          "kind": "summary",
+          "lecture": 7,
+          "sha256": "b50cc94cbbafddc5a944dfe0d36dc92d324222d375b8a3369c27c4c24741a9af"
         }
       ],
       "overviewAr": "تركّز المحاضرة السابعة على الجانب العملي لجمع الحقائق (Fact-Finding): اكتشاف نقطة الألم الحقيقية للعميل (Pain Point) بدل التنفيذ الحرفي لطلبه، وأطر البنية المؤسسية (Zachman و TOGAF)، والخطوات السبع لإجراء المقابلات الاحترافية (Interviews)، وبقية تقنيات جمع الحقائق (مراجعة الوثائق، الملاحظة و Hawthorne Effect، الاستبيانات، أخذ العينات بأنواعه الثلاثة، والبحث)، وأدوات التوثيق البرمجية.",
@@ -2820,7 +2885,13 @@
           ],
           "examTrap": "انتبه للتفريق: TOGAF من تطوير The Open Group ويركّز على مواءمة أهداف الـ IT والبزنس وتنظيم العمل بين الأقسام، بينما Zachman أسلوب لنمذجة البنية المؤسسية وتنظيم أسئلة Fact-Finding.",
           "examTrapEn": "Note the distinction: TOGAF was developed by The Open Group and focuses on aligning IT and business goals and organizing cross-departmental work, whereas Zachman is an approach for modeling enterprise architecture and structuring fact-finding questions.",
-          "linkedQuestionIds": []
+          "linkedQuestionIds": [
+            "sa-l7-426",
+            "sa-l7-427",
+            "sa-l7-588",
+            "sa-l7-589",
+            "sa-l7-635"
+          ]
         },
         {
           "id": "interviews-seven-steps",
@@ -2850,7 +2921,9 @@
           ],
           "examTrap": "ثلاث نقاط ذهبية في المقابلات: تجنّب Leading Questions، إرسال الموضوعات قبل الموعد بأيام، وتذكر نسبة النسيان: 50% من المحادثة يُنسى خلال 30 دقيقة!",
           "examTrapEn": "Three golden exam points on interviews: avoid Leading Questions, send topics several days before the appointment, and remember the forgetting rate: 50% of a conversation is forgotten within 30 minutes!",
-          "linkedQuestionIds": []
+          "linkedQuestionIds": [
+            "sa-l7-637"
+          ]
         },
         {
           "id": "other-fact-finding-techniques",
@@ -2898,7 +2971,10 @@
           ],
           "examTrap": "ميّز أمثلة الأدوات في المحاضرة: Visual Paradigm تحت CASE Tools، و Word/Excel تحت Productivity Software، و Microsoft Visio تحت Graphic Modeling Software (كما وردت في تصنيف المحاضرة السابعة).",
           "examTrapEn": "Distinguish the tool examples as categorized in Lecture 7: Visual Paradigm under CASE Tools, Word/Excel under Productivity Software, and Microsoft Visio under Graphic Modeling Software.",
-          "linkedQuestionIds": []
+          "linkedQuestionIds": [
+            "sa-l7-428",
+            "sa-l7-429"
+          ]
         }
       ],
       "definitions": [
@@ -3100,6 +3176,1196 @@
               "Leading Questions (Avoid!)",
               "Questions that prompt a desired answer the analyst wants to hear—avoid completely!",
               "Must be avoided entirely because they distort facts and introduce bias"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lec-08",
+      "order": 8,
+      "track": null,
+      "lectureNumbers": [
+        8
+      ],
+      "questionIdPrefixes": [
+        "sa-l8-"
+      ],
+      "label": "Lecture 08 — Agile Analysis Modeling, Personas & User Stories",
+      "labelAr": "المحاضرة الثامنة: نمذجة التحليل الرشيق (Agile Analysis) والشخصيات (Personas)",
+      "sources": [
+        {
+          "fileId": "system-analysis-lecture-08",
+          "title": "System Analysis - Lecture 08",
+          "kind": "lecture",
+          "lecture": 8,
+          "sha256": "ea588cd3e25b988fe7e85220b35762b5060f67cfb30b76f13f9ab98287820538"
+        },
+        {
+          "fileId": "system-analysis-lecture-08-summary",
+          "title": "ملخص المحاضرة 08",
+          "kind": "summary",
+          "lecture": 8,
+          "sha256": "b56164f73b00f3712963567dee08bbbbea91aac0f235fbc23ba04ea89aa5066a"
+        }
+      ],
+      "overviewAr": "تركّز المحاضرة الثامنة على تقنيات تحليل المتطلبات في بيئة Agile، وعلى رأسها بناء الشخصيات (Personas) كشخصيات خيالية مستندة إلى أبحاث حقيقية لتمثيل أنواع المستخدمين المختلفين، مع استعراض المنظورات الأربعة للـ Personas (الموجّهة بالأهداف، القائمة على الدور، التفاعلية، والخيالية)، والنصائح الثماني لإعدادها باحترافية (Roman Pichler)، وقصص المستخدمين (User Stories)، ومنهجية النمذجة الرشيقة Agile Modeling (AM) كمنهجية خفيفة قائمة على الممارسات والقيم والمبادئ.",
+      "overviewEn": "Lecture 8 focuses on Agile requirements analysis techniques, centering on Personas as fictional characters grounded in real user research to represent distinct user types. It covers the four perspectives of personas (Goal-Directed, Role-Based, Engaging, and Fictional), eight tips for creating agile personas (Roman Pichler), User Stories, and Agile Modeling (AM) as a lightweight practice-based methodology of values, principles, and core practices for modeling and documentation.",
+      "sections": [
+        {
+          "id": "personas-as-agile-technique",
+          "heading": "Personas as an Agile Requirements Technique",
+          "headingAr": "الشخصيات (Personas) كأسلوب لتحليل متطلبات Agile",
+          "pages": "Slides 3–5+",
+          "sourceFileId": "system-analysis-lecture-08",
+          "summaryAr": "الـ Personas هي شخصيات خيالية تُبنى من أبحاث ومقابلات حقيقية لتمثيل فئات المستخدمين المستهدفين للنظام، بحيث يصبح الفريق قادرًا على رؤية المتطلبات من زاوية المستخدم الفعلي. تبدأ المحاضرة بمقولة Jonathan Ive بأن التكنولوجيا تصل إلى قمة قوتها عندما «تختفي» وتخدم المستخدم بسلاسة. ولكي تكون الـ Persona مقنعة (Believable)، يجب أن تستند إلى معرفة ناتجة عن تفاعل مباشر مع المستخدمين المستهدفين لا مجرد تخمينات، وأن تركز وفق نصائح Roman Pichler على الأهداف والاحتياجات ونقاط الألم ذات الصلة بالمنتج.",
+          "summaryEn": "Personas are fictional characters created from real research and interviews to represent different user types of a product or service, helping the team visualize requirements from the actual user's perspective. The lecture opens with Jonathan Ive's quote that technology is at its most empowering when it disappears. To be believable, any persona description must be grounded in knowledge gained from direct interaction with target users rather than guesswork, and per Roman Pichler's tips, personas should focus on user goals, needs, and product-relevant pain points.",
+          "points": [
+            "مقولة Jonathan Ive: «We believe that technology is at its very best; at its most empowering when it disappears» (التكنولوجيا في أفضل حالاتها عندما تصبح سلسة غير محسوسة للمستخدم).",
+            "الـ Persona ليست مستخدمًا حقيقيًا بعينه، بل شخصية تمثيلية (Archetype) مستخلصة من بيانات وبحوث حقيقية عن المستخدمين المستهدفين.",
+            "لجعل الـ Personas قابلة للتصديق (Believable)، يجب أن تبنى على معلومات من التفاعل المباشر مع المستخدمين المستهدفين (مقابلات، ملاحظة، أبحاث) مع تجنب التفاصيل الزائدة غير المفيدة.",
+            "وفق نصائح Roman Pichler الثماني لإنشاء Agile Personas: يجب أن تركز الـ Persona على ما هو ذو صلة بالمنتج (أهداف المستخدم وسلوكياته واحتياجاته)، وأن تبقى بسيطة وقابلة للتحديث مع تطور الفهم."
+          ],
+          "pointsEn": [
+            "Jonathan Ive's quote: \"We believe that technology is at its very best; at its most empowering when it disappears\" (technology is strongest when it feels effortless to the user).",
+            "A Persona is not one real individual, but a representative archetype synthesized from real research about target users.",
+            "To make personas believable, descriptions must be based on knowledge gained from direct interaction with target users (interviews, observation, research) while avoiding irrelevant fluff.",
+            "According to Roman Pichler's eight tips for creating agile personas, personas should focus on product-relevant goals, behaviors, and needs, while staying concise and evolving with learning."
+          ],
+          "examTrap": "انتبه في أسئلة الصح والخطأ: رغم أن الـ Persona شخصية «خيالية» (Fictional character)، فإن وصفها لا يُخترع من فراغ بل يجب أن يستند إلى معرفة ناتجة عن تفاعل مباشر مع المستخدمين المستهدفين (إلا في منظور Fictional Personas المحدود كاستثناء).",
+          "examTrapEn": "Watch out in True/False questions: even though a Persona is a \"fictional\" character, its description must be grounded in direct interaction with target users (with the pure Fictional Persona perspective being the specific exception).",
+          "linkedQuestionIds": [
+            "sa-l8-458",
+            "sa-l8-590",
+            "sa-l8-592",
+            "sa-l8-593"
+          ]
+        },
+        {
+          "id": "four-perspectives-of-personas",
+          "heading": "Four Perspectives of Personas",
+          "headingAr": "المنظورات الأربعة للـ Personas",
+          "pages": "Slide 3+",
+          "sourceFileId": "system-analysis-lecture-08",
+          "summaryAr": "تصنّف المحاضرة الـ Personas إلى أربعة منظورات مختلفة حسب الغرض ومصدر البيانات: (1) Goal-Directed Personas التي تركز على أهداف المستخدم وتتكون من ثلاثية (Persona - Goal - Scenario)، و(2) Role-Based Personas التي تركز على دور المستخدم داخل المؤسسة أو النظام وما يُسمح له بفعله، و(3) Engaging Personas التي تضيف قصصًا وتفاصيل حية تجعل الفريق يتعاطف ويشارك بعمق، و(4) Fictional Personas التي تعتمد على خيال وافتراضات فريق التصميم عند غياب البحث المباشر.",
+          "summaryEn": "The lecture classifies personas into four perspectives depending on focus and data source: (1) Goal-Directed Personas focusing on user goals via the triad (Persona - Goal - Scenario), (2) Role-Based Personas focusing on the user's organizational/system role and permissions, (3) Engaging Personas adding rich stories and context to foster team empathy and engagement, and (4) Fictional Personas built from the design team's imagination and assumptions when direct user research is unavailable.",
+          "points": [
+            "Goal-Directed Personas: تركز على الأهداف التي يريد المستخدم تحقيقها باستخدام النظام، وتتكوّن بنيتها الأساسية من (Persona – Goal – Scenario).",
+            "Role-Based Personas: تركز على الدور الوظيفي للمستخدم داخل النظام وصلاحياته ومسؤولياته (تجمع بين البحث الكمي والنوعي).",
+            "Engaging Personas: تضيف سردًا قصصيًا وخلفيات واقعية لزيادة تفاعل الفريق وتعاطفه مع المستخدم وتقليل التحيز الذهني.",
+            "Fictional Personas: تعتمد على الخيال والافتراضات الأولية للفريق عند عدم توفر بحث ميداني، وتُعد أضعف من المنظورات المبنية على بيانات حقيقية."
+          ],
+          "pointsEn": [
+            "Goal-Directed Personas: focus on what the user wants to accomplish with the system, structured around the triad (Persona – Goal – Scenario).",
+            "Role-Based Personas: focus on the user's role within the system/organization, responsibilities, and allowed actions (combining qualitative and quantitative research).",
+            "Engaging Personas: add narrative stories and vivid context to boost team empathy and engagement and avoid stereotypes.",
+            "Fictional Personas: rely on the team's imagination and initial assumptions when field research is lacking, making them weaker than research-backed perspectives."
+          ],
+          "examTrap": "ثلاثية Goal-Directed Persona في الامتحان هي: (Persona - Goal - Scenario). لا تخلط بينها وبين Role-Based التي تركز على الدور والصلاحيات.",
+          "examTrapEn": "The exam triad for a Goal-Directed Persona is (Persona - Goal - Scenario). Do not confuse it with Role-Based Personas, which focus on system role and permissions.",
+          "linkedQuestionIds": [
+            "sa-l8-591"
+          ]
+        },
+        {
+          "id": "user-stories-and-agile-modeling",
+          "heading": "User Stories & Agile Modeling (AM)",
+          "headingAr": "قصص المستخدمين (User Stories) والنمذجة الرشيقة (Agile Modeling)",
+          "pages": "Slides 3–4+",
+          "sourceFileId": "system-analysis-lecture-08",
+          "summaryAr": "بعد تحديد الـ Personas، تُترجم احتياجاتها إلى User Stories قصيرة توضّح من المستخدم، وماذا يريد، ولماذا يريده (القيمة). وتُكمّل Agile Modeling (AM) هذا النهج كمنهجية قائمة على الممارسات (Practice-based methodology) للنمذجة والتوثيق الفعّال والخفيف للبرمجيات، حيث تمثل على المستوى الأعلى مجموعة Core Practices (خريطة لغة الأنماط) وعلى المستوى التفصيلي مجموعة من القيم والمبادئ والممارسات التي تشجع البساطة والتعاون وتفادي التوثيق الثقيل غير الضروري.",
+          "summaryEn": "Once personas are defined, their needs are expressed as concise User Stories stating who the user is, what they want, and why (value). Agile Modeling (AM) complements this as a practice-based methodology for effective, lightweight software modeling and documentation. At a high level, AM is a collection of Core Practices depicted in the pattern language map; at a detailed level, it comprises values, principles, and practices that encourage simplicity, collaboration, and avoiding unnecessary heavy documentation.",
+          "points": [
+            "User Stories: صياغة مختصرة للمتطلب من منظور المستخدم بصيغة: As a <role>, I want <goal>, so that <value/benefit>، وتُستخدم كوحدات عمل في Product Backlog.",
+            "Agile Modeling (AM): منهجية قائمة على الممارسات (Practice-based) لنمذجة وتوثيق النظم البرمجية بأسلوب خفيف الوزن (Lightweight) وفعّال.",
+            "المستوى الأعلى لـ AM: مجموعة من الممارسات الأساسية (Core Practices) الموضحة في خريطة لغة الأنماط (Pattern Language Map).",
+            "المستوى التفصيلي لـ AM: منظومة من القيم (Values) والمبادئ (Principles) والممارسات (Practices) التي تشجع النمذجة التعاونية البسيطة والنماذج الكافية للغرض (Just Barely Good Enough) وتجنب التوثيق الزائد."
+          ],
+          "pointsEn": [
+            "User Stories: concise user-centric requirement statements formatted as \"As a <role>, I want <goal>, so that <value/benefit>\", used as work items in the Product Backlog.",
+            "Agile Modeling (AM): a practice-based methodology for effective, lightweight modeling and documentation of software-based systems.",
+            "High-level view of AM: a collection of Core Practices depicted in the pattern language map.",
+            "Detailed view of AM: a collection of values, principles, and practices encouraging simple collaborative modeling, \"just barely good enough\" artifacts, and avoiding wasteful documentation."
+          ],
+          "examTrap": "عند سؤالك عمّا تشجّعه Agile Modeling (AM): تذكّر أنها تشجع النمذجة الخفيفة التعاونية وتوثيق النظم بشكل فعّال دون إفراط، وليس إلغاء التوثيق تمامًا أو الاعتماد على مستندات SRS ثقيلة.",
+          "examTrapEn": "When asked what Agile Modeling (AM) encourages: remember it promotes lightweight, collaborative, effective modeling and documentation without bloat—neither zero documentation nor heavy SRS documents.",
+          "linkedQuestionIds": [
+            "sa-l8-459"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Persona",
+          "ar": "الشخصية التمثيلية",
+          "meaning": "شخصية خيالية تُنشأ انطلاقًا من أبحاث ومقابلات حقيقية لتمثيل فئة معينة من مستخدمي المنتج أو النظام.",
+          "meaningEn": "A fictional character created from real user research to represent a specific user type of a product or service.",
+          "examNote": "تستند لتفاعل مباشر مع المستخدمين المستهدفين لتكون قابلة للتصديق.",
+          "examNoteEn": "Must be grounded in direct interaction with target users to be believable.",
+          "page": 3
+        },
+        {
+          "term": "Goal-Directed Persona",
+          "ar": "الشخصية الموجّهة بالأهداف",
+          "meaning": "منظور للـ Persona يركّز على أهداف المستخدم وما يريد إنجازه بالنظام، ويتكون من ثلاثية (Persona - Goal - Scenario).",
+          "meaningEn": "A persona perspective focusing on user goals and what they want to achieve, composed of the triad (Persona - Goal - Scenario).",
+          "examNote": "سؤال صح وخطأ متكرر حول مكوناتها الثلاثة.",
+          "examNoteEn": "Frequent True/False exam question regarding its three components.",
+          "page": 3
+        },
+        {
+          "term": "Agile Modeling (AM)",
+          "ar": "النمذجة الرشيقة",
+          "meaning": "منهجية قائمة على الممارسات والقيم والمبادئ لنمذجة وتوثيق الأنظمة البرمجية بطريقة خفيفة الوزن وفعّالة.",
+          "meaningEn": "A practice-based methodology comprising values, principles, and core practices for lightweight and effective software modeling and documentation.",
+          "examNote": "على المستوى الأعلى تُعرض في خريطة Pattern Language Map.",
+          "examNoteEn": "At a high level, its Core Practices are depicted in the pattern language map.",
+          "page": 4
+        },
+        {
+          "term": "User Story",
+          "ar": "قصة المستخدم",
+          "meaning": "وصف مختصر وبسيط لميزة أو متطلب مكتوب من وجهة نظر المستخدم يحدد الدور والهدف والفائدة المتوقعة.",
+          "meaningEn": "A short, simple description of a feature or requirement written from the user's perspective specifying role, goal, and benefit.",
+          "examNote": "تربط بين الـ Persona وعناصر الـ Product Backlog.",
+          "examNoteEn": "Bridges Personas and Product Backlog items.",
+          "page": 3
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Goal-Directed Persona Structure",
+          "expression": "Goal-Directed Persona = Persona + Goal + Scenario",
+          "variables": "الشخصية (من هو المستخدم) + الهدف (ما يريد تحقيقه) + السيناريو (سياق استخدامه للنظام)",
+          "variablesEn": "Persona (who the user is) + Goal (what they want to achieve) + Scenario (context of system use)",
+          "whenToUse": "عند بناء أو مراجعة Goal-Directed Persona في تحليل متطلبات Agile.",
+          "whenToUseEn": "When structuring or reviewing a Goal-Directed Persona in Agile requirements analysis.",
+          "page": 3
+        },
+        {
+          "name": "Standard User Story Template",
+          "expression": "As a <User/Role>, I want <Action/Feature>, so that <Business Value/Benefit>",
+          "variables": "الدور (مرتبط بالـ Persona) + المطلوب + الفائدة المرجوة",
+          "variablesEn": "Role (tied to a Persona) + Desired Action/Feature + Expected Value/Benefit",
+          "whenToUse": "لتحويل احتياجات الـ Personas إلى متطلبات واضحة قابلة للتنفيذ في سبرنتات Agile.",
+          "whenToUseEn": "To translate Persona needs into clear actionable requirements for Agile sprints.",
+          "page": 3
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Four Perspectives of Personas",
+          "columns": [
+            "المنظور",
+            "محور التركيز",
+            "مصدر البيانات / الاستخدام"
+          ],
+          "columnsEn": [
+            "Perspective",
+            "Primary Focus",
+            "Data Source / Usage"
+          ],
+          "rows": [
+            [
+              "Goal-Directed Personas",
+              "الأهداف التي يسعى المستخدم لتحقيقها (Persona – Goal – Scenario)",
+              "أبحاث نوعية ومقابلات لفهم دوافع المستخدم وسير عمله"
+            ],
+            [
+              "Role-Based Personas",
+              "دور المستخدم داخل المؤسسة والنظام والصلاحيات المسموحة له",
+              "بيانات كمية ونوعية عن الأدوار الوظيفية والمسؤوليات"
+            ],
+            [
+              "Engaging Personas",
+              "إضافة قصص وخلفيات واقعية لخلق تعاطف وتفاعل عميق مع الفريق",
+              "مزيج من الأبحاث النوعية والكمية مع سرد قصصي غني"
+            ],
+            [
+              "Fictional Personas",
+              "توقعات وافتراضات مصمم/فريق النظام عند غياب البحث الميداني",
+              "الخيال والخبرة السابقة للفريق (تُستخدم مبدئيًا فقط)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Goal-Directed Personas",
+              "Goals the user wants to accomplish (Persona – Goal – Scenario)",
+              "Qualitative research and interviews to understand motives and workflows"
+            ],
+            [
+              "Role-Based Personas",
+              "User's organizational/system role and permitted actions",
+              "Quantitative and qualitative data on job roles and responsibilities"
+            ],
+            [
+              "Engaging Personas",
+              "Adding realistic stories and context to foster deep team empathy",
+              "Combined qualitative and quantitative research with rich storytelling"
+            ],
+            [
+              "Fictional Personas",
+              "Team assumptions when direct user research is unavailable",
+              "Design team imagination and prior assumptions (preliminary use only)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lec-09",
+      "order": 9,
+      "track": null,
+      "lectureNumbers": [
+        9
+      ],
+      "questionIdPrefixes": [
+        "sa-l9-"
+      ],
+      "label": "Lecture 09 — Data & Process Modeling (Data Flow Diagrams)",
+      "labelAr": "المحاضرة التاسعة: نمذجة البيانات والعمليات ومخططات تدفق البيانات (DFD)",
+      "sources": [
+        {
+          "fileId": "system-analysis-lecture-09",
+          "title": "System Analysis - Lecture 09",
+          "kind": "lecture",
+          "lecture": 9,
+          "sha256": "93851b9ff6485287e658b9f30730194c414b45a4febc2063637ee2a26f43beb3"
+        },
+        {
+          "fileId": "system-analysis-lecture-09-summary",
+          "title": "ملخص المحاضرة 09",
+          "kind": "summary",
+          "lecture": 9,
+          "sha256": "0022af8ed08d8ca91cec9462228be8f91ecb2c47c451670329ee53277756b965"
+        }
+      ],
+      "overviewAr": "تغطي المحاضرة التاسعة نمذجة البيانات والعمليات باستخدام مخططات تدفق البيانات (Data Flow Diagrams - DFD) في مرحلة التحليل. تبدأ بالتمييز الجوهري بين النموذج المنطقي (Logical Model) الذي يوضح «ماذا» يجب أن يفعل النظام، والنموذج الفيزيائي (Physical Model) الذي يوضح «كيف» سيُبنى النظام في مرحلة التصميم، ثم تستعرض الرموز الأربعة الأساسية للـ DFD ومجموعتي Gane & Sarson و Yourdon & Coad، وقواعد الرسم، ثم بناء مخطط السياق (Context Diagram)، وتفجيره إلى Diagram 0، ومفاهيم Leveling و Balancing و Functional Primitives.",
+      "overviewEn": "Lecture 9 covers data and process modeling using Data Flow Diagrams (DFDs) during the analysis phase. It begins by distinguishing the Logical Model (showing WHAT the system must do) from the Physical Model (showing HOW the system will be constructed in the design phase), then examines the four basic DFD symbols across Gane & Sarson and Yourdon & Coad notations, drawing rules, creating a Context Diagram, exploding it into Diagram 0, and the concepts of Leveling, Balancing, and Functional Primitives.",
+      "sections": [
+        {
+          "id": "logical-vs-physical-models",
+          "heading": "Logical vs. Physical Models & Graphical Modeling Tools",
+          "headingAr": "النموذج المنطقي مقابل النموذج الفيزيائي وأدوات النمذجة الرسومية",
+          "pages": "Slides 3–5+",
+          "sourceFileId": "system-analysis-lecture-09",
+          "summaryAr": "يمثّل النموذج المنطقي (Logical Model) ما يجب أن يفعله النظام بصرف النظر عن طريقة التنفيذ التقني، ويُبنى في مرحلة التحليل (Analysis Phase) سواء بالتحليل الهيكلي أو الكائني أو Agile (مثل DFD و Personas و User Stories و Class Diagram). أما النموذج الفيزيائي (Physical Model) فيصف كيفية بناء النظام فعليًا ويُبنى في مرحلة التصميم (Design Phase) مثل ERD و System Architecture و Network Architecture. ويستخدم المحللون أدوات نمذجة رسومية مثل Visual Paradigm و draw.io و Microsoft Visio.",
+          "summaryEn": "A Logical Model shows what the system must do regardless of physical implementation and is created in the Analysis Phase across structured, object-oriented, or agile perspectives (using tools like DFD, Personas, User Stories, and Class Diagrams). A Physical Model describes how the system will actually be constructed and belongs to the Design Phase (using ERD, System Architecture, and Network Architecture). Analysts build these diagrams with graphical tools such as Visual Paradigm, draw.io, and Microsoft Visio.",
+          "points": [
+            "Logical Model (النموذج المنطقي): يوضح ماذا يفعل النظام (WHAT) بغض النظر عن التنفيذ المادي، ويُنشأ في مرحلة Analysis Phase.",
+            "أمثلة النماذج المنطقية في المحاضرة: DFD، و(Personas و User Stories)، و Class Diagram.",
+            "Physical Model (النموذج الفيزيائي): يصف كيف سيُبنى النظام تقنيًا (HOW)، ويُنشأ في مرحلة Design Phase.",
+            "أمثلة النماذج الفيزيائية في المحاضرة: ERD، و System Architecture، و Network Architecture؛ ومن أشهر أدوات الرسم: Visual Paradigm و draw.io و Microsoft Visio."
+          ],
+          "pointsEn": [
+            "Logical Model: shows WHAT the system must do regardless of physical implementation; built during the Analysis Phase.",
+            "Logical model examples in the lecture: DFD, (Personas and User Stories), and Class Diagram.",
+            "Physical Model: describes HOW the system will be constructed; built during the Design Phase.",
+            "Physical model examples in the lecture: ERD, System Architecture, and Network Architecture; common graphical tools include Visual Paradigm, draw.io, and Microsoft Visio."
+          ],
+          "examTrap": "احفظ التصنيف الدقيق في سلايد 4: الـ Class Diagram والـ DFD و Personas/User Stories مصنّفة ضمن Analysis Phase (Logical Model)، بينما ERD و System Architecture و Network Architecture مصنّفة ضمن Design Phase (Physical Model).",
+          "examTrapEn": "Memorize the exact slide 4 classification: Class Diagram, DFD, and Personas/User Stories are placed under Analysis Phase (Logical Model), whereas ERD, System Architecture, and Network Architecture are placed under Design Phase (Physical Model).",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "dfd-concepts-and-four-symbols",
+          "heading": "DFD Fundamentals, Four Basic Symbols & Drawing Rules",
+          "headingAr": "أساسيات DFD والرموز الأربعة وقواعد الرسم",
+          "pages": "Summary p.1+",
+          "sourceFileId": "system-analysis-lecture-09",
+          "summaryAr": "مخطط تدفق البيانات (DFD) أسلوب رسومي يُظهر كيف يحول النظام البيانات المدخلة إلى معلومات مفيدة وكيف تتحرك البيانات عبر النظام، لكنه لا يُظهر منطق البرمجة التفصيلي (No program logic). توجد مجموعتا رموز شهيرتان هما Gane & Sarson و Yourdon & Coad، وكلتاهما تضم أربعة رموز أساسية: العملية (Process)، وتدفق البيانات (Data Flow)، ومخزن البيانات (Data Store)، والكيان الخارجي (External Entity ويُعرف أيضًا بـ Terminator أو Source أو Sink). ومن قواعد الرسم الأساسية إعطاء اسم فريد لكل رمز في المجموعة، وألا يرتبط مخزن البيانات إلا بعملية (Process) فقط.",
+          "summaryEn": "A Data Flow Diagram (DFD) is a graphical method showing how a system transforms input data into useful information and how data moves through an information system—without showing program logic or step-by-step code. Two common symbol sets exist: Gane & Sarson and Yourdon & Coad, each using four basic symbols: Process, Data Flow, Data Store, and External Entity (also called Terminator, Source, or Sink). Core drawing rules require assigning unique names to each symbol in a diagram set and connecting a Data Store only to a Process.",
+          "points": [
+            "محدودية DFD المهمة: يوضح حركة البيانات والتحويلات المنطقية (What)، ولا يُظهر منطق البرمجة أو خطوات التنفيذ التفصيلية (Does not show program logic).",
+            "الرموز الأربعة الأساسية: (1) Process لتحويل البيانات، (2) Data Flow كمسار انتقال، (3) Data Store لحفظ البيانات المسترجعة، (4) External Entity (تُسمى أيضًا Terminators / Sources / Sinks).",
+            "علاقة Data Store و Process: يجب أن يرتبط مخزن البيانات دائمًا بعملية (Process)؛ فلا يُسمح بتدفق مباشر من Entity إلى Data Store أو من Data Store إلى Data Store دون Process.",
+            "قواعد التسمية والصحة: يجب إعطاء كل رمز اسمًا فريدًا داخل مجموعة الـ DFD، وتسمية العملية بصيغة فعل + مفعول به، وتجنب Black Holes (مدخلات بلا مخرجات) و Spontaneous Generation (مخرجات بلا مدخلات)."
+          ],
+          "pointsEn": [
+            "Key DFD limitation: shows data movement and logical transformation (what), but does NOT show program logic or specific processing steps.",
+            "Four basic symbols: (1) Process (transforms data), (2) Data Flow (data path), (3) Data Store (stored data), and (4) External Entity (also called Terminators, Sources, or Sinks).",
+            "Data Store–Process relationship: a Data Store must always connect through a Process; direct flows between an Entity and a Data Store or between two Data Stores are invalid.",
+            "Naming and validity rules: assign a unique name to every symbol within each DFD set, name processes with verb-object phrases, and avoid black holes (inputs with no outputs) or spontaneous generation (outputs with no inputs)."
+          ],
+          "examTrap": "الكيانات الخارجية (DFD Entities) تُسمى أيضًا Terminators و Sources (مصدر بيانات) و Sinks (مستقبل بيانات). ومخزن البيانات لا يتصل بكيان خارجي مباشرة أبدًا بل عبر Process فقط.",
+          "examTrapEn": "DFD External Entities are also referred to as Terminators, Sources, and Sinks. A Data Store must never connect directly to an External Entity—only through a Process.",
+          "linkedQuestionIds": [
+            "sa-l9-602",
+            "sa-l9-603",
+            "sa-l9-643"
+          ]
+        },
+        {
+          "id": "context-diagram-diagram-0-and-leveling",
+          "heading": "Context Diagram, Diagram 0, Leveling & Functional Primitives",
+          "headingAr": "مخطط السياق (Context Diagram) و Diagram 0 والتدرج (Leveling)",
+          "pages": "Slide 3+",
+          "sourceFileId": "system-analysis-lecture-09",
+          "summaryAr": "تُبنى مجموعة مخططات DFD بتدرج من العام إلى الخاص (Top-Down): يبدأ المحلل بمخطط السياق (Context Diagram) الذي يحتوي على عملية مركزية واحدة فقط هي Process 0 يجب تسميتها باسم النظام نفسه، ولا يحتوي على Data Stores. بعد ذلك يتم تفجير (Exploding) Process 0 إلى Diagram 0 (ويُعرف أيضًا بمخطط المستوى الأعلى أو Parent Diagram لعمليات المستوى التالي) لإظهار العمليات الرئيسية (1, 2, 3...) ومخازن البيانات والتدفقات الداخلية. وتستمر عملية التدرج (Leveling) مع الحفاظ على التوازن (Balancing) في المدخلات والمخرجات حتى نصل إلى العمليات الأولية غير القابلة لمزيد من التفكيك وتُسمى Functional Primitives.",
+          "summaryEn": "A DFD set is built top-down from general to detailed: first, the Context Diagram depicts the entire system as a single central process (Process 0), which must be named after the system itself, with external entities and no data stores. Next, Process 0 is exploded into Diagram 0 (also called a parent diagram / top-level DFD), showing major processes (1, 2, 3...), data stores, and internal flows. Leveling continues—while preserving Balancing of inputs and outputs between parent and child diagrams—until reaching the lowest-level processes that cannot be decomposed further, known as Functional Primitives.",
+          "points": [
+            "Context Diagram (مخطط السياق): يوضح حدود النظام ونطاقه بعملية واحدة مركزية (Process 0) يجب تسميتها باسم النظام نفسه، مع الكيانات الخارجية وبدون مخازن بيانات (No Data Stores).",
+            "Diagram 0: هو الصورة المفجّرة (Exploded view) للعملية 0 في مخطط السياق، ويعرض تفاصيل أكثر تشمل العمليات الرئيسية ومخازن البيانات والتدفقات الداخلية، ويُطلق عليه أيضًا Parent Diagram أو Top-Level DFD.",
+            "Leveling (التدرج): إنشاء سلسلة من المخططات المتزايدة في التفصيل (Diagram 0 ثم Diagram 1, 2...) حتى الوصول إلى كل الـ Functional Primitives.",
+            "Balancing (التوازن) و Functional Primitives: التوازن يضمن تطابق تدفقات البيانات الداخلة والخارجة بين العملية الأب ومخططها الابن؛ والـ Functional Primitive هي العملية في أدنى مستوى ولا تحتاج لمزيد من التفجير (وهي التي توثّق لاحقًا في المحاضرة 10)."
+          ],
+          "pointsEn": [
+            "Context Diagram: defines system scope and boundaries with a single central process (Process 0) that must be named after the system itself, plus external entities and NO data stores.",
+            "Diagram 0: the exploded (zoomed-in) view of Process 0 from the context diagram, showing greater detail including major processes, data stores, and internal data flows; also described as a parent diagram or top-level DFD.",
+            "Leveling: creating a sequence of diagrams with increasing detail (Diagram 0, then Diagram 1, 2...) until all functional primitives are identified.",
+            "Balancing & Functional Primitives: Balancing ensures inputs and outputs match between a parent process and its child diagram; a Functional Primitive is a lowest-level process requiring no further explosion (documented in Lecture 10)."
+          ],
+          "examTrap": "العملية المركزية في Context Diagram تُرقم 0 وتُسمى باسم النظام نفسه؛ وعند تفجيرها نحصل على Diagram 0 (الذي لا يعني صفر تفاصيل بل هو التفصيل الأول للعملية 0 ويحتوي على العمليات 1 و2 و3 ومخازن البيانات).",
+          "examTrapEn": "The central process in a Context Diagram is numbered 0 and named after the system itself; exploding Process 0 produces Diagram 0 (which shows major processes 1, 2, 3... and data stores).",
+          "linkedQuestionIds": [
+            "sa-l9-604",
+            "sa-l9-605",
+            "sa-l9-606",
+            "sa-l9-607",
+            "sa-l9-642"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Data Flow Diagram (DFD)",
+          "ar": "مخطط تدفق البيانات",
+          "meaning": "أسلوب رسومي يستخدم أربعة رموز أساسية لتوضيح كيف يحوّل النظام البيانات المدخلة إلى معلومات مفيدة وكيف تتحرك البيانات عبره.",
+          "meaningEn": "A graphical method using four basic symbols to show how a system transforms input data into useful information and how data moves through it.",
+          "examNote": "لا يُظهر منطق البرمجة أو الكود، بل يقدم نموذجًا منطقيًا لما يفعله النظام.",
+          "examNoteEn": "Does not show program logic; provides a logical model of what the system does.",
+          "page": 3
+        },
+        {
+          "term": "External Entity (Terminator / Source / Sink)",
+          "ar": "الكيان الخارجي",
+          "meaning": "شخص أو إدارة أو نظام خارج حدود النظام يزوّد النظام بالبيانات (Source) أو يستقبل منه المعلومات (Sink).",
+          "meaningEn": "A person, department, or external system outside the system boundary that supplies data (Source) or receives output (Sink).",
+          "examNote": "يُعرف أيضًا باسم Terminator أو Source أو Sink.",
+          "examNoteEn": "Also referred to as a Terminator, Source, or Sink.",
+          "page": null
+        },
+        {
+          "term": "Context Diagram",
+          "ar": "مخطط السياق",
+          "meaning": "أعلى مستوى في DFD يمثل النظام كله في عملية واحدة (Process 0) مسماة باسم النظام، ويوضح تفاعله مع الكيانات الخارجية فقط.",
+          "meaningEn": "The highest-level DFD representing the entire system as a single process (Process 0) named after the system, showing interactions with external entities only.",
+          "examNote": "لا يحتوي على Data Stores أبدًا.",
+          "examNoteEn": "Never contains Data Stores.",
+          "page": 3
+        },
+        {
+          "term": "Diagram 0",
+          "ar": "مخطط 0",
+          "meaning": "المخطط الناتج عن تفجير العملية 0 في مخطط السياق لإظهار العمليات الرئيسية ومخازن البيانات والتدفقات الداخلية للنظام.",
+          "meaningEn": "The exploded view of Process 0 from the context diagram showing major processes, data stores, and internal data flows.",
+          "examNote": "يُعرف أيضًا بـ Parent Diagram لعمليات المستوى الأدنى.",
+          "examNoteEn": "Also described as a parent diagram for lower-level diagrams.",
+          "page": 3
+        },
+        {
+          "term": "Leveling & Functional Primitive",
+          "ar": "التدرج والعملية الأولية",
+          "meaning": "Leveling هو تفصيل المخططات تدريجيًا من الأعلى للأسفل حتى الوصول إلى Functional Primitives وهي أبسط العمليات التي لا تتفرع أكثر.",
+          "meaningEn": "Leveling is decomposing DFDs in increasing detail until reaching Functional Primitives—the lowest-level processes that are not exploded further.",
+          "examNote": "الـ Functional Primitives هي التي تُكتب لها أوصاف العمليات في المحاضرة 10.",
+          "examNoteEn": "Functional primitives are documented using process description tools in Lecture 10.",
+          "page": 3
+        }
+      ],
+      "formulas": [
+        {
+          "name": "DFD Balancing Rule",
+          "expression": "Inputs/Outputs(Parent Process) ≡ Inputs/Outputs(Child Diagram)",
+          "variables": "يجب أن تتطابق تدفقات البيانات الداخلة والخارجة للعملية الأب مع التدفقات الكلية في المخطط التفصيلي الابن لها",
+          "variablesEn": "Data flows entering and leaving a parent process must match the net inputs and outputs of its exploded child diagram",
+          "whenToUse": "عند التحقق من صحة تفجير Context Diagram إلى Diagram 0 أو Diagram 0 إلى مستويات أعمق (Leveling).",
+          "whenToUseEn": "When validating consistency after exploding a Context Diagram into Diagram 0 or deeper levels.",
+          "page": null
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Logical Model vs. Physical Model",
+          "columns": [
+            "المعيار",
+            "Logical Model (النموذج المنطقي)",
+            "Physical Model (النموذج الفيزيائي)"
+          ],
+          "columnsEn": [
+            "Criterion",
+            "Logical Model",
+            "Physical Model"
+          ],
+          "rows": [
+            [
+              "السؤال الذي يجيب عنه",
+              "ماذا (WHAT) يجب أن يفعل النظام بصرف النظر عن التنفيذ",
+              "كيف (HOW) سيتم بناء النظام وتنفيذه تقنيًا"
+            ],
+            [
+              "المرحلة",
+              "مرحلة التحليل (Analysis Phase)",
+              "مرحلة التصميم (Design Phase)"
+            ],
+            [
+              "أدوات وأمثلة المحاضرة",
+              "DFD، Personas، User Stories، Class Diagram",
+              "ERD، System Architecture، Network Architecture"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Core Question",
+              "WHAT the system must do regardless of implementation",
+              "HOW the system will be physically constructed"
+            ],
+            [
+              "SDLC Phase",
+              "Analysis Phase",
+              "Design Phase"
+            ],
+            [
+              "Lecture Examples",
+              "DFD, Personas, User Stories, Class Diagram",
+              "ERD, System Architecture, Network Architecture"
+            ]
+          ]
+        },
+        {
+          "title": "Context Diagram vs. Diagram 0",
+          "columns": [
+            "وجه المقارنة",
+            "Context Diagram",
+            "Diagram 0"
+          ],
+          "columnsEn": [
+            "Comparison Aspect",
+            "Context Diagram",
+            "Diagram 0"
+          ],
+          "rows": [
+            [
+              "عدد العمليات",
+              "عملية مركزية واحدة فقط (Process 0) مسماة باسم النظام",
+              "عدة عمليات رئيسية مرقمة (Process 1, 2, 3...)"
+            ],
+            [
+              "مخازن البيانات (Data Stores)",
+              "لا توجد مخازن بيانات",
+              "تظهر مخازن البيانات وتدفقاتها مع العمليات"
+            ],
+            [
+              "العلاقة التدرجية",
+              "أعلى مستوى عام لحدود النظام",
+              "تفجير (Explosion) للعملية 0 ويعمل كـ Parent Diagram للتدرج التالي"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Number of Processes",
+              "Single central process (Process 0) named after the system",
+              "Multiple major processes (Process 1, 2, 3...)"
+            ],
+            [
+              "Data Stores",
+              "No data stores shown",
+              "Data stores and their flows with processes are shown"
+            ],
+            [
+              "Hierarchy Role",
+              "Top-most boundary overview",
+              "Exploded view of Process 0; serves as parent diagram for further leveling"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lec-10",
+      "order": 10,
+      "track": null,
+      "lectureNumbers": [
+        10
+      ],
+      "questionIdPrefixes": [
+        "sa-l10-"
+      ],
+      "label": "Lecture 10 — Data Dictionary, Process Descriptions & Four-Model Approach",
+      "labelAr": "المحاضرة العاشرة: قاموس البيانات وأدوات وصف العمليات ونموذج النماذج الأربعة",
+      "sources": [
+        {
+          "fileId": "system-analysis-lecture-10",
+          "title": "System Analysis - Lecture 10",
+          "kind": "lecture",
+          "lecture": 10,
+          "sha256": "ba26bc736ecf572ed187fc24c96eb11bc2ecf1ffbb5b802a6291c642bdaa33d3"
+        },
+        {
+          "fileId": "system-analysis-lecture-10-summary",
+          "title": "ملخص المحاضرة 10",
+          "kind": "summary",
+          "lecture": 10,
+          "sha256": "ea9326434253cf659472522393bc395a055b389a0239e6aa86b6be4eb35fa2b3"
+        }
+      ],
+      "overviewAr": "تستكمل المحاضرة العاشرة توثيق نماذج البيانات والعمليات بعد بناء الـ DFD، فتتناول أولًا قاموس البيانات (Data Dictionary / Data Repository) بوصفه المكون الثاني للتحليل الهيكلي ودور أدوات CASE في توحيد التعريفات، وثانيًا أدوات وصف العمليات للـ Functional Primitives وهي التصميم المعياري (Modular Design) والإنجليزية المهيكلة (Structured English) وجداول القرار (Decision Tables) وأشجار القرار (Decision Trees)، وثالثًا تسلسل النماذج المنطقية والفيزيائية ومنهج النماذج الأربعة (Four-Model Approach).",
+      "overviewEn": "Lecture 10 completes the documentation of data and process models following DFDs. It covers: (1) the Data Dictionary (or data repository) as the second component of structured analysis and the role of CASE tools in maintaining consistency; (2) Process Description Tools for functional primitives—Modular Design, Structured English, Decision Tables, and Decision Trees; and (3) the sequence of Logical vs. Physical models including the Four-Model Approach and phase deliverables.",
+      "sections": [
+        {
+          "id": "data-dictionary-and-case-tools",
+          "heading": "Data Dictionary & CASE Tools for Documentation",
+          "headingAr": "قاموس البيانات (Data Dictionary) وأدوات CASE للتوثيق",
+          "pages": "Slides 3–5+",
+          "sourceFileId": "system-analysis-lecture-10",
+          "summaryAr": "مجموعة مخططات DFD تنتج النموذج المنطقي للنظام، لكن تفاصيل البيانات داخلها تُوثق بشكل منفصل في قاموس البيانات (Data Dictionary / Data Repository) الذي يمثل المكون الثاني للتحليل الهيكلي. يجمع القاموس وينظم حقائق محددة عن مكونات النظام الأربعة (Data Flows, Data Stores, Entities, Processes)، ويعرّف كل Data Element (أصغر وحدة بيانات ذات معنى مثل Customer ID) مع الـ Domain (النوع والطول والصيغة والقيم المسموحة) و Records (تجميعة عناصر مرتبطة). وتُستخدم أدوات CASE لإدارة مستودع مركزي (CASE Repository) يضمن الاتساق ومنع تكرار أو تضارب الأسماء عبر أجزاء النظام.",
+          "summaryEn": "While a set of DFDs produces a logical model of the system, the detailed data definitions inside those DFDs are documented separately in a Data Dictionary (data repository), the second major component of structured analysis. The analyst uses it to document data flows, data stores, entities, and processes, defining every Data Element (smallest piece of meaningful data, e.g., Customer ID), its Domain (data type, length, format, allowable values), and Records (combinations of related data elements). CASE tools automate this via a central CASE Repository that enforces consistent definitions across the system.",
+          "points": [
+            "Data Dictionary (Data Repository): مستودع مركزي للمعلومات عن بيانات النظام يوثق محتويات Data Flows و Data Stores و Entities و Processes ويكمل الـ DFD.",
+            "Data Element (Field / Attribute): أصغر قطعة بيانات ذات معنى في النظام (مثل Customer ID أو Birth Date)، ويُسجل لها: الاسم، النوع، الصيغة، الحجم، الوصف، ومثال.",
+            "Domain: المصدر المحدَّد لعنصر البيانات الذي يحدد نوعه وطوله وصيغته والقيم المسموح بها، بينما Record (Data Structure) هو مجموعة عناصر بيانات مترابطة.",
+            "CASE Tools & CASE Repository: تؤتمت التوثيق وتدفق المعلومات تلقائيًا من المخططات إلى المستودع المركزي لضمان استخدام تعريف موحد لعناصر البيانات المشتركة (مثل Customer Number)."
+          ],
+          "pointsEn": [
+            "Data Dictionary (Data Repository): central storehouse of information about system data documenting data flows, data stores, entities, and processes alongside DFDs.",
+            "Data Element (Field / Attribute): the smallest piece of meaningful data (e.g., Customer ID, Birth Date), documented with Field Name, Data Type, Format, Size, Description, and Example.",
+            "Domain: the defined source for a data element specifying type, length, format, and allowable values; a Record (Data Structure) combines related data elements.",
+            "CASE Tools & CASE Repository: automate documentation by flowing diagram metadata into a central repository, ensuring consistent definitions for shared elements (e.g., Customer Number)."
+          ],
+          "examTrap": "تذكّر الترتيب المفاهيمي: الـ DFD هو المكون الأول للتحليل الهيكلي (Structured Analysis)، و Data Dictionary هو المكون الثاني. ولا تخلط بين Data Element (أصغر وحدة) و Record (مجموعة عناصر مرتبطة).",
+          "examTrapEn": "Remember: DFDs are the first component of structured analysis, and the Data Dictionary is the second. Do not confuse a Data Element (smallest meaningful unit) with a Record (combination of related elements).",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "process-description-tools",
+          "heading": "Process Description Tools & Modular Design",
+          "headingAr": "أدوات وصف العمليات والتصميم المعياري (Modular Design)",
+          "pages": "Slide 3+",
+          "sourceFileId": "system-analysis-lecture-10",
+          "summaryAr": "لتوثيق المنطق التفصيلي للـ Functional Primitives (أدنى عمليات في الـ DFD)، يعتمد المحلل على التصميم المعياري (Modular Design) الذي يقسم المنطق لوحدات صغيرة مستقلة، ويستخدم ثلاث أدوات رئيسية: (1) Structured English وتستخدم التراكيب البرمجية الثلاثة (Sequence, Selection IF-THEN-ELSE, Iteration DO-WHILE) بلغة إنجليزية منضبطة؛ (2) Decision Tables التي تُظهر كل التوليفات الممكنة من الشروط (Conditions) والإجراءات المقابلة (Actions) في جدول منظم (عدد القواعد = 2^n للشروط الثنائية)؛ و(3) Decision Trees التي تمثل نفس منطق القرار بصورة شجرية مرئية.",
+          "summaryEn": "To document the detailed logic of functional primitives (lowest-level DFD processes), analysts apply Modular Design—breaking logic into small, manageable modules—and use three primary process description tools: (1) Structured English, combining plain English with the three structured programming constructs (Sequence, Selection IF-THEN-ELSE, Iteration DO-WHILE); (2) Decision Tables, displaying all combinations of conditions and resulting actions in a structured matrix (2^n rules for n binary conditions); and (3) Decision Trees, representing the same conditional logic visually as branching paths.",
+          "points": [
+            "Modular Design: تقسيم العملية المعقدة إلى وحدات صغيرة مستقلة (Modules) سهلة الفهم والصيانة والاختبار.",
+            "Structured English: استخدام تعبيرات إنجليزية مختصرة منظمة عبر التراكيب الأساسية الثلاثة: التتابع (Sequence) والاختيار (IF-THEN-ELSE) والتكرار (DO-WHILE).",
+            "Decision Table: جدول يتكون من شروط (Condition Stubs)، حالات الشروط (Condition Entries)، إجراءات (Action Stubs)، وتحديد الإجراء المنفذ لكل قاعدة (Rule)، ويساعد على التأكد من تغطية كل الاحتمالات دون تناقض (مثل قواعد خصم العميل المفضل وحجم الطلب).",
+            "Decision Tree: تمثيل رسومي شجري للشروط والنتائج، يسهل قراءته وفهمه مع متخذي القرار غير التقنيين عندما يكون عدد الشروط متوسطًا."
+          ],
+          "pointsEn": [
+            "Modular Design: decomposing complex process logic into small, independent modules that are easy to understand, maintain, and test.",
+            "Structured English: a subset of standard English using the three structured constructs—Sequence, Selection (IF-THEN-ELSE), and Iteration (DO-WHILE).",
+            "Decision Table: a logical matrix of Condition Stubs, Condition Entries, Action Stubs, and Action Entries showing every rule combination without ambiguity or omission (e.g., preferred-customer & order-size discount rules).",
+            "Decision Tree: a graphical tree representation of conditions and outcomes that is intuitive for non-technical stakeholders when condition count is moderate."
+          ],
+          "examTrap": "في أسئلة أمثلة Decision Table (مثل عميل Preferred وطلب فوق 1000): تتبع كل شرط على حدة (Yes/No) واقرأ علامة X في عمود القاعدة المطابق تمامًا لتحديد الإجراء الصحيح.",
+          "examTrapEn": "In Decision Table example questions (e.g., preferred customer with an order over 1,000): trace every condition entry (Yes/No) down the exact matching rule column and read the marked action(s).",
+          "linkedQuestionIds": [
+            "sa-l10-516"
+          ]
+        },
+        {
+          "id": "sequence-of-models-and-four-model-approach",
+          "heading": "Logical vs. Physical Models: Four-Model Approach & Phase Outcomes",
+          "headingAr": "تسلسل النماذج ومنهج النماذج الأربعة ومخرجات المراحل",
+          "pages": "Slide 3+",
+          "sourceFileId": "system-analysis-lecture-10",
+          "summaryAr": "يبني المحلل النموذج المنطقي قبل الفيزيائي عند تصميم النظام الجديد. وفي منهج النماذج الأربعة (Four-Model Approach)، يمر العمل بأربع خطوات متسلسلة: (1) النموذج الفيزيائي للنظام الحالي، ثم (2) النموذج المنطقي للنظام الحالي، ثم (3) النموذج المنطقي للنظام الجديد، وأخيرًا (4) النموذج الفيزيائي للنظام الجديد. ورغم وضوح هذا المنهج، فإن عيبه الرئيسي هو الوقت والتكلفة الإضافية لنمذجة النظام الحالي. وفي نهاية مرحلة التحليل يكون المخرج هو وثيقة متطلبات النظام (System Requirements Document / النموذج المنطقي)، بينما مخرج مرحلة التصميم هو مواصفات التصميم الفيزيائي التي يحولها المبرمجون إلى وحدات برمجية وكود.",
+          "summaryEn": "Analysts develop the logical model before the physical model for a new system. Under the Four-Model Approach, the sequence is: (1) physical model of the current system, (2) logical model of the current system, (3) logical model of the new system, and finally (4) physical model of the new system. While thorough, its key disadvantage is the extra time and cost spent modeling the current system. Overall, the systems analysis phase produces the System Requirements Document (logical design), whereas the systems design phase outputs the physical design specification that programmers transform into program modules and code.",
+          "points": [
+            "العلاقة بين المنطقي والفيزيائي: يُبنى النموذج المنطقي أولًا لتحديد المتطلبات (What) قبل الانتقال إلى النموذج الفيزيائي لتحديد التنفيذ (How).",
+            "ترتيب Four-Model Approach: (1) Current Physical → (2) Current Logical → (3) New Logical → (4) New Physical (وهو النموذج الأخير).",
+            "العيب الرئيسي لـ Four-Model Approach: يستهلك وقتًا وتكلفة إضافيين في نمذجة النظام الحالي (خاصة إذا كان سيتم استبداله كليًا).",
+            "مخرجات المراحل في الامتحانات: مخرج مرحلة Systems Analysis هو System Requirements Document (Logical Design)، ومخرج مرحلة Systems Design هو Physical Design الذي يستخدمه المبرمجون لبناء الوحدات والكود."
+          ],
+          "pointsEn": [
+            "Logical-to-physical relationship: the logical model is developed first to define requirements (What) before the physical model defines implementation (How).",
+            "Four-Model Approach sequence: (1) Current Physical → (2) Current Logical → (3) New Logical → (4) New Physical (developed last).",
+            "Key disadvantage of the Four-Model Approach: added time and cost required to model the current system.",
+            "Phase deliverables in exams: the outcome of Systems Analysis is the System Requirements Document (logical design), while the output of Systems Design is the physical design specification used by programmers to write program modules and code."
+          ],
+          "examTrap": "احفظ آخر نموذج في Four-Model Approach: هو New Physical Model (النموذج الفيزيائي للنظام الجديد)، وأهم عيب له هو الوقت والتكلفة الإضافية. وميز بين مخرج التحليل (System Requirements Document) ومخرج التصميم (Physical Design Specification).",
+          "examTrapEn": "Memorize the last model in the Four-Model Approach: the Physical Model of the new system, and its main drawback is extra time and cost. Distinguish the Analysis output (System Requirements Document) from the Design output (Physical Design Specification).",
+          "linkedQuestionIds": [
+            "sa-l10-513",
+            "sa-l10-514",
+            "sa-l10-515",
+            "sa-l10-619",
+            "sa-l10-620",
+            "sa-l10-621"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Data Dictionary (Data Repository)",
+          "ar": "قاموس البيانات",
+          "meaning": "مستودع مركزي للمعلومات يصف ويوثق جميع تدفقات البيانات ومخازن البيانات والكيانات والعمليات وعناصر البيانات في النظام.",
+          "meaningEn": "A central storehouse of information that defines and documents all data flows, data stores, entities, processes, and data elements in a system.",
+          "examNote": "المكون الثاني للتحليل الهيكلي بعد الـ DFD.",
+          "examNoteEn": "The second component of structured analysis alongside DFDs.",
+          "page": 4
+        },
+        {
+          "term": "Data Element & Domain",
+          "ar": "عنصر البيانات والنطاق",
+          "meaning": "Data Element هو أصغر وحدة بيانات ذات معنى (حقل/صفة)، والـ Domain يحدد نوعه وطوله وصيغته والقيم المسموح بها.",
+          "meaningEn": "A Data Element is the smallest piece of meaningful data (field/attribute), while its Domain specifies its type, length, format, and allowable values.",
+          "examNote": "تُجمّع عناصر البيانات المترابطة في Record (Data Structure).",
+          "examNoteEn": "Related data elements combine to form a Record (Data Structure).",
+          "page": null
+        },
+        {
+          "term": "Structured English",
+          "ar": "الإنجليزية المهيكلة",
+          "meaning": "أداة لوصف العمليات تجمع بين اللغة الإنجليزية الواضحة وتراكيب البرمجة المهيكلة (Sequence, Selection, Iteration).",
+          "meaningEn": "A process description tool combining concise English with structured programming constructs (Sequence, Selection, Iteration).",
+          "examNote": "تُستخدم لتوثيق منطق الـ Functional Primitives.",
+          "examNoteEn": "Used to document the logic of functional primitives.",
+          "page": 3
+        },
+        {
+          "term": "Decision Table & Decision Tree",
+          "ar": "جدول القرار وشجرة القرار",
+          "meaning": "Decision Table يعرض كل توليفات الشروط والإجراءات في جدول، بينما Decision Tree يمثلها برسم شجري متفرع.",
+          "meaningEn": "A Decision Table tabulates all condition combinations and resulting actions, whereas a Decision Tree displays them as a branching diagram.",
+          "examNote": "جدول القرار يضمن عدم إغفال أي قاعدة عبر حساب 2^n.",
+          "examNoteEn": "Decision tables prevent missing rules via 2^n condition combinations.",
+          "page": 3
+        },
+        {
+          "term": "Four-Model Approach",
+          "ar": "منهج النماذج الأربعة",
+          "meaning": "تسلسل لبناء النماذج يبدأ بـ Current Physical ثم Current Logical ثم New Logical وينتهي بـ New Physical.",
+          "meaningEn": "A modeling sequence moving from Current Physical to Current Logical, then New Logical, and finally New Physical.",
+          "examNote": "عيبه الأساسي هو التكلفة والوقت الإضافيان.",
+          "examNoteEn": "Main disadvantage is added time and cost.",
+          "page": 3
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Decision Table Rule Count",
+          "expression": "Number of Rules = 2^n",
+          "variables": "n = عدد الشروط الثنائية (Yes/No أو True/False)",
+          "variablesEn": "n = number of binary conditions (Yes/No or True/False)",
+          "whenToUse": "لحساب عدد الأعمدة (القواعد) المطلوبة لتغطية جميع التوليفات في جدول القرار.",
+          "whenToUseEn": "To determine how many rule columns are required to cover all condition combinations in a Decision Table.",
+          "page": null
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Process Description Tools Comparison",
+          "columns": [
+            "الأداة",
+            "الشكل والآلية",
+            "أفضل استخدام وميزة رئيسية"
+          ],
+          "columnsEn": [
+            "Tool",
+            "Format & Mechanism",
+            "Best Use & Key Advantage"
+          ],
+          "rows": [
+            [
+              "Structured English",
+              "نصوص مهيكلة بتراكيب Sequence و IF-THEN-ELSE و DO-WHILE",
+              "مثالية لوصف العمليات المتسلسلة والتكرارية التي تشبه خطوات الخوارزمية"
+            ],
+            [
+              "Decision Table",
+              "مصفوفة شروط وإجراءات (أربعة أرباع) بعدد قواعد 2^n",
+              "الأقوى مع الشروط المعقدة المتعددة لاكتشاف التناقضات أو الحالات المنسية"
+            ],
+            [
+              "Decision Tree",
+              "مخطط شجري متفرع من اليسار لليمين بالشروط والنتائج",
+              "الأسهل بصريًا للمستخدمين غير التقنيين عندما يكون عدد الشروط محدودًا"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Structured English",
+              "Indented text using Sequence, IF-THEN-ELSE, and DO-WHILE",
+              "Ideal for sequential and iterative process logic resembling pseudocode"
+            ],
+            [
+              "Decision Table",
+              "Four-quadrant condition/action matrix with 2^n rules",
+              "Strongest for complex multi-condition logic to catch contradictions or missing cases"
+            ],
+            [
+              "Decision Tree",
+              "Branching visual tree showing conditions and outcomes",
+              "Easiest for non-technical users to read when the number of conditions is moderate"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lec-11",
+      "order": 11,
+      "track": null,
+      "lectureNumbers": [
+        11
+      ],
+      "questionIdPrefixes": [
+        "sa-l11-"
+      ],
+      "label": "Lecture 11 — Object-Oriented Analysis (O-O-A) & Object Relationships",
+      "labelAr": "المحاضرة الحادية عشرة: التحليل الكائني (O-O-A) وعلاقات الكائنات",
+      "sources": [
+        {
+          "fileId": "system-analysis-lecture-11",
+          "title": "System Analysis - Lecture 11",
+          "kind": "lecture",
+          "lecture": 11,
+          "sha256": "89d568707a764b382bde70122f91cd00f51a60a27c3bbba27c4847d921af995f"
+        },
+        {
+          "fileId": "system-analysis-lecture-11-summary",
+          "title": "ملخص المحاضرة 11",
+          "kind": "summary",
+          "lecture": 11,
+          "sha256": "11d8252a7e6a9e6f74207a623ac3a0e72215bc34b58fb5ca952215b3238ef855"
+        }
+      ],
+      "overviewAr": "تقدّم المحاضرة الحادية عشرة منهجية التحليل الكائني (Object-Oriented Analysis - O-O-A) التي تصف نظام المعلومات بوصفه مجموعة من الكائنات المتفاعلة (Objects) التي تجمع بين البيانات والعمليات في وحدة واحدة. تشمل المحاضرة المفاهيم الجوهرية: Objects، و Attributes (والحالة State)، و Methods، و Messages، و Encapsulation، و Classes، والوراثة (Inheritance بين Superclass و Subclass)، وتعدد الأشكال (Polymorphism)، بالإضافة إلى علاقات الكائنات ومخطط علاقات الكائنات (Object Relationship Diagram - ORD).",
+      "overviewEn": "Lecture 11 introduces Object-Oriented Analysis (O-O-A), which models an information system as a collection of interacting objects combining data and behavior into a single unit. It covers core O-O concepts—Objects, Attributes (and State), Methods, Messages, Encapsulation, Classes, Inheritance (Superclass and Subclass), and Polymorphism—as well as relationships among objects/classes and the Object Relationship Diagram (ORD).",
+      "sections": [
+        {
+          "id": "ooa-overview-and-core-concepts",
+          "heading": "Overview of Object-Oriented Analysis & Core Concepts",
+          "headingAr": "نظرة عامة على التحليل الكائني (O-O-A) والمفاهيم الأساسية",
+          "pages": "Slides 3–5+",
+          "sourceFileId": "system-analysis-lecture-11",
+          "summaryAr": "تُعد منهجية O-O واحدة من أشهر ثلاث طرق لتطوير النظم (بجانب Structured Analysis و Agile Methods)، وتتميز بسهولة تكاملها مع لغات البرمجة الكائنية مثل C# و Java و VB.Net و Python و Dart، وبكون كودها معياريًا (Modular) وقابلًا لإعادة الاستخدام (Reusable) وسهل الصيانة. يصف الـ O-O-A النظام عبر تحديد الكائنات (Objects) التي تمثل شخصًا أو مكانًا أو حدثًا أو معاملة حقيقية، وكل كائن يجمع بين الخصائص (Attributes — تشبه الصفات، ومنها State التي تصف الحالة الحالية) والسلوكيات أو الوظائف (Methods — تشبه الأفعال) التي تتنفذ عند استقبال رسالة (Message) مع تغليف التفاصيل الداخلية (Encapsulation).",
+          "summaryEn": "Object-Oriented (O-O) methodology is one of the three most popular systems development options (alongside structured analysis and agile methods). It integrates easily with O-O languages such as C#, Java, VB.Net, Python, and Dart, producing modular, reusable, and maintainable code. O-O-A describes a system by identifying Objects—representing real people, places, events, or transactions—each bundling data (Attributes, like adjectives, including State for current status) and behavior (Methods, like verbs) triggered by Messages, while hiding internal details via Encapsulation.",
+          "points": [
+            "أسباب شيوع منهجية O-O: التكامل المباشر مع لغات البرمجة (C#, Java, VB.Net, Python, Dart) وتقديم كود معياري (Modular) قابل لإعادة الاستخدام وسهل الصيانة.",
+            "Object (الكائن): يمثل شخصًا حقيقيًا أو مكانًا أو حدثًا أو معاملة (مثل Animal, Visitor, Zoo)، ويدمج البيانات والعمليات معًا.",
+            "Attributes (الصفات): خصائص تصف الكائن وتشبه الصفات النحوية (Adjectives) مثل name, age, color، بينما State هي صفة خاصة تصف حالته الراهنة (مثل active).",
+            "Methods & Messages & Encapsulation: الـ Method هي الوظيفة أو الفعل (مثل OperateWipers) وتُفعَّل عند وصول Message (رسالة/طلب من كائن آخر)، وتُخفى تفاصيل التنفيذ عبر التغليف (Encapsulation)."
+          ],
+          "pointsEn": [
+            "Why O-O is popular: seamless integration with O-O languages (C#, Java, VB.Net, Python, Dart) and modular, reusable, easily maintainable code.",
+            "Object: represents a real person, place, event, or transaction (e.g., Animal, Visitor, Zoo), combining data and processes in one unit.",
+            "Attributes: characteristics describing an object (similar to adjectives), such as name, age, color; State is a special attribute describing current status (e.g., \"active\").",
+            "Methods, Messages & Encapsulation: a Method is an action/verb performed by an object (e.g., Car.OperateWipers()) triggered when it receives a Message, with internal details hidden by Encapsulation."
+          ],
+          "examTrap": "احفظ التشبيه المميز في المحاضرة: Attributes تشبه الصفات (Adjectives) مثل اللون والاسم، بينما Methods تشبه الأفعال (Verbs) مثل PrepareFries()، والرسالة (Message) هي الأمر الذي يستدعي الـ Method.",
+          "examTrapEn": "Remember the lecture analogy: Attributes are like adjectives (color, name), whereas Methods are like verbs (e.g., PrepareFries()), and a Message is the command that triggers a Method.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "classes-inheritance-and-polymorphism",
+          "heading": "Classes, Subclasses, Inheritance & Polymorphism",
+          "headingAr": "الفئات (Classes) والفئات الفرعية والوراثة وتعدد الأشكال",
+          "pages": "Slide 3 & Summary",
+          "sourceFileId": "system-analysis-lecture-11",
+          "summaryAr": "الفئة (Class) هي القالب أو التصنيف الذي يجمع الكائنات المتشابهة في نفس الصفات والوظائف، وتُرسَم في UML كمستطيل من ثلاثة أقسام: الاسم في الأعلى، ثم الـ Attributes، ثم الـ Methods في الأسفل، وكل كائن فعلي يُنشأ منها يُسمى Instance. ومن الفئات تنشأ الفئة الفرعية (Subclass) وهي فئة أكثر تخصصًا داخل فئة أعم (Superclass) ترث (Inheritance) منها صفاتها ووظائفها مع إمكانية إضافة صفات أو وظائف خاصة بها. أما Polymorphism (تعدد الأشكال) فيعني أن نفس الرسالة يمكن أن تنتج استجابات مختلفة تبعًا لنوع الكائن المستقبِل.",
+          "summaryEn": "A Class is the blueprint or category grouping objects that share common attributes and methods, drawn in UML as a three-compartment rectangle (class name, attributes, methods), where each individual object is an Instance. A Subclass is a more specific category within a broader Superclass that uses Inheritance to acquire the superclass's attributes and methods while adding specialized ones. Polymorphism means the same message can produce different behaviors depending on the receiving object's class.",
+          "points": [
+            "Class & Instance: الفئة قالب يضم صفات وعمليات مشتركة (يُرسَم في 3 أقسام: Name, Attributes, Methods)، وكل كائن فردي ينتمي إليها هو Instance.",
+            "Subclass (الفئة الفرعية): فئة أكثر تحديدًا وتخصصًا داخل فئة أعم (Superclass / Parent Class).",
+            "Inheritance (الوراثة): تُمكّن الـ Subclass من وراثة صفات ووظائف الـ Superclass دون إعادة كتابتها، مما يعزز إعادة الاستخدام.",
+            "Polymorphism (تعدد الأشكال): قدرة الرسالة الواحدة (نفس اسم العملية) على إحداث نتائج أو سلوك مختلف حسب الكائن المستقبِل."
+          ],
+          "pointsEn": [
+            "Class & Instance: a Class is a template sharing attributes and methods (drawn as a 3-compartment rectangle: Name, Attributes, Methods); each individual object is an Instance.",
+            "Subclass: a more specific category within a broader class (Superclass / Parent Class).",
+            "Inheritance: enables a Subclass to inherit attributes and methods from its Superclass without rewriting them, boosting reuse.",
+            "Polymorphism: the ability of the same message to trigger different behaviors depending on the class of the receiving object."
+          ],
+          "examTrap": "عند سؤالك «What is a subclass?»: هو فئة أكثر تخصصًا داخل فئة أعم (Superclass) ترث منها الصفات والعمليات. ومستطيل الـ Class في UML يتكوّن من 3 أقسام بالترتيب: الاسم ثم Attributes ثم Methods.",
+          "examTrapEn": "When asked \"What is a subclass?\": it is a more specific category within a superclass that inherits attributes and methods from it. In UML, a Class rectangle has 3 compartments in order: Name, Attributes, Methods.",
+          "linkedQuestionIds": [
+            "sa-l11-556"
+          ]
+        },
+        {
+          "id": "object-relationships-and-ord",
+          "heading": "Object Relationships & Object Relationship Diagrams (ORD)",
+          "headingAr": "العلاقات بين الكائنات ومخطط علاقات الكائنات (ORD)",
+          "pages": "Slide 3+",
+          "sourceFileId": "system-analysis-lecture-11",
+          "summaryAr": "لا تعمل الكائنات بمعزل عن بعضها، بل تربطها علاقات (Relationships) توضّح كيف يتفاعل كائن مع آخر وكيف ترتبط الفئات معًا في النظام (تسهّل فهم تدفق الرسائل والتعاون بين أجزاء النظام). ويُستخدم مخطط علاقات الكائنات (Object Relationship Diagram - ORD) لتقديم نظرة شاملة وعالية المستوى للنظام (System Overview) توضح الكائنات الرئيسية والعلاقات القائمة بينها (مثل علاقة INSTRUCTOR و FITNESS-CLASS في نظام النادي الرياضي حيث يقوم المدرب بتدريس صفوف اللياقة البدنية).",
+          "summaryEn": "Objects do not operate in isolation; Relationships define how objects and classes interact and collaborate to perform system tasks. An Object Relationship Diagram (ORD) provides a high-level overview of the system showing its main objects and how they relate to one another—for example, in the fitness center diagram, showing the relationship between INSTRUCTOR and FITNESS-CLASS (an instructor teaches fitness classes).",
+          "points": [
+            "الغرض من Relationships في الأنظمة الكائنية: تمكين الكائنات من التفاعل والتعاون وتبادل الرسائل لإنجاز وظائف النظام وتوضيح التبعيات بينها.",
+            "Object Relationship Diagram (ORD): يقدّم نظرة عامة (Overview) على النظام توضح الكائنات وكيفية تفاعلها وارتباطها ببعضها البعض.",
+            "مثال النادي الرياضي (Fitness Center): يوضح العلاقة بين INSTRUCTOR و FITNESS-CLASS (المدرب يدرّس صفوف اللياقة، مع تحديد التعددية/الارتباط بينهما).",
+            "تُعبَّر العلاقات عن تعدديتها (Cardinality / Multiplicity) مثل واحد لواحد (1:1)، واحد لمتعدد (1:M)، أو متعدد لمتعدد (M:N)."
+          ],
+          "pointsEn": [
+            "Purpose of Relationships in O-O systems: enable objects to interact, collaborate, and exchange messages to accomplish system functions and clarify dependencies.",
+            "Object Relationship Diagram (ORD): provides a high-level overview of the system showing objects and how they interact and relate.",
+            "Fitness Center example: illustrates the relationship between INSTRUCTOR and FITNESS-CLASS (an instructor teaches fitness classes).",
+            "Relationships express cardinality/multiplicity such as one-to-one (1:1), one-to-many (1:M), or many-to-many (M:N)."
+          ],
+          "examTrap": "الـ Object Relationship Diagram (ORD) يقدّم نظرة شاملة (Overview) للنظام وتفاعل الكائنات؛ واحفظ مثال النادي الرياضي بين INSTRUCTOR و FITNESS-CLASS.",
+          "examTrapEn": "An Object Relationship Diagram (ORD) provides an overview of the system showing how objects interact; remember the Fitness Center relationship example between INSTRUCTOR and FITNESS-CLASS.",
+          "linkedQuestionIds": [
+            "sa-l11-553",
+            "sa-l11-554",
+            "sa-l11-555"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Object",
+          "ar": "الكائن",
+          "meaning": "وحدة برمجية أو تحليلية تمثل شخصًا أو مكانًا أو حدثًا أو معاملة حقيقية، وتجمع بين البيانات (Attributes) والسلوك (Methods).",
+          "meaningEn": "A real-world entity representation (person, place, event, or transaction) that bundles data (Attributes) and behavior (Methods) into a single unit.",
+          "examNote": "يتفاعل مع الكائنات الأخرى عبر إرسال واستقبال Messages.",
+          "examNoteEn": "Interacts with other objects by sending and receiving Messages.",
+          "page": 5
+        },
+        {
+          "term": "Attribute & State",
+          "ar": "الصفة والحالة",
+          "meaning": "Attributes هي الخصائص التي تصف الكائن (مثل الاسم واللون)، بينما State هي صفة خاصة تعبر عن حالته الراهنة.",
+          "meaningEn": "Attributes are characteristics describing an object (like name or color), while State is a special attribute describing its current status.",
+          "examNote": "تشبه الصفات النحوية (Adjectives).",
+          "examNoteEn": "Analogous to adjectives.",
+          "page": null
+        },
+        {
+          "term": "Method & Message",
+          "ar": "العملية والرسالة",
+          "meaning": "Method هي الوظيفة التي يؤديها الكائن، و Message هي الطلب المرسَل إلى الكائن لتنفيذ إحدى عملياته.",
+          "meaningEn": "A Method is a task/function an object performs, and a Message is a command sent to an object triggering a method.",
+          "examNote": "الـ Method تشبه الفعل (Verb)؛ ولا يعمل الكائن دون Message.",
+          "examNoteEn": "Methods are analogous to verbs; triggered by receiving a Message.",
+          "page": null
+        },
+        {
+          "term": "Encapsulation",
+          "ar": "التغليف",
+          "meaning": "حزم البيانات والعمليات معًا داخل الكائن وإخفاء تفاصيل التنفيذ الداخلية عن العالم الخارجي (مفهوم الصندوق الأسود).",
+          "meaningEn": "Bundling data and methods within an object and hiding internal implementation details from outside objects (black-box concept).",
+          "examNote": "يسمح بتغيير التنفيذ الداخلي دون كسر الكائنات الأخرى.",
+          "examNoteEn": "Allows internal changes without breaking external callers.",
+          "page": null
+        },
+        {
+          "term": "Inheritance & Subclass",
+          "ar": "الوراثة والفئة الفرعية",
+          "meaning": "الوراثة تتيح لفئة فرعية أكثر تخصصًا (Subclass) اكتساب صفات وعمليات فئة أعم (Superclass) تلقائيًا.",
+          "meaningEn": "Inheritance allows a more specific category (Subclass) to automatically acquire attributes and methods from a broader Superclass.",
+          "examNote": "تدعم إعادة الاستخدام وتقليل التكرار.",
+          "examNoteEn": "Promotes code reuse and eliminates duplication.",
+          "page": null
+        },
+        {
+          "term": "Object Relationship Diagram (ORD)",
+          "ar": "مخطط علاقات الكائنات",
+          "meaning": "مخطط يقدم نظرة عامة على النظام تُظهر الكائنات والعلاقات والتفاعلات القائمة بينها.",
+          "meaningEn": "A diagram providing a system overview that depicts objects and the relationships/interactions among them.",
+          "examNote": "مثال المحاضرة: علاقة INSTRUCTOR و FITNESS-CLASS.",
+          "examNoteEn": "Lecture example: INSTRUCTOR and FITNESS-CLASS relationship.",
+          "page": 3
+        }
+      ],
+      "formulas": [],
+      "comparisons": [
+        {
+          "title": "Structured Analysis vs. Object-Oriented (O-O) Analysis",
+          "columns": [
+            "المعيار",
+            "Structured Analysis",
+            "Object-Oriented Analysis (O-O-A)"
+          ],
+          "columnsEn": [
+            "Criterion",
+            "Structured Analysis",
+            "Object-Oriented Analysis (O-O-A)"
+          ],
+          "rows": [
+            [
+              "وحدة التركيز الأساسية",
+              "العمليات وتدفق البيانات بشكل منفصل",
+              "الكائنات التي تدمج البيانات (Attributes) والسلوك (Methods)"
+            ],
+            [
+              "الأدوات الرئيسية",
+              "DFD و Data Dictionary و Process Descriptions",
+              "Object Models و ORD ومخططات UML (Use Case, Class, Sequence...)"
+            ],
+            [
+              "إعادة الاستخدام والمرونة",
+              "مرونة أقل عند تغير المتطلبات لاحقًا",
+              "مرونة وإعادة استخدام أعلى بفضل Modularity و Encapsulation و Inheritance"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Primary Focus",
+              "Processes and data flows treated separately",
+              "Objects combining data (Attributes) and behavior (Methods)"
+            ],
+            [
+              "Core Tools",
+              "DFD, Data Dictionary, Process Descriptions",
+              "Object Models, ORD, UML Diagrams (Use Case, Class, Sequence...)"
+            ],
+            [
+              "Reuse & Flexibility",
+              "Lower flexibility when late changes occur",
+              "Higher reuse and flexibility via Modularity, Encapsulation, and Inheritance"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lec-12",
+      "order": 12,
+      "track": null,
+      "lectureNumbers": [
+        12
+      ],
+      "questionIdPrefixes": [
+        "sa-l12-"
+      ],
+      "label": "Lecture 12 — UML Diagrams & System Design Modeling",
+      "labelAr": "المحاضرة الثانية عشرة: لغة النمذجة الموحدة (UML) ومخططات النظام",
+      "sources": [
+        {
+          "fileId": "system-analysis-lecture-12",
+          "title": "System Analysis - Lecture 12",
+          "kind": "lecture",
+          "lecture": 12,
+          "sha256": "bb81f88a71d15d6e287411435c469bcb901424238509dd3e892165700e2d4aa1"
+        },
+        {
+          "fileId": "system-analysis-lecture-12-summary",
+          "title": "ملخص المحاضرة 12",
+          "kind": "summary",
+          "lecture": 12,
+          "sha256": "fe6351f4957335324f343d5540d4f5a244dfd10f949f32415db5db295a160b79"
+        }
+      ],
+      "overviewAr": "تختتم المحاضرة الثانية عشرة المنهج بلغة النمذجة الموحدة (UML - Unified Modeling Language) بوصفها المعيار الرسومي الأشهر لدعم التحليل الكائني (O-O-A) وتوثيق النظم البرمجية ونمذجة عمليات الأعمال (BPM). تتناول المحاضرة نمذجة حالات الاستخدام (Use Case Modeling & Use Case Diagrams)، ومخططات الفئات (Class Diagrams)، ومخططات التسلسل (Sequence Diagrams)، ومخططات انتقال الحالة (State Transition Diagrams)، ومخططات النشاط (Activity Diagrams)، وأهمية أدوات CASE في نمذجة UML.",
+      "overviewEn": "Lecture 12 concludes the course with the Unified Modeling Language (UML), the standard visual modeling language primarily supporting Object-Oriented Analysis (O-O-A), software system documentation, and business process modeling (BPM). It covers Use Case Modeling & Use Case Diagrams, Class Diagrams, Sequence Diagrams, State Transition Diagrams, Activity Diagrams, and the benefits of CASE tools for UML modeling.",
+      "sections": [
+        {
+          "id": "uml-overview-and-use-case-modeling",
+          "heading": "UML Overview & Use Case Modeling",
+          "headingAr": "مقدمة UML ونمذجة حالات الاستخدام (Use Case Modeling)",
+          "pages": "Slides 3–5+",
+          "sourceFileId": "system-analysis-lecture-12",
+          "summaryAr": "لغة UML تقنية قياسية شائعة لتوثيق ونمذجة الأنظمة باستخدام رموز رسومية، وتُستخدم أساسًا لدعم التحليل الكائني (O-O-A) وبناء نماذج الكائنات، إلى جانب نمذجة عمليات الأعمال والمتطلبات. تبدأ النمذجة بـ Use Case Modeling حيث تمثل كل Use Case خطوات وظيفة أو عملية تجارية محددة (مثل MAKE APPOINTMENT)، ويبدأها كيان خارجي يسمى Actor (مثل PATIENT). يمكن أن تستخدم حالة استخدام حالة أخرى عبر علاقة <<uses>> (بسهم يشير إلى الحالة المستخدَمة)، وتُوثَّق الحالة في جدول Use Case Description يشمل الاسم والممثل والوصف وخطوات الإتمام والسيناريوهات البديلة والشروط المسبقة (Preconditions) والنتائج اللاحقة (Postconditions).",
+          "summaryEn": "UML is a popular standardized technique for documenting and modeling systems graphically, primarily supporting O-O system analysis and object models, as well as business process and requirements modeling. Use Case Modeling represents steps in a specific business function or process (e.g., MAKE APPOINTMENT) initiated by an external entity called an Actor (e.g., PATIENT). One use case can invoke another via a <<uses>> relationship (arrow pointing to the used use case), and each is documented in a tabular Use Case Description containing Name, Actor, Description, Completion Steps, Alternative Scenarios, Preconditions, and Postconditions.",
+          "points": [
+            "UML (Unified Modeling Language): لغة نمذجة بصرية قياسية تدعم أساسًا التحليل الكائني (O-O-A)، ويمكن استخدامها أيضًا في نمذجة المتطلبات وعمليات الأعمال (BPM).",
+            "Use Case & Actor: الـ Use Case تمثل خطوات وظيفة أعمال محددة (شكل بيضاوي)، والـ Actor هو الكيان الخارجي (شخص أو نظام أو جهاز) الذي يطلقها (مثل PATIENT يبدأ MAKE APPOINTMENT).",
+            "علاقة <<uses>>: عندما تعتمد حالة استخدام على حالة أخرى (مثل Produce Fitness-Class Roster تستخدم Add Fitness-Class)، ويُشير السهم نحو الحالة المستخدَمة.",
+            "Use Case Description: جدول توثيق تفصيلي يضم الاسم، الممثل، الوصف، خطوات النجاح، السيناريوهات البديلة، الشروط المسبقة (Preconditions) والشروط اللاحقة (Postconditions)."
+          ],
+          "pointsEn": [
+            "UML (Unified Modeling Language): a standardized visual modeling language primarily supporting O-O analysis (O-O-A), also usable for requirements and business process modeling.",
+            "Use Case & Actor: a Use Case represents steps of a specific business function (oval), and an Actor is the external entity (person, system, or device) initiating it (e.g., PATIENT initiates MAKE APPOINTMENT).",
+            "<<uses>> relationship: when one use case invokes another (e.g., Produce Fitness-Class Roster uses Add Fitness-Class), drawn with an arrow pointing to the used use case.",
+            "Use Case Description: tabular documentation specifying Name, Actor, Description, Successful Completion Steps, Alternative Scenarios, Preconditions, and Postconditions."
+          ],
+          "examTrap": "في علاقة <<uses>> داخل Use Case Diagram: يتجه السهم من الحالة الأساسية إلى الحالة المستخدَمة (Pointing TO the used use case). ولا تنسَ التمييز بين Preconditions (قبل البدء) و Postconditions (بعد الاكتمال).",
+          "examTrapEn": "In a <<uses>> relationship, the arrow points TO the used use case. Also distinguish Preconditions (must hold before start) from Postconditions (results after completion).",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "class-and-sequence-diagrams",
+          "heading": "Class Diagrams & Sequence Diagrams",
+          "headingAr": "مخططات الفئات (Class Diagrams) ومخططات التسلسل (Sequence Diagrams)",
+          "pages": "Slide 3+",
+          "sourceFileId": "system-analysis-lecture-12",
+          "summaryAr": "يركز مخطط الفئات (Class Diagram) على البنية الساكنة (Static Structure) للنظام بعرض الفئات وصفاتها وعملياتها والعلاقات والتعددية (Multiplicity) والوراثة بينها. أما مخطط التسلسل (Sequence Diagram) فيركّز على التفاعل الديناميكي (Dynamic Interaction) المرتبط بالزمن، حيث يُظهر كيفية تبادل الرسائل (Messages) بين الكائنات بمرور الوقت من أعلى إلى أسفل عبر خطوط الحياة (Lifelines) وفترات التركيز (Focus of Control).",
+          "summaryEn": "A Class Diagram models the static structure of the system by displaying classes, their attributes, methods, associations, multiplicity, and inheritance. By contrast, a Sequence Diagram models dynamic time-ordered interaction, showing how objects exchange messages over time from top to bottom along vertical lifelines and focus-of-control bars.",
+          "points": [
+            "Class Diagram: مخطط بنيوي ساكن (Static) يوضح الفئات بأقسامها الثلاثة (Name, Attributes, Methods) والعلاقات والتعددية والوراثة بينها.",
+            "Sequence Diagram: مخطط سلوكي تفاعلي (Dynamic) يعرض تتابع الرسائل بين الممثلين والكائنات مرتبة زمنيًا من الأعلى للأسفل.",
+            "عناصر Sequence Diagram الرئيسية: الكائنات/الممثلون في الأعلى، خطوط الحياة الرأسية (Lifelines)، مستطيلات التنشيط (Focus of Control)، وأسهم الرسائل (Messages).",
+            "التكامل بينهما: الـ Sequence Diagram يُحقق سيناريو Use Case معينة، وتُترجم الرسائل فيه عادة إلى Methods داخل الفئات في الـ Class Diagram."
+          ],
+          "pointsEn": [
+            "Class Diagram: a static structural diagram displaying classes with three compartments (Name, Attributes, Methods), relationships, multiplicity, and inheritance.",
+            "Sequence Diagram: a dynamic interaction diagram showing the chronological sequence of messages exchanged between actors and objects from top to bottom.",
+            "Key Sequence Diagram elements: objects/actors across the top, vertical Lifelines, activation bars (Focus of Control), and message arrows.",
+            "Synergy: a Sequence Diagram realizes a specific Use Case scenario, and its messages correspond to Methods defined on classes in the Class Diagram."
+          ],
+          "examTrap": "تذكّر الفرق الأساسي: Class Diagram يعرض البنية الساكنة للنظام، بينما Sequence Diagram يعرض الترتيب الزمني لتفاعل الكائنات وتبادل الرسائل.",
+          "examTrapEn": "Remember the key distinction: a Class Diagram shows static structure, whereas a Sequence Diagram shows time-ordered object interaction and message passing.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "state-transition-and-activity-diagrams",
+          "heading": "State Transition Diagrams & Activity Diagrams",
+          "headingAr": "مخططات انتقال الحالة (State Transition) ومخططات النشاط (Activity Diagrams)",
+          "pages": "Slide 3+",
+          "sourceFileId": "system-analysis-lecture-12",
+          "summaryAr": "يوضح مخطط انتقال الحالة (State Transition Diagram) كيف يتغير كائن واحد عبر حالات مختلفة استجابةً للأحداث (Events)، وتُمثَّل كل حالة بمستطيل ذي زوايا مستديرة (Rounded Rectangle)، بينما تمثل الدائرة السوداء الصغيرة في أقصى اليسار الحالة الابتدائية (Initial State). أما مخطط النشاط (Activity Diagram) فيشبه خريطة التدفق الأفقية (Horizontal Flowchart) ليُظهر تسلسل الأنشطة والأحداث ونقاط القرار (مثل المعين Decision) أثناء سير العمل، كما في مثال سحب النقود من الصراف الآلي (ATM) حيث يؤدي عدم توفر رصيد كافٍ (Insufficient Funds) إلى رفض العملية وعدم صرف النقود.",
+          "summaryEn": "A State Transition Diagram shows how an object changes from one state to another in response to events; each state is drawn as a rounded rectangle, and the small solid circle on the left represents the initial state (starting point). An Activity Diagram resembles a horizontal flowchart, showing the sequence of actions, events, and decision branches as they occur—illustrated by the ATM example where, if sufficient funds are not available, the withdrawal is rejected/terminated without dispensing cash.",
+          "points": [
+            "State Transition Diagram: يوضح كيف ينتقل الكائن من حالة إلى أخرى استجابةً للأحداث (Events) طوال دورة حياته.",
+            "رموز State Transition Diagram: تُرسَم الحالة داخل مستطيل مستدير الزوايا (Rounded Rectangle)، وتمثّل الدائرة الصغيرة على اليسار نقطة البداية / الحالة الابتدائية (Initial State).",
+            "Activity Diagram: يشبه مخطط التدفق الأفقي (Resembles a horizontal flowchart) ويُظهر الأنشطة والأحداث والتفرعات الشرطية ومسارات التنفيذ المتوازية.",
+            "مثال ATM في Activity Diagram: عند التحقق من الرصيد، إذا لم تتوفر أموال كافية (Sufficient funds not available)، يتم رفض المعاملة/إنهاؤها دون صرف النقود."
+          ],
+          "pointsEn": [
+            "State Transition Diagram: shows how an object transitions from one state to another in response to events.",
+            "State Transition symbols: each state is represented as a rounded rectangle, and the small circle on the left represents the initial state (starting point).",
+            "Activity Diagram: resembles a horizontal flowchart showing actions, events, decision branches, and parallel flows as they occur.",
+            "ATM Activity Diagram example: when checking balance, if sufficient funds are not available, the request is rejected/terminated (cash is not dispensed)."
+          ],
+          "examTrap": "انتبه لتفاصيل الامتحان الدقيقة: الحالة في State Transition Diagram تُرسم كمستطيل مستدير الزوايا (Rounded Rectangle)، والدائرة الصغيرة على اليسار هي Initial State، و Activity Diagram يشبه Flowchart أفقية.",
+          "examTrapEn": "Note the exact exam details: a state is drawn as a rounded rectangle, the small left circle is the initial state, and an Activity Diagram resembles a horizontal flowchart.",
+          "linkedQuestionIds": [
+            "sa-l12-582",
+            "sa-l12-583",
+            "sa-l12-584",
+            "sa-l12-585",
+            "sa-l12-586"
+          ]
+        },
+        {
+          "id": "bpm-and-uml-case-tools",
+          "heading": "Business Process Modeling (BPM) & UML CASE Tools",
+          "headingAr": "نمذجة عمليات الأعمال (BPM) وأدوات CASE لنمذجة UML",
+          "pages": "Slide 3+",
+          "sourceFileId": "system-analysis-lecture-12",
+          "summaryAr": "يمكن استخدام UML أيضًا في نمذجة عمليات الأعمال (Business Process Modeling - BPM) لتوضيح تدفق المهام عبر الإدارات. ويُعزَّز استخدام UML بالاعتماد على أدوات CASE التي توفّر فوائد عملية كبرى تشمل: تسريع رسم المخططات وتعديلها، وضمان الاتساق والدقة عبر مستودع مركزي يربط المخططات ببعضها، وتوليد التوثيق أو هياكل الكود تلقائيًا، وتسهيل تعاون فريق التطوير.",
+          "summaryEn": "UML can also support Business Process Modeling (BPM) to visualize cross-departmental workflows. Using CASE tools for UML modeling delivers major practical benefits: faster diagram creation and updates, cross-diagram consistency and accuracy via a central repository, automatic documentation or code-stub generation, and smoother team collaboration.",
+          "points": [
+            "دور UML في BPM: يساعد على توحيد فهم عمليات الأعمال وترابط المهام قبل أو بالتوازي مع بناء نموذج الكائنات.",
+            "الفائدة الرئيسية لأدوات CASE في UML: ضمان الاتساق (Consistency) والدقة عبر كل المخططات المرتبطة بمستودع مركزي موحّد.",
+            "مزايا إضافية لأدوات CASE: أتمتة الرسم والتحديث السريع، تقليل الأخطاء اليدوية، وتوليد التوثيق وهياكل الكود المبدئية (Code Generation)."
+          ],
+          "pointsEn": [
+            "UML in BPM: helps standardize understanding of business processes and cross-unit workflows alongside object modeling.",
+            "Key benefit of CASE tools for UML: ensuring consistency and accuracy across linked diagrams via a unified central repository.",
+            "Additional CASE benefits: faster automated drawing and updates, reduced manual errors, and automated documentation or initial code generation."
+          ],
+          "examTrap": "عند سؤالك عن الفائدة الرئيسية لاستخدام CASE Tools مع UML: ركّز على الاتساق والدقة وتحديث المستودع المركزي تلقائيًا وتوفير الوقت مقارنة بالرسم اليدوي المنفصل.",
+          "examTrapEn": "When asked for a key benefit of CASE tools for UML modeling: focus on maintaining consistency and accuracy across diagrams via a central repository while saving time.",
+          "linkedQuestionIds": [
+            "sa-l12-587"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Unified Modeling Language (UML)",
+          "ar": "لغة النمذجة الموحدة",
+          "meaning": "لغة نمذجة بصرية قياسية تستخدم الرموز الرسومية لتوثيق ونمذجة مكونات وعلاقات النظم البرمجية، وتدعم أساسًا التحليل الكائني (O-O-A).",
+          "meaningEn": "A standardized visual modeling language using graphical symbols to document and model software system components and relationships, primarily supporting O-O-A.",
+          "examNote": "تُستخدم أيضًا في نمذجة المتطلبات وعمليات الأعمال (BPM).",
+          "examNoteEn": "Also used for requirements and business process modeling.",
+          "page": 4
+        },
+        {
+          "term": "Use Case & Actor",
+          "ar": "حالة الاستخدام والممثل",
+          "meaning": "Use Case تمثل خطوات وظيفة أعمال محددة، بينما Actor هو الكيان الخارجي (شخص أو نظام أو جهاز) الذي يطلق حالة الاستخدام.",
+          "meaningEn": "A Use Case represents the steps in a specific business function, while an Actor is the external entity (person, system, or device) that initiates it.",
+          "examNote": "توثَّق في جدول يضم Preconditions و Postconditions.",
+          "examNoteEn": "Documented in a table including Preconditions and Postconditions.",
+          "page": 5
+        },
+        {
+          "term": "Sequence Diagram",
+          "ar": "مخطط التسلسل",
+          "meaning": "مخطط UML ديناميكي يوضح تفاعل الكائنات وتبادل الرسائل بينها مرتبة زمنيًا.",
+          "meaningEn": "A dynamic UML diagram showing how objects interact and exchange messages in chronological order.",
+          "examNote": "يركز على البُعد الزمني للرسائل عبر Lifelines.",
+          "examNoteEn": "Focuses on chronological message order along Lifelines.",
+          "page": 3
+        },
+        {
+          "term": "State Transition Diagram",
+          "ar": "مخطط انتقال الحالة",
+          "meaning": "مخطط يُظهر الحالات المختلفة التي يمر بها الكائن وكيف ينتقل من حالة لأخرى استجابةً للأحداث.",
+          "meaningEn": "A diagram showing how an object changes from one state to another in response to events.",
+          "examNote": "الحالة = Rounded Rectangle؛ والدائرة الصغيرة على اليسار = Initial State.",
+          "examNoteEn": "State = rounded rectangle; small left circle = initial state.",
+          "page": 3
+        },
+        {
+          "term": "Activity Diagram",
+          "ar": "مخطط النشاط",
+          "meaning": "مخطط يشبه خريطة التدفق الأفقية يُظهر تسلسل الأنشطة والأحداث والتفرعات أثناء تنفيذ عملية أو حالة استخدام.",
+          "meaningEn": "A diagram resembling a horizontal flowchart that shows actions, events, and decision branches as they occur.",
+          "examNote": "مثال المحاضرة: مخطط نشاط ATM وفحص الرصيد الكافي.",
+          "examNoteEn": "Lecture example: ATM activity diagram checking sufficient funds.",
+          "page": 3
+        }
+      ],
+      "formulas": [],
+      "comparisons": [
+        {
+          "title": "UML Diagrams Comparison",
+          "columns": [
+            "المخطط",
+            "النوع (ساكن / ديناميكي)",
+            "الغرض الأساسي والرمز المميز"
+          ],
+          "columnsEn": [
+            "Diagram",
+            "Type (Static / Dynamic)",
+            "Primary Purpose & Signature Notation"
+          ],
+          "rows": [
+            [
+              "Use Case Diagram",
+              "سلوكي / متطلبات",
+              "عرض وظائف النظام من منظور المستخدمين الخارجيين (Actors + Ovals + <<uses>>)"
+            ],
+            [
+              "Class Diagram",
+              "ساكن (Static)",
+              "تمثيل الفئات وصفاتها وعملياتها وعلاقاتها والوراثة (3-compartment rectangles)"
+            ],
+            [
+              "Sequence Diagram",
+              "ديناميكي (Dynamic)",
+              "عرض تتابع الرسائل بين الكائنات بمرور الزمن (Lifelines + Message arrows)"
+            ],
+            [
+              "State Transition Diagram",
+              "ديناميكي (Dynamic)",
+              "تتبع حالات كائن واحد وانتقالاته استجابةً للأحداث (Rounded rectangles + Initial circle)"
+            ],
+            [
+              "Activity Diagram",
+              "ديناميكي (Dynamic)",
+              "تمثيل سير العمل والقرارات مثل Flowchart أفقية (Actions + Decision diamonds)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Use Case Diagram",
+              "Behavioral / Requirements",
+              "Shows system functions from external user view (Actors + Ovals + <<uses>>)"
+            ],
+            [
+              "Class Diagram",
+              "Static",
+              "Models classes, attributes, methods, associations, and inheritance (3-compartment rectangles)"
+            ],
+            [
+              "Sequence Diagram",
+              "Dynamic",
+              "Models chronological message exchange among objects (Lifelines + Message arrows)"
+            ],
+            [
+              "State Transition Diagram",
+              "Dynamic",
+              "Tracks one object's states and transitions on events (Rounded rectangles + Initial circle)"
+            ],
+            [
+              "Activity Diagram",
+              "Dynamic",
+              "Models workflow actions and decisions like a horizontal flowchart (Actions + Decision diamonds)"
             ]
           ]
         }

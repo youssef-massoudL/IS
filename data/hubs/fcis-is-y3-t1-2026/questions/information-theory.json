@@ -2992,5 +2992,2947 @@
     ],
     "answer": 1,
     "explanation": "By the source coding theorem via Kraft's inequality, L ≥ H_D(X). الحد الأدنى لمتوسط طول الكود هو الإنتروبي."
+  },
+  {
+    "id": "it-l8-190",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the fundamental problem addressed by information theory?",
+    "options": [
+      "The speed of light",
+      "The nature of consciousness",
+      "Reliable communication over unreliable channels",
+      "The origin of the universe"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Reliable communication over unreliable channels."
+  },
+  {
+    "id": "it-l8-191",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What are the two main categories of solutions for achieving reliable communication over noisy channels?",
+    "options": [
+      "Physical and chemical",
+      "Physical and biological",
+      "Physical and system",
+      "System and software"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Physical and system."
+  },
+  {
+    "id": "it-l8-192",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is NOT a typical method for reducing noise in a communication channel?",
+    "options": [
+      "Improving signal strength",
+      "Using error-correcting codes",
+      "Increasing the frequency of transmission",
+      "Using better shielding to protect the channel"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Increasing the frequency of transmission."
+  },
+  {
+    "id": "it-l8-193",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the purpose of adding encoding and decoding systems around a noisy channel?",
+    "options": [
+      "To increase the speed of transmission",
+      "To improve the clarity of the message",
+      "To reduce the cost of communication",
+      "To make the channel more reliable سبحان 2 | P a g e Information Theory"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: To make the channel more reliable سبحان 2 | P a g e Information Theory."
+  },
+  {
+    "id": "it-l8-194",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is an example of a noisy channel?",
+    "options": [
+      "A perfectly clear telephone line",
+      "A wireless network with interference",
+      "A printed book",
+      "A face-to-face conversation in a quiet room"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: A wireless network with interference."
+  },
+  {
+    "id": "it-l8-195",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How does information theory contribute to our understanding of communication?",
+    "options": [
+      "It provides a mathematical framework for analyzing and optimizing communication systems",
+      "It explains the psychological effects of communication on humans",
+      "It describes the evolution of language",
+      "It predicts future trends in communication technology"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: It provides a mathematical framework for analyzing and optimizing communication systems."
+  },
+  {
+    "id": "it-l8-196",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a communication system, how are source symbols from a finite alphabet typically used?",
+    "options": [
+      "They are discarded to reduce noise.",
+      "They are converted into an infinite sequence of channel symbols.",
+      "They are mapped into a sequence of channel symbols.",
+      "They are transmitted directly without any modification. 3 | P a g e Information Theory"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: They are mapped into a sequence of channel symbols.."
+  },
+  {
+    "id": "it-l8-197",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the nature of the output sequence in a communication system?",
+    "options": [
+      "Deterministic and predictable",
+      "Random and independent of the input sequence",
+      "Random but with a distribution that depends on the input sequence",
+      "Always identical to the input sequence"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Random but with a distribution that depends on the input sequence."
+  },
+  {
+    "id": "it-l8-198",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the ultimate goal in a communication system?",
+    "options": [
+      "To maximize the power of the transmitted signal.",
+      "To minimize the noise in the channel.",
+      "To recover the transmitted message from the output sequence.",
+      "To ensure that the output sequence is always identical to the input sequence."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: To recover the transmitted message from the output sequence.."
+  },
+  {
+    "id": "it-l8-199",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following best describes the relationship between the source symbols and the channel symbols in a communication system?",
+    "options": [
+      "They are completely unrelated.",
+      "The channel symbols are a direct copy of the source symbols.",
+      "The channel symbols are a transformed representation of the source symbols.",
+      "The channel symbols are always shorter than the source symbols."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: The channel symbols are a transformed representation of the source symbols.."
+  },
+  {
+    "id": "it-l8-200",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How does the distribution of the output sequence in a communication system relate to the input sequence?",
+    "options": [
+      "The distribution is completely independent of the input sequence.",
+      "The distribution is always identical to the distribution of the input sequence.",
+      "The distribution is influenced by the input sequence, but not completely determined by it.",
+      "The distribution is a mirror image of the distribution of the input sequence. أستغفر هللا العلي العظيم وأتوب إليه 4 | P a g e Information Theory"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: The distribution is influenced by the input sequence, but not completely determined by it.."
+  },
+  {
+    "id": "it-l8-201",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a discrete memoryless channel (DMC)?",
+    "options": [
+      "A communication channel that can only transmit discrete data.",
+      "A statistical model with an input and an output that is a noisy version of the input.",
+      "A channel that has no memory of past inputs or outputs.",
+      "A channel that transmits information without any errors."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: A statistical model with an input and an output that is a noisy version of the input.."
+  },
+  {
+    "id": "it-l8-202",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does it mean for a channel to be \"discrete\"?",
+    "options": [
+      "The channel can only transmit discrete signals.",
+      "The channel has a finite number of possible input and output symbols.",
+      "The channel is not continuous.",
+      "The channel has a memory."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The channel has a finite number of possible input and output symbols.."
+  },
+  {
+    "id": "it-l8-203",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does it mean for a channel to be \"memoryless\"?",
+    "options": [
+      "The channel has a finite memory.",
+      "The probability distribution of the output depends only on the current input and is independent of past inputs or outputs.",
+      "The channel has no memory of past inputs or outputs.",
+      "The channel can only transmit discrete data."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The probability distribution of the output depends only on the current input and is independent of past inputs or outputs.."
+  },
+  {
+    "id": "it-l8-204",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is NOT a characteristic of a DMC?",
+    "options": [
+      "The channel has a finite number of input and output symbols.",
+      "The channel is memoryless.",
+      "The channel is always error-free.",
+      "The output is a noisy version of the input."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: The channel is always error-free.."
+  },
+  {
+    "id": "it-l8-205",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How is the output of a DMC related to the input?",
+    "options": [
+      "The output is a deterministic function of the input.",
+      "The output is a random variable that depends on the input. اللهم إنا نسألك علما نافعا ورزقا طيبا وعمال متقبال 5 | P a g e Information Theory",
+      "The output is completely independent of the input.",
+      "The output is always identical to the input."
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The output is a random variable that depends on the input. اللهم إنا نسألك علما نافعا ورزقا طيبا وعمال متقبال 5 | P a g e Information Theory."
+  },
+  {
+    "id": "it-l8-206",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a convenient way to describe a discrete memoryless channel?",
+    "options": [
+      "Using a verbal description of the channel's properties.",
+      "Arranging the transition probabilities in a matrix called the channel matrix or transition matrix.",
+      "Drawing a block diagram of the channel.",
+      "Using a set of mathematical equations"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Arranging the transition probabilities in a matrix called the channel matrix or transition matrix.."
+  },
+  {
+    "id": "it-l8-207",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a fundamental property of the channel matrix?",
+    "options": [
+      "The sum of the probabilities along any row is always equal to one.",
+      "The sum of the probabilities along any column is always equal to one.",
+      "The determinant of the matrix is always equal to one.",
+      "The matrix is always symmetric"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: The sum of the probabilities along any row is always equal to one.."
+  },
+  {
+    "id": "it-l8-208",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How is the channel matrix used to model a discrete memoryless channel?",
+    "options": [
+      "It provides a compact representation of the channel's transition probabilities.",
+      "It allows for the calculation of the channel capacity.",
+      "It can be used to simulate the channel's behavior.",
+      "All of the above."
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: All of the above.."
+  },
+  {
+    "id": "it-l8-209",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does the mutual information of a channel represent?",
+    "options": [
+      "The total uncertainty about the channel input.",
+      "The uncertainty about the channel input that is resolved by observing the channel output.",
+      "The uncertainty about the channel output that is resolved by knowing the channel input.",
+      "The total uncertainty about the channel output. حسبنا هللا ونعم الوكيل عليه توكلنا وهو رب العر ش العظي م 6 | P a g e Information Theory"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The uncertainty about the channel input that is resolved by observing the channel output.."
+  },
+  {
+    "id": "it-l8-210",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does H(X) represent in the equation for mutual information?",
+    "options": [
+      "The entropy of the channel output.",
+      "The conditional entropy of the channel input given the channel output.",
+      "The entropy of the channel input.",
+      "The joint entropy of the channel input and output."
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: The entropy of the channel input.."
+  },
+  {
+    "id": "it-l8-211",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the \"information\" channel capacity of a discrete memoryless channel?",
+    "options": [
+      "The maximum rate at which information can be transmitted through the channel.",
+      "The minimum rate at which information can be transmitted through the channel.",
+      "The average rate at which information is transmitted through the channel.",
+      "The total amount of information that can be transmitted through the channel."
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: The maximum rate at which information can be transmitted through the channel.."
+  },
+  {
+    "id": "it-l8-212",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the unit of measurement for channel capacity?",
+    "options": [
+      "Bits per second",
+      "Bits per channel use or bits per transmission",
+      "Watts",
+      "Hertz ال حول وال قوة إال باهلل العلي العظيم 7 | P a g e Information Theory"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Bits per channel use or bits per transmission."
+  },
+  {
+    "id": "it-l8-213",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How is the channel capacity related to the mutual information?",
+    "options": [
+      "The channel capacity is equal to the mutual information for any input distribution.",
+      "The channel capacity is the maximum value of the mutual information over all possible input distributions.",
+      "The channel capacity is the minimum value of the mutual information over all possible input distributions.",
+      "There is no direct relationship between the channel capacity and the mutual information"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The channel capacity is the maximum value of the mutual information over all possible input distributions.."
+  },
+  {
+    "id": "it-l8-214",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the goal of data compression?",
+    "options": [
+      "To make data more secure.",
+      "To make data more reliable.",
+      "To make data easier to store and transmit.",
+      "To make data more readable"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: To make data easier to store and transmit.."
+  },
+  {
+    "id": "it-l8-215",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What characterizes a symmetric channel?",
+    "options": [
+      "All rows in the transition matrix are identical.",
+      "All rows in the transition matrix are permutations of each other, and so are the columns.",
+      "The channel has a uniform input distribution.",
+      "The channel has a uniform output distribution. اللهم إنا نسألك الهدى والتقى و الع فاف والغنى 8 | P a g e Information Theory"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: All rows in the transition matrix are permutations of each other, and so are the columns.."
+  },
+  {
+    "id": "it-l8-216",
+    "subjectId": "information-theory",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is NOT a characteristic of a symmetric channel?",
+    "options": [
+      "All rows in the transition matrix are permutations of each other.",
+      "All columns in the transition matrix are permutations of each other.",
+      "The channel has a uniform input distribution.",
+      "The channel has a uniform output distribution when the equality I(X;Y) = log|Y| - H(r) holds. اللهم صل على حبيبنا وسيدنا محمد ﷺ"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: The channel has a uniform input distribution.."
+  },
+  {
+    "id": "it-l9-217",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The entropy is maximized if X is a random variable has:",
+    "options": [
+      "negative value",
+      "biased distribution",
+      "uniform distribution",
+      "positive value"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: uniform distribution."
+  },
+  {
+    "id": "it-l9-218",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Efficient and reliable transmission of data from source to a destination is:",
+    "options": [
+      "information",
+      "information theory",
+      "conditional probabilities",
+      "entropy"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: information theory."
+  },
+  {
+    "id": "it-l9-219",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The minimum rate at which data can be compressed losslessly is the entropy rate of the source.",
+    "options": [
+      "Source coding theorem",
+      "Channel coding theorem",
+      "Thevenin theorem",
+      "Superposition theorem"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Source coding theorem."
+  },
+  {
+    "id": "it-l9-220",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Image compression, text compression, and video compression are examples of:",
+    "options": [
+      "Source coding theorem",
+      "Channel coding theorem",
+      "Data Compression"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Source coding theorem."
+  },
+  {
+    "id": "it-l9-221",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Error reading bytes in RAM is an example of:",
+    "options": [
+      "Source coding theorem",
+      "Channel coding theorem",
+      "Error Correcting Coding",
+      "A, C"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: A, C."
+  },
+  {
+    "id": "it-l9-222",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "For M equally likely messages, the average amount of information H is:",
+    "options": [
+      "H = log₁₀M",
+      "H = log₂M",
+      "H = log₁₀M²",
+      "H = 2log₁₀M"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: H = log₂M."
+  },
+  {
+    "id": "it-l9-223",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A biased coin with the probabilities 0.75, 0.25, the amount of uncertainty is:",
+    "options": [
+      "0.811 bits",
+      "0.811 bytes",
+      "0.811 nats",
+      "0.511 bits"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: 0.811 bits."
+  },
+  {
+    "id": "it-l9-224",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Low probability event rare is:",
+    "options": [
+      "High information, unsurprising",
+      "High information, surprising",
+      "Low Information, unsurprising",
+      "Low Information, surprising"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: High information, surprising."
+  },
+  {
+    "id": "it-l9-225",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The average number of bits required for an information source or to describe a random variable:",
+    "options": [
+      "Expected value of uncertainty",
+      "Average of uncertainty",
+      "entropy",
+      "All of them"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: All of them."
+  },
+  {
+    "id": "it-l9-226",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When the base of the logarithm is 2, then the unit of measure of information is:",
+    "options": [
+      "Bits",
+      "Bytes",
+      "Nats",
+      "None of the mentioned"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Bits."
+  },
+  {
+    "id": "it-l9-227",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When the base of the logarithm is e, then the entropy is measured in:",
+    "options": [
+      "Bits",
+      "Bytes",
+      "Nats",
+      "None of the mentioned"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Nats."
+  },
+  {
+    "id": "it-l9-228",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The maximum rate at which data can be reliably transmitted is the channel capacity of the channel.",
+    "options": [
+      "Binary coding",
+      "Source coding",
+      "Bit coding",
+      "Channel coding theorem"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Channel coding theorem."
+  },
+  {
+    "id": "it-l9-229",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A fair coin with a set of two probabilities 0.5, 0.5, where the first is head, the second is tail. Calculate Entropy:",
+    "options": [
+      "2.161 bits",
+      "1 bit",
+      "0.811 bits",
+      "none of them"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: 1 bit."
+  },
+  {
+    "id": "it-l9-230",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Calculate the amount of information for a fair dice:",
+    "options": [
+      "2.161 bits",
+      "2.585 bits",
+      "0.811 bits",
+      "none of them"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: 2.585 bits."
+  },
+  {
+    "id": "it-l9-231",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The amount of uncertainty between a fair coin and fair dice",
+    "options": [
+      "decreased",
+      "increased",
+      "the same",
+      "none of them"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: increased."
+  },
+  {
+    "id": "it-l9-232",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The amount of information between a fair coin and fair dice",
+    "options": [
+      "decreased",
+      "increased",
+      "the same",
+      "none of them"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: increased."
+  },
+  {
+    "id": "it-l9-233",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Example on Source coding theorem.",
+    "options": [
+      "Image compression",
+      "Text compression",
+      "Video compression",
+      "All of them"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: All of them."
+  },
+  {
+    "id": "it-l9-234",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A biased coin with probabilities 0.1, 0.1, 0.1, 0.5, 0.1, 0.1; Calculate HX:",
+    "options": [
+      "2.161 bits",
+      "1 bit",
+      "0",
+      "A, C"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: A, C."
+  },
+  {
+    "id": "it-l9-235",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The outcomes that are less common probability give us ____ information.",
+    "options": [
+      "more",
+      "less",
+      "the same",
+      "none of them"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: more."
+  },
+  {
+    "id": "it-l9-236",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The entropy ____ information",
+    "options": [
+      "is considered",
+      "is opposite",
+      "none of them"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: is opposite."
+  },
+  {
+    "id": "it-l9-237",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The entropy is:",
+    "options": [
+      "average of uncertainty",
+      "opposite information",
+      "expected value of uncertainty",
+      "all of them"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: all of them."
+  },
+  {
+    "id": "it-l9-238",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The expected information contained in a message is called:",
+    "options": [
+      "entropy",
+      "efficiency",
+      "coded signal",
+      "none of the above"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: entropy."
+  },
+  {
+    "id": "it-l9-239",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The mutual information sometimes referred as:",
+    "options": [
+      "self-information",
+      "HX",
+      "HX-HXIX",
+      "none"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: self-information."
+  },
+  {
+    "id": "it-l9-240",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The mutual information of a random variable with itself is:",
+    "options": [
+      "self-information",
+      "HX",
+      "HX-HXIX",
+      "all are correct"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: all are correct."
+  },
+  {
+    "id": "it-l9-241",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Relationship Between Entropy and Mutual Information using:",
+    "options": [
+      "tree",
+      "graph",
+      "histogram",
+      "Venn diagram"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Venn diagram."
+  },
+  {
+    "id": "it-l9-242",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Mutual information is equal to ____ only if X and Y are independent:",
+    "options": [
+      "1",
+      "-1",
+      "0",
+      "A or B"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: 0."
+  },
+  {
+    "id": "it-l9-243",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Let the random variable X have three possible outcomes a, b, c. Two distributions: px = [0.5, 0.25, 0.25], py = [1/3, 1/3, 1/3], h =",
+    "options": [
+      "0.08496 bits",
+      "1.5846 bits",
+      "1.5 bits",
+      "1.5 nats"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: 1.5846 bits."
+  },
+  {
+    "id": "it-l9-244",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Horse race with eight horses taking part. Prob. of winning: 1/2, 1/4, 1/8, 1/16, 1/64, 1/64, 1/64, 1/64. The entropy of this random variable is:",
+    "options": [
+      "2 bits",
+      "3 bits",
+      "5 bits",
+      "12 bits"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: 5 bits."
+  },
+  {
+    "id": "it-l9-245",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The channel capacity is:",
+    "options": [
+      "The maximum information transmitted by one symbol over the channel",
+      "Information contained in a signal",
+      "The amplitude of the modulated signal",
+      "All of the above"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: The maximum information transmitted by one symbol over the channel."
+  },
+  {
+    "id": "it-l9-246",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "For a given event with entropy HeX = 1.56, the units should be:",
+    "options": [
+      "bits",
+      "4-bits",
+      "e-bits",
+      "nats"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: bits."
+  },
+  {
+    "id": "it-l9-247",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The unit of average mutual information is:",
+    "options": [
+      "Bits",
+      "Bytes",
+      "Bits per symbol",
+      "Bytes per symbol"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Bits."
+  },
+  {
+    "id": "it-l9-248",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Who is known as the \"father of information theory\"?",
+    "options": [
+      "Alan Turing",
+      "Claude Shannon",
+      "John von Neumann",
+      "Richard Hamming"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Claude Shannon."
+  },
+  {
+    "id": "it-l9-249",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The main purpose of source coding in information theory is:",
+    "options": [
+      "Error correction",
+      "Data transmission",
+      "Data compression",
+      "Modulation"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Data compression."
+  },
+  {
+    "id": "it-l9-250",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the name of Shannon's foundational 1948 article?",
+    "options": [
+      "Mathematical Theory of Probability",
+      "Mathematical Theory of Coding",
+      "Mathematical Theory of Communication",
+      "Mathematical Theory of Entropy"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Mathematical Theory of Communication."
+  },
+  {
+    "id": "it-l9-251",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The minimum rate of reliable transmission over a noisy channel is called:",
+    "options": [
+      "Channel entropy",
+      "Channel capacity",
+      "Source coding rate",
+      "Symbol rate"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Channel capacity."
+  },
+  {
+    "id": "it-l9-252",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Joint entropy, H(X,Y), measures:",
+    "options": [
+      "The uncertainty of one random variable",
+      "The uncertainty of two random variables taken together",
+      "The information gained from one variable",
+      "The reliability of a communication channel"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: The uncertainty of two random variables taken together."
+  },
+  {
+    "id": "it-l9-253",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which formula calculates the entropy H(X)H(X)H(X) for a random variable X?",
+    "options": [
+      "∑i=1Mpi\\sum{i=1}^M p_i∑i=1Mpi",
+      "∑i=1Mpilog⁡pi\\sum{i=1}^M pi \\log p_i∑i=1Mpilogpi",
+      "−∑i=1Mpilog⁡pi-\\sum{i=1}^M pi \\log p_i−∑i=1Mpilogpi",
+      "−∑i=1Mlog⁡pi-\\sum{i=1}^M \\log p_i−∑i=1Mlogpi"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: −∑i=1Mpilog⁡pi-\\sum{i=1}^M pi \\log p_i−∑i=1Mpilogpi."
+  },
+  {
+    "id": "it-l9-254",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If two random variables X and Y are independent, their mutual information I(X;Y) is:",
+    "options": [
+      "Maximum",
+      "Minimum",
+      "Zero",
+      "Equal to entropy"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: Zero."
+  },
+  {
+    "id": "it-l9-255",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The Kullback-Leibler distance (relative entropy) is always:",
+    "options": [
+      "Negative",
+      "Positive or zero",
+      "Symmetric",
+      "Greater than one"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Positive or zero."
+  },
+  {
+    "id": "it-l9-256",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Information is measured in:",
+    "options": [
+      "Volts",
+      "Bits",
+      "Watts",
+      "Decibels"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Bits."
+  },
+  {
+    "id": "it-l9-257",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Data compression is directly concerned with which theorem?",
+    "options": [
+      "Channel coding theorem",
+      "Source coding theorem",
+      "Entropy-maximizing theorem",
+      "Probability theorem"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Source coding theorem."
+  },
+  {
+    "id": "it-l9-258",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Relative entropy is zero if and only if p",
+    "options": [
+      "equal",
+      "more than",
+      "less than",
+      "none of them"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: equal."
+  },
+  {
+    "id": "it-l9-259",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Relative entropy is:",
+    "options": [
+      "not symmetric, does not satisfy the triangle inequality",
+      "symmetric, does not satisfy the triangle inequality",
+      "not symmetric, satisfy the triangle inequality",
+      "symmetric, satisfy the triangle inequality"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: not symmetric, does not satisfy the triangle inequality."
+  },
+  {
+    "id": "it-l9-260",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "____ is the reduction in uncertainty due to another random variable.",
+    "options": [
+      "relative entropy",
+      "entropy",
+      "Relative entropy"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: entropy."
+  },
+  {
+    "id": "it-l9-261",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In channel coding, error-correcting codes are designed to:",
+    "options": [
+      "Increase uncertainty",
+      "Reduce the probability of errors",
+      "Compress data",
+      "Maximize probability",
+      "conditional entropy",
+      "mutual information"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Maximize probability."
+  },
+  {
+    "id": "it-l9-262",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "____ is a measure of the dependence between the two random variables.",
+    "options": [
+      "relative entropy",
+      "entropy",
+      "conditional entropy",
+      "mutual information"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: mutual information."
+  },
+  {
+    "id": "it-l9-263",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Mutual information is:",
+    "options": [
+      "symmetric, positive",
+      "symmetric, negative",
+      "symmetric, nonnegative",
+      "A, C"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: symmetric, nonnegative."
+  },
+  {
+    "id": "it-l9-264",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Mutual information is equal to zero if and only if X and Y are",
+    "options": [
+      "dependent",
+      "independent",
+      "negative",
+      "B, C"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: independent."
+  },
+  {
+    "id": "it-l9-265",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Mutual information is a special case of a more general quantity called",
+    "options": [
+      "relative entropy",
+      "entropy",
+      "conditional entropy",
+      "mutual information"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: relative entropy."
+  },
+  {
+    "id": "it-l9-266",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Relative entropy has another name called",
+    "options": [
+      "relative entropy",
+      "Kullback-Leibler",
+      "conditional entropy",
+      "mutual information"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Kullback-Leibler."
+  },
+  {
+    "id": "it-l9-267",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The ____ of a random variable with itself is the entropy of the random variable.",
+    "options": [
+      "relative entropies",
+      "joint entropies",
+      "entropies",
+      "mutual information"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: mutual information."
+  },
+  {
+    "id": "it-l9-268",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The relative entropy between the joint distribution and the product distribution p(x)p(y)",
+    "options": [
+      "relative entropies",
+      "joint entropies",
+      "entropies",
+      "mutual information"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: mutual information."
+  },
+  {
+    "id": "it-l9-269",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Kullback-Leibler is:",
+    "options": [
+      "symmetric",
+      "not symmetric",
+      "does not satisfy the triangle inequality",
+      "B"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: not symmetric."
+  },
+  {
+    "id": "it-l9-270",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "H(X) = log2(M)",
+    "options": [
+      "less than",
+      "more than",
+      "equal",
+      "none of them"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: equal."
+  },
+  {
+    "id": "it-l9-271",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "____ is the uncertainty of a pair of a random variable.",
+    "options": [
+      "relative entropies",
+      "joint entropies",
+      "entropies",
+      "mutual information"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: joint entropies."
+  },
+  {
+    "id": "it-l9-272",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "____ resolves uncertain.",
+    "options": [
+      "relative entropies",
+      "joint entropies",
+      "entropies",
+      "information"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: information."
+  },
+  {
+    "id": "it-l9-273",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Root of x is an example of ____ function.",
+    "options": [
+      "concave",
+      "decreasing",
+      "convex",
+      "increasing"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: concave."
+  },
+  {
+    "id": "it-l9-274",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "x log x is an example of ____ function.",
+    "options": [
+      "concave",
+      "decreasing",
+      "convex",
+      "increasing"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: convex."
+  },
+  {
+    "id": "it-l9-275",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "x² is an example of ____ function.",
+    "options": [
+      "concave",
+      "decreasing",
+      "convex",
+      "increasing"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: convex."
+  },
+  {
+    "id": "it-l9-276",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "x is an example of ____ function.",
+    "options": [
+      "concave",
+      "decreasing",
+      "convex",
+      "increasing"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: increasing."
+  },
+  {
+    "id": "it-l9-277",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "eˣ is an example of",
+    "options": [
+      "concave",
+      "decreasing",
+      "convex",
+      "increasing"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: convex."
+  },
+  {
+    "id": "it-l9-278",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A fair coin is tossed 5 times, what is the probability of getting five tails?",
+    "options": [
+      "0.25",
+      "0.5",
+      "0.125",
+      "0.03125"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: 0.03125."
+  },
+  {
+    "id": "it-l9-279",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The value of a random variable X are 0, 1, 2, 3 and their associated probabilities are 0.17, 0.14, 0.36, 0.33. What is Var(X)?",
+    "options": [
+      "1.13",
+      "1.63",
+      "1.85",
+      "0.39"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: 1.63."
+  },
+  {
+    "id": "it-l9-280",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the probability of getting a sum 10 from two throws of a dice?",
+    "options": [
+      "0.083333",
+      "0.125",
+      "0.111111",
+      "0.166667"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: 0.083333."
+  },
+  {
+    "id": "it-l9-281",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What will be the probability of getting odd numbers if a die is thrown?",
+    "options": [
+      "1/4",
+      "1/2",
+      "2/6",
+      "1/6"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: 1/2."
+  },
+  {
+    "id": "it-l9-282",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the probability of getting an even number when a die is thrown?",
+    "options": [
+      "1/4",
+      "1/2",
+      "2/6",
+      "1/6"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: 1/2."
+  },
+  {
+    "id": "it-l9-283",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the probability of getting the sum as a prime number if two dice are thrown?",
+    "options": [
+      "11/36",
+      "13/36",
+      "21/36",
+      "15/36"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: 13/36."
+  },
+  {
+    "id": "it-l9-284",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "At a certain university 6% of men are over 6 feet tall and 3% of women are over 6 feet tall. The total student population is divided in the ratio 4:3 in favor of women. If a student is selected at random from among all those over 6 feet tall, what is the probability that the student is a woman?",
+    "options": [
+      "0.2104",
+      "0.6102",
+      "0.03",
+      "0.4005"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: 0.6102."
+  },
+  {
+    "id": "it-l9-285",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Let x = a, b, c, d and the corresponding codewords are 10, 00, 11, 110. The bit string 00101111011 is decoded as:",
+    "options": [
+      "baccac",
+      "bacde",
+      "baccd",
+      "badcc"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: baccd."
+  },
+  {
+    "id": "it-l9-286",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Let x = a, b, c, d and the corresponding codewords are 01, 00, 001, 111. The bit string 0011100101 is decoded as:",
+    "options": [
+      "adcc",
+      "bdca",
+      "abcd",
+      "badcc"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: bdca."
+  },
+  {
+    "id": "it-l9-287",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Entropy is measured in",
+    "options": [
+      "Joules",
+      "Bits",
+      "Decibels",
+      "Kilobytes"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Bits."
+  },
+  {
+    "id": "it-l9-288",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The expected value of a discrete random variable X is",
+    "options": [
+      "The most likely value",
+      "The mean",
+      "The probability-weighted average",
+      "The maximum"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: The probability-weighted average."
+  },
+  {
+    "id": "it-l9-289",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "For a fair die, the entropy is maximized when",
+    "options": [
+      "All outcomes are equally likely",
+      "The die is weighted",
+      "There are only odd results",
+      "None of them"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: All outcomes are equally likely."
+  },
+  {
+    "id": "it-l9-290",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Channel coding deals with",
+    "options": [
+      "Reliable transmission",
+      "Compression",
+      "Modulation",
+      "Storage"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Reliable transmission."
+  },
+  {
+    "id": "it-l9-291",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The information content of an event A with probability p(A) is",
+    "options": [
+      "log(p(A))",
+      "-log(p(A))",
+      "p(A)",
+      "-p(A)"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: -log(p(A))."
+  },
+  {
+    "id": "it-l9-292",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which encoding is prefix-free?",
+    "options": [
+      "Huffman code",
+      "Parity code",
+      "ASCII",
+      "BCD"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Huffman code."
+  },
+  {
+    "id": "it-l9-293",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Conditional entropy H(Y|X) is always",
+    "options": [
+      "Larger than H(Y)",
+      "Less than or equal to H(Y)",
+      "Zero",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Less than or equal to H(Y)."
+  },
+  {
+    "id": "it-l9-294",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In an unbiased coin toss, the entropy per toss is",
+    "options": [
+      "0",
+      "0.5",
+      "1",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: 1."
+  },
+  {
+    "id": "it-l9-295",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Channel capacity is achieved when the coding rate",
+    "options": [
+      "equals the channel capacity",
+      "exceeds channel capacity",
+      "is zero",
+      "is less than 0.1"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: equals the channel capacity."
+  },
+  {
+    "id": "it-l9-296",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The total probability theorem helps compute",
+    "options": [
+      "Probabilities for impossible events",
+      "Overall probability based on partitions",
+      "Random variable means",
+      "None of them"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Overall probability based on partitions."
+  },
+  {
+    "id": "it-l9-297",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In Bayes’ rule, the denominator represents",
+    "options": [
+      "Posterior probability",
+      "Marginal probability",
+      "Prior probability",
+      "None of them"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Marginal probability."
+  },
+  {
+    "id": "it-l9-298",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The standard deviation is",
+    "options": [
+      "The square of the mean",
+      "The expectation",
+      "The square root of the variance",
+      "The variance"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: The square root of the variance."
+  },
+  {
+    "id": "it-l9-299",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "One reason that relative entropy is not a true distance is that it is . [Source: Final 2022 (Solved) Q2]",
+    "options": [
+      "symmetric",
+      "non-symmetric",
+      "transitive",
+      "reflexive"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: non-symmetric."
+  },
+  {
+    "id": "it-l9-300",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The maximum value of the binary entropy function: 𝐻(X) = −𝑝 𝑙𝑜𝑔 𝑝 – (1 − 𝑝) 𝑙𝑜𝑔 (1 − 𝑝) equals . [Source: Final 2022 (Solved) Q3]",
+    "options": [
+      "0.5",
+      "1",
+      "1.5",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: 1."
+  },
+  {
+    "id": "it-l9-301",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A dice is rolled and a coin is tossed, the probability that the dice shows an odd number and the coin shows a head is . [Source: Final 2022 (Solved) Q5]",
+    "options": [
+      "1/2",
+      "1/6",
+      "1/3",
+      "1/4"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: 1/4."
+  },
+  {
+    "id": "it-l9-302",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": ", 𝑝(𝑌) = ( 1 , 𝟒 1 , 𝟒 1 𝟒 1 , ) , and 𝐻(X, 𝑌) = 𝟒 𝟐7 𝟖 , What is the value of 𝐻(𝑌|X)? [Source: Final 2022 (Solved) Q8]",
+    "options": [
+      "9/8",
+      "11/8",
+      "13/8",
+      "15/8"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: 13/8."
+  },
+  {
+    "id": "it-l9-303",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If the outcome of one event affects the outcome of another, these events are called events. [Source: Final 2022 (Solved) Q7]",
+    "options": [
+      "complementary",
+      "disjoint",
+      "independent",
+      "dependent"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: dependent."
+  },
+  {
+    "id": "it-l9-304",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Let X = {a, b, c, d} and the corresponding codewords code = {0, 10, 11, 110}. The lengths of these codewords Kraft inequality. [Source: Final 2022 (Solved) Q8]",
+    "options": [
+      "satisfy",
+      "do not satisfy",
+      "greater than",
+      "less than"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: do not satisfy."
+  },
+  {
+    "id": "it-l9-305",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When an experiment is repeated many times, the average number obtained is known as . [Source: Final 2022 (Solved) Q9]",
+    "options": [
+      "variance",
+      "standard deviation",
+      "entropy",
+      "expected value Information Theory"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: expected value Information Theory."
+  },
+  {
+    "id": "it-l9-306",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "distribution has maximum entropy among all distributions. [Source: Final 2022 (Solved) Q12]",
+    "options": [
+      "Normal",
+      "Binomial",
+      "Geometric",
+      "Uniform"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: Uniform."
+  },
+  {
+    "id": "it-l9-307",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If 𝐼(X; 𝑌) = 𝟎, then X and 𝑌 are . [Source: Final 2022 (Solved) Q13]",
+    "options": [
+      "independent",
+      "dependent",
+      "disjoint",
+      "reflexive"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: independent."
+  },
+  {
+    "id": "it-l9-308",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Let X = {𝑎, 𝑏, 𝑐, 𝑑} and 𝑝(𝑥) = {𝟎. 𝟐5, 𝟎. 𝟐5, 𝟎. 𝟐, 𝟎. 𝟑}. The modified CDF of 𝑑 = . [Source: Final 2022 (Solved) Q14]",
+    "options": [
+      "0.375",
+      "0.6",
+      "0.7",
+      "0.85"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: 0.85."
+  },
+  {
+    "id": "it-l9-309",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "By the chain rule, 𝐼(X; 𝑌, 𝑍) = . [Source: Final 2022 (Solved) Q17]",
+    "options": [
+      "𝐼(X; 𝑌|𝑍) + 𝐼(X; 𝑌|𝑍)",
+      "𝐼(X; 𝑌; 𝑍) + 𝐼(𝑌; 𝑍|X)",
+      "𝐼(X; 𝑌; 𝑍) + 𝐼(X; 𝑍|𝑌)",
+      "𝐼(X; 𝑌) + 𝐼(X; 𝑍|𝑌)"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: 𝐼(X; 𝑌) + 𝐼(X; 𝑍|𝑌)."
+  },
+  {
+    "id": "it-l9-310",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Let X = {a, b, c, d} and the corresponding codewords code = {0, 10, 110, 111}. This set of codewords defines code. [Source: Final 2022 (Solved) Q19]",
+    "options": [
+      "singular",
+      "nonsingular",
+      "uniquely decodable",
+      "prefix Information Theory"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: prefix Information Theory."
+  },
+  {
+    "id": "it-l9-311",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Using arithmetic coding, the original message whose tag = 0.2625 is given the following coding scheme: symbols (𝑠) = {𝐴, 𝐵, !} and 𝑝(𝑠) = {𝟎. 𝟐, 𝟎.𝟐, 𝟎. 𝟑}. [Source: Final 2022 (Solved) Q20]",
+    "options": [
+      "ABA!",
+      "AAB!",
+      "BAAB!",
+      "BAB!"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: BAB!."
+  },
+  {
+    "id": "it-l9-312",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The expected code length of the prefix code generated by Huffman coding is enclosed between . [Source: Final 2022 (Solved) Q21]",
+    "options": [
+      "𝐻(X) 𝑎𝑛𝑑 𝐻(X) + 1",
+      "𝐻(X) + 1 𝑎𝑛𝑑 𝐻(X) + 𝟐",
+      "𝐻(X) 𝑎𝑛𝑑 𝐻(X) + 𝟐",
+      "𝐻(X) 𝑎𝑛𝑑 𝐻(X) + 𝟑"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: 𝐻(X) 𝑎𝑛𝑑 𝐻(X) + 1."
+  },
+  {
+    "id": "it-l9-313",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Let the probability distribution of X be {0.25, 0.25, 0.2, 0.15, 0.15}. Huffman coding can generate the following ternary code . [Source: Final 2022 (Solved) Q22]",
+    "options": [
+      "{11, 12, 01, 012, 011}",
+      "{1, 2, 00, 01, 02}",
+      "{210, 211, 10, 11, 012}",
+      "{00, 01, 012, 12, 210}"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: {1, 2, 00, 01, 02}."
+  },
+  {
+    "id": "it-l9-314",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In Huffman coding, when we pick two symbols to generate a new parent node. The probability of this parent node equals the of the probabilities of these two symbols. [Source: Final 2022 (Solved) Q24]",
+    "options": [
+      "multiplication",
+      "division",
+      "summation",
+      "difference"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: summation."
+  },
+  {
+    "id": "it-l9-315",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A channel is if its current output depends only on the current input and not on any previous inputs. [Source: Final 2022 (Solved) Q26]",
+    "options": [
+      "symmetric",
+      "weakly symmetric",
+      "memoryless",
+      "discrete Information Theory"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: memoryless."
+  },
+  {
+    "id": "it-l9-316",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Adding encoder and decoder around a noisy channel to turn it into a reliable channel is a solution. [Source: Final 2022 (Solved) Q28]",
+    "options": [
+      "physical",
+      "mathematical",
+      "system",
+      "statistical"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: system."
+  },
+  {
+    "id": "it-l9-317",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A channel is if every row of the transition matrix is a permutation of every other row and all the column sums are equal. [Source: Final 2022 (Solved) Q29]",
+    "options": [
+      "discrete",
+      "memoryless",
+      "weakly symmetric",
+      "symmetric"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: weakly symmetric."
+  },
+  {
+    "id": "it-l9-318",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Channel capacity equals the maximum over all input distributions of the . [Source: Final 2022 (Solved) Q30]",
+    "options": [
+      "mutual information",
+      "relative entropy",
+      "joint entropy",
+      "conditional entropy Information Theory True/False:"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: mutual information."
+  },
+  {
+    "id": "it-l10-319",
+    "subjectId": "information-theory",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The channel capacity of a noisy typewriter channel = bits per transmission [Source: Final 2023 (Solved) Q1]",
+    "options": [
+      "log 8",
+      "log 13",
+      "log 16",
+      "log 26"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: log 13."
+  },
+  {
+    "id": "it-l10-320",
+    "subjectId": "information-theory",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Let the probability distribution of X be {1/3, 1/3, 1/3} and the corresponding codewords are {0, 10, 11}. The expected length of this code is . [Source: Final 2023 (Solved) Q3]",
+    "options": [
+      "1.25",
+      "1.33",
+      "1.66",
+      "1.75"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: 1.66."
+  },
+  {
+    "id": "it-l10-321",
+    "subjectId": "information-theory",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The expected number of extra bits required to represent the random variable using a distribution other than the true distribution is . [Source: Final 2023 (Solved) Q11]",
+    "options": [
+      "entropy",
+      "conditional entropy",
+      "joint entropy",
+      "relative entropy"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: relative entropy."
+  },
+  {
+    "id": "it-l10-322",
+    "subjectId": "information-theory",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A measure of the spread out of the values from the mean is known as . [Source: Final 2023 (Solved) Q12]",
+    "options": [
+      "entropy",
+      "relative entropy",
+      "expected value",
+      "variance"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: variance."
+  },
+  {
+    "id": "it-l10-323",
+    "subjectId": "information-theory",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The conditional entropy of X given a particular value of 𝑌 (𝐻(X|𝑌 = 𝑦)) 𝐻(X). [Source: Final 2023 (Solved) Q13]",
+    "options": [
+      "=",
+      "<",
+      ">",
+      "either",
+      ",",
+      ", or (C)"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: <."
+  },
+  {
+    "id": "it-l10-324",
+    "subjectId": "information-theory",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If two events cannot both occur at the same time, these events are . [Source: Final 2023 (Solved) Q15]",
+    "options": [
+      "independent",
+      "dependent",
+      "disjoint",
+      "complementary"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: disjoint."
+  },
+  {
+    "id": "it-l10-325",
+    "subjectId": "information-theory",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Adding a better insulation to the cable to turn it into a reliable channel is a [Source: Final 2023 (Solved) Q19]",
+    "options": [
+      "statistical",
+      "mathematical",
+      "physical",
+      "system"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: physical."
+  },
+  {
+    "id": "it-l10-326",
+    "subjectId": "information-theory",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The average code length of the code produced by Shannon-Fano-Elias coding is enclosed between . [Source: Final 2023 (Solved) Q28]",
+    "options": [
+      "𝐻(X) 𝑎𝑛𝑑 𝐻(X) + 1",
+      "𝐻(X) + 1 𝑎𝑛𝑑 𝐻(X) + 𝟐",
+      "𝐻(X) 𝑎𝑛𝑑 𝐻(X) + 𝟐",
+      "𝐻(X) 𝑎𝑛𝑑 𝐻(X) + 𝟑"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: 𝐻(X) + 1 𝑎𝑛𝑑 𝐻(X) + 𝟐."
+  },
+  {
+    "id": "it-l10-327",
+    "subjectId": "information-theory",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A function that assigns a non-negative real number to each outcome of a random experiment is………... [Source: Final 2024 (Solved) Q1]",
+    "options": [
+      "a sample space",
+      "an event",
+      "a probability measure",
+      "an expected value"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: a probability measure."
+  },
+  {
+    "id": "it-l10-328",
+    "subjectId": "information-theory",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The binary entropy function, H(X) = - p log p - (1-p) log (1 - p) represents a ...... function [Source: Final 2024 (Solved) Q2]",
+    "options": [
+      "convex",
+      "concave",
+      "convex in one interval and concave in another",
+      "none of these"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: concave."
+  },
+  {
+    "id": "it-l10-329",
+    "subjectId": "information-theory",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A certain medical test is designed to detect a rare disease with only 1% of people suffers from that disease. If the probability of testing positive given that a person has the disease is 95% while the probability of testing negative given that a person does not have the disease is 90%. What is the total probability of testing positive? [Source: Final 2024 (Solved) Q3]",
+    "options": [
+      "0.0543",
+      "0.1085",
+      "0.1628",
+      "0.217 2 | P a g e Information Theory"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: 0.1085."
+  },
+  {
+    "id": "it-l10-330",
+    "subjectId": "information-theory",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Using the same probabilities as in the previous question, a randomly selected person takes the test and tests positive. What is the probability that this person actually has the disease? [Source: Final 2024 (Solved) Q4]",
+    "options": [
+      "0.068",
+      "0.078",
+      "0.088",
+      "0.098"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: 0.088."
+  },
+  {
+    "id": "it-l10-331",
+    "subjectId": "information-theory",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Let X = (a, b, c, [Source: Final 2024 (Solved) Q13]",
+    "options": [
+      "and the corresponding codewords code_1 = (0, 10, 11, 110). The lengths of these Codewords ......... Kraft inequality.",
+      "satisfy",
+      "do not satisfy",
+      "greater than",
+      "less than"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: do not satisfy."
+  },
+  {
+    "id": "it-l10-332",
+    "subjectId": "information-theory",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If (X; Y) = 0, then X and Y are …….. [Source: Final 2024 (Solved) Q14]",
+    "options": [
+      "independent",
+      "dependent",
+      "disjoint",
+      "reflexive"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: independent."
+  },
+  {
+    "id": "it-l10-333",
+    "subjectId": "information-theory",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Let the probability distribution of X be (1/2, 1/4, 1/8, 111) and the corresponding codewords are (01, 10, 11, 000, 001), The expected length of this code is ……….. [Source: Final 2024 (Solved) Q19]",
+    "options": [
+      "1.5",
+      "1.75",
+      "2",
+      "2.25 6 | P a g e Information Theory"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: 2.25 6 | P a g e Information Theory."
+  },
+  {
+    "id": "it-l10-334",
+    "subjectId": "information-theory",
+    "lecture": 10,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A channel is .......... if all the rows of the transition matrix are permutations of each other and so are the columns. [Source: Final 2024 (Solved) Q28]",
+    "options": [
+      "discrete",
+      "memoryless",
+      "weakly symmetric",
+      "symmetric"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: symmetric."
+  },
+  {
+    "id": "it-l6-335",
+    "subjectId": "information-theory",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If I(X; Y ) = 0, this indicates that: [Source: Midterm & Quizzes Q2]",
+    "options": [
+      "I(X; Y ) is undefined",
+      "There is no uncertainty in X",
+      "X and Y are dependent",
+      "X and Y are independent"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: X and Y are independent."
+  },
+  {
+    "id": "it-l6-336",
+    "subjectId": "information-theory",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Conditional entropy is . . . [Source: Midterm & Quizzes Q3]",
+    "options": [
+      "non-symmetric",
+      "symmetric",
+      "reflexive",
+      "negative"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: non-symmetric."
+  },
+  {
+    "id": "it-l6-337",
+    "subjectId": "information-theory",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The loss of uncertainty in an event is equal to what? [Source: Midterm & Quizzes Q4]",
+    "options": [
+      "A gain in information",
+      "A random guess",
+      "An irrelevant outcome",
+      "A decrease in knowledge"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: A gain in information."
+  },
+  {
+    "id": "it-l6-338",
+    "subjectId": "information-theory",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Kullback-Leibler distance is another name for . . . [Source: Midterm & Quizzes Q6]",
+    "options": [
+      "entropy",
+      "relative entropy",
+      "mutual information",
+      "joint entropy"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: relative entropy."
+  },
+  {
+    "id": "it-l6-339",
+    "subjectId": "information-theory",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If a random variable X has a uniform distribution over n elements, what is its entropy? [Source: Midterm & Quizzes Q7]",
+    "options": [
+      "n",
+      "log n",
+      "0",
+      "log(n −1)"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: log n."
+  },
+  {
+    "id": "it-l6-340",
+    "subjectId": "information-theory",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The average number of bits that represent a random variable using the approximate distribution (q) instead of the true distribution (p) is . . . [Source: Midterm & Quizzes Q8]",
+    "options": [
+      "cross entropy",
+      "entropy",
+      "conditional entropy",
+      "relative entropy"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: cross entropy."
+  },
+  {
+    "id": "it-l6-341",
+    "subjectId": "information-theory",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following is the correct interpretation of conditional entropy H(X|Y )? [Source: Midterm & Quizzes Q9]",
+    "options": [
+      "It indicates the certainty of Y when X is known",
+      "It measures the total uncertainty of both variables",
+      "It quantifies the uncertainty remaining about X after knowing Y",
+      "It represents the joint uncertainty of X and Y"
+    ],
+    "answer": 2,
+    "explanation": "الإجابة الصحيحة: It quantifies the uncertainty remaining about X after knowing Y."
+  },
+  {
+    "id": "it-l6-342",
+    "subjectId": "information-theory",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following statements about the binary entropy function H(p) is true? [Source: Midterm & Quizzes Q11]",
+    "options": [
+      "It is linear",
+      "It is a concave function",
+      "It is always increasing",
+      "It decreases with increasing p"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: It is a concave function."
+  },
+  {
+    "id": "it-l6-343",
+    "subjectId": "information-theory",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is a random variable? [Source: Midterm & Quizzes Q12]",
+    "options": [
+      "A method for calculating probabilities",
+      "A function from sample space to a number system",
+      "A collection of events",
+      "A fixed number"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: A function from sample space to a number system."
+  },
+  {
+    "id": "it-l6-344",
+    "subjectId": "information-theory",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If the joint distribution p(x, y) is equal to the product of the marginal distributions p(x)p(y), then: [Source: Midterm & Quizzes Q13]",
+    "options": [
+      "I(X; Y ) = H(X) + H(Y )",
+      "I(X; Y ) is maximized",
+      "D(p||q) is undefined",
+      "I(X; Y ) = 0"
+    ],
+    "answer": 3,
+    "explanation": "الإجابة الصحيحة: I(X; Y ) = 0."
+  },
+  {
+    "id": "it-l6-345",
+    "subjectId": "information-theory",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does an entropy filter measure in an image? [Source: Midterm & Quizzes Q15]",
+    "options": [
+      "Texture complexity",
+      "Pixel count 3",
+      "Color intensity",
+      "Brightness"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: Texture complexity."
+  },
+  {
+    "id": "it-l6-346",
+    "subjectId": "information-theory",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": ". . . is a measure of the amount of information that one random variable contains about another random variable. [Source: Midterm & Quizzes Q16]",
+    "options": [
+      "Entropy",
+      "Mutual information",
+      "Joint entropy",
+      "Relative entropy"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Mutual information."
+  },
+  {
+    "id": "it-l6-347",
+    "subjectId": "information-theory",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the central problem in information theory? [Source: Midterm & Quizzes Q17]",
+    "options": [
+      "Efficient data storage",
+      "Efficient and reliable transmission of data",
+      "Image processing",
+      "Data visualization"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: Efficient and reliable transmission of data."
+  },
+  {
+    "id": "it-l6-348",
+    "subjectId": "information-theory",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which of the following outcomes would result in zero entropy? [Source: Midterm & Quizzes Q18]",
+    "options": [
+      "An unfair coin that always lands on tails",
+      "A fair coin",
+      "A biased coin with two outcomes",
+      "A standard six-sided die"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: An unfair coin that always lands on tails."
+  },
+  {
+    "id": "it-l6-349",
+    "subjectId": "information-theory",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "According to Jensen’s inequality, if f is a convex function, then: [Source: Midterm & Quizzes Q19]",
+    "options": [
+      "E[f(X)] ≥f(E[X])",
+      "None of the above",
+      "E[f(X)] = f(E[X])",
+      "E[f(X)] ≤f(E[X])"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: E[f(X)] ≥f(E[X])."
+  },
+  {
+    "id": "it-l6-350",
+    "subjectId": "information-theory",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If a random variable has a variance of zero, what can be concluded about its values? [Source: Midterm & Quizzes Q20]",
+    "options": [
+      "They all have the same value",
+      "The expected value is undefined",
+      "They are all different",
+      "They are evenly distributed 4"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: They all have the same value."
+  },
+  {
+    "id": "it-l6-351",
+    "subjectId": "information-theory",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "For a fair coin, the entropy is: [Source: Midterm & Quizzes Q24]",
+    "options": [
+      "2 bits",
+      "1 bit",
+      "0 bits",
+      "0.5 bits"
+    ],
+    "answer": 1,
+    "explanation": "الإجابة الصحيحة: 1 bit."
+  },
+  {
+    "id": "it-l6-352",
+    "subjectId": "information-theory",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What does conditional probability measure? 5 [Source: Midterm & Quizzes Q25]",
+    "options": [
+      "The probability of an event occurring after another event has occurred",
+      "The probability of two events occurring simultaneously",
+      "The probability of an event being impossible",
+      "The probability of an event without any conditions"
+    ],
+    "answer": 0,
+    "explanation": "الإجابة الصحيحة: The probability of an event occurring after another event has occurred."
+  },
+  {
+    "id": "it-l1-353",
+    "subjectId": "information-theory",
+    "lecture": 1,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The purpose of using an entropy filter in image processing is to ---------------. [Source: Final 2025 Q2]",
+    "options": [
+      "enhance brightness",
+      "reduce noise",
+      "extract texture information",
+      "compress image size"
+    ],
+    "answer": 2,
+    "explanation": "يقيس مرشح الإنتروبيا العشوائية المحلية في الصورة ويُستخدم لاستخلاص معلومات النسيج (Texture information)."
+  },
+  {
+    "id": "it-l1-354",
+    "subjectId": "information-theory",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "For a biased coin with probabilities {0.99, 0.01}, how much information is gained when tails (less common) occurs? [Source: Final 2025 Q3]",
+    "options": [
+      "0.014 bits",
+      "6.644 bits",
+      "1 bit",
+      "0 bits"
+    ],
+    "answer": 1,
+    "explanation": "كمية المعلومات لحدث احتماله $0.01$ هي $I = -\\log_2(0.01) = \\log_2(100) \\approx 6.644$ بت."
+  },
+  {
+    "id": "it-l1-355",
+    "subjectId": "information-theory",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In a scenario where a source produces three outcomes with probabilities {0.5, 0.3, 0.2}, what is the impact on entropy if the probabilities become {0.33, 0.33, 0.34}? [Source: Final 2025 Q4]",
+    "options": [
+      "Entropy increases",
+      "Entropy decreases",
+      "Entropy remains the same",
+      "Cannot be determined"
+    ],
+    "answer": 0,
+    "explanation": "تصل الإنتروبيا لقيمتها العظمى عند التوزيع المنتظم، لذا بالاقتراب من التساوي تزداد الإنتروبيا."
+  },
+  {
+    "id": "it-l3-356",
+    "subjectId": "information-theory",
+    "lecture": 3,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Let $p(x) = \\{\\frac{1}{2}, \\frac{1}{4}, \\frac{1}{8}, \\frac{1}{8}\\}$, $p(y) = \\{\\frac{1}{4}, \\frac{1}{4}, \\frac{1}{4}, \\frac{1}{4}\\}$, and $H(X, Y) = \\frac{27}{8}$. What is value of $H(Y|X)$? [Source: Final 2025 Q8]",
+    "options": [
+      "9/8",
+      "11/8",
+      "13/8",
+      "15/8"
+    ],
+    "answer": 2,
+    "explanation": "نحسب $H(X) = \\frac{1}{2}(1) + \\frac{1}{4}(2) + \\frac{2}{8}(3) = \\frac{7}{4} = \\frac{14}{8}$، إذن $H(Y|X) = H(X,Y) - H(X) = \\frac{27}{8} - \\frac{14}{8} = \\frac{13}{8}$."
+  },
+  {
+    "id": "it-l2-357",
+    "subjectId": "information-theory",
+    "lecture": 2,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "Let $X = \\{a, b, c\\}$, $p(x) = \\{\\frac{1}{2}, \\frac{1}{4}, \\frac{1}{4}\\}$, and $q(x) = \\{\\frac{1}{3}, \\frac{1}{3}, \\frac{1}{3}\\}$, then $D(p||q) =$ ---------------. [Source: Final 2025 Q9]",
+    "options": [
+      "0.065",
+      "0.075",
+      "0.085",
+      "0.095"
+    ],
+    "answer": 2,
+    "explanation": "$D(p||q) = \\frac{1}{2}\\log_2\\frac{3}{2} + \\frac{1}{4}\\log_2\\frac{3}{4} + \\frac{1}{4}\\log_2\\frac{3}{4} = \\frac{1}{2}\\log_2\\frac{9}{8} \\approx 0.085$ بت."
+  },
+  {
+    "id": "it-l2-358",
+    "subjectId": "information-theory",
+    "lecture": 2,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "If $p(A) = 0.4$ and $p(B|A) = 0.5$, what is $p(A, B)$? [Source: Final 2025 Q10]",
+    "options": [
+      "0.2",
+      "0.4",
+      "0.5",
+      "0.9"
+    ],
+    "answer": 0,
+    "explanation": "من تعريف الاحتمال المشترك: $p(A, B) = p(A) \\cdot p(B|A) = 0.4 \\times 0.5 = 0.2$."
+  },
+  {
+    "id": "it-l3-359",
+    "subjectId": "information-theory",
+    "lecture": 3,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "The uncertainty about the channel input, $X$, that is resolved by observing the channel output, $Y$, is ---------------. [Source: Final 2025 Q13]",
+    "options": [
+      "$H(X|Y)$",
+      "$H(Y|X)$",
+      "$H(X, Y)$",
+      "$I(X; Y)$"
+    ],
+    "answer": 3,
+    "explanation": "المعلومات المتبادلة $I(X; Y) = H(X) - H(X|Y)$ تمثل مقدار عدم اليقين عن $X$ الذي يُزال بملاحظة $Y$."
+  },
+  {
+    "id": "it-l3-360",
+    "subjectId": "information-theory",
+    "lecture": 3,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "The conditional entropy of $X$ given a particular value of $Y$, $H(X|Y = y)$ --------------- $H(X)$. [Source: Final 2025 Q14]",
+    "options": [
+      "equals",
+      "less than",
+      "greater than",
+      "either (A), (B), or (C)"
+    ],
+    "answer": 3,
+    "explanation": "على عكس المتوسط $H(X|Y) \\le H(X)$، قد تكون $H(X|Y=y)$ لقيمة محددة $y$ مساوية أو أصغر أو أكبر من $H(X)$."
+  },
+  {
+    "id": "it-l7-361",
+    "subjectId": "information-theory",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Let $X = \\{a, b, c, d\\}$ and $p(x) = \\{0.25, 0.25, 0.2, 0.3\\}$. The modified CDF of $d =$ ---------------. [Source: Final 2025 Q18]",
+    "options": [
+      "0.375",
+      "0.6",
+      "0.7",
+      "0.85"
+    ],
+    "answer": 3,
+    "explanation": "في ترميز شانون-فانو-إلياس، $\\bar{F}(d) = \\sum_{x < d} p(x) + \\frac{1}{2}p(d) = (0.25+0.25+0.2) + 0.15 = 0.85$."
+  },
+  {
+    "id": "it-l4-362",
+    "subjectId": "information-theory",
+    "lecture": 4,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "By the chain rule, $I(X; Y, Z) =$ ---------------. [Source: Final 2025 Q20]",
+    "options": [
+      "$I(X; Y; Z) + I(X; Y|Z)$",
+      "$I(X; Y, Z) + I(Y; Z|X)$",
+      "$I(X; Y; Z) + I(X; Z|Y)$",
+      "$I(X; Y) + I(X; Z|Y)$"
+    ],
+    "answer": 3,
+    "explanation": "قاعدة السلسلة للمعلومات المتبادلة هي $I(X; Y, Z) = I(X; Y) + I(X; Z|Y)$."
+  },
+  {
+    "id": "it-l2-363",
+    "subjectId": "information-theory",
+    "lecture": 2,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In machine learning, if the true distribution $p$ is one-hot encoded, what does the cross entropy loss approach when the predicted probability for the true class approaches 1? [Source: Final 2025 Q21]",
+    "options": [
+      "Infinity",
+      "The average of all predicted probabilities",
+      "One",
+      "Zero"
+    ],
+    "answer": 3,
+    "explanation": "عندما يقترب الاحتمال المتوقع للفئة الصحيحة من $1$، تقترب خسارة الإنتروبيا المتقاطعة $-\\log(1)$ من الصفر."
+  },
+  {
+    "id": "it-l9-364",
+    "subjectId": "information-theory",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Let $\\mathcal{X} = \\mathcal{Y} = \\{0, 1, 2\\}$ and the transition matrix of the channel $p(y|x) = [\\frac{1}{2}\\ \\frac{1}{2}\\ 0;\\ 0\\ \\frac{1}{2}\\ \\frac{1}{2};\\ \\frac{1}{2}\\ 0\\ \\frac{1}{2}]$. The channel capacity equals --------------- bits per transmission. [Source: Final 2025 Q30]",
+    "options": [
+      "0.24",
+      "0.46",
+      "0.58",
+      "0.72"
+    ],
+    "answer": 2,
+    "explanation": "القناة متماثلة وحجم المخرج $3$، إذن $C = \\log_2(3) - H(1/2, 1/2, 0) = 1.585 - 1 \\approx 0.58$ بت."
+  },
+  {
+    "id": "it-l1-365",
+    "subjectId": "information-theory",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "True or False: Information theory provides a framework for understanding the limits of data compression and error correction. [Source: Final 2025 Q31]",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "صحيح؛ تحدد نظرية المعلومات الحدود النظرية لضغط البيانات (إنتروبيا المصدر) وتصحيح الأخطاء (سعة القناة)."
+  },
+  {
+    "id": "it-l1-366",
+    "subjectId": "information-theory",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "True or False: Less common outcomes provide more information when they occur. [Source: Final 2025 Q32]",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "صحيح؛ كلما قل الاحتمال $p(x)$ زادت كمية المعلومات $I(x) = -\\log_2 p(x)$."
+  },
+  {
+    "id": "it-l1-367",
+    "subjectId": "information-theory",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "True or False: If a random variable has a high variance, its values are closely clustered around the mean. [Source: Final 2025 Q33]",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "خطأ؛ التباين المرتفع يعني تشتت القيم بعيداً عن المتوسط، وليس تجمعها بالقرب منه."
+  },
+  {
+    "id": "it-l3-368",
+    "subjectId": "information-theory",
+    "lecture": 3,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "True or False: If X and Y are independent random variables, then $H(X, Y) = H(X) + H(Y)$. [Source: Final 2025 Q34]",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "صحيح؛ عند استقلال المتغيرين يصبح $H(Y|X) = H(Y)$ ومن ثم $H(X, Y) = H(X) + H(Y)$."
+  },
+  {
+    "id": "it-l4-369",
+    "subjectId": "information-theory",
+    "lecture": 4,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "True or False: The entropy of a collection of random variables is the sum of the conditional entropies. [Source: Final 2025 Q35]",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "صحيح؛ وفق قاعدة السلسلة للإنتروبيا $H(X_1, \\dots, X_n) = \\sum_{i=1}^n H(X_i | X_{i-1}, \\dots, X_1)$."
+  },
+  {
+    "id": "it-l3-370",
+    "subjectId": "information-theory",
+    "lecture": 3,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "True or False: $H(X|Y) \\le H(X)$. [Source: Final 2025 Q36]",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "صحيح؛ المعرفة المسبقة (Conditioning) لا تزيد من متوسط الإنتروبيا أبداً."
+  },
+  {
+    "id": "it-l4-371",
+    "subjectId": "information-theory",
+    "lecture": 4,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "True or False: If $X \\to Y \\to Z$, then $I(X; Y) < I(X; Z)$. [Source: Final 2025 Q37]",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "خطأ؛ وفق متباينة معالجة البيانات (Data Processing Inequality) فإن $I(X; Y) \\ge I(X; Z)$."
+  },
+  {
+    "id": "it-l2-372",
+    "subjectId": "information-theory",
+    "lecture": 2,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "True or False: The cross entropy between two distributions can be less than the entropy of the true distribution. [Source: Final 2025 Q38]",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "خطأ؛ الإنتروبيا المتقاطعة تساوي $H(p) + D(p||q) \\ge H(p)$ دائماً لأن $D(p||q) \\ge 0$."
+  },
+  {
+    "id": "it-l6-373",
+    "subjectId": "information-theory",
+    "lecture": 6,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "True or False: Huffman codes are optimal symbol codes. [Source: Final 2025 Q39]",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "صحيح؛ تحقق أكواد هوفمان أقل متوسط طول ممكن بين جميع الأكواد الخالية من البادئات للرموز الفردية."
+  },
+  {
+    "id": "it-l7-374",
+    "subjectId": "information-theory",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "True or False: In arithmetic coding, each single source symbol is mapped to a tag. [Source: Final 2025 Q40]",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "خطأ؛ في الترميز الحسابي تُحوَّل الرسالة بأكملها (تسلسل الرموز) إلى وسم (Tag) واحد في الفترة $[0, 1)$ وليس كل رمز منفرداً."
   }
 ]

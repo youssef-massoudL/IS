@@ -69,6 +69,7 @@ const KIND_KEYWORDS = {
   solution: ["حل", "إجابة", "اجابة", "solved", "solution", "answers"],
   review: ["مراجعة", "مراجعات", "ميدترم", "midterm", "revision", "شامل"],
   book: ["كتاب", "كتب", "book", "مرجع", "reference"],
+  section: ["سكشن", "سكاشن", "معمل", "عملي", "section", "sections", "lab", "labs", "sql"],
 };
 
 const REVIEW_RANGE_PATTERNS = [
@@ -94,11 +95,12 @@ const ARABIC_ORDINALS = [
   ["الاول", 1],
 ];
 
-const VALID_KINDS = new Set(["lecture", "summary", "questions", "solution", "review", "book"]);
+const VALID_KINDS = new Set(["lecture", "summary", "questions", "solution", "review", "book", "section"]);
 
 function isReviewItem(subjectId, sectionId, item, haystack) {
   if (item.midtermReview === false) return false;
   if (item.midtermReview === true) return true;
+  if (sectionId === "sections" || sectionId === "labs") return false;
   if (item.lectureLocked === true && Number.isInteger(item.lecture) && item.lecture > 0 && sectionId !== "midterm-revision") {
     return false;
   }
@@ -140,6 +142,10 @@ function detectLectureSpan(item, subjectId, sectionId, haystack) {
 }
 
 function inferKind(sectionId, haystack) {
+  if (sectionId === "sections" || sectionId === "labs") {
+    return "section";
+  }
+
   if (hasAny(haystack, ["book", "books", "كتاب", "كتب", "reference", "مرجع", "مراجع"])) {
     return "book";
   }

@@ -411,6 +411,12 @@
       sessionAgainIds.splice(againIdx, 1);
     }
     dispatchUpdated({ source: "rate", rating: rating });
+    window.HubAnalytics?.trackEvent?.("flashcard_rate", {
+      subject_id: ui.subjectId,
+      rating: rating,
+      was_new: wasNew,
+      interval_days: record.intervalDays,
+    });
     return record;
   }
 
@@ -766,6 +772,11 @@
     } else {
       ui.lecture = select.value || "all";
     }
+    window.HubAnalytics?.trackEvent?.("flashcard_filter", {
+      subject_id: ui.subjectId,
+      lecture: ui.lecture,
+      scope: ui.scope,
+    });
     resetSession();
     paint();
   }
