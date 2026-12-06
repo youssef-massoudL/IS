@@ -449,10 +449,11 @@ if (GUIDES_DIR && fs.existsSync(GUIDES_DIR)) {
 }
 
 const indexHtml = fs.existsSync(INDEX) ? fs.readFileSync(INDEX, "utf8") : "";
+const indexHtmlStable = indexHtml.replace(/\r\n?/g, "\n");
 
 const buildVersion = crypto
   .createHash("sha1")
-  .update(JSON.stringify({ hubId, registry, manifest, schedule, questions, examStats, glossary, ocrIndex, ocrSidecars, guidesIndex, guidesMap, indexHtml }))
+  .update(JSON.stringify({ hubId, registry, manifest, schedule, questions, examStats, glossary, ocrIndex, ocrSidecars, guidesIndex, guidesMap, indexHtml: indexHtmlStable }))
   .digest("hex")
   .slice(0, 10);
 
