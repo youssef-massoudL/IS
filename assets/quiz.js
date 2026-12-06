@@ -131,6 +131,7 @@
     retryFeedback: null,
     finishConfirm: false,
     resultFilter: "wrong",
+    customOpen: typeof window !== "undefined" && window.innerWidth > 720,
   };
   var timerId = null;
   var examKeysBound = false;
@@ -783,6 +784,16 @@
     container.__quizBound = true;
     container.addEventListener("click", onClick);
     container.addEventListener("change", onChange);
+    container.addEventListener(
+      "toggle",
+      function (event) {
+        var details = event.target;
+        if (details && details.matches && details.matches("[data-quiz-custom-details]")) {
+          ui.customOpen = details.open;
+        }
+      },
+      true,
+    );
     if (!examKeysBound) {
       examKeysBound = true;
       document.addEventListener("keydown", onExamKeydown);
@@ -933,18 +944,35 @@
           matchingMistakes +
           " سؤال للمراجعة</span></span></button>"
         : "") +
-      "</div></section>";
-    return (
-      '<div class="quiz-builder">' +
-      presetsHtml +
+      "</div>" +
+      (canResume
+        ? '<button type="button" class="btn quiz-resume-btn" data-quiz-action="resume">استكمل الجلسة السابقة</button>'
+        : "") +
+      "</section>";
+    var subjectRail =
       '<section class="quiz-panel">' +
-      "<h3>1. اختر المادة</h3>" +
-      '<div class="qchips">' +
+      "<h3>المادة</h3>" +
+      '<div class="qchips quiz-subject-rail">' +
       subjectChips() +
       "</div>" +
-      "</section>" +
+      "</section>";
+    return (
+      '<div class="quiz-builder">' +
+      subjectRail +
+      presetsHtml +
+      '<details class="quiz-custom-details" data-quiz-custom-details' +
+      (ui.customOpen ? " open" : "") +
+      ">" +
+      '<summary class="quiz-custom-summary">' +
+      '<span class="quiz-custom-title">إعدادات مخصصة</span>' +
+      '<span class="quiz-custom-meta">' +
+      pool.length +
+      " سؤال متاح</span>" +
+      '<span class="ci-summary-chevron" aria-hidden="true">▾</span>' +
+      "</summary>" +
+      '<div class="quiz-custom-body">' +
       '<section class="quiz-panel">' +
-      "<h3>2. نطاق المحاضرات</h3>" +
+      "<h3>1. نطاق المحاضرات</h3>" +
       '<div class="qchips">' +
       lectureChips() +
       "</div>" +
@@ -961,7 +989,7 @@
       "أسئلة الامتحانات السابقة فقط</button>" +
       "</div></section>" +
       '<section class="quiz-panel quiz-two-col">' +
-      "<div><h3>3. مستوى الصعوبة</h3><div class=\"qchips\">" +
+      "<div><h3>2. مستوى الصعوبة</h3><div class=\"qchips\">" +
       configChips(
         Object.keys(DIFFICULTY_LABELS).map(function (value) {
           return { value: value, label: DIFFICULTY_LABELS[value] };
@@ -970,7 +998,7 @@
         "difficulty",
       ) +
       "</div></div>" +
-      "<div><h3>4. عدد الأسئلة</h3><div class=\"qchips\">" +
+      "<div><h3>3. عدد الأسئلة</h3><div class=\"qchips\">" +
       configChips(
         Object.keys(COUNT_LABELS).map(function (value) {
           return { value: value, label: COUNT_LABELS[value] };
@@ -981,7 +1009,7 @@
       "</div></div>" +
       "</section>" +
       '<section class="quiz-panel quiz-two-col">' +
-      "<div><h3>5. نمط الاختبار</h3><div class=\"qchips\">" +
+      "<div><h3>4. نمط الاختبار</h3><div class=\"qchips\">" +
       configChips(
         Object.keys(MODE_LABELS).map(function (value) {
           return { value: value, label: MODE_LABELS[value] };
@@ -990,7 +1018,7 @@
         "mode",
       ) +
       "</div></div>" +
-      "<div><h3>6. إظهار الإجابات</h3><div class=\"qchips\">" +
+      "<div><h3>5. إظهار الإجابات</h3><div class=\"qchips\">" +
       configChips(
         Object.keys(REVEAL_LABELS).map(function (value) {
           return {
@@ -1008,6 +1036,7 @@
       (ui.config.shuffle ? "checked" : "") +
       "><span>خلط الأسئلة عشوائيًا</span></label>" +
       "</div>" +
+      "</div></details>" +
       '<div class="quiz-summary">' +
       "<div><strong>" +
       pool.length +
@@ -1020,9 +1049,6 @@
       ">" +
       ICONS.play +
       "<span>ابدأ الآن</span></button>" +
-      (canResume
-        ? '<button type="button" class="btn" data-quiz-action="resume">استكمل الجلسة السابقة</button>'
-        : "") +
       "</div>" +
       "</div>" +
       (ui.config.examsOnly && !pool.length
@@ -1276,7 +1302,7 @@
       '<span class="chip">محاضرة ' +
       esc(entry.lecture) +
       "</span>" +
-      '<span class="chip">' +
+      '<span class="chip is-secondary-badge">' +
       esc(entry.examType) +
       "</span>" +
       '<span class="chip is-wrong">للمراجعة · أخطأت ' +
@@ -1508,9 +1534,13 @@
           "</div></div>" +
           "</div>"
         : "";
-    var tools =
-      '<div class="quiz-tools">' +
-      '<button type="button" class="btn btn-sm btn-primary" data-quiz-action="open-sync">' +
+    var moreMenu =
+      '<details class="hub-more-menu mistakes-more-menu">' +
+      '<summary class="hub-more-summary" aria-label="خيارات إضافية">' +
+      '<span class="hub-more-dots" aria-hidden="true">⋯</span>' +
+      "</summary>" +
+      '<div class="hub-more-panel">' +
+      '<button type="button" class="btn btn-sm" data-quiz-action="open-sync">' +
       ICONS.sync +
       "<span>نقل تقدمي للموبايل</span></button>" +
       '<button type="button" class="btn btn-sm" data-quiz-action="export">' +
@@ -1519,11 +1549,17 @@
       '<button type="button" class="btn btn-sm" data-quiz-action="import">' +
       ICONS.upload +
       "<span>استيراد</span></button>" +
+      "</div></details>";
+    var sortChips =
+      '<div class="qchips mistakes-sort-inline">' +
+      '<span class="mistakes-sort-label">ترتيب</span>' +
+      '<button type="button" class="qchip' +
+      (ui.mistakesSort === "recent" ? " is-active" : "") +
+      '" data-quiz-action="mistakes-sort" data-value="recent">الأحدث</button>' +
+      '<button type="button" class="qchip' +
+      (ui.mistakesSort === "exam-freq" ? " is-active" : "") +
+      '" data-quiz-action="mistakes-sort" data-value="exam-freq">الأكثر تكراراً في الامتحانات</button>' +
       "</div>";
-    var toolsTop =
-      ui.mistakesView === "corrected"
-        ? '<div class="mistakes-tools-top">' + tools + "</div>"
-        : "";
     var activeList = viewEntries.map(renderMistakeCard).join("");
     var correctedList = renderCorrectedGroups(viewEntries);
     var isEmpty = !viewEntries.length;
@@ -1531,6 +1567,7 @@
       '<div class="feature-page quiz-page">' +
       '<h2 class="sr-only">بنك أخطائي</h2>' +
       '<div class="mistakes-toolbar">' +
+      '<div class="mistakes-top-row">' +
       '<div class="mistakes-view-tabs" role="tablist" aria-label="عرض بنك الأخطاء">' +
       '<button type="button" role="tab" aria-selected="' +
       (ui.mistakesView === "active") +
@@ -1551,20 +1588,11 @@
       corrected.length +
       ")</button>" +
       "</div>" +
+      moreMenu +
+      "</div>" +
       '<div class="qchips mistakes-subject-tabs">' +
       subjectTabs +
       "</div>" +
-      (ui.mistakesView === "active"
-        ? '<div class="mistakes-sort-row"><span>ترتيب</span><div class="qchips">' +
-          '<button type="button" class="qchip' +
-          (ui.mistakesSort === "recent" ? " is-active" : "") +
-          '" data-quiz-action="mistakes-sort" data-value="recent">الأحدث</button>' +
-          '<button type="button" class="qchip' +
-          (ui.mistakesSort === "exam-freq" ? " is-active" : "") +
-          '" data-quiz-action="mistakes-sort" data-value="exam-freq">الأكثر تكراراً في الامتحانات</button>' +
-          "</div></div>"
-        : "") +
-      toolsTop +
       filters +
       '<div class="mistakes-actions">' +
       (ui.mistakesView === "active" && viewEntries.length
@@ -1574,7 +1602,7 @@
           viewEntries.length +
           ")</span></button>"
         : "") +
-      (ui.mistakesView === "active" ? tools : "") +
+      (ui.mistakesView === "active" ? sortChips : "") +
       "</div>" +
       '<input type="file" accept="application/json,.json" data-quiz-import hidden>' +
       "</div>" +
@@ -1861,7 +1889,7 @@
     }
   }
 
-  function examHeader(session, question, total) {
+  function examHeader(session, question, total, finishControl) {
     var subject = subjectById(question.subjectId);
     var leftMs = (session.deadline || Date.now()) - Date.now();
     var timer =
@@ -1899,6 +1927,7 @@
         ? '<span class="quiz-score">' + correctCount(session) + " صحيحة</span>"
         : '<span class="quiz-score">' + answeredCount(session) + " مُجابة</span>") +
       "</div>" +
+      (finishControl || "") +
       "</div>" +
       '<div class="quiz-progress"><span style="width:' +
       Math.round(((session.index + 1) / total) * 100) +
@@ -1979,7 +2008,7 @@
       (subject ? subject.accent : "#4e8d9c") +
       '">' +
       toast +
-      examHeader(session, question, total) +
+      examHeader(session, question, total, finishControl) +
       '<div class="quiz-card">' +
       '<div class="quiz-card-meta"><span class="chip">' +
       esc(subject ? subject.nameAr : "") +
@@ -2018,7 +2047,6 @@
             (isLast ? "مراجعة وإنهاء" : "التالي") +
             "</button>") +
       "</div>" +
-      finishControl +
       "</div>" +
       '<div class="quiz-dots">' +
       session.ids
@@ -2048,6 +2076,14 @@
       '<p class="quiz-kbd-hint">اختصارات لوحة المفاتيح: <kbd>1</kbd>–<kbd>4</kbd> للاختيار · <kbd>→</kbd> <kbd>←</kbd> للتنقل</p>' +
       "</div>" +
       "</div>";
+    if (window.matchMedia && window.matchMedia("(max-width: 720px)").matches) {
+      var currentDot = container.querySelector(".quiz-dot.is-current");
+      if (currentDot && typeof currentDot.scrollIntoView === "function") {
+        requestAnimationFrame(function () {
+          currentDot.scrollIntoView({ behavior: "instant", block: "nearest", inline: "center" });
+        });
+      }
+    }
     startTimer();
   }
 

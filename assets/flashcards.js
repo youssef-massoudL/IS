@@ -38,6 +38,7 @@
     scope: "due",
     index: 0,
     flipped: false,
+    filterOpen: typeof window !== "undefined" && window.innerWidth > 720,
     message: "",
   };
 
@@ -575,22 +576,7 @@
     return '<div class="fc-badges">' + parts.join("") + "</div>";
   }
 
-  function renderCard(card, queue, reviews, now) {
-    var ratings = ["again", "hard", "easy"];
-    var ratingLabels = { again: "معرفوش", hard: "صعب", easy: "سهل" };
-    var ratingHtml = ratings
-      .map(function (rating) {
-        return (
-          '<button type="button" class="fc-rate fc-rate-' +
-          rating +
-          '" data-fc-action="rate" data-rating="' +
-          rating +
-          '"><strong>' +
-          ratingLabels[rating] +
-          "</strong></button>"
-        );
-      })
-      .join("");
+  function renderCard(card, reviews, now) {
     var badges = badgesMarkup(card, reviews, now);
     return (
       '<article class="flashcard' +
@@ -603,8 +589,6 @@
       '<p class="fc-question">' +
       esc(card.front) +
       "</p>" +
-      '<button type="button" class="btn btn-primary fc-flip" data-fc-action="flip">اقلب البطاقة</button>' +
-      '<button type="button" class="fc-skip" data-fc-action="skip">تخطي</button>' +
       "</div>" +
       '<div class="fc-face fc-back">' +
       badges +
@@ -612,10 +596,6 @@
       esc(card.back || "لا يوجد جواب محفوظ لهذه البطاقة.") +
       "</p>" +
       (card.explanation ? '<p class="fc-explanation">' + esc(card.explanation) + "</p>" : "") +
-      '<div class="fc-ratings">' +
-      ratingHtml +
-      "</div>" +
-      '<button type="button" class="fc-skip" data-fc-action="skip">تخطي</button>' +
       "</div>" +
       "</article>"
     );
@@ -689,8 +669,52 @@
     var breakdown = getDueBreakdown(ui.subjectId, ui.lecture);
     var capLabel = breakdown.cap === 0 ? "بلا حد" : String(breakdown.cap);
     var reviewedCount = Object.keys(reviews).length;
+    var activeSubject = (config.subjects || []).filter(function (subject) {
+      return subject.id === ui.subjectId;
+    })[0];
+    var subjectLabelText =
+      ui.subjectId === "all"
+        ? "كل المواد"
+        : (activeSubject && (activeSubject.nameAr || activeSubject.name)) || "كل المواد";
+    var lectureLabelText = ui.lecture === "all" ? "" : " · محاضرة " + ui.lecture;
+    var ratings = ["again", "hard", "easy"];
+    var ratingLabels = { again: "معرفوش", hard: "صعب", easy: "سهل" };
+    var ratingHtml = ratings
+      .map(function (rating) {
+        return (
+          '<button type="button" class="fc-rate fc-rate-' +
+          rating +
+          '" data-fc-action="rate" data-rating="' +
+          rating +
+          '"><strong>' +
+          ratingLabels[rating] +
+          "</strong></button>"
+        );
+      })
+      .join("");
+    var skipHtml =
+      '<button type="button" class="fc-skip" data-fc-action="skip">تخطي</button>';
+    var dockHtml =
+      '<div class="fc-dock">' +
+      (ui.flipped
+        ? '<div class="fc-ratings">' + ratingHtml + "</div>" + skipHtml
+        : '<button type="button" class="btn btn-primary fc-flip" data-fc-action="flip">اقلب البطاقة</button>' +
+          skipHtml) +
+      "</div>";
     root.innerHTML =
       '<section class="fc-shell">' +
+      '<details class="fc-filter-details" data-fc-filter-details' +
+      (ui.filterOpen ? " open" : "") +
+      ">" +
+      '<summary class="fc-filter-summary">' +
+      '<span class="fc-filter-summary-text">تصفية · ' +
+      esc(subjectLabelText) +
+      esc(lectureLabelText) +
+      " · مستحق " +
+      breakdown.dueReviewCount +
+      "</span>" +
+      '<span class="ci-summary-chevron" aria-hidden="true">▾</span>' +
+      "</summary>" +
       '<div class="fc-toolbar">' +
       '<label class="fc-field">المادة<select data-fc-filter="subject">' +
       subjectFilterMarkup() +
@@ -701,6 +725,8 @@
       '<label class="fc-field fc-field-cap">الحد اليومي<select data-fc-pref="dailyNewCap" aria-label="الحد اليومي للبطاقات الجديدة">' +
       dailyCapOptionsMarkup(breakdown.cap) +
       "</select></label>" +
+      "</div>" +
+      "</details>" +
       '<div class="fc-toolbar-stats">' +
       "<span>مستحق: <strong>" +
       breakdown.dueReviewCount +
@@ -714,7 +740,6 @@
       reviewedCount +
       "</strong></span>" +
       "</div>" +
-      "</div>" +
       '<div class="fc-scopes" role="tablist" aria-label="نطاق البطاقات">' +
       scopeMarkup() +
       "</div>" +
@@ -726,7 +751,8 @@
           "</span><span>" +
           esc(SCOPE_LABELS[ui.scope]) +
           "</span></div>" +
-          renderCard(card, queue, reviews, now) +
+          renderCard(card, reviews, now) +
+          dockHtml +
           '<p class="fc-hint">مسافة أو Enter للقلب · 1-3 للتقييم بعد القلب</p>'
         : renderEmpty(breakdown)) +
       "</section>";
@@ -816,6 +842,14 @@
       paint();
       return;
     }
+    if (!ui.flipped && event.target.closest(".flashcard")) {
+      var selection = window.getSelection ? window.getSelection() : null;
+      if (!selection || selection.isCollapsed) {
+        ui.flipped = true;
+        paint();
+        return;
+      }
+    }
     var scope = event.target.closest("[data-fc-scope]");
     if (scope) {
       ui.scope = SCOPES.indexOf(scope.dataset.fcScope) === -1 ? "due" : scope.dataset.fcScope;
@@ -904,6 +938,16 @@
     if (boundRoot !== root) {
       root.addEventListener("click", onClick);
       root.addEventListener("change", onFilterChange);
+      root.addEventListener(
+        "toggle",
+        function (event) {
+          var details = event.target;
+          if (details && details.matches && details.matches("[data-fc-filter-details]")) {
+            ui.filterOpen = details.open;
+          }
+        },
+        true,
+      );
       boundRoot = root;
     }
     paint();

@@ -26,6 +26,8 @@
     subjectId: null,
     mode: "single", // "single" | "merge"
     mergeDrawerOpen: false,
+    moreOpen: typeof window !== "undefined" && window.innerWidth > 720,
+    tocOpen: typeof window !== "undefined" && window.innerWidth > 720,
     tocExpanded: false,
     track: "all",
     unitId: null,
@@ -737,6 +739,13 @@
       var visibleToc = showAllToc ? filtered : filtered.slice(0, 6);
       var hiddenCount = filtered.length - visibleToc.length;
       tocStrip =
+        '<details class="guide-toc-details" data-guide-toc-details' +
+        (ui.tocOpen ? " open" : "") +
+        ">" +
+        '<summary class="guide-toc-summary">' +
+        (en ? "Sections index" : "فهرس الأقسام") +
+        '<span class="ci-summary-chevron" aria-hidden="true">▾</span>' +
+        "</summary>" +
         '<nav class="guide-toc-strip" aria-label="' +
         (en ? "Unit sections index" : "فهرس أقسام الوحدة") +
         '">' +
@@ -766,7 +775,7 @@
               : (en ? "Show all sections (+" : "عرض كل الأقسام (+") + hiddenCount + ")") +
             "</button>"
           : "") +
-        "</nav>";
+        "</nav></details>";
     }
 
     var cards = filtered
@@ -1432,6 +1441,39 @@
     var prevArrowPath = en ? "m15 6-6 6 6 6" : "m9 6 6 6-6 6";
     var nextArrowPath = en ? "m9 6 6 6-6 6" : "m15 6-6 6 6 6";
 
+    var guideMoreHtml =
+      '<details class="hub-more-menu guide-more-menu" data-guide-more-details' +
+      (ui.moreOpen ? " open" : "") +
+      ">" +
+      '<summary class="hub-more-summary" aria-label="' +
+      (en ? "More options" : "خيارات إضافية") +
+      '"><span>' +
+      (en ? "More" : "المزيد") +
+      '</span><span class="hub-more-dots" aria-hidden="true">⋯</span></summary>' +
+      '<div class="hub-more-panel">' +
+      '<button type="button" class="qchip guide-merge-toggle' +
+      (ui.mode === "merge" || ui.mergeDrawerOpen ? " is-active" : "") +
+      '" data-guide-action="toggle-merge-drawer" aria-expanded="' +
+      (ui.mergeDrawerOpen ? "true" : "false") +
+      '">' +
+      (en
+        ? ui.mode === "merge"
+          ? "Merge (" + selectedUnits.length + ")"
+          : "Merge Units"
+        : ui.mode === "merge"
+          ? "دمج (" + selectedUnits.length + ")"
+          : "دمج وحدات") +
+      "</button>" +
+      (!guide.isVirtual
+        ? '<button type="button" class="btn btn-sm" data-guide-action="download-md">' +
+          (en ? "Download Guide (.md)" : "تحميل الملخص (.md)") +
+          "</button>"
+        : "") +
+      '<button type="button" class="btn btn-sm" data-guide-action="copy-prompt">' +
+      (en ? "Copy AI Prompt" : "نسخ برومبت للـ AI") +
+      "</button>" +
+      "</div></details>";
+
     var unitNavRowHtml =
       '<div class="guide-unit-nav-row">' +
       '<button type="button" class="icon-btn guide-step-btn" data-guide-action="prev-unit" aria-label="' +
@@ -1457,19 +1499,7 @@
       '><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="' +
       nextArrowPath +
       '" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
-      '<button type="button" class="qchip guide-merge-toggle' +
-      (ui.mode === "merge" || ui.mergeDrawerOpen ? " is-active" : "") +
-      '" data-guide-action="toggle-merge-drawer" aria-expanded="' +
-      (ui.mergeDrawerOpen ? "true" : "false") +
-      '">' +
-      (en
-        ? ui.mode === "merge"
-          ? "Merge (" + selectedUnits.length + ")"
-          : "Merge Units"
-        : ui.mode === "merge"
-          ? "دمج (" + selectedUnits.length + ")"
-          : "دمج وحدات") +
-      "</button>" +
+      guideMoreHtml +
       "</div>";
 
     var mergeDrawerHtml = "";
@@ -1586,14 +1616,6 @@
           merged.questions.length +
           ")</button>"
         : "") +
-      (!guide.isVirtual
-        ? '<button type="button" class="btn btn-sm" data-guide-action="download-md">' +
-          (en ? "Download Guide (.md)" : "تحميل الملخص (.md)") +
-          "</button>"
-        : "") +
-      '<button type="button" class="btn btn-sm" data-guide-action="copy-prompt">' +
-      (en ? "Copy AI Prompt" : "نسخ برومبت للـ AI") +
-      "</button>" +
       "</div>" +
       "</div>" +
       (ui.statusMessage ? '<div class="guide-status-toast" role="status">' + esc(ui.statusMessage) + "</div>" : "");
@@ -1678,6 +1700,15 @@
       panelHtml +
       "</div>" +
       "</div>";
+
+    if (window.matchMedia && window.matchMedia("(max-width: 720px)").matches) {
+      var activePill = container.querySelector(".guide-subject-pill.is-active");
+      if (activePill && typeof activePill.scrollIntoView === "function") {
+        requestAnimationFrame(function () {
+          activePill.scrollIntoView({ behavior: "instant", block: "nearest", inline: "center" });
+        });
+      }
+    }
 
     if (window.bindTablistKeys) {
       window.bindTablistKeys(container);
@@ -2272,6 +2303,16 @@
       container.addEventListener("click", handleContainerClick);
       container.addEventListener("change", handleContainerChange);
       container.addEventListener("input", handleContainerInput);
+      container.addEventListener(
+        "toggle",
+        function (event) {
+          var details = event.target;
+          if (!details || !details.matches) return;
+          if (details.matches("[data-guide-more-details]")) ui.moreOpen = details.open;
+          else if (details.matches("[data-guide-toc-details]")) ui.tocOpen = details.open;
+        },
+        true,
+      );
       boundContainer = container;
     }
 

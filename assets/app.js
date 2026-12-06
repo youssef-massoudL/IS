@@ -109,6 +109,9 @@ const examCountdownEl = $("#exam-countdown");
 const ecTopToggleEl = $("#ec-top-toggle");
 const ecTopIconEl = $("#ec-top-icon");
 const ecTopDaysEl = $("#ec-top-days");
+const mobileToolsToggleEl = $("#mobile-tools-toggle");
+const mobileToolsSecondaryEl = $("#mobile-tools-secondary");
+const mobileToolsBackdropEl = $("#mobile-tools-backdrop");
 const SECTION_PICKED_KEY = "hub:sectionPicked";
 let pendingCalendarScroll = false;
 let lastCountdownSignature = "";
@@ -405,6 +408,21 @@ function closeSearch() {
   }
   state.searchOpen = false;
   updateSearchPanel();
+}
+
+let mobileToolsOpen = false;
+
+function setMobileToolsOpen(open) {
+  mobileToolsOpen = Boolean(open);
+  mobileToolsSecondaryEl?.classList.toggle("is-sheet-open", mobileToolsOpen);
+  mobileToolsToggleEl?.setAttribute("aria-expanded", String(mobileToolsOpen));
+  mobileToolsToggleEl?.classList.toggle("is-active", mobileToolsOpen);
+  if (mobileToolsBackdropEl) mobileToolsBackdropEl.hidden = !mobileToolsOpen;
+  document.body.classList.toggle("is-tools-sheet-open", mobileToolsOpen);
+}
+
+function closeMobileTools() {
+  if (mobileToolsOpen) setMobileToolsOpen(false);
 }
 
 function parseQuery(raw) {
@@ -2254,7 +2272,15 @@ function renderFinalBlueprint(subject) {
   const chapters = Array.isArray(blueprint?.chapters) ? blueprint.chapters : [];
   if (!chapters.length) return "";
 
-  const isOpen = store.get(`blueprint:${subject.id}`) !== "closed";
+  const savedBlueprint = store.get(`blueprint:${subject.id}`);
+  const isOpen =
+    savedBlueprint === "open"
+      ? true
+      : savedBlueprint === "closed"
+        ? false
+        : typeof window !== "undefined"
+          ? window.innerWidth > 720
+          : true;
   const mcqOnlyCount = chapters.filter((ch) => ch.format === "mcq").length;
   const essayCount = chapters.filter((ch) => ch.format === "mcq-essay").length;
   const lawsCount = chapters.filter((ch) => ch.format === "laws").length;
@@ -2732,9 +2758,22 @@ function renderSubject(subject) {
           <span>${useMatrix ? "عرض كأقسام كلاسيكية (القديم)" : "عرض كجدول محاضرات (الجديد)"}</span>
         </button>`
       : "";
+  const subjectMoreOpen = typeof window !== "undefined" && window.innerWidth > 720;
+  const subjectMore = `<details class="hub-more-menu subject-more-menu" data-subject-more${subjectMoreOpen ? " open" : ""}>
+        <summary class="hub-more-summary" aria-label="خيارات إضافية">
+          <span>المزيد</span>
+          <span class="hub-more-dots" aria-hidden="true">⋯</span>
+        </summary>
+        <div class="hub-more-panel">
+          ${viewToggleBtn ? `<div class="hub-more-row">${viewToggleBtn}</div>` : ""}
+          <button class="btn offline-cache-btn" type="button" data-offline-cache="${esc(subject.id)}">
+            ${ICONS.download}<span data-offline-cache-label>تحميل للعمل دون اتصال</span>
+          </button>
+          <a class="btn" href="downloads/${subject.id}.zip" download>${ICONS.download}<span>تحميل المادة</span></a>
+        </div>
+      </details>`;
   const toggle = `<div class="subject-toolbar">
         ${subtabsHtml}
-        ${viewToggleBtn}
       </div>`;
   const body =
     activeTab === "sections" || activeTab === "review"
@@ -2758,10 +2797,7 @@ function renderSubject(subject) {
           ${ICONS.summary}
           <span>ملخص مخصص</span>
         </button>
-        <button class="btn offline-cache-btn" type="button" data-offline-cache="${esc(subject.id)}">
-          ${ICONS.download}<span data-offline-cache-label>تحميل للعمل دون اتصال</span>
-        </button>
-        <a class="btn" href="downloads/${subject.id}.zip" download>${ICONS.download}<span>تحميل المادة</span></a>
+        ${subjectMore}
       </div>
     </div>
     ${renderCourseInfo(subject)}
@@ -3373,6 +3409,11 @@ function renderReview() {
     return;
   }
 
+  const mistakesObj = store.getJson("hub:mistakes", {});
+  const mistakesCount =
+    mistakesObj && typeof mistakesObj === "object" ? Object.keys(mistakesObj).length : 0;
+  const dueCards = flashcardsDueCount();
+
   const subjectTiles = studySubjects
     .map((subject) => {
       const active = subject.id === selected.id;
@@ -3405,25 +3446,32 @@ function renderReview() {
       <div class="review-step">
         <span class="review-step-label">2. ابدأ بـ — ${esc(selected.nameAr)}</span>
         <div class="review-actions">
-          <button class="review-action-card is-primary" type="button" data-review-quick="${esc(selected.id)}">
+          <button class="review-action-card is-primary is-practice" type="button" data-review-quick="${esc(selected.id)}">
             <span class="review-action-icon" aria-hidden="true">${ICONS.question}</span>
             <span class="review-action-text">
               <strong>تدريب سريع</strong>
               <span>10 أسئلة بتصحيح فوري</span>
             </span>
           </button>
-          <a class="review-action-card" href="#guides/${esc(selected.id)}">
+          <a class="review-action-card is-guides" href="#guides/${esc(selected.id)}">
             <span class="review-action-icon" aria-hidden="true">${ICONS.summary}</span>
             <span class="review-action-text">
               <strong>ملخص المادة</strong>
               <span>أهم النقاط والتعريفات</span>
             </span>
           </a>
-          <a class="review-action-card" href="#flashcards/${esc(selected.id)}">
+          <a class="review-action-card is-flashcards" href="#flashcards/${esc(selected.id)}">
             <span class="review-action-icon" aria-hidden="true">${ICONS.cards}</span>
             <span class="review-action-text">
               <strong>البطاقات</strong>
-              <span>مراجعة سريعة للمفاهيم</span>
+              <span>${dueCards > 0 ? `${dueCards} بطاقة مستحقة` : "مراجعة سريعة للمفاهيم"}</span>
+            </span>
+          </a>
+          <a class="review-action-card is-mistakes" href="#mistakes/${esc(selected.id)}">
+            <span class="review-action-icon" aria-hidden="true">${ICONS.bolt}</span>
+            <span class="review-action-text">
+              <strong>بنك أخطائي</strong>
+              <span>${mistakesCount > 0 ? `${mistakesCount} سؤال للمراجعة` : "لا أخطاء مسجلة بعد"}</span>
             </span>
           </a>
         </div>
@@ -4208,11 +4256,11 @@ function renderHome() {
   const now = getCountdownNow();
   const sched = resolveHomeSchedule(state.section, now);
   viewEl.innerHTML = `<div class="home-page">
-    ${renderHomeSummarizerSpot()}
     <div class="home-grid">
-      ${renderHomeScheduleCard(sched)}
+      ${renderHomeSummarizerSpot()}
       ${renderHomeQuizSlot()}
       ${renderHomeFocusSlot()}
+      ${renderHomeScheduleCard(sched)}
     </div>
   </div>`;
 }
@@ -4712,6 +4760,7 @@ function route() {
 }
 
 function navigate(hash) {
+  closeMobileTools();
   const next = `#${hash}`;
   if (location.hash === next) route();
   else location.hash = next;
@@ -5205,6 +5254,24 @@ modeSwitcherEl?.addEventListener("click", (event) => {
     navigate("practice");
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+mobileToolsToggleEl?.addEventListener("click", () => {
+  setMobileToolsOpen(!mobileToolsOpen);
+});
+
+mobileToolsBackdropEl?.addEventListener("click", closeMobileTools);
+
+window.addEventListener("hashchange", closeMobileTools);
+
+document.addEventListener("click", (event) => {
+  if (!mobileToolsOpen) return;
+  if (event.target.closest("#mobile-tools-secondary, #mobile-tools-toggle")) return;
+  closeMobileTools();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeMobileTools();
 });
 
 tabsPrevEl?.addEventListener("click", () => {
