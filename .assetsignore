@@ -1,6 +1,7 @@
 # Exclude non-site files, bot/scripts, docs, and archives from Cloudflare static assets
 .git
 .github
+.wrangler
 .gitignore
 .gitattributes
 .nojekyll
