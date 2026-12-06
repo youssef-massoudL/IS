@@ -1,9 +1,9 @@
 {
-  "buildVersion": "94fc89c4a3",
+  "buildVersion": "f93940f417",
   "hubId": "fcis-is-y3-t1-2026",
   "shell": [
     "assets/analytics.js?v=20261206b",
-    "assets/app.js?v=20261206l",
+    "assets/app.js?v=20261206m",
     "assets/banks/fcis-is-y3-t1-2026/computer-networks.js",
     "assets/banks/fcis-is-y3-t1-2026/database-2.js",
     "assets/banks/fcis-is-y3-t1-2026/exam-stats.js",
@@ -34,7 +34,7 @@
     "assets/qr.js?v=20261115h",
     "assets/quiz.js?v=20261206l",
     "assets/readiness.js?v=20261204q",
-    "assets/styles.css?v=20261206q",
+    "assets/styles.css?v=20261206r",
     "assets/summarizer.js?v=20261205a",
     "assets/wrapped.js?v=20261205t",
     "index.html",

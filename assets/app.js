@@ -414,6 +414,12 @@ let mobileToolsOpen = false;
 
 function setMobileToolsOpen(open) {
   mobileToolsOpen = Boolean(open);
+  if (mobileToolsOpen && mobileToolsSecondaryEl && mobileToolsToggleEl) {
+    if (state.notifOpen) setNotifOpen(false);
+    const rect = mobileToolsToggleEl.getBoundingClientRect();
+    mobileToolsSecondaryEl.style.setProperty("--tools-top", `${Math.round(rect.bottom + 8)}px`);
+    mobileToolsSecondaryEl.style.setProperty("--tools-left", `${Math.max(12, Math.round(rect.left))}px`);
+  }
   mobileToolsSecondaryEl?.classList.toggle("is-sheet-open", mobileToolsOpen);
   mobileToolsToggleEl?.setAttribute("aria-expanded", String(mobileToolsOpen));
   mobileToolsToggleEl?.classList.toggle("is-active", mobileToolsOpen);
@@ -5303,6 +5309,7 @@ sectionPickerEl?.addEventListener("change", (event) => {
   state.homeSectionDrawerOpen = false;
   store.set("hub:mySection", value);
   store.set(SECTION_PICKED_KEY, "1");
+  closeMobileTools();
   render();
 });
 
