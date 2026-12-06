@@ -891,6 +891,12 @@ $("#theme-toggle").addEventListener("click", () => {
   requestAnimationFrame(() => root.classList.remove("theme-switching"));
 });
 
+$("#sync-toggle")?.addEventListener("click", () => {
+  closeMobileTools();
+  setNotifOpen(false);
+  window.HubQuiz?.openSync?.();
+});
+
 function initSection() {
   const sections = getSectionValues();
   const fallbackSection = sections[0] || "1";

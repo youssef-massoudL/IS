@@ -837,7 +837,7 @@
   }
 
   function rerender() {
-    if (!ui.container) return;
+    if (!ui.container || !ui.container.isConnected) return;
     if (ui.kind === "mistakes") renderMistakes(ui.container, {});
     else renderPractice(ui.container, { subjectId: ui.subjectId });
   }
@@ -2918,6 +2918,7 @@
     overlay.className = "hub-sync-overlay";
     overlay.hidden = true;
     overlay.addEventListener("click", onSyncClick);
+    overlay.addEventListener("change", onSyncChange);
     overlay.addEventListener("keydown", onSyncKeydown);
     document.body.appendChild(overlay);
     return overlay;
@@ -2977,9 +2978,15 @@
       '<button type="button" class="qchip is-active" data-sync-mode="merge">دمج مع الحالي (موصى به)</button>' +
       '<button type="button" class="qchip" data-sync-mode="replace">استبدال الكل</button>' +
       "</div>" +
-      '<button type="button" class="btn btn-primary sync-apply" data-sync-apply>' +
+      '<div class="sync-panel-actions">' +
+      '<button type="button" class="btn btn-primary btn-sm sync-apply" data-sync-apply>' +
       ICONS.check +
       "<span>تطبيق النقل</span></button>" +
+      '<button type="button" class="btn btn-sm" data-sync-upload>' +
+      ICONS.upload +
+      "<span>استيراد ملف (JSON)</span></button>" +
+      '<input type="file" accept="application/json,.json" data-sync-file hidden>' +
+      "</div>" +
       '<p class="sync-status" data-sync-status aria-live="polite"></p>' +
       "</section>" +
       "</div>" +
@@ -3171,9 +3178,34 @@
       syncStatus(overlay, "تم تجهيز ملف النسخة الاحتياطية.", false);
       return;
     }
+    if (event.target.closest("[data-sync-upload]")) {
+      overlay.querySelector("[data-sync-file]")?.click();
+      return;
+    }
     if (event.target.closest("[data-sync-apply]")) {
       applySyncFromModal(overlay);
     }
+  }
+
+  function onSyncChange(event) {
+    if (!event.target.matches("[data-sync-file]")) return;
+    var overlay = event.currentTarget;
+    var file = event.target.files && event.target.files[0];
+    event.target.value = "";
+    if (!file) return;
+    importProgress(file, {
+      onComplete: function (ok, message) {
+        syncStatus(overlay, message, !ok);
+        if (ok) {
+          setTimeout(function () {
+            closeSync();
+            ui.screen = "builder";
+            ui.session = null;
+            rerender();
+          }, 650);
+        }
+      },
+    });
   }
 
   function onSyncKeydown(event) {
@@ -3233,7 +3265,7 @@
     rerender();
   }
 
-  function importProgress(file) {
+  function importProgress(file, options) {
     if (!file) return;
     var reader = new FileReader();
     reader.onload = function () {
@@ -3326,9 +3358,15 @@
         ui.screen = "builder";
         ui.session = null;
         rerender();
+        if (options && typeof options.onComplete === "function") {
+          options.onComplete(true, "تم استيراد التقدم بنجاح.");
+        }
       } catch (error) {
         ui.message = "الملف غير صالح. تأكد من اختيار ملف تصدير التقدم.";
         rerender();
+        if (options && typeof options.onComplete === "function") {
+          options.onComplete(false, "الملف غير صالح. تأكد من اختيار ملف تصدير التقدم.");
+        }
       }
     };
     reader.readAsText(file);

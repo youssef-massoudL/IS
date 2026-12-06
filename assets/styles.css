@@ -14588,6 +14588,8 @@ body.is-tools-sheet-open {
   }
 
   .top-actions-secondary.is-sheet-open > .icon-btn {
+    display: flex;
+    align-items: center;
     width: 100%;
     height: auto;
     min-height: 48px;
@@ -14610,8 +14612,12 @@ body.is-tools-sheet-open {
     background: var(--surface-2);
   }
 
-  .top-actions-secondary.is-sheet-open > #theme-toggle {
+  .top-actions-secondary.is-sheet-open > #sync-toggle {
     order: 2;
+  }
+
+  .top-actions-secondary.is-sheet-open > #theme-toggle {
+    order: 3;
   }
 
   .top-actions-secondary.is-sheet-open > .section-picker > span {
