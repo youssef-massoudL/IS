@@ -1167,7 +1167,8 @@
       "tag": "جديد",
       "accent": "#2b90a3",
       "topBarOnce": true,
-      "push": true
+      "push": true,
+      "createdAt": "2026-12-08T19:45:00+02:00"
     },
     {
       "id": "announcement-practical-exams-20261212",
@@ -1176,7 +1177,8 @@
       "href": "#schedule",
       "ctaLabel": "فتح الجدول",
       "tag": "خبر",
-      "accent": "#c85f6b"
+      "accent": "#c85f6b",
+      "createdAt": "2026-12-05T02:05:00.000Z"
     },
     {
       "id": "announcement-networks-organized",
@@ -1185,7 +1187,8 @@
       "subjectId": "computer-networks",
       "href": "#computer-networks",
       "ctaLabel": "فتح المادة",
-      "accent": "#4e8d9c"
+      "accent": "#4e8d9c",
+      "createdAt": "2026-12-05T04:09:45+02:00"
     },
     {
       "id": "announcement-it-final-blueprint",
@@ -1194,7 +1197,8 @@
       "subjectId": "information-theory",
       "href": "#information-theory",
       "ctaLabel": "فتح المادة",
-      "accent": "#235347"
+      "accent": "#235347",
+      "createdAt": "2026-11-30T21:00:00.000Z"
     }
   ]
 }

@@ -1514,7 +1514,9 @@ function handleTaskDoneChange(event) {
 
 const RECENT_FILE_WINDOW_MS = 24 * 60 * 60 * 1000;
 const NOTIF_FILE_WINDOW_MS = RECENT_FILE_WINDOW_MS;
+const NOTIF_MAX_AGE_MS = 7 * 86400000;
 const NOTIF_SEEN_KEY = "hub:notif:seen";
+const NOTIF_FIRST_SEEN_KEY = "hub:notif:firstSeen";
 const NOTIF_BROWSER_KEY = "hub:notif:browser";
 const TOP_NOTICE_SEEN_KEY = "hub:top-notice:seen";
 let activeTopNoticeId = null;
@@ -1561,10 +1563,40 @@ function markAllNotifsSeen(items) {
   store.setJson(NOTIF_SEEN_KEY, Array.from(seen).slice(-120));
 }
 
+function isNotificationActive(item, keyId = item?.id, now = new Date()) {
+  if (!item) return false;
+  const nowMs = now.getTime();
+  const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+  if (item.expiresAt) {
+    const expires = parseDateParts(item.expiresAt);
+    if (!Number.isNaN(expires.getTime()) && todayMid > expires) return false;
+  }
+
+  if (item.createdAt) {
+    const createdMs = Date.parse(item.createdAt);
+    if (!Number.isNaN(createdMs) && nowMs - createdMs > NOTIF_MAX_AGE_MS) return false;
+    return true;
+  }
+
+  const id = String(keyId || "").trim();
+  if (!id) return true;
+  const firstSeen = store.getJson(NOTIF_FIRST_SEEN_KEY, {});
+  const recorded = Number(firstSeen[id]);
+  if (Number.isFinite(recorded) && recorded > 0) {
+    return nowMs - recorded <= NOTIF_MAX_AGE_MS;
+  }
+  firstSeen[id] = nowMs;
+  const entries = Object.entries(firstSeen).slice(-120);
+  store.setJson(NOTIF_FIRST_SEEN_KEY, Object.fromEntries(entries));
+  return true;
+}
+
 function buildNotifications() {
   const items = [];
   for (const note of state.schedule?.announcements || []) {
     if (!note || !note.id || !note.title) continue;
+    if (!isNotificationActive(note, note.id)) continue;
     const subj = note.subjectId ? subjectById(note.subjectId) : null;
     items.push({
       id: note.id,
@@ -1588,6 +1620,7 @@ function buildNotifications() {
   const doneMap = getTasksDone();
   for (const task of getActiveWeeklyTasks({ section: state.section })) {
     if (task.skipNotif || (task.kind !== "news" && doneMap[task.id])) continue;
+    if (!isNotificationActive(task, `weekly-task:${task.id}`, now)) continue;
     const due = task.dueDate ? parseDateParts(task.dueDate) : null;
     const days = due && !Number.isNaN(due.getTime())
       ? Math.round((due - todayMid) / 86400000)
@@ -1714,7 +1747,7 @@ function renderTopNoticeBar() {
   }
 
   const note = (state.schedule?.announcements || []).find(
-    (item) => item && item.id && item.title && item.topBarOnce,
+    (item) => item && item.id && item.title && item.topBarOnce && isNotificationActive(item, item.id),
   );
   if (!note) {
     topNoticeBarEl.hidden = true;
