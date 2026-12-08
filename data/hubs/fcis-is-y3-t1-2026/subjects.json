@@ -1925,6 +1925,29 @@
           "name": "السكاشن والعملي",
           "nameEn": "Sections & Practical Labs",
           "isSections": true,
+          "links": [
+            {
+              "id": "cn-sections-drive",
+              "title": "السكاشن \\ labs",
+              "subtitle": "مجلد Google Drive لملفات السكاشن والعملي",
+              "url": "https://drive.google.com/drive/folders/1zc1HwhvbF_QM4qWd6o016D0DXBE4MmFP?usp=drive_link",
+              "kind": "drive",
+              "complements": [
+                {
+                  "id": "cn-sec-yt-web-dns",
+                  "title": "شرح كامل للـ Web Server و DNS Server",
+                  "description": "فيديو شرح مكمل لملفات السكاشن — Web Server و DNS Server",
+                  "url": "https://www.youtube.com/watch?v=BNYMAolGEfY"
+                },
+                {
+                  "id": "cn-sec-yt-email",
+                  "title": "Email Service",
+                  "description": "فيديو شرح مكمل لملفات السكاشن — Email Service",
+                  "url": "https://www.youtube.com/watch?v=myLPRcZ-0lo"
+                }
+              ]
+            }
+          ],
           "files": [
             {
               "id": "computer-networks-section-01",

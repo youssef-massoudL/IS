@@ -106,6 +106,7 @@ const modeSwitcherEl = $("#mode-switcher");
 const tabsBarEl = $("#tabs-bar");
 const midtermPinEl = $("#midterm-pin");
 const examCountdownEl = $("#exam-countdown");
+const topNoticeBarEl = $("#top-notice-bar");
 const ecTopToggleEl = $("#ec-top-toggle");
 const ecTopIconEl = $("#ec-top-icon");
 const ecTopDaysEl = $("#ec-top-days");
@@ -1515,6 +1516,9 @@ const RECENT_FILE_WINDOW_MS = 24 * 60 * 60 * 1000;
 const NOTIF_FILE_WINDOW_MS = RECENT_FILE_WINDOW_MS;
 const NOTIF_SEEN_KEY = "hub:notif:seen";
 const NOTIF_BROWSER_KEY = "hub:notif:browser";
+const TOP_NOTICE_SEEN_KEY = "hub:top-notice:seen";
+let activeTopNoticeId = null;
+let topNoticeDismissed = false;
 
 function isRecentFile(file) {
   if (!file?.addedAt) return false;
@@ -1571,6 +1575,10 @@ function buildNotifications() {
       meta: note.meta || "",
       href: note.href || (subj ? `#${subj.id}` : "#home"),
       ctaLabel: note.ctaLabel || "فتح",
+      secondaryHref: note.secondaryHref || "",
+      secondaryLabel: note.secondaryLabel || "",
+      topBarOnce: Boolean(note.topBarOnce),
+      push: Boolean(note.push),
       accent: subj?.accent || note.accent || "#4e8d9c",
     });
   }
@@ -1656,7 +1664,7 @@ function renderNotifications() {
                 <strong class="notif-item-title">${esc(item.title)}</strong>
                 ${badge}
               </div>
-              <span class="notif-item-meta">${esc(item.meta)}</span>
+              ${item.meta ? `<span class="notif-item-meta">${esc(item.meta)}</span>` : ""}
             </div>
             <span class="notif-item-cta">${esc(item.ctaLabel)}</span>
           </a>`;
@@ -1681,7 +1689,7 @@ function maybeSendBrowserNotifications() {
   const browserSentKey = "hub:notif:browser-sent";
   const sent = new Set(store.getJson(browserSentKey, []));
   for (const item of items) {
-    if (item.kind !== "task" && item.kind !== "news") continue;
+    if (item.kind !== "task" && item.kind !== "news" && !item.push) continue;
     if (sent.has(item.id)) continue;
     sent.add(item.id);
     try {
@@ -1697,6 +1705,75 @@ function maybeSendBrowserNotifications() {
   }
   store.setJson(browserSentKey, Array.from(sent).slice(-60));
 }
+
+function renderTopNoticeBar() {
+  if (!topNoticeBarEl) return;
+  if (topNoticeDismissed) {
+    topNoticeBarEl.hidden = true;
+    return;
+  }
+
+  const note = (state.schedule?.announcements || []).find(
+    (item) => item && item.id && item.title && item.topBarOnce,
+  );
+  if (!note) {
+    topNoticeBarEl.hidden = true;
+    return;
+  }
+
+  const seen = new Set(store.getJson(TOP_NOTICE_SEEN_KEY, []));
+  if (seen.has(note.id) && activeTopNoticeId !== note.id) {
+    topNoticeBarEl.hidden = true;
+    return;
+  }
+
+  if (!seen.has(note.id)) {
+    seen.add(note.id);
+    store.setJson(TOP_NOTICE_SEEN_KEY, Array.from(seen).slice(-40));
+  }
+  activeTopNoticeId = note.id;
+
+  const accent = note.accent || "#2b90a3";
+  const primaryBtn = note.href
+    ? `<a class="top-notice-btn" href="${esc(note.href)}" data-top-notice-link="1">${esc(note.ctaLabel || "فتح")}</a>`
+    : "";
+  const secondaryBtn = note.secondaryHref
+    ? `<a class="top-notice-btn" href="${esc(note.secondaryHref)}" data-top-notice-link="1">${esc(note.secondaryLabel || "عرض")}</a>`
+    : "";
+
+  topNoticeBarEl.style.setProperty("--notice-accent", accent);
+  topNoticeBarEl.dataset.noticeId = note.id;
+  topNoticeBarEl.hidden = false;
+  topNoticeBarEl.innerHTML = `<div class="top-notice-inner">
+    <div class="top-notice-main">
+      <span class="top-notice-badge">
+        <span class="ec-pulse" aria-hidden="true"></span>
+        <span>${esc(note.tag || "تحديث")}</span>
+      </span>
+      <strong class="top-notice-title">${esc(note.title)}</strong>
+    </div>
+    <div class="top-notice-actions">
+      ${primaryBtn}
+      ${secondaryBtn}
+      <button class="top-notice-close" type="button" data-top-notice-close="1" aria-label="إغلاق الإشعار" title="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>`;
+}
+
+topNoticeBarEl?.addEventListener("click", (event) => {
+  const closeBtn = event.target.closest("[data-top-notice-close]");
+  const linkBtn = event.target.closest("[data-top-notice-link]");
+  if (!closeBtn && !linkBtn) return;
+  const noticeId = topNoticeBarEl.dataset.noticeId || activeTopNoticeId;
+  topNoticeDismissed = true;
+  topNoticeBarEl.hidden = true;
+  if (noticeId) {
+    markNotifSeen(noticeId);
+    renderNotifications();
+  }
+});
 
 function renderSmartStrip() {
   if (!smartStripEl) return;
@@ -2173,38 +2250,31 @@ function buildYouTubeEmbedUrl(videoId, startSeconds = 0) {
 
 function collectYouTubeLinks(meta, subject) {
   const links = [];
-  const push = (url, title, chapters) => {
+  const push = (url, title, chapters, group) => {
     const clean = String(url || "").trim();
     if (!clean) return;
     links.push({
       url: clean,
       title: String(title || "").trim() || "شرح المادة",
+      group: group === "sections" ? "sections" : "lectures",
       chapters: Array.isArray(chapters)
         ? chapters.filter((chapter) => chapter && chapter.label && chapter.t)
         : [],
     });
   };
   if (Array.isArray(meta?.youtubeLinks)) {
-    for (const link of meta.youtubeLinks) push(link?.url, link?.title, link?.chapters);
+    for (const link of meta.youtubeLinks) push(link?.url, link?.title, link?.chapters, link?.group);
   }
-  if (meta?.youtube) push(meta.youtube, meta.youtubeTitle);
-  else if (!links.length && subject?.youtube) push(subject.youtube);
+  if (meta?.youtube) push(meta.youtube, meta.youtubeTitle, null, meta.youtubeGroup);
+  else if (!links.length && subject?.youtube) push(subject.youtube, null, null, "lectures");
   return links;
 }
 
-function renderSubjectLinksBox(subject) {
-  const meta = state.schedule?.coursesMeta?.[subject.id];
-  const ytLinks = collectYouTubeLinks(meta, subject);
-  const extLinks = Array.isArray(meta?.links)
-    ? meta.links.filter((l) => l && /^https?:\/\//i.test(String(l.url || "").trim()))
-    : [];
-  if (!ytLinks.length && !extLinks.length) return "";
+function renderLinkCircleCard(subject, { ytItems = [], extItems = [], triggerLabel, triggerIcon, isYtOrb = false, inlineClass = "" }) {
+  const totalCount = ytItems.length + extItems.length;
+  if (!totalCount) return "";
 
-  const totalCount = ytLinks.length + extLinks.length;
-  const triggerLabel = ytLinks.length ? "شرح المادة" : "روابط المادة";
-  const triggerIcon = ytLinks.length ? ICONS.youtube : ICONS.external;
-
-  const ytItems = ytLinks
+  const ytHtml = ytItems
     .map((link) => {
       const parsed = parseYouTubeUrl(link.url);
       const chapters = link.chapters
@@ -2228,7 +2298,7 @@ function renderSubjectLinksBox(subject) {
     })
     .join("");
 
-  const extItems = extLinks
+  const extHtml = extItems
     .map((link) => {
       const title = String(link.title || "").trim() || "فتح الرابط";
       const url = String(link.url).trim();
@@ -2241,9 +2311,9 @@ function renderSubjectLinksBox(subject) {
     })
     .join("");
 
-  return `<details class="links-circle-card ci-links-inline" style="--accent:${subject.accent}">
+  return `<details class="links-circle-card${inlineClass ? ` ${inlineClass}` : ""}" style="--accent:${subject.accent}">
     <summary class="links-circle-trigger" title="${esc(triggerLabel)}" aria-label="${esc(triggerLabel)}">
-      <span class="links-circle-orb${ytLinks.length ? " is-yt" : ""}">
+      <span class="links-circle-orb${isYtOrb ? " is-yt" : ""}">
         ${triggerIcon}
         ${totalCount > 1 ? `<span class="links-circle-count">${totalCount}</span>` : ""}
       </span>
@@ -2251,10 +2321,51 @@ function renderSubjectLinksBox(subject) {
       <span class="ci-summary-chevron" aria-hidden="true">▾</span>
     </summary>
     <div class="links-circle-tray">
-      ${ytItems}
-      ${extItems}
+      ${extHtml}
+      ${ytHtml}
     </div>
   </details>`;
+}
+
+function renderSubjectLinksBox(subject) {
+  const meta = state.schedule?.coursesMeta?.[subject.id];
+  const ytLinks = collectYouTubeLinks(meta, subject);
+  const extLinks = Array.isArray(meta?.links)
+    ? meta.links.filter((l) => l && /^https?:\/\//i.test(String(l.url || "").trim()))
+    : [];
+  if (!ytLinks.length && !extLinks.length) return "";
+
+  const lecYt = ytLinks.filter((l) => l.group !== "sections");
+  const lecExt = extLinks.filter((l) => l.group !== "sections");
+  const secYt = ytLinks.filter((l) => l.group === "sections");
+  const secExt = extLinks.filter((l) => l.group === "sections");
+
+  if (secYt.length || secExt.length) {
+    const lecturesCard = renderLinkCircleCard(subject, {
+      ytItems: lecYt,
+      extItems: lecExt,
+      triggerLabel: "شرح المادة (محاضرات)",
+      triggerIcon: lecYt.length ? ICONS.youtube : ICONS.external,
+      isYtOrb: lecYt.length > 0,
+    });
+    const sectionsCard = renderLinkCircleCard(subject, {
+      ytItems: secYt,
+      extItems: secExt,
+      triggerLabel: "شرح المادة (سكاشن)",
+      triggerIcon: secYt.length ? ICONS.youtube : ICONS.science,
+      isYtOrb: secYt.length > 0,
+    });
+    return `<div class="ci-links-split">${lecturesCard}${sectionsCard}</div>`;
+  }
+
+  return renderLinkCircleCard(subject, {
+    ytItems: ytLinks,
+    extItems: extLinks,
+    triggerLabel: ytLinks.length ? "شرح المادة" : "روابط المادة",
+    triggerIcon: ytLinks.length ? ICONS.youtube : ICONS.external,
+    isYtOrb: ytLinks.length > 0,
+    inlineClass: "ci-links-inline",
+  });
 }
 
 function renderCourseInfo(subject) {
@@ -2374,27 +2485,133 @@ function renderReviewBlock(subject, files, { forceOpen = false } = {}) {
   </section>`;
 }
 
+function countSectionLinks(section) {
+  const links = Array.isArray(section?.links) ? section.links : [];
+  let total = 0;
+  for (const link of links) {
+    if (!link || !/^https?:\/\//i.test(String(link.url || "").trim())) continue;
+    total += 1;
+    const complements = Array.isArray(link.complements) ? link.complements : [];
+    for (const item of complements) {
+      if (item && /^https?:\/\//i.test(String(item.url || "").trim())) total += 1;
+    }
+  }
+  return total;
+}
+
+function renderSectionLinksMarkup(links, subject) {
+  const validLinks = Array.isArray(links)
+    ? links.filter((link) => link && /^https?:\/\//i.test(String(link.url || "").trim()))
+    : [];
+  if (!validLinks.length) return "";
+
+  const bundlesHtml = validLinks
+    .map((link) => {
+      const url = String(link.url).trim();
+      const title = String(link.title || "").trim() || "رابط السكاشن";
+      const subtitle = String(link.subtitle || "").trim();
+      const isDrive = link.kind === "drive" || /drive\.google\.com/i.test(url);
+      const badgeLabel = isDrive ? "Google Drive" : "رابط خارجي";
+      const iconHtml = isDrive ? ICONS.folder : ICONS.external;
+      const openLabel = isDrive ? "فتح Drive" : "فتح الرابط";
+      const complements = Array.isArray(link.complements)
+        ? link.complements.filter((item) => item && /^https?:\/\//i.test(String(item.url || "").trim()))
+        : [];
+
+      const videosHtml = complements.length
+        ? `<div class="section-resource-videos">
+            <div class="section-resource-videos-head">
+              ${ICONS.youtube}
+              <span>شروحات فيديو مكملة لملفات السكاشن</span>
+            </div>
+            <div class="section-resource-video-list">
+              ${complements
+                .map((video) => {
+                  const vUrl = String(video.url).trim();
+                  const vTitle = String(video.title || "").trim() || "فيديو شرح";
+                  const vDesc = String(video.description || "").trim();
+                  const parsed = parseYouTubeUrl(vUrl);
+                  return `<div class="section-resource-video-row">
+                    <div class="section-resource-video-info">
+                      <span class="section-resource-video-badge">YouTube</span>
+                      <div class="section-resource-video-text">
+                        <strong class="section-resource-video-title">${esc(vTitle)}</strong>
+                        ${vDesc ? `<span class="section-resource-video-desc">${esc(vDesc)}</span>` : ""}
+                      </div>
+                    </div>
+                    <div class="section-resource-video-actions">
+                      ${
+                        parsed
+                          ? `<button class="circle-icon-btn play-circle" type="button" data-yt-embed="${esc(parsed.videoId)}" data-yt-start="${parsed.startSeconds}" data-yt-title="${esc(vTitle)}" title="تشغيل هنا — ${esc(vTitle)}" aria-label="تشغيل هنا — ${esc(vTitle)}">${ICONS.play}</button>`
+                          : ""
+                      }
+                      <a class="circle-icon-btn yt-circle" href="${esc(vUrl)}" target="_blank" rel="noopener" title="مشاهدة على يوتيوب — ${esc(vTitle)}" aria-label="مشاهدة على يوتيوب — ${esc(vTitle)}">${ICONS.youtube}</a>
+                    </div>
+                  </div>`;
+                })
+                .join("")}
+            </div>
+          </div>`
+        : "";
+
+      return `<div class="section-resource-bundle" style="--accent:${subject.accent}">
+        <div class="section-resource-primary">
+          <div class="section-resource-lead">
+            <span class="section-resource-icon${isDrive ? " is-drive" : ""}">${iconHtml}</span>
+            <div class="section-resource-meta">
+              <div class="section-resource-title-row">
+                <strong class="section-resource-title">${esc(title)}</strong>
+                <span class="section-resource-badge" dir="ltr">${esc(badgeLabel)}</span>
+              </div>
+              ${subtitle ? `<span class="section-resource-subtitle">${esc(subtitle)}</span>` : ""}
+            </div>
+          </div>
+          <a class="btn btn-sm section-resource-open" href="${esc(url)}" target="_blank" rel="noopener">
+            ${ICONS.external}
+            <span>${esc(openLabel)}</span>
+          </a>
+        </div>
+        ${videosHtml}
+      </div>`;
+    })
+    .join("");
+
+  return `<div class="section-links-group">${bundlesHtml}</div>`;
+}
+
 function renderSectionsBlock(subject, files, { forceOpen = false, showEmpty = false } = {}) {
-  if (!files || !files.length) {
+  const sectionsSection = subject.sections?.find(isSectionsSection);
+  const sectionLinks = Array.isArray(sectionsSection?.links) ? sectionsSection.links : [];
+  const linksCount = countSectionLinks(sectionsSection);
+  const fileList = Array.isArray(files) ? files : [];
+  if (!fileList.length && !linksCount) {
     if (!showEmpty) return "";
     return `<div class="empty">${ICONS.science}<strong>لا توجد ملفات سكاشن لهذه المادة حالياً</strong><span>ستظهر ملفات السكاشن والعملي هنا فور إضافتها.</span></div>`;
   }
-  const sectionsSection = subject.sections?.find(isSectionsSection);
   const open = forceOpen || store.get("section:sections") !== "closed";
+  const countParts = [];
+  if (fileList.length) countParts.push(`${fileList.length} ملف`);
+  if (linksCount) countParts.push(`${linksCount} روابط`);
+  const totalCount = fileList.length + linksCount;
+  const linksHtml = renderSectionLinksMarkup(sectionLinks, subject);
+  const filesHtml = fileList.length
+    ? `<div class="review-grid">${fileList
+        .map((file) => fileRow(file, subject, sectionIdOf(subject, file)))
+        .join("")}</div>`
+    : "";
   return `<section class="section sections-block" id="sec-sections" data-section="sections" data-open="${open}" data-spy-section="sections" data-spy-label="السكاشن والعملي">
     <button class="section-head" type="button" aria-expanded="${open}">
       <span class="section-icon">${ICONS.science}</span>
       <span class="section-titles">
         <h3>السكاشن والعملي</h3>
-        <span class="en">${sectionsSection?.nameEn ? `${esc(sectionsSection.nameEn)} · ` : ""}${files.length} ملف</span>
+        <span class="en">${sectionsSection?.nameEn ? `${esc(sectionsSection.nameEn)} · ` : ""}${esc(countParts.join(" · "))}</span>
       </span>
-      <span class="section-badge">${files.length}</span>
+      <span class="section-badge">${totalCount}</span>
       <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="section-body">
-      <div class="review-grid">${files
-        .map((file) => fileRow(file, subject, sectionIdOf(subject, file)))
-        .join("")}</div>
+      ${linksHtml}
+      ${filesHtml}
     </div>
   </section>`;
 }
@@ -2561,6 +2778,7 @@ function renderMatrix(subject, activeTab = "lectures") {
 }
 
 function sectionMarkup(section, rows, open) {
+  const badgeCount = (section.files?.length || 0) + countSectionLinks(section);
   return `<section class="section" data-section="${section.id}" data-open="${open}">
         <button class="section-head" type="button" aria-expanded="${open}">
           <span class="section-icon">${ICONS[sectionIconKey(section)]}</span>
@@ -2568,7 +2786,7 @@ function sectionMarkup(section, rows, open) {
             <h3>${esc(section.name)}${section.important ? ' <span class="important-badge">★ مهمة</span>' : ""}</h3>
             <span class="en">${esc(section.nameEn)}</span>
           </span>
-          <span class="section-badge">${section.files.length}</span>
+          <span class="section-badge">${badgeCount}</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="section-body">
@@ -2582,10 +2800,11 @@ function renderClassicSections(subject) {
   const seenLectures = new Set();
   let studiedCount = 0;
   const sections = subject.sections
-    .filter((section) => section.files?.length)
+    .filter((section) => section.files?.length || countSectionLinks(section) > 0)
     .map((section) => {
       const open = store.get(`section:${section.id}`) !== "closed";
-      const rows = section.files
+      const linksHtml = renderSectionLinksMarkup(section.links, subject);
+      const rows = (section.files || [])
         .map((file) => {
           const options = {};
           if (Number.isInteger(file.lecture) && !seenLectures.has(file.lecture)) {
@@ -2599,7 +2818,7 @@ function renderClassicSections(subject) {
           return fileRow(file, subject, section.id, "", options);
         })
         .join("");
-      return sectionMarkup(section, rows, open);
+      return sectionMarkup(section, `${linksHtml}${rows}`, open);
     })
     .join("");
   return `${studyProgressMarkup(subject, studiedCount)}${sections}`;
@@ -2745,7 +2964,8 @@ function renderSubject(subject) {
     ? state.subjectTab
     : "lectures";
   const lecturesCount = isUnitsSubject(subject) ? trackedUnits(subject).length : lectureTotal(subject);
-  const sectionsCount = dedupeFilesByPath(subject.sections?.find(isSectionsSection)?.files).length;
+  const sectionsSec = subject.sections?.find(isSectionsSection);
+  const sectionsCount = dedupeFilesByPath(sectionsSec?.files).length + countSectionLinks(sectionsSec);
   const reviewCount = dedupeFilesByPath(subject.sections?.find(isReviewSection)?.files).length;
   const subtabs = [
     { id: "lectures", label: "المحاضرات", icon: ICONS.lecture, count: lecturesCount },
@@ -6422,6 +6642,7 @@ async function ensureQuestionsLoaded(subjectId = null) {
   buildSearchIndex();
   setFooter();
   route();
+  renderTopNoticeBar();
   maybeSendBrowserNotifications();
 
   window.setInterval(renderExamCountdown, 60000);

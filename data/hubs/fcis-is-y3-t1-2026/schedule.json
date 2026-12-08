@@ -145,6 +145,16 @@
         {
           "url": "https://youtu.be/c-uDHzjmqyQ?si=qAu_olRr8GkKlrM1",
           "title": "شرح المادة"
+        },
+        {
+          "url": "https://youtube.com/playlist?list=PL1DUmTEdeA6J6oDLTveTt4Z7E5qEfFluE",
+          "title": "مراجعة Sql كاملة",
+          "group": "sections"
+        },
+        {
+          "url": "https://youtube.com/playlist?list=PL1DUmTEdeA6IdDd4D69Cg_gnFGDcEcmS2",
+          "title": "منهج سنة تالتة فقط (Advanced SQL)",
+          "group": "sections"
         }
       ],
       "links": [
@@ -285,6 +295,23 @@
         {
           "url": "https://www.youtube.com/playlist?list=PLbbGpxN09JenP6lEkGId9muuVj4nXmDi7",
           "title": "شرح المادة (2)"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=BNYMAolGEfY",
+          "title": "شرح كامل للـ Web Server و DNS Server",
+          "group": "sections"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=myLPRcZ-0lo",
+          "title": "Email Service",
+          "group": "sections"
+        }
+      ],
+      "links": [
+        {
+          "title": "السكاشن \\ labs (Google Drive)",
+          "url": "https://drive.google.com/drive/folders/1zc1HwhvbF_QM4qWd6o016D0DXBE4MmFP?usp=drive_link",
+          "group": "sections"
         }
       ],
       "totalMarks": 100,
@@ -1130,6 +1157,18 @@
     "11"
   ],
   "announcements": [
+    {
+      "id": "announcement-sections-videos-20261208b",
+      "title": "فيديوهات سكاشن النيتورك + سكاشن الداتابيز اتضافت كاملة",
+      "href": "#database-2",
+      "ctaLabel": "الداتابيز",
+      "secondaryHref": "#computer-networks",
+      "secondaryLabel": "النيتورك",
+      "tag": "جديد",
+      "accent": "#2b90a3",
+      "topBarOnce": true,
+      "push": true
+    },
     {
       "id": "announcement-practical-exams-20261212",
       "title": "الامتحانات العملية من 12 إلى 17 ديسمبر",
