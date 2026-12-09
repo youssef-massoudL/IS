@@ -10975,6 +10975,7 @@ h3 {
   font-weight: 700;
   line-height: 1.8;
   color: var(--accent, var(--text));
+  white-space: pre-line;
 }
 
 .fc-explanation {
@@ -10989,6 +10990,7 @@ h3 {
   font-size: var(--text-md);
   line-height: 1.85;
   text-align: start;
+  white-space: pre-line;
 }
 
 .fc-flip {
@@ -12655,6 +12657,30 @@ bdi {
   font-weight: 700;
 }
 
+.guide-qa-return-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent, var(--palette-teal)) 36%, var(--border));
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--accent, var(--palette-teal)) 8%, var(--surface));
+}
+
+.guide-qa-return-label {
+  color: var(--text-soft);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  min-width: 0;
+}
+
+.guide-qa-return-foot {
+  display: flex;
+  justify-content: flex-start;
+  padding-top: 4px;
+}
+
 .guide-filter-row,
 .guide-qa-bar {
   display: flex;
@@ -12846,6 +12872,16 @@ button.guide-page-pill {
   gap: 8px;
   padding-top: 6px;
   border-top: 1px solid var(--border);
+}
+
+.guide-def-card .guide-card-foot {
+  margin-top: auto;
+}
+
+.guide-card-save-btn.is-saved {
+  border-color: color-mix(in srgb, var(--accent, var(--palette-teal)) 50%, var(--border));
+  background: color-mix(in srgb, var(--accent, var(--palette-teal)) 14%, var(--surface));
+  color: var(--accent-text, var(--text));
 }
 
 .guide-defs-grid {

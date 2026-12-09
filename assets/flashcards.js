@@ -505,6 +505,38 @@
     return { added: added, total: existing.length };
   }
 
+  function hasCustomCard(id, front) {
+    var existing = getCustomCards();
+    var targetId = id ? String(id) : "";
+    var targetFront = front ? normalizeText(front) : "";
+    return existing.some(function (card) {
+      if (targetId && card.id === targetId) return true;
+      if (targetFront && normalizeText(card.front) === targetFront) return true;
+      return false;
+    });
+  }
+
+  function removeCustomCard(id, front) {
+    if (!id && !front) return { removed: false, total: getCustomCards().length };
+    var existing = getCustomCards();
+    var targetFront = front ? normalizeText(front) : "";
+    var next = existing.filter(function (card) {
+      return card.id !== id;
+    });
+    if (next.length === existing.length && targetFront) {
+      next = existing.filter(function (card) {
+        return normalizeText(card.front) !== targetFront;
+      });
+    }
+    var removed = next.length !== existing.length;
+    if (removed) {
+      writeJson(CUSTOM_KEY, next);
+      cardsCache = null;
+      dispatchUpdated({ source: "custom", removed: existing.length - next.length });
+    }
+    return { removed: removed, total: next.length };
+  }
+
   function subjectFilterMarkup() {
     var options = ['<option value="all">كل المواد</option>'];
     (config.subjects || []).forEach(function (subject) {
@@ -586,16 +618,16 @@
       '">' +
       '<div class="fc-face fc-front">' +
       badges +
-      '<p class="fc-question">' +
+      '<p class="fc-question" dir="auto">' +
       esc(card.front) +
       "</p>" +
       "</div>" +
       '<div class="fc-face fc-back">' +
       badges +
-      '<p class="fc-answer">' +
+      '<p class="fc-answer" dir="auto">' +
       esc(card.back || "لا يوجد جواب محفوظ لهذه البطاقة.") +
       "</p>" +
-      (card.explanation ? '<p class="fc-explanation">' + esc(card.explanation) + "</p>" : "") +
+      (card.explanation ? '<p class="fc-explanation" dir="auto">' + esc(card.explanation) + "</p>" : "") +
       "</div>" +
       "</article>"
     );
@@ -959,6 +991,8 @@
     render: render,
     rateCard: rateCard,
     addCustomCards: addCustomCards,
+    hasCustomCard: hasCustomCard,
+    removeCustomCard: removeCustomCard,
     getDueCount: getDueCount,
   };
 })();

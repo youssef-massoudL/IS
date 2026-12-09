@@ -7309,8 +7309,8 @@
         },
         {
           "id": "sec02-ipv4-classes-a-to-e",
-          "heading": "IPv4 Address Classes (A, B, C, D, E)",
-          "headingAr": "فئات عناوين IPv4 من Class A إلى Class E",
+          "heading": "IPv4 Address Classes (A, B, C, D, E) — N = Network, H = Host",
+          "headingAr": "فئات عناوين IPv4 من Class A إلى Class E (N = Network، H = Host)",
           "pages": "6, 8–16",
           "sourceFileId": "computer-networks-section-02",
           "summaryAr": "صُنِّفت عناوين IPv4 قديمًا إلى 5 فئات بناءً على البتات الأولى في الـ Octet الأول: الفئات A و B و C للاستخدام التجاري والشبكات الكبيرة والمتوسطة والصغيرة، والفئة D للبث المتعدد (Multicasting)، والفئة E للأغراض التجريبية والبحثية.",
@@ -7486,7 +7486,7 @@
       ],
       "comparisons": [
         {
-          "title": "IPv4 Address Classes (A, B, C, D, E)",
+          "title": "IPv4 Address Classes (A, B, C, D, E) — N = Network, H = Host",
           "columns": [
             "الفئة",
             "نطاق الـ Octet الأول",

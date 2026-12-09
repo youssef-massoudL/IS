@@ -80,6 +80,7 @@ const state = {
 
 let pendingMistakesSort = null;
 let pendingCustomQuiz = null;
+let pendingGuideReturn = null;
 let pendingQuickPracticeSubject = null;
 const loadedGuides = {};
 const guidePromises = {};
@@ -3651,9 +3652,25 @@ function renderGuides() {
 
   viewEl.innerHTML = examSubtabsHtml("guides");
   if (window.HubGuides) {
+    const rawRestore = pendingGuideReturn || history.state?.guideReturn || null;
+    const restoreState =
+      rawRestore && (!rawRestore.subjectId || rawRestore.subjectId === targetSubject)
+        ? rawRestore
+        : null;
+    pendingGuideReturn = null;
+    if (history.state?.guideReturn) {
+      const nextHistState = { ...(history.state || {}) };
+      delete nextHistState.guideReturn;
+      history.replaceState(
+        Object.keys(nextHistState).length ? nextHistState : null,
+        "",
+        location.pathname + location.search + location.hash,
+      );
+    }
     window.HubGuides.render($("#quiz-mount", viewEl), {
       subjectId: targetSubject,
       unitId: state.guidesUnit,
+      restoreState,
       guide: loadedGuides[targetSubject],
       subjects: studySubjects,
       questions: state.questions?.[targetSubject] || [],
@@ -3674,6 +3691,13 @@ function renderGuides() {
       },
       onLaunchQuiz: (req) => {
         pendingCustomQuiz = req;
+        if (req?.returnTo) {
+          history.replaceState(
+            { ...(history.state || {}), guideReturn: req.returnTo },
+            "",
+            location.pathname + location.search + location.hash,
+          );
+        }
         const nextHash = `practice/${req?.subjectId || "all"}`;
         if (location.hash === `#${nextHash}`) route();
         else navigate(nextHash);
@@ -4425,6 +4449,7 @@ function homeFocusCardMarkup() {
     </section>`;
   }
 
+  const SUBJECT_BAR_BASE_MIN = 240;
   const rows = subjects
     .map((subj, idx) => ({
       subject: subj,
@@ -4432,12 +4457,11 @@ function homeFocusCardMarkup() {
       idx,
     }))
     .sort((a, b) => b.minutes - a.minutes || a.idx - b.idx);
-  const maxMins = Math.max(1, ...rows.map((r) => r.minutes));
+  const scaleMins = Math.max(SUBJECT_BAR_BASE_MIN, ...rows.map((r) => r.minutes));
 
   const listHtml = rows
     .map(({ subject, minutes }) => {
-      const pct = Math.round((minutes / total) * 100);
-      const width = minutes ? Math.max(6, Math.round((minutes / maxMins) * 100)) : 0;
+      const width = minutes ? Math.min(100, Math.max(4, Math.round((minutes / scaleMins) * 100))) : 0;
       return `<div class="home-track-row${minutes ? " has-time" : ""}" style="--track-accent:${esc(subject.accent || "#4e8d9c")}">
         <div class="home-track-top">
           <span class="home-track-name">
@@ -4446,7 +4470,6 @@ function homeFocusCardMarkup() {
           </span>
           <span class="home-track-meta">
             <strong>${esc(formatFocusDurationAr(minutes))}</strong>
-            ${minutes ? `<span>${pct}%</span>` : ""}
           </span>
         </div>
         <span class="home-track-bar" aria-hidden="true"><span style="width:${width}%"></span></span>
@@ -4940,10 +4963,11 @@ function route() {
       (state.data?.subjects || []).some((subject) => subject.id === requested && isStudySubject(subject));
     state.guidesSubject = valid ? requested : null;
     state.guidesUnit = parsed.fileId || null;
+    const hasReturn = Boolean(pendingGuideReturn || history.state?.guideReturn);
     clearSearch();
     if (!modalEl.hidden) closePreview(false);
     render();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (!hasReturn) window.scrollTo({ top: 0, behavior: "smooth" });
     lastConfirmedHash = location.hash || "";
     return;
   }
@@ -6702,6 +6726,16 @@ async function ensureQuestionsLoaded(subjectId = null) {
     subjects: state.data.subjects,
     examStats: state.examStats,
     ensureBank: (subjectId) => ensureQuestionsLoaded(subjectId || null),
+    onReturnToSource: (returnTo) => {
+      if (!returnTo || !returnTo.subjectId) {
+        navigate("guides");
+        return;
+      }
+      pendingGuideReturn = returnTo;
+      const hash = `guides/${returnTo.subjectId}${returnTo.unitId ? `/${returnTo.unitId}` : ""}`;
+      if (location.hash === `#${hash}`) route();
+      else navigate(hash);
+    },
   });
   window.HubFlashcards?.init({
     banks: state.questions,

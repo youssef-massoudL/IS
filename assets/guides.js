@@ -451,10 +451,11 @@
         });
       });
 
-      (unit.formulas || []).forEach(function (f) {
+      (unit.formulas || []).forEach(function (f, fIdx) {
         formulas.push({
           unitId: unit.id,
           unitBadge: badge,
+          unitFormulaIdx: fIdx,
           lectureNumber: Array.isArray(unit.lectureNumbers) && unit.lectureNumbers.length ? unit.lectureNumbers[0] : null,
           formula: f,
         });
@@ -690,6 +691,142 @@
     );
   }
 
+  function cardSubjectName(subject) {
+    return isEn()
+      ? (subject && (subject.name || subject.nameAr)) || ""
+      : (subject && (subject.nameAr || subject.name)) || "";
+  }
+
+  function buildSectionCard(subject, item) {
+    var en = isEn();
+    var sec = item.section;
+    var headingEn = sec.heading || sec.headingAr || "";
+    var headingAr = sec.headingAr || sec.heading || "";
+    var front = en
+      ? headingEn
+      : headingAr + (sec.heading && sec.heading !== sec.headingAr ? " (" + sec.heading + ")" : "");
+    var parts = [];
+    var sum = pickText(sec.summaryEn, sec.summaryAr);
+    if (sum) parts.push(sum);
+    var pts = en && Array.isArray(sec.pointsEn) && sec.pointsEn.length ? sec.pointsEn : sec.points;
+    if (Array.isArray(pts) && pts.length) {
+      parts.push(
+        pts
+          .map(function (pt) {
+            return "• " + pt;
+          })
+          .join("\n"),
+      );
+    }
+    var trap = pickText(sec.examTrapEn, sec.examTrap);
+    if (trap) {
+      parts.push((en ? "Exam Trap: " : "فخ امتحان: ") + trap);
+    }
+    return {
+      id: "guide-sec-" + subject.id + "-" + item.unitId + "-" + sec.id,
+      subjectId: subject.id,
+      lecture: item.lectureNumber,
+      front: front,
+      back: parts.join("\n\n"),
+      sourceTitle: cardSubjectName(subject) + " — " + item.unitBadge,
+      page: sec.pages || null,
+    };
+  }
+
+  function buildDefCard(subject, item) {
+    var en = isEn();
+    var d = item.def;
+    var mean = pickText(d.meaningEn, d.meaning);
+    var note = pickText(d.examNoteEn, d.examNote);
+    var slug = normalizeTerm(d.term).replace(/[^a-z0-9]+/g, "-");
+    return {
+      id: "guide-def-" + subject.id + "-" + item.unitId + "-" + slug,
+      subjectId: subject.id,
+      lecture: item.lectureNumber,
+      front: en ? d.term : d.term + (d.ar ? " (" + d.ar + ")" : ""),
+      back: mean + (note ? (en ? "\nExam Note: " : "\nملاحظة امتحان: ") + note : ""),
+      sourceTitle: cardSubjectName(subject) + " — " + item.unitBadge,
+      page: d.page ?? null,
+    };
+  }
+
+  function buildFormulaCard(subject, item) {
+    var f = item.formula;
+    var useTxt = pickText(f.whenToUseEn, f.whenToUse);
+    var varsTxt = pickText(f.variablesEn, f.variables);
+    var slug = normalizeTerm(f.name).replace(/[^a-z0-9]+/g, "-");
+    var suffix = slug || String(item.unitFormulaIdx != null ? item.unitFormulaIdx : 0);
+    var backParts = [f.expression];
+    if (varsTxt) backParts.push((isEn() ? "Variables: " : "المتغيرات: ") + varsTxt);
+    if (useTxt) backParts.push(useTxt);
+    return {
+      id: "guide-formula-" + subject.id + "-" + item.unitId + "-" + suffix,
+      subjectId: subject.id,
+      lecture: item.lectureNumber,
+      front: f.name,
+      back: backParts.join("\n"),
+      sourceTitle: cardSubjectName(subject) + " — " + item.unitBadge,
+      page: f.page ?? null,
+    };
+  }
+
+  function isCardSaved(card) {
+    if (!card || !window.HubFlashcards || typeof window.HubFlashcards.hasCustomCard !== "function") {
+      return false;
+    }
+    return window.HubFlashcards.hasCustomCard(card.id, card.front);
+  }
+
+  function toggleSingleGuideCard(card, exportType, subject, unitCount) {
+    var en = isEn();
+    if (!card || !window.HubFlashcards || typeof window.HubFlashcards.addCustomCards !== "function") {
+      ui.statusMessage = en ? "Flashcards module is currently unavailable." : "نظام البطاقات غير متاح حالياً.";
+      renderView();
+      return;
+    }
+    if (isCardSaved(card) && typeof window.HubFlashcards.removeCustomCard === "function") {
+      window.HubFlashcards.removeCustomCard(card.id, card.front);
+      ui.statusMessage = en ? "Removed card from My Cards." : "تمت إزالة البطاقة من بطاقاتي.";
+    } else {
+      var res = window.HubFlashcards.addCustomCards([card]);
+      window.HubAnalytics?.trackEvent?.("guide_export", {
+        subject_id: subject.id,
+        export_type: exportType,
+        unit_count: unitCount,
+        items_count: res.added,
+      });
+      ui.statusMessage =
+        res.added > 0
+          ? en
+            ? "Added card to My Cards."
+            : "تمت إضافة البطاقة إلى بطاقاتي."
+          : en
+            ? "Card is already in My Cards."
+            : "البطاقة مضافة بالفعل في بطاقاتي.";
+    }
+    renderView();
+  }
+
+  function scrollToSectionCard(sectionId) {
+    if (!sectionId) return;
+    var targetElId = "guide-sec-" + sectionId;
+    requestAnimationFrame(function () {
+      if (!activeCtx || !activeCtx.container) return;
+      var selector =
+        typeof CSS !== "undefined" && typeof CSS.escape === "function"
+          ? "#" + CSS.escape(targetElId)
+          : '[id="' + targetElId.replace(/"/g, '\\"') + '"]';
+      var el = activeCtx.container.querySelector(selector);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        el.classList.add("is-highlighted");
+        setTimeout(function () {
+          el.classList.remove("is-highlighted");
+        }, 1600);
+      }
+    });
+  }
+
   function renderSummaryTab(subject, units, merged, examStats) {
     if (activeCtx.guide.isVirtual) {
       return renderUnbuiltNotice(subject, units, merged);
@@ -858,10 +995,25 @@
             "</div>"
           : "";
 
+        var secCard = buildSectionCard(subject, item);
+        var secSaved = isCardSaved(secCard);
+        var saveCardBtn =
+          '<button type="button" class="btn btn-sm guide-card-save-btn' +
+          (secSaved ? " is-saved" : "") +
+          '" data-guide-action="toggle-section-card" data-unit-id="' +
+          esc(item.unitId) +
+          '" data-section-id="' +
+          esc(sec.id) +
+          '" aria-pressed="' +
+          (secSaved ? "true" : "false") +
+          '">' +
+          (secSaved ? (en ? "✓ In My Cards" : "✓ في بطاقاتي") : en ? "+ Add to My Cards" : "+ أضف لبطاقاتي") +
+          "</button>";
+
         var footerHtml =
-          st.linkedCount > 0
-            ? '<div class="guide-card-foot">' +
-              '<button type="button" class="btn btn-sm" data-guide-action="show-section-qa" data-section-id="' +
+          '<div class="guide-card-foot">' +
+          (st.linkedCount > 0
+            ? '<button type="button" class="btn btn-sm" data-guide-action="show-section-qa" data-section-id="' +
               esc(sec.id) +
               '">' +
               (en ? "View Linked Questions (" : "عرض الأسئلة المرتبطة (") +
@@ -871,9 +1023,10 @@
               esc(sec.id) +
               '">' +
               (en ? "Quiz Yourself Here" : "اختبر نفسك في الجزء ده") +
-              "</button>" +
-              "</div>"
-            : "";
+              "</button>"
+            : "") +
+          saveCardBtn +
+          "</div>";
 
         var titleHtml = en
           ? "<h3>" + formatBidi(sec.heading || sec.headingAr) + "</h3>"
@@ -969,8 +1122,8 @@
       (en ? "Search definitions and formulas" : "ابحث في التعريفات والقوانين") +
       '">' +
       (totalCardsAvailable > 0
-        ? '<button type="button" class="btn btn-sm btn-primary" data-guide-action="add-flashcards">' +
-          (en ? "Add to Flashcards (" : "أضف للبطاقات (") +
+        ? '<button type="button" class="btn btn-sm" data-guide-action="add-flashcards">' +
+          (en ? "Add All (" : "أضف الكل (") +
           totalCardsAvailable +
           ")</button>"
         : "") +
@@ -986,6 +1139,8 @@
             var d = item.def;
             var meaningText = pickText(d.meaningEn, d.meaning);
             var noteText = pickText(d.examNoteEn, d.examNote);
+            var defCard = buildDefCard(subject, item);
+            var defSaved = isCardSaved(defCard);
             return (
               '<article class="guide-def-card">' +
               '<div class="guide-def-top">' +
@@ -1002,6 +1157,19 @@
               (noteText
                 ? '<div class="guide-def-note">' + formatBidi(noteText) + "</div>"
                 : "") +
+              '<div class="guide-card-foot">' +
+              '<button type="button" class="btn btn-sm guide-card-save-btn' +
+              (defSaved ? " is-saved" : "") +
+              '" data-guide-action="toggle-def-card" data-unit-id="' +
+              esc(item.unitId) +
+              '" data-term-key="' +
+              esc(normalizeTerm(d.term)) +
+              '" aria-pressed="' +
+              (defSaved ? "true" : "false") +
+              '">' +
+              (defSaved ? (en ? "✓ In My Cards" : "✓ في بطاقاتي") : en ? "+ Add to My Cards" : "+ أضف لبطاقاتي") +
+              "</button>" +
+              "</div>" +
               "</article>"
             );
           })
@@ -1018,6 +1186,8 @@
             var f = item.formula;
             var varsText = pickText(f.variablesEn, f.variables);
             var useText = pickText(f.whenToUseEn, f.whenToUse);
+            var fCard = buildFormulaCard(subject, item);
+            var fSaved = isCardSaved(fCard);
             return (
               '<article class="guide-formula-card">' +
               '<div class="guide-formula-head">' +
@@ -1046,6 +1216,19 @@
                   formatBidi(useText) +
                   "</p>"
                 : "") +
+              '<div class="guide-card-foot">' +
+              '<button type="button" class="btn btn-sm guide-card-save-btn' +
+              (fSaved ? " is-saved" : "") +
+              '" data-guide-action="toggle-formula-card" data-unit-id="' +
+              esc(item.unitId) +
+              '" data-formula-idx="' +
+              esc(item.unitFormulaIdx) +
+              '" aria-pressed="' +
+              (fSaved ? "true" : "false") +
+              '">' +
+              (fSaved ? (en ? "✓ In My Cards" : "✓ في بطاقاتي") : en ? "+ Add to My Cards" : "+ أضف لبطاقاتي") +
+              "</button>" +
+              "</div>" +
               "</article>"
             );
           })
@@ -1176,6 +1359,20 @@
       return hay.indexOf(query) !== -1;
     });
 
+    var returnBar =
+      sectionLookup && ui.qaSectionId
+        ? '<div class="guide-qa-return-bar">' +
+          '<button type="button" class="btn btn-sm btn-primary" data-guide-action="back-to-section" data-section-id="' +
+          esc(ui.qaSectionId) +
+          '">' +
+          (en ? "← Back to Section Card" : "→ العودة لنفس البطاقة في الملخص") +
+          "</button>" +
+          '<span class="guide-qa-return-label">' +
+          esc(sectionLabel) +
+          "</span>" +
+          "</div>"
+        : "";
+
     var filterBar =
       '<div class="guide-qa-bar">' +
       '<div class="qchips">' +
@@ -1236,6 +1433,7 @@
 
     if (!filtered.length) {
       return (
+        returnBar +
         filterBar +
         '<div class="guide-empty">' +
         (en ? "No questions match this filter right now." : "لا توجد أسئلة مطابقة لهذا الفلتر حالياً.") +
@@ -1341,7 +1539,18 @@
       })
       .join("");
 
-    return filterBar + '<div class="guide-qa-list">' + cards + "</div>";
+    var returnFoot =
+      sectionLookup && ui.qaSectionId && filtered.length >= 3
+        ? '<div class="guide-qa-return-foot">' +
+          '<button type="button" class="btn btn-sm btn-primary" data-guide-action="back-to-section" data-section-id="' +
+          esc(ui.qaSectionId) +
+          '">' +
+          (en ? "← Back to Section Card" : "→ العودة لنفس البطاقة في الملخص") +
+          "</button>" +
+          "</div>"
+        : "";
+
+    return returnBar + filterBar + '<div class="guide-qa-list">' + cards + "</div>" + returnFoot;
   }
 
   function renderView() {
@@ -1816,7 +2025,12 @@
 
     var tabBtn = event.target.closest("[data-guide-tab]");
     if (tabBtn) {
-      ui.tab = tabBtn.dataset.guideTab || "summary";
+      var prevTab = ui.tab;
+      var nextTab = tabBtn.dataset.guideTab || "summary";
+      var returnSecId =
+        prevTab === "qa" && nextTab === "summary" && ui.qaSectionId ? ui.qaSectionId : null;
+      ui.tab = nextTab;
+      if (returnSecId) ui.qaSectionId = null;
       ui.statusMessage = "";
       window.HubAnalytics?.trackEvent?.("guide_tab_switch", {
         subject_id: subject.id,
@@ -1825,6 +2039,7 @@
         unit_count: last.selectedUnits.length,
       });
       renderView();
+      if (returnSecId) scrollToSectionCard(returnSecId);
       return;
     }
 
@@ -1983,15 +2198,7 @@
     }
 
     if (action === "jump-sec") {
-      var jumpId = actionBtn.dataset.sectionId;
-      var cardEl = jumpId ? activeCtx.container.querySelector("#guide-sec-" + jumpId) : null;
-      if (cardEl) {
-        cardEl.scrollIntoView({ behavior: "smooth", block: "start" });
-        cardEl.classList.add("is-highlighted");
-        setTimeout(function () {
-          cardEl.classList.remove("is-highlighted");
-        }, 1200);
-      }
+      scrollToSectionCard(actionBtn.dataset.sectionId);
       return;
     }
 
@@ -2050,6 +2257,24 @@
       ui.qaFilter = "all";
       ui.tab = "qa";
       renderView();
+      requestAnimationFrame(function () {
+        if (!activeCtx || !activeCtx.container) return;
+        var anchor =
+          activeCtx.container.querySelector(".guide-sticky-tabs") ||
+          activeCtx.container.querySelector(".guide-panel");
+        if (anchor && anchor.getBoundingClientRect().top < 0) {
+          anchor.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+      return;
+    }
+
+    if (action === "back-to-section") {
+      var backSecId = actionBtn.dataset.sectionId || ui.qaSectionId;
+      ui.tab = "summary";
+      ui.qaSectionId = null;
+      renderView();
+      scrollToSectionCard(backSecId);
       return;
     }
 
@@ -2074,6 +2299,17 @@
           mode: "practice",
           revealMode: "instant",
           shuffle: true,
+          returnTo: {
+            subjectId: subject.id,
+            unitId: found.unitId || ui.unitId || null,
+            category: ui.category,
+            mode: ui.mode,
+            selectedUnitIds: ui.selectedUnitIds.slice(),
+            tab: ui.tab,
+            summarySearch: ui.summarySearch,
+            examOnly: ui.examOnly,
+            sectionId: secId,
+          },
         });
       }
       return;
@@ -2105,6 +2341,17 @@
           mode: "practice",
           revealMode: "instant",
           shuffle: true,
+          returnTo: {
+            subjectId: subject.id,
+            unitId: last.selectedUnits[0] ? last.selectedUnits[0].id : ui.unitId || null,
+            category: ui.category,
+            mode: ui.mode,
+            selectedUnitIds: ui.selectedUnitIds.slice(),
+            tab: ui.tab,
+            summarySearch: ui.summarySearch,
+            examOnly: ui.examOnly,
+            sectionId: null,
+          },
         });
       }
       return;
@@ -2158,6 +2405,18 @@
           mode: "practice",
           revealMode: "instant",
           shuffle: true,
+          returnTo: {
+            subjectId: subject.id,
+            unitId: last.selectedUnits[0] ? last.selectedUnits[0].id : ui.unitId || null,
+            category: ui.category,
+            mode: ui.mode,
+            selectedUnitIds: ui.selectedUnitIds.slice(),
+            tab: ui.tab,
+            qaSectionId: ui.qaSectionId || null,
+            qaFilter: ui.qaFilter,
+            qaSearch: ui.qaSearch,
+            sectionId: null,
+          },
         });
       }
       return;
@@ -2178,6 +2437,60 @@
       return;
     }
 
+    if (action === "toggle-section-card") {
+      var targetSecId = actionBtn.dataset.sectionId;
+      var targetUnitId = actionBtn.dataset.unitId;
+      var foundItem = last.merged.sections.find(function (s) {
+        return s.section.id === targetSecId && (!targetUnitId || s.unitId === targetUnitId);
+      });
+      if (foundItem) {
+        toggleSingleGuideCard(
+          buildSectionCard(subject, foundItem),
+          "add-section-card",
+          subject,
+          last.selectedUnits.length,
+        );
+      }
+      return;
+    }
+
+    if (action === "toggle-def-card") {
+      var targetTermKey = actionBtn.dataset.termKey;
+      var defUnitId = actionBtn.dataset.unitId;
+      var foundDef = last.merged.definitions.find(function (item) {
+        return (
+          normalizeTerm(item.def.term) === targetTermKey &&
+          (!defUnitId || item.unitId === defUnitId)
+        );
+      });
+      if (foundDef) {
+        toggleSingleGuideCard(
+          buildDefCard(subject, foundDef),
+          "add-def-card",
+          subject,
+          last.selectedUnits.length,
+        );
+      }
+      return;
+    }
+
+    if (action === "toggle-formula-card") {
+      var fUnitId = actionBtn.dataset.unitId;
+      var fIdx = Number(actionBtn.dataset.formulaIdx);
+      var foundFormula = last.merged.formulas.find(function (item) {
+        return item.unitFormulaIdx === fIdx && (!fUnitId || item.unitId === fUnitId);
+      });
+      if (foundFormula) {
+        toggleSingleGuideCard(
+          buildFormulaCard(subject, foundFormula),
+          "add-formula-card",
+          subject,
+          last.selectedUnits.length,
+        );
+      }
+      return;
+    }
+
     if (action === "add-flashcards") {
       var enFc = isEn();
       if (!window.HubFlashcards || typeof window.HubFlashcards.addCustomCards !== "function") {
@@ -2186,7 +2499,6 @@
         return;
       }
       var queryDefs = normalizeTerm(ui.defsSearch);
-      var fcSubjName = enFc ? subject.name || subject.nameAr : subject.nameAr || subject.name;
       var cards = [];
       if (ui.defsFilter !== "formulas") {
         last.merged.definitions.forEach(function (item) {
@@ -2197,21 +2509,11 @@
           ) {
             return;
           }
-          var mean = pickText(d.meaningEn, d.meaning);
-          var note = pickText(d.examNoteEn, d.examNote);
-          cards.push({
-            id: "guide-def-" + subject.id + "-" + item.unitId + "-" + normalizeTerm(d.term).replace(/[^a-z0-9]+/g, "-"),
-            subjectId: subject.id,
-            lecture: item.lectureNumber,
-            front: enFc ? d.term : d.term + (d.ar ? " (" + d.ar + ")" : ""),
-            back: mean + (note ? (enFc ? "\nExam Note: " : "\nملاحظة امتحان: ") + note : ""),
-            sourceTitle: fcSubjName + " — " + item.unitBadge,
-            page: d.page ?? null,
-          });
+          cards.push(buildDefCard(subject, item));
         });
       }
       if (ui.defsFilter !== "defs") {
-        last.merged.formulas.forEach(function (item, idx) {
+        last.merged.formulas.forEach(function (item) {
           var f = item.formula;
           if (
             queryDefs &&
@@ -2219,16 +2521,7 @@
           ) {
             return;
           }
-          var useTxt = pickText(f.whenToUseEn, f.whenToUse);
-          cards.push({
-            id: "guide-formula-" + subject.id + "-" + item.unitId + "-" + idx,
-            subjectId: subject.id,
-            lecture: item.lectureNumber,
-            front: f.name,
-            back: f.expression + (useTxt ? "\n" + useTxt : ""),
-            sourceTitle: fcSubjName + " — " + item.unitBadge,
-            page: f.page ?? null,
-          });
+          cards.push(buildFormulaCard(subject, item));
         });
       }
       var res = window.HubFlashcards.addCustomCards(cards);
@@ -2333,6 +2626,10 @@
     ui.mode = "merge";
     ui.selectedUnitIds = next;
     renderView();
+
+    if (restore && restore.sectionId) {
+      scrollToSectionCard(restore.sectionId);
+    }
   }
 
   function handleContainerInput(event) {
@@ -2408,7 +2705,42 @@
       }
     }
 
-    if (options.unitId === "sections" && sectionUnits.length) {
+    var restore =
+      options.restoreState &&
+      (!options.restoreState.subjectId || options.restoreState.subjectId === subject.id)
+        ? options.restoreState
+        : null;
+
+    if (restore) {
+      if (restore.category === "section" && sectionUnits.length) {
+        ui.category = "section";
+      } else if (restore.category === "lecture" && lectureUnits.length) {
+        ui.category = "lecture";
+      }
+      if (restore.mode === "merge" && Array.isArray(restore.selectedUnitIds)) {
+        var validSelected = restore.selectedUnitIds.filter(function (id) {
+          return Boolean(unitById(guide, id));
+        });
+        if (validSelected.length) {
+          ui.mode = "merge";
+          ui.selectedUnitIds = validSelected;
+          if (restore.unitId && unitById(guide, restore.unitId)) {
+            ui.unitId = restore.unitId;
+          }
+        }
+      } else if (restore.unitId && unitById(guide, restore.unitId)) {
+        ui.mode = "single";
+        ui.unitId = restore.unitId;
+      }
+      if (["summary", "defs", "tables", "qa"].indexOf(restore.tab) !== -1) {
+        ui.tab = restore.tab;
+      }
+      if (typeof restore.summarySearch === "string") ui.summarySearch = restore.summarySearch;
+      if (typeof restore.examOnly === "boolean") ui.examOnly = restore.examOnly;
+      if (restore.qaSectionId !== undefined) ui.qaSectionId = restore.qaSectionId || null;
+      if (typeof restore.qaFilter === "string") ui.qaFilter = restore.qaFilter;
+      if (typeof restore.qaSearch === "string") ui.qaSearch = restore.qaSearch;
+    } else if (options.unitId === "sections" && sectionUnits.length) {
       ui.category = "section";
       ui.unitId = sectionUnits[0].id;
       ui.selectedUnitIds = [sectionUnits[0].id];
@@ -2433,7 +2765,7 @@
             : guide.units;
       ui.unitId = defaultPool[0] ? defaultPool[0].id : null;
     }
-    if (!options.unitId && ui.unitId && !guide.isVirtual && typeof options.onUnitChange === "function") {
+    if (!options.unitId && !restore && ui.unitId && !guide.isVirtual && typeof options.onUnitChange === "function") {
       options.onUnitChange(ui.unitId);
     }
 
@@ -2468,6 +2800,10 @@
     };
 
     renderView();
+
+    if (restore && restore.sectionId) {
+      scrollToSectionCard(restore.sectionId);
+    }
   }
 
   function resolveUnitForFile(guide, file) {

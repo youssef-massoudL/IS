@@ -737,13 +737,14 @@
         idx,
       }))
       .sort((a, b) => b.minutes - a.minutes || a.idx - b.idx);
-    const maxMins = Math.max(1, ...rows.map((r) => r.minutes));
+    const SUBJECT_BAR_BASE_MIN = 240;
+    const scaleMins = Math.max(SUBJECT_BAR_BASE_MIN, ...rows.map((r) => r.minutes));
     const idle = state.status === "idle";
 
     const listHtml = rows
       .map(({ subject, minutes }) => {
-        const share = summary.totalMinutes ? Math.round((minutes / summary.totalMinutes) * 100) : 0;
-        const barWidth = minutes ? Math.max(6, Math.round((minutes / maxMins) * 100)) : 0;
+
+        const barWidth = minutes ? clamp(Math.round((minutes / scaleMins) * 100), 4, 100) : 0;
         const accent = subject.accent || "#4e8d9c";
         return `<div class="pomo-track-row${minutes ? " has-time" : ""}" style="--track-accent:${esc(accent)}">
           <div class="pomo-track-top">
@@ -753,7 +754,7 @@
             </span>
             <span class="pomo-track-end">
               <span class="pomo-track-val">${esc(formatDurationAr(minutes))}</span>
-              ${summary.totalMinutes && minutes ? `<span class="pomo-track-pct">${share}%</span>` : ""}
+
               ${
                 idle
                   ? `<button class="pomo-track-go" type="button" data-pomo-pick-start="${esc(subject.id)}" title="تحديد المادة وفتح المؤقت">ابدأ</button>`

@@ -113,6 +113,7 @@
   var questionById = {};
   var examStats = { subjects: {}, questions: {} };
   var ensureBankHook = null;
+  var returnToSourceHook = null;
   var ui = {
     container: null,
     kind: null,
@@ -196,6 +197,8 @@
   function init(options) {
     ensureBankHook =
       options && typeof options.ensureBank === "function" ? options.ensureBank : ensureBankHook;
+    returnToSourceHook =
+      options && typeof options.onReturnToSource === "function" ? options.onReturnToSource : returnToSourceHook;
     subjects = ((options && options.subjects) || []).filter(function (subject) {
       if (window.HubData && typeof window.HubData.isStudySubject === "function") {
         return window.HubData.isStudySubject(subject);
@@ -1705,6 +1708,7 @@
             return question.id;
           })
         : null,
+      returnTo: config.returnTo || null,
       index: 0,
       answers: {},
       revealed: {},
@@ -1770,6 +1774,7 @@
         revealMode: options.revealMode === "after" ? "after" : "instant",
         shuffle: options.shuffle !== false,
         examTypeLabel: options.title || "اختبار الملخص",
+        returnTo: options.returnTo || null,
       },
       validIds,
     );
@@ -1900,14 +1905,21 @@
           formatTime(leftMs) +
           "</span>"
         : "";
+    var exitControl = session.returnTo
+      ? '<button type="button" class="btn btn-sm" data-quiz-action="return-source">' +
+        ICONS.close +
+        "<span>" +
+        (session.returnTo.sectionId ? "العودة للبطاقة" : "العودة للملخص") +
+        "</span></button>"
+      : '<a class="btn btn-sm" href="#' +
+        (session.kind === "mistakes" ? "mistakes" : "practice/" + esc(session.subjectId)) +
+        '" data-quiz-action="exit">' +
+        ICONS.close +
+        "<span>خروج</span></a>";
     return (
       '<div class="quiz-exam-head">' +
       '<div class="quiz-exam-title">' +
-      '<a class="btn btn-sm" href="#' +
-      (session.kind === "mistakes" ? "mistakes" : "practice/" + esc(session.subjectId)) +
-      '" data-quiz-action="exit">' +
-      ICONS.close +
-      "<span>خروج</span></a>" +
+      exitControl +
       "<div><strong>" +
       esc(subject ? subject.nameAr : "") +
       "</strong><span>محاضرة " +
@@ -2237,7 +2249,14 @@
       (ui.mastered > 0 ? '<div class="quiz-toast">تم إتقان ' + ui.mastered + " سؤال 🎉</div>" : "") +
       "</div>" +
       '<div class="quiz-result-actions">' +
-      '<button type="button" class="btn btn-primary" data-quiz-action="restart">إعادة بنفس الإعدادات</button>' +
+      (session.returnTo
+        ? '<button type="button" class="btn btn-primary" data-quiz-action="return-source">' +
+          (session.returnTo.sectionId ? "العودة لنفس البطاقة في الملخص" : "العودة للملخص") +
+          "</button>"
+        : "") +
+      '<button type="button" class="' +
+      (session.returnTo ? "btn" : "btn btn-primary") +
+      '" data-quiz-action="restart">إعادة بنفس الإعدادات</button>' +
       '<button type="button" class="btn" data-quiz-action="new">اختبار جديد</button>' +
       (wrong.length
         ?       '<button type="button" class="btn" data-quiz-action="retry-wrong">امتحن في الأخطاء</button>'
@@ -2363,7 +2382,12 @@
       return question && session.answers[id] !== question.answer;
     });
     if (!ids.length) return;
-    startSession("mistakes", "mistakes:retry", { count: "all", mode: "practice", shuffle: true }, ids);
+    startSession(
+      "mistakes",
+      "mistakes:retry",
+      { count: "all", mode: "practice", shuffle: true, returnTo: session.returnTo || null },
+      ids,
+    );
   }
 
   function restart() {
@@ -2383,6 +2407,7 @@
         mode: session.mode,
         revealMode: session.revealMode,
         shuffle: true,
+        returnTo: session.returnTo || null,
       });
     } else {
       startSession("practice", subjectId, ui.config);
@@ -3545,6 +3570,34 @@
     if (action === "result-filter") {
       ui.resultFilter = value === "all" ? "all" : "wrong";
       rerender();
+      return;
+    }
+    if (action === "return-source") {
+      var returnTarget = ui.session && ui.session.returnTo;
+      if (ui.session && !ui.session.finished) {
+        window.HubAnalytics?.trackEvent?.("quiz_abandon", {
+          subject_id: ui.session.subjectId,
+          quiz_kind: ui.session.kind,
+          answered_count: answeredCount(ui.session),
+          question_count: ui.session.ids.length,
+          reason: "return_source",
+        });
+      }
+      ui.finishConfirm = false;
+      ui.screen = "builder";
+      ui.session = null;
+      clearTimer();
+      setExamActiveClass(false);
+      if (typeof returnToSourceHook === "function") {
+        returnToSourceHook(returnTarget);
+      } else if (returnTarget && returnTarget.subjectId) {
+        location.hash =
+          "#guides/" +
+          returnTarget.subjectId +
+          (returnTarget.unitId ? "/" + returnTarget.unitId : "");
+      } else {
+        location.hash = "#guides";
+      }
       return;
     }
     if (action === "exit") {
