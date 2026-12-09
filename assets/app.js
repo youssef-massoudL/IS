@@ -1746,52 +1746,75 @@ function renderTopNoticeBar() {
     return;
   }
 
-  const note = (state.schedule?.announcements || []).find(
+  const notes = (state.schedule?.announcements || []).filter(
     (item) => item && item.id && item.title && item.topBarOnce && isNotificationActive(item, item.id),
   );
-  if (!note) {
+  if (!notes.length) {
     topNoticeBarEl.hidden = true;
     return;
   }
 
   const seen = new Set(store.getJson(TOP_NOTICE_SEEN_KEY, []));
-  if (seen.has(note.id) && activeTopNoticeId !== note.id) {
+  const currentIds = new Set(
+    String(topNoticeBarEl.dataset.noticeIds || "")
+      .split(",")
+      .filter(Boolean),
+  );
+  const hasUnseen = notes.some((note) => !seen.has(note.id));
+  const isAlreadyShowing = notes.some((note) => currentIds.has(note.id));
+  if (!hasUnseen && !isAlreadyShowing) {
     topNoticeBarEl.hidden = true;
     return;
   }
 
-  if (!seen.has(note.id)) {
-    seen.add(note.id);
+  let changedSeen = false;
+  for (const note of notes) {
+    if (!seen.has(note.id)) {
+      seen.add(note.id);
+      changedSeen = true;
+    }
+  }
+  if (changedSeen) {
     store.setJson(TOP_NOTICE_SEEN_KEY, Array.from(seen).slice(-40));
   }
-  activeTopNoticeId = note.id;
+  activeTopNoticeId = notes[0].id;
 
-  const accent = note.accent || "#2b90a3";
-  const primaryBtn = note.href
-    ? `<a class="top-notice-btn" href="${esc(note.href)}" data-top-notice-link="1">${esc(note.ctaLabel || "فتح")}</a>`
-    : "";
-  const secondaryBtn = note.secondaryHref
-    ? `<a class="top-notice-btn" href="${esc(note.secondaryHref)}" data-top-notice-link="1">${esc(note.secondaryLabel || "عرض")}</a>`
-    : "";
-
-  topNoticeBarEl.style.setProperty("--notice-accent", accent);
-  topNoticeBarEl.dataset.noticeId = note.id;
+  const primaryAccent = notes[0].accent || "#2b90a3";
+  topNoticeBarEl.style.setProperty("--notice-accent", primaryAccent);
+  topNoticeBarEl.dataset.noticeId = notes[0].id;
+  topNoticeBarEl.dataset.noticeIds = notes.map((n) => n.id).join(",");
   topNoticeBarEl.hidden = false;
-  topNoticeBarEl.innerHTML = `<div class="top-notice-inner">
-    <div class="top-notice-main">
-      <span class="top-notice-badge">
-        <span class="ec-pulse" aria-hidden="true"></span>
-        <span>${esc(note.tag || "تحديث")}</span>
-      </span>
-      <strong class="top-notice-title">${esc(note.title)}</strong>
-    </div>
-    <div class="top-notice-actions">
-      ${primaryBtn}
-      ${secondaryBtn}
-      <button class="top-notice-close" type="button" data-top-notice-close="1" aria-label="إغلاق الإشعار" title="إغلاق">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-      </button>
-    </div>
+
+  const itemsHtml = notes
+    .map((note) => {
+      const accent = note.accent || "#2b90a3";
+      const primaryBtn = note.href
+        ? `<a class="top-notice-btn" href="${esc(note.href)}" data-top-notice-link="1" data-notice-id="${esc(note.id)}">${esc(note.ctaLabel || "فتح")}</a>`
+        : "";
+      const secondaryBtn = note.secondaryHref
+        ? `<a class="top-notice-btn" href="${esc(note.secondaryHref)}" data-top-notice-link="1" data-notice-id="${esc(note.id)}">${esc(note.secondaryLabel || "عرض")}</a>`
+        : "";
+      return `<div class="top-notice-item" style="--notice-accent:${esc(accent)}">
+        <div class="top-notice-main">
+          <span class="top-notice-badge">
+            <span class="ec-pulse" aria-hidden="true"></span>
+            <span>${esc(note.tag || "تحديث")}</span>
+          </span>
+          <strong class="top-notice-title">${esc(note.title)}</strong>
+        </div>
+        <div class="top-notice-actions">
+          ${primaryBtn}
+          ${secondaryBtn}
+        </div>
+      </div>`;
+    })
+    .join("");
+
+  topNoticeBarEl.innerHTML = `<div class="top-notice-inner${notes.length > 1 ? " is-multi" : ""}">
+    <div class="top-notice-items">${itemsHtml}</div>
+    <button class="top-notice-close" type="button" data-top-notice-close="1" aria-label="إغلاق الإشعار" title="إغلاق">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </button>
   </div>`;
 }
 
@@ -1799,11 +1822,13 @@ topNoticeBarEl?.addEventListener("click", (event) => {
   const closeBtn = event.target.closest("[data-top-notice-close]");
   const linkBtn = event.target.closest("[data-top-notice-link]");
   if (!closeBtn && !linkBtn) return;
-  const noticeId = topNoticeBarEl.dataset.noticeId || activeTopNoticeId;
+  const ids = String(topNoticeBarEl.dataset.noticeIds || activeTopNoticeId || "")
+    .split(",")
+    .filter(Boolean);
   topNoticeDismissed = true;
   topNoticeBarEl.hidden = true;
-  if (noticeId) {
-    markNotifSeen(noticeId);
+  if (ids.length) {
+    ids.forEach((id) => markNotifSeen(id));
     renderNotifications();
   }
 });
@@ -2627,6 +2652,12 @@ function renderSectionsBlock(subject, files, { forceOpen = false, showEmpty = fa
   if (linksCount) countParts.push(`${linksCount} روابط`);
   const totalCount = fileList.length + linksCount;
   const linksHtml = renderSectionLinksMarkup(sectionLinks, subject);
+  const guideBannerHtml = fileList.length
+    ? `<div class="sections-guide-bar">
+        <span class="sections-guide-copy">${ICONS.summary}<span>ملخصات السكاشن والعملي بالتعريفات والأكواد وجداول المقارنة</span></span>
+        <a class="btn btn-sm btn-primary sections-guide-cta" href="#guides/${esc(subject.id)}/sections">افتح ملخص السكاشن</a>
+      </div>`
+    : "";
   const filesHtml = fileList.length
     ? `<div class="review-grid">${fileList
         .map((file) => fileRow(file, subject, sectionIdOf(subject, file)))
@@ -2643,6 +2674,7 @@ function renderSectionsBlock(subject, files, { forceOpen = false, showEmpty = fa
       <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="section-body">
+      ${guideBannerHtml}
       ${linksHtml}
       ${filesHtml}
     </div>
@@ -3230,6 +3262,16 @@ function scheduleEventCard(entry, showSectionLabel) {
   </div>`;
 }
 
+function isPracticalWeekActive(now = getCountdownNow()) {
+  const practical = (state.schedule?.calendar || []).find((item) => item.id === "practical-oral");
+  const start = parseDateParts(practical?.startDate || "2026-12-12");
+  const end = parseDateParts(practical?.endDate || "2026-12-17");
+  const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (Number.isNaN(start.getTime())) return false;
+  if (Number.isNaN(end.getTime())) return todayMid >= start;
+  return todayMid >= start && todayMid <= end;
+}
+
 function renderSchedule() {
   const schedule = state.schedule;
   if (!schedule) {
@@ -3237,8 +3279,10 @@ function renderSchedule() {
     return;
   }
   const all = state.scheduleAll;
-  const now = new Date();
+  const now = getCountdownNow();
   const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const practicalWeek = isPracticalWeekActive(now);
+  const weekHeading = practicalWeek ? "أسبوع العملي" : "جدول الأسبوع";
   const entriesByDay = new Map(WEEK_DAYS.map((day) => [day, []]));
   const addEntry = (entry, sectionBadge) => {
     if (!entriesByDay.has(entry.day)) return;
@@ -3331,8 +3375,8 @@ function renderSchedule() {
       </div>
       <span class="muted">${all ? "كل السكاشن مع تمييز رقم كل سكشن" : `عرض محاضرات وسكاشن سكشن ${esc(state.section)}`}</span>
     </div>
-    <section class="schedule-block" id="sec-week" data-spy-section="week" data-spy-label="جدول الأسبوع">
-      <h2>جدول الأسبوع</h2>
+    <section class="schedule-block${practicalWeek ? " schedule-block-week" : ""}" id="sec-week" data-spy-section="week" data-spy-label="${weekHeading}">
+      <h2>${weekHeading}</h2>
       <p>المحاضرات المشتركة تظهر تلقائيًا حسب السكشن المختار.</p>
       <div class="week-grid">${week}</div>
     </section>
@@ -4116,7 +4160,7 @@ function renderHomeDayGroup(label, date, entries, withStatus = false) {
 function renderHomeScheduleCard(sched) {
   const bothEmpty = !sched.today.entries.length && !sched.tomorrow.entries.length;
   const fallback = bothEmpty && sched.nextDay;
-  return `<section class="home-card home-schedule-card" id="sec-home-schedule" data-spy-section="home-schedule" data-spy-label="جدول اليوم وغدًا">
+  return `<section class="home-card home-schedule-card${isPracticalWeekActive() ? " is-practical-week" : ""}" id="sec-home-schedule" data-spy-section="home-schedule" data-spy-label="جدول اليوم وغدًا">
     <div class="home-card-head">
       <div>
         <span class="smart-kicker">جدولك الدراسي</span>
@@ -4496,7 +4540,7 @@ function renderHomeSummarizerSpot() {
       <h2>راجع و امتحن</h2>
       <p class="home-summarizer-lead">مكان واحد يجمع لك كل أدوات المذاكرة:</p>
       <ul class="home-summarizer-bullets">
-        <li>ملخصات شاملة لكل محاضرة بالتعريفات والقوانين وجداول المقارنة</li>
+        <li>ملخصات شاملة لكل محاضرة وسكشن بالتعريفات والقوانين وجداول المقارنة</li>
         <li>بنك أسئلة تفاعلي للامتحانات والمراجعة</li>
         <li>بطاقات مراجعة سريعة ومتابعة لأخطائك</li>
       </ul>
@@ -6120,6 +6164,7 @@ function openPreview(file, options = {}) {
   const previewSubject = options.subject || subjectForFile(file) || subjectById(state.subjectId);
   if (summarizeBtn) {
     summarizeBtn.hidden = ext !== "pdf";
+    summarizeBtn.textContent = file.kind === "section" ? "لخّص السكشن" : "لخّص المحاضرة";
     summarizeBtn.onclick = () => {
       if (ext !== "pdf") return;
       closePreview(false);

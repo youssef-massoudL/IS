@@ -1,7 +1,7 @@
 {
   "version": 1,
   "subjectId": "computer-networks",
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-09",
   "ignoredSourceIds": [
     "book-questions",
     "computer-networks-exam-bank-amr-hesham",
@@ -57,6 +57,19 @@
         "mahfouz-ch02",
         "mahfouz-ch03",
         "mahfouz-ch04"
+      ]
+    },
+    {
+      "id": "sections-all",
+      "category": "section",
+      "label": "كل السكاشن والعملي (Sec 1–5)",
+      "labelEn": "All Sections & Labs (Sec 1–5)",
+      "unitIds": [
+        "sec-01",
+        "sec-02",
+        "sec-03",
+        "sec-04",
+        "sec-05"
       ]
     }
   ],
@@ -6880,6 +6893,1840 @@
               "Hop Counter Field",
               "Time-to-Live (TTL)",
               "Hop Limit"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-01",
+      "category": "section",
+      "order": 101,
+      "track": null,
+      "shortLabel": "سكشن 1",
+      "shortLabelEn": "Sec 01",
+      "lectureNumbers": [],
+      "questionIdPrefixes": [],
+      "label": "Sec 01 — Introduction to Networks, Models & Devices",
+      "labelAr": "سكشن 1: مقدمة في الشبكات، النماذج المرجعية والأجهزة",
+      "sources": [
+        {
+          "fileId": "computer-networks-section-01",
+          "title": "سكشن 1 — Computer Networks Section 01",
+          "kind": "section",
+          "lecture": null,
+          "sha256": "8e40d7a8b13c121d21977a195784c8f96653d1671714374bb46cb4d7120ee841"
+        }
+      ],
+      "overviewAr": "يقدّم السكشن الأول الأساس العملي والنظري لشبكات الحاسب؛ بدءًا من تعريف الشبكة وتصنيفاتها الجغرافية (PAN, LAN, MAN, WAN) ومكوناتها الثلاثة (الأجهزة الطرفية، أجهزة الربط الوسيطة، ووسائط النقل)، مرورًا بالبروتوكولات والنماذج الطبقية (OSI و TCP/IP) وآلية تغليف البيانات (Encapsulation) ووحدات البيانات (PDUs)، وصولًا إلى كيفية عمل الـ Switch في الطبقة الثانية والـ Router في الطبقة الثالثة وتصميم شبكة أولية على Cisco Packet Tracer.",
+      "overviewEn": "Section 1 introduces the practical and theoretical foundations of computer networks, starting with the network definition, geographical classifications (PAN, LAN, MAN, WAN), and core components (end devices, intermediary networking devices, and transmission media). It then covers protocols and layered reference models (OSI and TCP/IP), data encapsulation and Protocol Data Units (PDUs), how a Switch operates at Layer 2 and a Router operates at Layer 3, concluding with a basic cabling lab in Cisco Packet Tracer.",
+      "sections": [
+        {
+          "id": "sec01-network-basics-and-types",
+          "heading": "Network Definition, Importance & Types (PAN, LAN, MAN, WAN)",
+          "headingAr": "تعريف الشبكة وأهميتها وأنواعها (PAN, LAN, MAN, WAN)",
+          "pages": "3–5",
+          "sourceFileId": "computer-networks-section-01",
+          "summaryAr": "تُعرَّف شبكة الحاسب بأنها مجموعة من الأجهزة المترابطة التي تتواصل لمشاركة الموارد والمعلومات، وتظهر أهميتها يوميًا في تصفح الويب، إرسال رسائل WhatsApp والبريد الإلكتروني، مشاركة الملفات عبر Bluetooth، والألعاب والبث المباشر. وتُصنَّف الشبكات حسب النطاق الجغرافي إلى PAN (شخصية)، LAN (محلية)، MAN (حضرية)، و WAN (واسعة النطاق).",
+          "summaryEn": "A computer network is a group of interconnected devices that communicate to share resources and information. Its everyday value appears in web browsing, WhatsApp and email messaging, Bluetooth file sharing, online gaming, and streaming. Networks are classified by geographical span into PAN (Personal Area Network), LAN (Local Area Network), MAN (Metropolitan Area Network), and WAN (Wide Area Network).",
+          "points": [
+            "الهدف الجوهري لأي شبكة هو ربط الأجهزة والأشخاص والخدمات لمشاركة الموارد (Resources) والمعلومات (Information).",
+            "تشمل الأمثلة اليومية: تصفح الويب، المراسلة الفورية والبريد الإلكتروني، مشاركة Bluetooth، الألعاب الإلكترونية والبث.",
+            "تصنيف الشبكات من الأصغر للأكبر: PAN (نطاق شخصي مثل Bluetooth)، ثم LAN (مبنى أو معمل)، ثم MAN (مدينة أو نطاق حضري بين LAN و WAN)، ثم WAN (تربط مدنًا ودولًا)."
+          ],
+          "pointsEn": [
+            "The core purpose of any network is connecting devices, people, and services to share resources and information.",
+            "Everyday examples include web browsing, instant messaging and email, Bluetooth sharing, online gaming, and streaming.",
+            "Network types from smallest to largest scope: PAN (personal range such as Bluetooth), LAN (building or lab), MAN (city/metropolitan span between LAN and WAN), and WAN (spanning cities and countries)."
+          ],
+          "examTrap": "انتبه لترتيب النطاق الجغرافي في الأسئلة: MAN تقع بين LAN و WAN من حيث المساحة الجغرافية، بينما PAN هي الأصغر على مستوى الفرد.",
+          "examTrapEn": "Watch the geographical scope order in exams: MAN sits between a LAN and a WAN in coverage area, whereas PAN is the smallest personal-scale network.",
+          "linkedQuestionIds": [
+            "cn-atwan-ch1-011",
+            "cn-atwan-ch1-015",
+            "cn-atwan-ch67-188"
+          ]
+        },
+        {
+          "id": "sec01-basic-network-components",
+          "heading": "Basic Network Components",
+          "headingAr": "المكونات الأساسية للشبكة",
+          "pages": "6",
+          "sourceFileId": "computer-networks-section-01",
+          "summaryAr": "تتألف البنية التحتية لأي شبكة من ثلاث فئات رئيسية: الأجهزة الطرفية (End / Edge Devices) التي يبدأ عندها الاتصال أو ينتهي، أجهزة الشبكة الوسيطة (Networking / Intermediary Devices) التي توجه البيانات وتديرها، ووسائط النقل (Transmission Media) السلكية أو اللاسلكية التي تحمل الإشارات.",
+          "summaryEn": "Any network infrastructure consists of three main component categories: End (Edge) Devices where communication originates or terminates, Networking (Intermediary) Devices that direct and manage traffic, and Transmission Media (wired cables or wireless channels) that carry signals.",
+          "points": [
+            "الأجهزة الطرفية (End / Edge Devices): مثل الحاسوب (PC)، الجهاز اللوحي (Tablet)، الهاتف المحمول، التلفاز الذكي (Smart TV)، والخوادم (Servers).",
+            "أجهزة الشبكة الوسيطة (Intermediary Devices): مثل Switch و Multilayer Switch و Router و Access Point.",
+            "تنبيه عملي: راوتر المنزل (Home Router) يختلف عن راوترات المؤسسات (ISR Routers) لأنه يدمج عادةً وظائف Router و Switch و Access Point معًا.",
+            "وسائط النقل (Transmission Media): تنقسم إلى كابلات سلكية (Cables) واتصالات لاسلكية (Wireless)."
+          ],
+          "pointsEn": [
+            "End (Edge) Devices: such as PCs, Tablets, Mobile Phones, Smart TVs, and Servers.",
+            "Intermediary Networking Devices: such as Switches, Multilayer Switches, Routers, and Access Points.",
+            "Practical note: a Home Router differs from enterprise ISR Routers because it typically combines Router, Switch, and Access Point functions in one box.",
+            "Transmission Media: divided into wired cables and wireless links."
+          ],
+          "examTrap": "لا تخلط بين End Devices (كالـ PC والـ Server) و Intermediary Devices (كالـ Switch والـ Router و Access Point)، وتذكّر أن Home Router يختلف معماريًا عن ISR Router.",
+          "examTrapEn": "Do not confuse End Devices (like PCs and Servers) with Intermediary Devices (like Switches, Routers, and Access Points), and remember that a Home Router differs from an ISR Router.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "sec01-protocols-and-reference-models",
+          "heading": "Protocols & Reference Models (OSI & TCP/IP)",
+          "headingAr": "البروتوكولات والنماذج المرجعية (OSI و TCP/IP)",
+          "pages": "7–10",
+          "sourceFileId": "computer-networks-section-01",
+          "summaryAr": "البروتوكولات هي مجموعة القواعد التي تحدد كيفية إرسال البيانات وفهمها بين الأجهزة، مثل اللغات البشرية تمامًا. ولتبسيط فهم عمل الشبكة المعقد، نستخدم النماذج المرجعية الطبقية: نموذج OSI المكوّن من 7 طبقات، ونموذج TCP/IP المكوّن من 4 طبقات.",
+          "summaryEn": "Protocols are sets of rules defining how data is transmitted and understood across networks, much like human languages. To simplify complex network operations, layered reference models are used: the 7-layer OSI Reference Model and the 4-layer TCP/IP Reference Model.",
+          "points": [
+            "أمثلة البروتوكولات: بروتوكولات الويب (HTTP و HTTPS)، بروتوكولات البريد الإلكتروني (SMTP و POP3 و IMAP)، وبروتوكولات الوصول عن بُعد (SSH و Telnet).",
+            "النموذج المرجعي (Reference Model) يوضح كيف تتفاعل البروتوكولات معًا وشكل الرسائل وبنيتها عبر طبقات منظمة.",
+            "نموذج OSI/ISO يتكون من 7 طبقات من الأعلى للأسفل: 7-Application، 6-Presentation، 5-Session، 4-Transport، 3-Network، 2-Data Link، 1-Physical.",
+            "نموذج TCP/IP يتكون من 4 طبقات: Application، Transport، Internet، و Network Access."
+          ],
+          "pointsEn": [
+            "Protocol examples: Web protocols (HTTP, HTTPS), Email protocols (SMTP, POP3, IMAP), and Remote Access protocols (SSH, Telnet).",
+            "A Reference Model governs how protocols interact with each other, how messages are built, and their format across structured layers.",
+            "The OSI/ISO model has 7 layers top-to-bottom: 7-Application, 6-Presentation, 5-Session, 4-Transport, 3-Network, 2-Data Link, 1-Physical.",
+            "The TCP/IP model has 4 layers: Application, Transport, Internet, and Network Access."
+          ],
+          "examTrap": "تأكد من رقم ومهام كل طبقة في OSI: الطبقة 4 (Transport) مسؤولة عن التجزئة وإعادة التجميع، الطبقة 3 (Network) لتبادل حزم البيانات عبر الشبكة، والطبقة 2 (Data Link) لتبادل الـ Frames عبر الوسط المشترك.",
+          "examTrapEn": "Know each OSI layer number and role: Layer 4 (Transport) segments and reassembles data, Layer 3 (Network) exchanges packets across networks, and Layer 2 (Data Link) exchanges frames over common media.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "sec01-encapsulation-and-pdus",
+          "heading": "Data Encapsulation, De-encapsulation & PDUs",
+          "headingAr": "تغليف البيانات وفك التغليف ووحدات البيانات (PDUs)",
+          "pages": "11–13",
+          "sourceFileId": "computer-networks-section-01",
+          "summaryAr": "التغليف (Encapsulation) هو عملية تنازلية (Top-Down) تضيف فيها كل طبقة ترويستها ومعلومات التحكم الخاصة بها إلى البيانات أثناء نزولها في المكدس. وتسمى وحدة البيانات في كل مرحلة PDU (Protocol Data Unit). أما عند الاستقبال فيحدث فك التغليف (De-encapsulation) تصاعديًا بنزع الترويسات طبقة تلو الأخرى.",
+          "summaryEn": "Encapsulation is a top-down process in which each protocol layer adds its header and control information to data moving down the stack, with each stage's unit termed a Protocol Data Unit (PDU). At the receiver, de-encapsulation works bottom-up by stripping headers layer by layer.",
+          "points": [
+            "ترتيب PDUs أثناء التغليف (من الأعلى للأسفل): Data (Data Stream) → Segment → Packet → Frame → Bits (Bit Stream).",
+            "ترتيب PDUs أثناء فك التغليف (من الأسفل للأعلى): Bits → Frame → Packet → Segment → Data.",
+            "كل طبقة تنفذ وظيفتها عند الإرسال وتمرر الناتج للطبقة الأدنى حتى يخرج كـ Bit Stream على الوسط المادي، والعكس تمامًا عند المستقبل."
+          ],
+          "pointsEn": [
+            "PDU order during encapsulation (top-down): Data (Data Stream) → Segment → Packet → Frame → Bits (Bit Stream).",
+            "PDU order during de-encapsulation (bottom-up): Bits → Frame → Packet → Segment → Data.",
+            "On sending, each layer adds its own protocol header and passes the PDU down until transmitted as bits; on receiving, each layer strips its header and passes it up."
+          ],
+          "examTrap": "لا تعكس ترتيب Segment و Packet و Frame: في التغليف (إرسال) الترتيب Data ← Segment ← Packet ← Frame ← Bits، وفي فك التغليف (استقبال) يبدأ بـ Bits وينتهي بـ Data.",
+          "examTrapEn": "Never swap Segment, Packet, and Frame order: encapsulation (sending) goes Data → Segment → Packet → Frame → Bits, while de-encapsulation (receiving) starts at Bits and ends at Data.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "sec01-switch-and-router-operation",
+          "heading": "How Switch Works, How Router Works & Packet Tracer Lab 1",
+          "headingAr": "آلية عمل Switch و Router ومعمل Packet Tracer الأول",
+          "pages": "14–16",
+          "sourceFileId": "computer-networks-section-01",
+          "summaryAr": "يعمل الـ Switch في الطبقة الثانية (Data Link) اعتمادًا على عناوين MAC؛ فيتعلّم SRC MAC ويخزنه مع رقم المنفذ في MAC Table، ثم يفحص DST MAC لتمرير الإطار للمنفذ المحدد أو بثه (Flooding) عند عدم معرفته. أما الـ Router فيعمل في الطبقة الثالثة (Network) ويفحص DST IP مقابل Routing Table لاختيار أفضل مسار حسب Priority و Metric أو إسقاط الحزمة إذا لم يجد مسارًا.",
+          "summaryEn": "A Switch operates at Layer 2 using MAC addresses: it learns the SRC MAC and maps it to the incoming port in its MAC Table, then checks the DST MAC to either forward to the specific outgoing interface or flood all other interfaces if unknown. A Router operates at Layer 3, inspecting the DST IP against its Routing Table to choose the best path via priority and metric—or drops the packet if no route exists.",
+          "points": [
+            "خطوات Switch: 1) يعتمد على Layer 2 MAC Address، 2) يتعلّم SRC MAC ويسجله مع المنفذ في MAC Table، 3) يفحص DST MAC.",
+            "قرار Switch: إذا وُجد DST MAC في الجدول يُمرّر الإطار للمنفذ المحدد فقط؛ وإذا لم يوجد يقوم بعمل Flooding لكل المنافذ ما عدا المنفذ القادم منه.",
+            "خطوات Router: 1) يعتمد على Layer 3 IP، 2) يفحص DST IP في Routing Table، 3) يختار أفضل مسار بناءً على Priority و Metric، 4) إذا لم يوجد المسار يسقط الحزمة (Drop).",
+            "المعمل الأول (Lab 1): تصميم شبكة بسيطة على Cisco Packet Tracer عبر التوصيل بالكابلات وربط الأجهزة فقط دون عناوين IP أو إعدادات CLI."
+          ],
+          "pointsEn": [
+            "Switch steps: (1) operates on Layer 2 MAC addresses, (2) learns SRC MAC and records it with the port in the MAC Table, (3) inspects DST MAC.",
+            "Switch decision: if DST MAC is in the MAC Table, forward only to that outgoing interface; if not, flood the frame out all interfaces except the incoming interface.",
+            "Router steps: (1) operates on Layer 3 IP addresses, (2) looks up DST IP in the Routing Table, (3) selects the best path based on Priority and Metric, (4) drops the packet if DST IP is absent.",
+            "Lab 1: Build a very simple network in Cisco Packet Tracer using cabling and device connections only, with no IP addresses or basic configuration yet."
+          ],
+          "examTrap": "نقطة حاسمة في الامتحان: عند غياب الوجهة في الـ Switch يقوم بعمل Flooding (ما عدا منفذ الاستقبال)، بينما عند غياب المسار في الـ Router يقوم بعمل Drop للحزمة، كما يتعلم الـ Switch من SRC MAC ويوجه حسب DST MAC.",
+          "examTrapEn": "Crucial exam distinction: when destination is unknown, a Switch floods (all ports except incoming), whereas a Router drops the packet if no route matches; also, a Switch learns from SRC MAC and forwards using DST MAC.",
+          "linkedQuestionIds": [
+            "cn-l8-980",
+            "cn-atwan-ch3-068",
+            "cn-atwan-ch3-076"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Computer Network",
+          "ar": "شبكة الحاسب",
+          "meaning": "مجموعة من الأجهزة المتصلة ببعضها البعض تتواصل لمشاركة الموارد والمعلومات.",
+          "meaningEn": "A group of interconnected devices that communicate to share resources and information.",
+          "examNote": "تشمل الموارد الطابعات والملفات والخدمات عبر وسائط سلكية أو لاسلكية.",
+          "examNoteEn": "Shared resources include printers, files, and services over wired or wireless media.",
+          "page": 4
+        },
+        {
+          "term": "Protocols",
+          "ar": "البروتوكولات",
+          "meaning": "مجموعة من القواعد التي تحدد كيفية إرسال البيانات وفهمها عبر أنواع الشبكات المختلفة.",
+          "meaningEn": "A set of rules defining how data is transmitted and understood across different types of networks.",
+          "examNote": "تشبه اللغات المشتركة؛ أمثلتها HTTP و HTTPS و SMTP و POP3 و IMAP و SSH و Telnet.",
+          "examNoteEn": "Analogous to shared human languages; examples include HTTP, HTTPS, SMTP, POP3, IMAP, SSH, and Telnet.",
+          "page": 7
+        },
+        {
+          "term": "OSI Reference Model",
+          "ar": "نموذج OSI المرجعي",
+          "meaning": "نموذج طبقي مكوّن من 7 طبقات (Application, Presentation, Session, Transport, Network, Data Link, Physical) لوصف عمليات الشبكة.",
+          "meaningEn": "A 7-layer reference model (Application, Presentation, Session, Transport, Network, Data Link, Physical) describing network operations.",
+          "examNote": "المعيار النظري الأشهر لربط الوظائف برقم الطبقة (Layer 2 للـ Switch و Layer 3 للـ Router).",
+          "examNoteEn": "Most common reference for mapping functions to layer numbers (Layer 2 for Switch, Layer 3 for Router).",
+          "page": 9
+        },
+        {
+          "term": "TCP/IP Reference Model",
+          "ar": "نموذج TCP/IP المرجعي",
+          "meaning": "نموذج عملي من 4 طبقات: Application و Transport و Internet و Network Access.",
+          "meaningEn": "A 4-layer practical model: Application, Transport, Internet, and Network Access.",
+          "examNote": "يدمج طبقات OSI العليا الثلاث في طبقة Application، والطبقتين السفليتين في Network Access.",
+          "examNoteEn": "Combines OSI's top three layers into Application and bottom two layers into Network Access.",
+          "page": 10
+        },
+        {
+          "term": "Encapsulation & PDU",
+          "ar": "التغليف ووحدة بيانات البروتوكول",
+          "meaning": "إضافة ترويسات كل طبقة أثناء نزول البيانات (Data → Segment → Packet → Frame → Bits)، وتسمى وحدة البيانات في كل مرحلة PDU.",
+          "meaningEn": "The top-down addition of protocol headers by each layer (Data → Segment → Packet → Frame → Bits), where each stage's unit is a Protocol Data Unit (PDU).",
+          "examNote": "العملية العكسية عند المستقبل تُسمى De-encapsulation وتنزع الترويسات من الأسفل للأعلى.",
+          "examNoteEn": "The reverse bottom-up process at the receiver is De-encapsulation, stripping headers upward.",
+          "page": 11
+        },
+        {
+          "term": "Flooding (Switch)",
+          "ar": "البث الغامر في المبدّل",
+          "meaning": "إرسال الـ Switch للإطار إلى جميع منافذه باستثناء المنفذ الذي استقبل منه الإطار عندما لا يجد DST MAC في جدول MAC.",
+          "meaningEn": "When a Switch sends a frame out all interfaces except the incoming interface because the DST MAC is not in its MAC Table.",
+          "examNote": "يحدث فقط عند عدم معرفة وجهة DST MAC، بعكس الـ Router الذي يسقط الحزمة المجهولة.",
+          "examNoteEn": "Occurs when DST MAC is unknown, unlike a Router which drops packets with unknown destinations.",
+          "page": 14
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Top-Down Encapsulation PDU Sequence",
+          "expression": "Data (Data Stream) → Segment → Packet → Frame → Bits (Bit Stream)",
+          "variables": "ترتيب تحوّل البيانات عند الإرسال عبر طبقات TCP/IP نزولًا حتى الخروج على الوسط المادي. — مثال: Application (Data) → Transport (Segment) → Internet (Packet) → Network Access (Frame → Bits)",
+          "variablesEn": "Order of PDU transformation moving down the TCP/IP stack during transmission onto physical media.",
+          "whenToUse": "في الاستقبال (De-encapsulation) ينعكس الترتيب ليبدأ بـ Bits وينتهي بـ Data.",
+          "whenToUseEn": "During reception (de-encapsulation), the order reverses starting from Bits up to Data.",
+          "page": 11
+        },
+        {
+          "name": "Switch Layer 2 Forwarding Decision",
+          "expression": "Learn (SRC MAC + Port → MAC Table) ; Forward if (DST MAC ∈ Table) else Flood (All ports ≠ Incoming)",
+          "variables": "يتعلم الـ Switch من عنوان المصدر ويوجه أو يغمر بناءً على وجود عنوان الوجهة في جدول MAC. — مثال: Frame arrives on Fa0/1 → record SRC MAC on Fa0/1 → check DST MAC in MAC Table.",
+          "variablesEn": "A switch learns from the source MAC address and either forwards or floods based on destination MAC lookup.",
+          "whenToUse": "التعلم دائمًا من SRC MAC، والتوجيه دائمًا باستخدام DST MAC.",
+          "whenToUseEn": "Learning always uses SRC MAC; forwarding always uses DST MAC.",
+          "page": 14
+        },
+        {
+          "name": "Router Layer 3 Routing Decision",
+          "expression": "Lookup (DST IP ∈ Routing Table) → Forward via Best Path (Priority & Metric) else Drop",
+          "variables": "يفحص الـ Router عنوان IP للوجهة داخل جدول التوجيه ويختار أفضل مسار أو يسقط الحزمة. — مثال: Packet with DST IP not matching any route entry → Router drops the packet.",
+          "variablesEn": "A router checks the destination IP in its routing table and forwards via the best path or drops the packet.",
+          "whenToUse": "المعيار الحاسم لاختيار المسار هو Priority ثم Metric.",
+          "whenToUseEn": "Best path selection relies on routing table Priority and Metric.",
+          "page": 15
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "OSI Reference Model (7 Layers) vs. TCP/IP Model (4 Layers)",
+          "columns": [
+            "رقم الطبقة (OSI)",
+            "طبقة OSI",
+            "طبقة TCP/IP المقابلة",
+            "الوظيفة الأساسية / PDU"
+          ],
+          "columnsEn": [
+            "OSI Layer #",
+            "OSI Layer",
+            "Corresponding TCP/IP Layer",
+            "Core Function / PDU"
+          ],
+          "rows": [
+            [
+              "7, 6, 5",
+              "Application, Presentation, Session",
+              "Application",
+              "خدمات التطبيقات والتمثيل وإدارة الحوار (Data)"
+            ],
+            [
+              "4",
+              "Transport",
+              "Transport",
+              "تجزئة البيانات ونقلها وإعادة تجميعها (Segment)"
+            ],
+            [
+              "3",
+              "Network",
+              "Internet",
+              "تحديد أفضل مسار وتوجيه الحزم عبر الشبكات (Packet)"
+            ],
+            [
+              "2, 1",
+              "Data Link, Physical",
+              "Network Access",
+              "تبادل الإطارات عبر الوسط المادي وإدارة البتات (Frame / Bits)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "7, 6, 5",
+              "Application, Presentation, Session",
+              "Application",
+              "Application services, representation, and dialog control (Data)"
+            ],
+            [
+              "4",
+              "Transport",
+              "Transport",
+              "Data segmentation, transfer, and reassembly (Segment)"
+            ],
+            [
+              "3",
+              "Network",
+              "Internet",
+              "Best path selection and packet forwarding across networks (Packet)"
+            ],
+            [
+              "2, 1",
+              "Data Link, Physical",
+              "Network Access",
+              "Frame exchange over shared media and bit transmission (Frame / Bits)"
+            ]
+          ]
+        },
+        {
+          "title": "Switch (Layer 2) vs. Router (Layer 3)",
+          "columns": [
+            "وجه المقارنة",
+            "Switch",
+            "Router"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "Switch",
+            "Router"
+          ],
+          "rows": [
+            [
+              "طبقة العمل في OSI",
+              "Layer 2 (Data Link Layer)",
+              "Layer 3 (Network Layer)"
+            ],
+            [
+              "العنوان المستخدم",
+              "MAC Address (Physical / Layer 2)",
+              "IP Address (Logical / Layer 3)"
+            ],
+            [
+              "الجدول المعتمد عليه",
+              "MAC Table (يُبنى بتعلم SRC MAC)",
+              "Routing Table (بأولوية Priority و Metric)"
+            ],
+            [
+              "التصرف عند عدم وجود الوجهة",
+              "Flooding لكل المنافذ ما عدا منفذ الدخول",
+              "Drop (إسقاط الحزمة)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "OSI Operating Layer",
+              "Layer 2 (Data Link Layer)",
+              "Layer 3 (Network Layer)"
+            ],
+            [
+              "Addressing Used",
+              "MAC Address (Layer 2)",
+              "IP Address (Layer 3)"
+            ],
+            [
+              "Lookup Table",
+              "MAC Table (built by learning SRC MAC)",
+              "Routing Table (ordered by Priority & Metric)"
+            ],
+            [
+              "Action on Unknown Destination",
+              "Floods out all interfaces except the incoming port",
+              "Drops the packet"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-02",
+      "category": "section",
+      "order": 102,
+      "track": null,
+      "shortLabel": "سكشن 2",
+      "shortLabelEn": "Sec 02",
+      "lectureNumbers": [],
+      "questionIdPrefixes": [],
+      "label": "Sec 02 — IPv4 Addressing, Classes, Subnet Masks & CIDR",
+      "labelAr": "سكشن 2: عنونة IPv4، الفئات، قناع الشبكة والعنونة غير الفئوية",
+      "sources": [
+        {
+          "fileId": "computer-networks-section-02",
+          "title": "سكشن 2 — Computer Networks Section 02",
+          "kind": "section",
+          "lecture": null,
+          "sha256": "8c8c2c06a86bef1dc78aea0f897259213cf983b37423898b84fc58bf4e369042"
+        }
+      ],
+      "overviewAr": "يشرح السكشن الثاني بنية عنوان الـ IPv4 المكوّن من 32 بت بنظامي Dotted-Decimal و Binary، ويقسمه إلى جزء الشبكة (Network / Prefix) وجزء الجهاز (Host / Suffix). كما يستعرض فئات العنونة التقليدية (Classes A–E)، والعناوين الخاصة والمحجوزة (Network, Broadcast, Loopback 127.x.x.x, APIPA 169.254.x.x)، وعملية Bitwise AND مع قناع الشبكة (Subnet Mask)، والتحوّل من Classful إلى Classless (CIDR /X)، وإعدادات الجهاز الطرفي الثلاثة (IP, Subnet Mask, Default Gateway).",
+      "overviewEn": "Section 2 explains the 32-bit IPv4 address structure in both dotted-decimal and binary formats, dividing each address into a Network (Prefix) portion and a Host (Suffix) portion. It covers legacy address classes (Classes A–E), address types and reserved ranges (Network, Broadcast, Loopback 127.x.x.x, APIPA 169.254.x.x), bitwise ANDing with the Subnet Mask, the shift from Classful to Classless (CIDR /X) addressing, and the three required end-device configuration parameters (IP, Subnet Mask, Default Gateway).",
+      "sections": [
+        {
+          "id": "sec02-ip-structure-and-versions",
+          "heading": "IP Address Purpose, Versions (IPv4 vs IPv6) & Binary Structure",
+          "headingAr": "مفهوم عنوان IP وإصداراته (IPv4 و IPv6) والتمثيل الثنائي",
+          "pages": "3–7",
+          "sourceFileId": "computer-networks-section-02",
+          "summaryAr": "عنوان IP هو معرّف رقمي منطقي (Logical Address) فريد يُمنح لكل جهاز على الشبكة لتحقيق تعريف الجهاز والتوجيه والاتصال عبر الإنترنت. يتكون IPv4 من 32 بت تُكتب كـ 4 خانات عشرية مفصولة بنقاط (Octets) مثل 10.255.16.252، بينما يتكون IPv6 من 128 بت بالنظام الست عشري لمعالجة نفاد عناوين IPv4.",
+          "summaryEn": "An IP address is a unique logical numerical identifier assigned to each networked device for device identification, routing, and Internet communication. IPv4 consists of 32 bits written as four dotted-decimal octets (e.g., 10.255.16.252), whereas IPv6 uses 128-bit hexadecimal notation to solve IPv4 address exhaustion.",
+          "points": [
+            "الأهمية الثلاثية لعنوان IP: تحديد هوية الجهاز (Device Identification)، التوجيه (Routing)، والاتصال بالإنترنت.",
+            "IPv4: طوله 32 بت (4 Octets × 8 بت)، ويُستخدم كعنوان مصدر ووجهة في LAN و WAN.",
+            "IPv6: طوله 128 بت بصيغة Hexadecimal لحل مشكلة نفاد عناوين IPv4.",
+            "يتكوّن كل عنوان IPv4 من جزأين: Network Portion (Prefix) لتحديد الشبكة، و Host Portion (Suffix) لتحديد الجهاز داخلها."
+          ],
+          "pointsEn": [
+            "Three roles of an IP address: Device Identification, Routing, and Internet Communication.",
+            "IPv4: 32 bits (four 8-bit octets), used as source and destination addresses in both LANs and WANs.",
+            "IPv6: 128-bit hexadecimal format introduced to overcome IPv4 address exhaustion.",
+            "Every IPv4 address consists of two parts: the Network Portion (Prefix) identifying the network and the Host Portion (Suffix) identifying the device."
+          ],
+          "examTrap": "تذكّر تحويل الـ Octet بين الثنائي والعشري بأوزان القوى من 128 إلى 1: فمثلًا 10000001 تساوي 128 + 1 = 129، وتسمى 1st Octet الخانة اليسرى الأولى وهي التي تحدد الفئة.",
+          "examTrapEn": "Remember binary-to-decimal octet weights from 128 down to 1: for example, 10000001 = 128 + 1 = 129, and the leftmost 1st octet determines the legacy class.",
+          "linkedQuestionIds": [
+            "cn-atwan-ch67-212"
+          ]
+        },
+        {
+          "id": "sec02-ipv4-classes-a-to-e",
+          "heading": "IPv4 Address Classes (A, B, C, D, E)",
+          "headingAr": "فئات عناوين IPv4 من Class A إلى Class E",
+          "pages": "6, 8–16",
+          "sourceFileId": "computer-networks-section-02",
+          "summaryAr": "صُنِّفت عناوين IPv4 قديمًا إلى 5 فئات بناءً على البتات الأولى في الـ Octet الأول: الفئات A و B و C للاستخدام التجاري والشبكات الكبيرة والمتوسطة والصغيرة، والفئة D للبث المتعدد (Multicasting)، والفئة E للأغراض التجريبية والبحثية.",
+          "summaryEn": "Early IPv4 addressing grouped addresses into five classes based on the leading bits of the first octet: Classes A, B, and C for commercial networks (large, medium, and small), Class D for Multicasting, and Class E for experimental and research purposes.",
+          "points": [
+            "Class A (0–127، أول بت 0، تقسيم N.H.H.H): النطاق العملي 1.0.0.0 إلى 126.0.0.0، بعدد شبكات 2^7 = 128 (مع استثناء 0 و 127) و 2^24 − 2 = 16,777,214 جهاز لكل شبكة.",
+            "Class B (128–191، أول بتين 10، تقسيم N.N.H.H): النطاق 128.0.0.0 إلى 191.255.0.0، بعدد شبكات 2^14 = 16,384 و 2^16 − 2 = 65,534 جهاز لكل شبكة.",
+            "Class C (192–223، أول 3 بتات 110، تقسيم N.N.N.H): النطاق 192.0.0.0 إلى 223.255.255.0، بعدد شبكات 2^21 = 2,097,152 و 2^8 − 2 = 254 جهاز لكل شبكة.",
+            "Class D (224–239، البداية 1110): مخصصة لـ Multicasting ولا تُستخدم كعناوين أجهزة تقليدية.",
+            "Class E (240–255، البداية 1111): محجوزة للتجارب والأبحاث (Experimental / Future Use)."
+          ],
+          "pointsEn": [
+            "Class A (0–127, starts with 0, N.H.H.H): usable range 1.0.0.0–126.0.0.0, 2^7 = 128 networks (0 and 127 reserved), and 2^24 − 2 = 16,777,214 hosts per network.",
+            "Class B (128–191, starts with 10, N.N.H.H): range 128.0.0.0–191.255.0.0, 2^14 = 16,384 networks, and 2^16 − 2 = 65,534 hosts per network.",
+            "Class C (192–223, starts with 110, N.N.N.H): range 192.0.0.0–223.255.255.0, 2^21 = 2,097,152 networks, and 2^8 − 2 = 254 hosts per network.",
+            "Class D (224–239, starts with 1110): reserved for Multicasting.",
+            "Class E (240–255, starts with 1111): reserved for experimental and future research use."
+          ],
+          "examTrap": "أسئلة الفئات تتكرر بكثرة: B نطاقه 128–191 وجزء الـ Host فيه 16 بت؛ D يبدأ بـ 1110 ومخصص للـ Multicast؛ و E هو الفئة المحجوزة للتجارب.",
+          "examTrapEn": "Class questions recur frequently: Class B spans 128–191 with a 16-bit host portion; Class D starts with 1110 for Multicast; and Class E is the reserved experimental class.",
+          "linkedQuestionIds": [
+            "cn-l5-026",
+            "cn-l8-968",
+            "cn-l8-976",
+            "cn-atwan-ch67-204",
+            "cn-atwan-ch67-205",
+            "cn-atwan-ch67-206"
+          ]
+        },
+        {
+          "id": "sec02-address-types-and-reserved-ips",
+          "heading": "Address Types & Reserved IP Addresses (Loopback & APIPA)",
+          "headingAr": "أنواع العناوين داخل الشبكة والعناوين المحجوزة (Loopback و APIPA)",
+          "pages": "17–18",
+          "sourceFileId": "computer-networks-section-02",
+          "summaryAr": "داخل أي شبكة IPv4 توجد ثلاثة أنواع من العناوين: عنوان الشبكة (كل بتات الـ Host أصفار، غير صالح للأجهزة)، عنوان البث (كل بتات الـ Host وحايد، غير صالح للأجهزة)، وعناوين الأجهزة (Host Addresses) المحصورة بينهما. كما توجد عناوين محجوزة خاصة مثل Loopback (127.x.x.x) و APIPA (169.254.x.x).",
+          "summaryEn": "Within any IPv4 network there are three address types: Network Address (all host bits 0, not assignable to hosts), Broadcast Address (all host bits 1, not assignable to hosts), and valid Host Addresses in between. Special reserved addresses include Loopback (127.x.x.x) and APIPA (169.254.x.x).",
+          "points": [
+            "Network Address: جميع بتات جزء الـ Host تساوي 0، ويُعرِّف الشبكة ولا يُمنح لأي جهاز.",
+            "Broadcast Address: جميع بتات جزء الـ Host تساوي 1، ويُرسل عبره لكل أجهزة الشبكة ولا يُمنح لجهاز.",
+            "Host Addresses: العناوين الصالحة للاستخدام والمحصورة بين Network Address و Broadcast Address.",
+            "Loopback Address (127.x.x.x): يُستخدم لفحص كارت الشبكة (NIC) والتأكد من تثبيت وعمل حزمة TCP/IP محليًا.",
+            "APIPA / Link-Local (169.254.x.x): عنوان يولّده الجهاز تلقائيًا للتواصل المحلي المؤقت عندما يفشل في الحصول على عنوان من خادم DHCP."
+          ],
+          "pointsEn": [
+            "Network Address: all host-portion bits are 0; identifies the network and is invalid for host assignment.",
+            "Broadcast Address: all host-portion bits are 1; targets all hosts on the network and is invalid for host assignment.",
+            "Host Addresses: valid addresses between the Network and Broadcast addresses assigned to devices.",
+            "Loopback Address (127.x.x.x): tests whether the NIC is working and whether the TCP/IP protocol stack is properly installed.",
+            "APIPA / Link-Local (169.254.x.x): automatically generated by the OS for temporary local communication when DHCP fails."
+          ],
+          "examTrap": "فرّق بين 127.x.x.x (Loopback لفحص الجهاز وحزمة TCP/IP) و 169.254.x.x (APIPA عند فشل DHCP)، ولا تنسَ أن عنوان الشبكة وعنوان البث لا يمكن إسنادهما لأي Host.",
+          "examTrapEn": "Distinguish 127.x.x.x (Loopback for local NIC/TCP-IP testing) from 169.254.x.x (APIPA on DHCP failure), and remember neither Network nor Broadcast addresses can be assigned to hosts.",
+          "linkedQuestionIds": [
+            "cn-l8-961",
+            "cn-atwan-ch67-207"
+          ]
+        },
+        {
+          "id": "sec02-subnet-mask-anding-and-cidr",
+          "heading": "Subnet Mask, Bitwise ANDing, Classless (CIDR) & End Device Config",
+          "headingAr": "قناع الشبكة، عملية AND، العنونة غير الفئوية (CIDR) وإعداد الجهاز الطرفي",
+          "pages": "20–27",
+          "sourceFileId": "computer-networks-section-02",
+          "summaryAr": "قناع الشبكة (Subnet Mask) هو رقم من 32 بت يتألف من وحايد متتالية لجزء الشبكة ثم أصفار متتالية لجزء الجهاز. ويُستخدم عبر عملية Bitwise AND مع عنوان الـ IP لاستخراج Network Address. ولمعالجة هدر العناوين في النظام الفئوي (Classful)، قُدّمت العنونة غير الفئوية (Classless / CIDR) بترميز `/X`، وأخيرًا يحتاج أي جهاز طرفي إلى 3 عناوين للعمل: IP و Subnet Mask و Default Gateway.",
+          "summaryEn": "A Subnet Mask is a 32-bit number of consecutive 1s for the network portion followed by consecutive 0s for the host portion, used with bitwise ANDing on an IP address to extract the Network Address. To eliminate classful address waste, Classless Inter-Domain Routing (CIDR /X notation) allows arbitrary prefix boundaries. Finally, an end device needs three addresses: IP Address, Subnet Mask, and Default Gateway.",
+          "points": [
+            "الأقنعة الافتراضية: Class A هي 255.0.0.0 (`/8`)، Class B هي 255.255.0.0 (`/16`)، و Class C هي 255.255.255.0 (`/24`).",
+            "عملية ANDing: `1 AND 1 = 1` وأي حالة أخرى تساوي `0`؛ مثال `172.16.32.211 AND 255.255.0.0 = 172.16.0.0`.",
+            "ترميز `/X` يمثّل عدد الوحايد المتتالية في القناع؛ مثلًا `255.255.248.0` يساوي `/21` و `255.255.255.192` يساوي `/26`.",
+            "ميزة Classless (CIDR): شبكة تحتاج 55 جهازًا كانت تأخذ Class C كاملًا (254 عنوانًا فتُهدر 199)، بينما بـ `/26` تأخذ 62 عنوانًا فقط (`2^6 - 2`).",
+            "إعداد الجهاز الطرفي يتطلب 3 عناوين: 1) IP Address، 2) Subnet Mask، 3) Default Gateway (عنوان منفذ الراوتر للخروج للشبكات الأخرى)."
+          ],
+          "pointsEn": [
+            "Default subnet masks: Class A is 255.0.0.0 (/8), Class B is 255.255.0.0 (/16), and Class C is 255.255.255.0 (/24).",
+            "ANDing rule: 1 AND 1 = 1, all other combinations yield 0; e.g., 172.16.32.211 AND 255.255.0.0 = 172.16.0.0.",
+            "/X notation counts consecutive 1s in the subnet mask: e.g., 255.255.248.0 is /21 and 255.255.255.192 is /26.",
+            "Classless (CIDR) efficiency: a network needing 55 hosts would waste 199 addresses in a Class C (254 hosts), whereas a /26 prefix provides 62 usable addresses (2^6 - 2).",
+            "End device configuration requires 3 addresses: (1) IP Address, (2) Subnet Mask, and (3) Default Gateway (the router interface connecting to external networks)."
+          ],
+          "examTrap": "عند حساب الشبكة لا تجمع بل نفّذ Bitwise AND؛ وتذكّر أن CIDR / Classless Addressing يتيح حدودًا مرنة لقناع الشبكة لتقليل الهدر ودعم أقنعة متغيرة الطول.",
+          "examTrapEn": "To find the network address, always apply bitwise AND (not addition); remember Classless (CIDR) addressing removes rigid class boundaries to curb address waste and allow variable mask lengths.",
+          "linkedQuestionIds": [
+            "cn-l5-027",
+            "cn-l5-028"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "IPv4 Address",
+          "ar": "عنوان IPv4",
+          "meaning": "عنوان منطقي مكوّن من 32 بت يُكتب عادةً كأربع خانات عشرية مفصولة بنقاط (Dotted-Decimal) لتعريف الجهاز وتوجيه الحزم.",
+          "meaningEn": "A 32-bit logical address usually represented in dotted-decimal format across four octets to identify devices and route packets.",
+          "examNote": "ينقسم إلى Network Portion (Prefix) و Host Portion (Suffix).",
+          "examNoteEn": "Split into a Network Portion (Prefix) and a Host Portion (Suffix).",
+          "page": 6
+        },
+        {
+          "term": "IPv6 Address",
+          "ar": "عنوان IPv6",
+          "meaning": "الإصدار السادس من بروتوكول الإنترنت بطول 128 بت بصيغة ست عشرية (Hexadecimal) لحل مشكلة نفاد عناوين IPv4.",
+          "meaningEn": "A 128-bit hexadecimal IP address format introduced to address the exhaustion of IPv4 addresses.",
+          "examNote": "تذكّر الفرق: IPv4 = 32-bit Decimal، بينما IPv6 = 128-bit Hexadecimal.",
+          "examNoteEn": "Key contrast: IPv4 = 32-bit decimal, whereas IPv6 = 128-bit hexadecimal.",
+          "page": 5
+        },
+        {
+          "term": "Loopback Address (127.x.x.x)",
+          "ar": "عنوان الاسترجاع الذاتي",
+          "meaning": "عنوان محجوز يُستخدم لاختبار عمل كارت الشبكة (NIC) والتأكد من سلامة تثبيت بروتوكول TCP/IP على الجهاز.",
+          "meaningEn": "A reserved IP range used to verify that the network interface card works and that TCP/IP is properly installed.",
+          "examNote": "لهذا السبب يخرج النطاق 127 من الشبكات القابلة للتوزيع في Class A.",
+          "examNoteEn": "This is why 127.x.x.x is excluded from assignable Class A networks.",
+          "page": 18
+        },
+        {
+          "term": "APIPA (169.254.x.x)",
+          "ar": "عنونة IP التلقائية الخاصة",
+          "meaning": "عنوان محلي (Link-Local) يولّده الحاسوب تلقائيًا للتواصل المؤقت عندما يفشل خادم DHCP في منحه عنوان IP.",
+          "meaningEn": "An Automatic Private IP Address (Link-Local) generated by a computer for temporary communication when the DHCP server fails to assign an IP.",
+          "examNote": "ظهور 169.254.x.x يعني وجود مشكلة وصول لخادم DHCP.",
+          "examNoteEn": "Seeing 169.254.x.x indicates a failure to reach a DHCP server.",
+          "page": 18
+        },
+        {
+          "term": "Subnet Mask",
+          "ar": "قناع الشبكة الفرعية",
+          "meaning": "رقم من 32 بت يتكوّن من وحايد متتالية لتمثيل بتات الشبكة متبوعة بأصفار لبتات الجهاز، ويُستخدم مع AND لتحديد عنوان الشبكة.",
+          "meaningEn": "A 32-bit number of consecutive 1s for network bits followed by 0s for host bits, used via bitwise AND to identify the network address.",
+          "examNote": "عدد الوحايد فيه يُكتب بصيغة `/X` مثل `/24` لـ `255.255.255.0`.",
+          "examNoteEn": "The count of consecutive 1s is written as /X, such as /24 for 255.255.255.0.",
+          "page": 20
+        },
+        {
+          "term": "Default Gateway",
+          "ar": "البوابة الافتراضية",
+          "meaning": "عنوان IP لعقدة شبكة (عادةً Router) يعمل كنقطة خروج للأجهزة المحلية عند إرسال بيانات إلى شبكات خارجية أو الإنترنت.",
+          "meaningEn": "The IP address of a network node (typically a router) serving as the exit point for local devices communicating with external networks.",
+          "examNote": "أحد العناوين الثلاثة الإلزامية لأي جهاز طرفي بجانب IP و Subnet Mask.",
+          "examNoteEn": "One of the three mandatory addresses on an end device alongside IP and Subnet Mask.",
+          "page": 27
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Usable Hosts & Networks per Class",
+          "expression": "Networks = 2^N ; Usable Hosts = 2^H - 2",
+          "variables": "حيث N عدد بتات الشبكة المتغيرة في الفئة، و H عدد بتات الـ Host؛ ويُطرح 2 لاستبعاد عنوان الشبكة وعنوان البث. — مثال: Class C (H = 8): 2^8 - 2 = 254 usable hosts per network.",
+          "variablesEn": "Where N is the number of assignable network bits and H is the number of host bits; subtract 2 for Network and Broadcast addresses.",
+          "whenToUse": "في Class A تُستبعد شبكتا 0 و 127 من الـ 128 شبكة لتبقى 126 شبكة صالحة.",
+          "whenToUseEn": "In Class A, 0.0.0.0 and 127.x.x.x are reserved out of 128, leaving 1–126 usable.",
+          "page": 13
+        },
+        {
+          "name": "Bitwise AND Network Identification",
+          "expression": "Network Address = IP Address (binary) AND Subnet Mask (binary)",
+          "variables": "تُضرب بتات عنوان IP مع بتات Subnet Mask منطقيًا (`1 AND 1 = 1` والباقي `0`) لإنتاج Network Address. — مثال: 172.16.32.211 AND 255.255.0.0 = 172.16.0.0",
+          "variablesEn": "Perform bitwise AND between the IP address and Subnet Mask (1 AND 1 = 1, else 0) to isolate the Network Address.",
+          "whenToUse": "النتيجة تجعل كل بتات الـ Host تساوي صفرًا.",
+          "whenToUseEn": "The result zeroes out every bit in the host portion.",
+          "page": 21
+        },
+        {
+          "name": "CIDR Prefix Length (/X) Conversion",
+          "expression": "/X = count of consecutive 1s in binary Subnet Mask ; Host bits (h) = 32 - X",
+          "variables": "يمثّل X عدد بتات الشبكة (الوحايد المتتالية في القناع)، والباقي `32 - X` هو عدد بتات الأجهزة. — مثال: 255.255.255.192 = 11111111.11111111.11111111.11000000 → 26 ones → /26 (64 - 2 = 62 hosts).",
+          "variablesEn": "X equals the count of consecutive 1s in the subnet mask, leaving 32 - X bits for host addresses.",
+          "whenToUse": "مثال المحاضرة: `255.255.248.0` يساوي `/21`.",
+          "whenToUseEn": "Section example: 255.255.248.0 equals /21.",
+          "page": 24
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "IPv4 Address Classes (A, B, C, D, E)",
+          "columns": [
+            "الفئة",
+            "نطاق الـ Octet الأول",
+            "البتات البادئة",
+            "تقسيم N/H والقناع الافتراضي",
+            "الاستخدام"
+          ],
+          "columnsEn": [
+            "Class",
+            "1st Octet Range",
+            "Leading Bits",
+            "N/H Split & Default Mask",
+            "Usage"
+          ],
+          "rows": [
+            [
+              "Class A",
+              "0–127 (عملي 1–126)",
+              "0",
+              "N.H.H.H / 255.0.0.0 (/8)",
+              "شبكات ضخمة جدًا (16,777,214 جهاز)"
+            ],
+            [
+              "Class B",
+              "128–191",
+              "10",
+              "N.N.H.H / 255.255.0.0 (/16)",
+              "مؤسسات متوسطة الحجم (65,534 جهاز)"
+            ],
+            [
+              "Class C",
+              "192–223",
+              "110",
+              "N.N.N.H / 255.255.255.0 (/24)",
+              "شبكات صغيرة (254 جهاز)"
+            ],
+            [
+              "Class D",
+              "224–239",
+              "1110",
+              "لا ينطبق (Multicast)",
+              "البث المتعدد (Multicasting)"
+            ],
+            [
+              "Class E",
+              "240–255",
+              "1111",
+              "لا ينطبق (Experimental)",
+              "التجارب والأبحاث المستقبلية"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Class A",
+              "0–127 (usable 1–126)",
+              "0",
+              "N.H.H.H / 255.0.0.0 (/8)",
+              "Very large networks (16,777,214 hosts)"
+            ],
+            [
+              "Class B",
+              "128–191",
+              "10",
+              "N.N.H.H / 255.255.0.0 (/16)",
+              "Medium organizations (65,534 hosts)"
+            ],
+            [
+              "Class C",
+              "192–223",
+              "110",
+              "N.N.N.H / 255.255.255.0 (/24)",
+              "Small networks (254 hosts)"
+            ],
+            [
+              "Class D",
+              "224–239",
+              "1110",
+              "N/A (Multicast)",
+              "Multicasting applications"
+            ],
+            [
+              "Class E",
+              "240–255",
+              "1111",
+              "N/A (Experimental)",
+              "Experimental & research use"
+            ]
+          ]
+        },
+        {
+          "title": "Classful Addressing vs. Classless Addressing (CIDR)",
+          "columns": [
+            "وجه المقارنة",
+            "Classful Addressing",
+            "Classless Addressing (CIDR)"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "Classful Addressing",
+            "Classless Addressing (CIDR)"
+          ],
+          "rows": [
+            [
+              "حدود البادئة (Prefix Boundary)",
+              "ثابتة عند البايتات فقط (/8, /16, /24)",
+              "مرنة عند أي بت عشوائي (/X)"
+            ],
+            [
+              "كفاءة استغلال العناوين",
+              "هدر كبير (مثال: 55 جهاز يأخذ 254 في Class C)",
+              "عالية وتقليل الهدر (55 جهاز يأخذ /26 = 62 عنوان)"
+            ],
+            [
+              "التمثيل",
+              "يُستنتج القناع من الفئة (A, B, C)",
+              "يُحدَّد القناع صراحةً بصيغة `/X` أو Subnet Mask"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Prefix Boundary",
+              "Fixed strictly on octet boundaries (/8, /16, /24)",
+              "Flexible on any arbitrary bit boundary (/X)"
+            ],
+            [
+              "Address Efficiency",
+              "High waste (e.g., 55 hosts consume a 254-host Class C)",
+              "High efficiency (55 hosts fit in /26 = 62 addresses)"
+            ],
+            [
+              "Mask Specification",
+              "Implied by address class (A, B, C)",
+              "Explicitly specified via /X prefix or Subnet Mask"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-03",
+      "category": "section",
+      "order": 103,
+      "track": null,
+      "shortLabel": "سكشن 3",
+      "shortLabelEn": "Sec 03",
+      "lectureNumbers": [],
+      "questionIdPrefixes": [],
+      "label": "Sec 03 — Practical Lab: Cisco IOS CLI Modes & Basic Configuration",
+      "labelAr": "سكشن 3 (عملي): أوضاع سطر أوامر Cisco IOS والإعداد الأساسي للأجهزة",
+      "sources": [
+        {
+          "fileId": "computer-networks-section-03",
+          "title": "سكشن 3 — Computer Networks Section 03",
+          "kind": "section",
+          "lecture": null,
+          "sha256": "90b726781f1bd33618c34058b63b5bae14c984e30f9ce92785d05c4620ed91bb"
+        }
+      ],
+      "overviewAr": "سكشن عملي بالكامل يركّز على العمل مع نظام Cisco IOS CLI لإعداد السويتشات والأجهزة في بيئة Cisco Packet Tracer. يشمل التسلسل الهرمي لأوضاع الأوامر (User EXEC `>` و Privileged EXEC `#` و Global Configuration `(config)#` و Line و Interface)، وإعداد اسم الجهاز وكلمات المرور (Console, Privileged, VTY)، وتشفير كلمات المرور ورسالة التحذير (Banner MOTD)، وحفظ الإعدادات بين ذاكرة RAM (`running-config`) وذاكرة NVRAM (`startup-config`) ومسحها عند اللزوم.",
+      "overviewEn": "A hands-on practical lab covering Cisco IOS CLI modes and basic switch/end-device configuration in Cisco Packet Tracer. It covers the CLI mode hierarchy (User EXEC `>`, Privileged EXEC `#`, Global Configuration `(config)#`, Line, and Interface submodes), hostnames, securing console/privileged/VTY access, password encryption, MOTD banners, managing volatile `running-config` (RAM) vs. non-volatile `startup-config` (NVRAM), and configuring a Telnet-accessible switch topology.",
+      "sections": [
+        {
+          "id": "sec03-ios-cli-modes-and-navigation",
+          "heading": "Cisco IOS Primary & Subconfiguration Modes & Navigation",
+          "headingAr": "أوضاع Cisco IOS الأساسية والفرعية والتنقل بينها",
+          "pages": "2–6",
+          "sourceFileId": "computer-networks-section-03",
+          "summaryAr": "ينظّم نظام Cisco IOS صلاحيات التنفيذ عبر أوضاع متدرجة؛ يبدأ المستخدم بوضع User EXEC (`>`) للمراقبة المحدودة، ثم ينتقل بأمر `enable` إلى Privileged EXEC (`#`) لكل الأوامر، ثم بأمر `configure terminal` إلى Global Configuration (`(config)#`) للتعديل العام، ومنه إلى الأوضاع الفرعية مثل `(config-line)#` و `(config-if)#`، مع استخدام `ping` و `traceroute` للاختبار.",
+          "summaryEn": "Cisco IOS organizes command privileges into hierarchical modes: users start in User EXEC (`>`) for limited monitoring, enter Privileged EXEC (`#`) via `enable` for full commands, enter Global Configuration (`(config)#`) via `configure terminal` for device-wide settings, and drop into subconfiguration modes such as `(config-line)#` and `(config-if)#`. Basic diagnostics use `ping` and `traceroute`.",
+          "points": [
+            "User EXEC Mode (`>`): يسمح بعدد محدود من أوامر المراقبة الأساسية فقط؛ والانتقال منه للأعلى يتم بأمر `enable`.",
+            "Privileged EXEC Mode (`#`): يسمح بجميع الأوامر والميزات، ومنه ندخل الإعداد العام بأمر `configure terminal`.",
+            "Global Configuration Mode (`(config)#`): لتطبيق إعدادات على مستوى الجهاز، والرجوع منه إلى `#` يتم بأمر `exit`.",
+            "الأوضاع الفرعية: Line Configuration Mode (`(config-line)#`) لإعداد Console/SSH/Telnet/AUX، و Interface Configuration Mode (`(config-if)#`) لإعداد منافذ Switch أو واجهات Router.",
+            "التنقل السريع: `exit` يرجع مستوى واحدًا للخلف، بينما `end` أو `Ctrl+Z` يرجع مباشرة إلى `#`؛ ويمكن الانتقال من وضع فرعي لآخر مباشرة بكتابة أمر الوضع الجديد."
+          ],
+          "pointsEn": [
+            "User EXEC Mode (`>`): allows only limited basic monitoring commands; move up to Privileged EXEC with `enable`.",
+            "Privileged EXEC Mode (`#`): grants access to all commands and features; enter Global Config with `configure terminal`.",
+            "Global Configuration Mode (`(config)#`): applies device-wide settings; return to `#` using `exit`.",
+            "Subconfiguration modes: Line Mode (`(config-line)#`) for console/SSH/Telnet/AUX, and Interface Mode (`(config-if)#`) for switch ports or router interfaces.",
+            "Fast navigation: `exit` steps back one level, `end` or `Ctrl+Z` jumps directly to `#`, and entering another submode command switches submodes directly."
+          ],
+          "examTrap": "لاحظ شكل المحث (Prompt) في كل وضع عملي: `>` يعني User EXEC، `#` يعني Privileged EXEC، `(config)#` للإعداد العام، و `(config-if)#` للواجهة.",
+          "examTrapEn": "Always watch the CLI prompt: `>` indicates User EXEC, `#` is Privileged EXEC, `(config)#` is Global Configuration, and `(config-if)#` is Interface Configuration.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "sec03-hostname-and-password-security",
+          "heading": "Device Hostnames, Password Guidelines & Securing Access",
+          "headingAr": "تسمية الأجهزة وقواعد كلمات المرور وتأمين الدخول",
+          "pages": "8–11",
+          "sourceFileId": "computer-networks-section-03",
+          "summaryAr": "أول خطوة في إعداد أي جهاز هي تعيين اسم فريد بأمر `hostname` بدل الاسم الافتراضي `Switch`. بعدها يجب تأمين طرق الدخول الثلاث: منفذ الكونسول (`line console 0`)، والوضع المميز (`enable secret`)، وخطوط الوصول عن بُعد VTY (`line vty 0 15` أو `0 4`) لـ Telnet و SSH، مع الالتزام بقواعد كلمات المرور القوية في بيئة الإنتاج.",
+          "summaryEn": "The first configuration step on any device is assigning a unique name with `hostname` instead of the factory default `Switch`. Next, administrative access must be secured across three entry points: console access (`line console 0`), privileged EXEC (`enable secret`), and remote VTY lines (`line vty 0 15` or `0 4`) for Telnet/SSH, following strong password guidelines in production.",
+          "points": [
+            "شروط `hostname`: يبدأ بحرف، بلا مسافات، ينتهي بحرف أو رقم، يستخدم حروف وأرقام وشرطات (`-`) فقط، وطوله أقل من 64 حرفًا؛ ولإرجاع الاسم الافتراضي نستخدم `no hostname`.",
+            "قواعد كلمة المرور الآمنة: أطول من 8 أحرف، مزيج من حروف كبيرة وصغيرة وأرقام ورموز، وتجنب الكلمات الشائعة أو تكرار نفس كلمة المرور (كلمات مثل `cisco`/`class` للمعامل فقط).",
+            "تأمين Console (User EXEC): من `(config)#` نكتب `line console 0` ← `password <pw>` ← `login`.",
+            "تأمين Privileged EXEC: من `(config)#` نكتب `enable secret <pw>` (مشفّرة تلقائيًا).",
+            "تأمين VTY (Telnet/SSH): من `(config)#` نكتب `line vty 0 15` (أو `0 4`) ← `password <pw>` ← `login`."
+          ],
+          "pointsEn": [
+            "Hostname rules: start with a letter, no spaces, end with a letter or digit, use only letters/digits/dashes, under 64 characters; reset with `no hostname`.",
+            "Password guidelines: longer than 8 characters, mix upper/lowercase letters, numbers, and special characters, avoid common words, and avoid reusing passwords (lab passwords like `cisco`/`class` are weak).",
+            "Securing Console (User EXEC): from `(config)#` run `line console 0`, then `password <pw>`, then `login`.",
+            "Securing Privileged EXEC: from `(config)#` run `enable secret <pw>`.",
+            "Securing VTY (Telnet/SSH): from `(config)#` run `line vty 0 15` (or `0 4`), then `password <pw>`, then `login`."
+          ],
+          "examTrap": "في الـ Console و VTY لا يكفي كتابة `password` وحدها؛ لا بد من كتابة `login` بعدها لتفعيل طلب كلمة المرور عند الدخول.",
+          "examTrapEn": "On Console and VTY lines, entering `password` alone is not enough—you must also enter `login` to enforce password authentication.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "sec03-encryption-and-banners",
+          "heading": "Encrypting Passwords & Banner MOTD Messages",
+          "headingAr": "تشفير كلمات المرور ورسائل التحذير (Banner MOTD)",
+          "pages": "12–13",
+          "sourceFileId": "computer-networks-section-03",
+          "summaryAr": "تظهر كلمات مرور Console و VTY كنص واضح (Plaintext) داخل ملفات الإعداد ما لم نفعّل التشفير بأمر `service password-encryption` في وضع الإعداد العام، ونتحقق من ذلك بأمر `show running-config`. كما تُستخدم رسالة `banner motd` لتحذير غير المصرح لهم قبل تسجيل الدخول.",
+          "summaryEn": "Console and VTY passwords appear in plaintext inside configuration files unless encrypted via `service password-encryption` in Global Configuration mode, which can be verified using `show running-config`. A `banner motd` legal notice warns unauthorized users attempting access.",
+          "points": [
+            "أمر `service password-encryption` في `(config)#` يشفر جميع كلمات المرور النصية داخل `running-config` و `startup-config`.",
+            "أمر `show running-config` في `#` يعرض الإعدادات الحالية ويتيح التأكد من تشفير كلمات المرور.",
+            "أمر `banner motd # message #` يضيف رسالة تحذير قانونية عند كل محاولة دخول، والرمز `#` هو Delimiting Character يحيط بالرسالة."
+          ],
+          "pointsEn": [
+            "`service password-encryption` in `(config)#` encrypts all plaintext passwords in `running-config` and `startup-config`.",
+            "`show running-config` in `#` displays the active configuration to verify that passwords are now encrypted.",
+            "`banner motd # message #` sets a Message of the Day warning displayed on access attempts, where `#` acts as the delimiting character."
+          ],
+          "examTrap": "تذكّر أن الحرف المحيط برسالة `banner motd` (مثل `#`) يُسمى Delimiting Character ويجب ألا يظهر داخل نص الرسالة نفسها.",
+          "examTrapEn": "Remember that the character framing `banner motd` (such as `#`) is called the delimiting character and must not appear inside the banner text itself.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "sec03-saving-and-resetting-configs",
+          "heading": "Saving, Restoring Configurations & Packet Tracer Telnet Lab",
+          "headingAr": "حفظ الإعدادات واستعادتها وتطبيق معمل Telnet",
+          "pages": "14–17",
+          "sourceFileId": "computer-networks-section-03",
+          "summaryAr": "يخزّن الجهاز إعداداته في ملفين: `running-config` في ذاكرة RAM المتطايرة (تُفقد عند انقطاع الكهرباء وتؤثر فورًا)، و `startup-config` في ذاكرة NVRAM غير المتطايرة (تُحمَّل عند الإقلاع). وللحفظ ننفذ `copy running-config startup-config`، وللمسح وإعادة التشغيل نستخدم `erase startup-config` ثم `reload`.",
+          "summaryEn": "Cisco devices store configurations in two files: `running-config` in volatile RAM (takes effect immediately, lost on power off) and `startup-config` in non-volatile NVRAM (loaded on startup/reboot). Save changes with `copy running-config startup-config`, revert unsaved edits with `reload`, or wipe saved configs with `erase startup-config` followed by `reload`.",
+          "points": [
+            "لحفظ التعديلات من RAM إلى NVRAM نستخدم في وضع `#` الأمر: `copy running-config startup-config`.",
+            "إذا أخطأت في تعديل غير محفوظ في `running-config`: احذف الأوامر يدويًا أو أعد تشغيل الجهاز بأمر `reload` في وضع `#`.",
+            "إذا حُفظت تعديلات خاطئة في `startup-config`: امسحها بأمر `erase startup-config` في وضع `#` ثم نفّذ `reload` لتنظيف RAM.",
+            "معمل السكشن العملي: تصميم طوبولوجيا من 4 أجهزة طرفية و Switch، مع إعداد كلمات مرور مشفرة على الـ Switch وتفعيل الدخول عليه عبر Telnet."
+          ],
+          "pointsEn": [
+            "To persist changes from RAM to NVRAM, run `copy running-config startup-config` in Privileged EXEC (`#`) mode.",
+            "To undo unsaved unwanted changes in `running-config`, remove commands individually or run `reload` in `#` mode (causes brief downtime).",
+            "To clear unwanted saved changes in `startup-config`, run `erase startup-config` in `#` mode followed by `reload` to clear RAM.",
+            "Section Lab: build a topology with 4 end devices and a switch, configure encrypted passwords on the switch, and connect to it via Telnet."
+          ],
+          "examTrap": "أمر `erase startup-config` يمسح الملف المحفوظ في NVRAM فقط؛ ولا يمسح الإعداد النشط في RAM إلا بعد تنفيذ `reload`.",
+          "examTrapEn": "`erase startup-config` only deletes the file in NVRAM; the active configuration remains in RAM until you execute `reload`.",
+          "linkedQuestionIds": []
+        }
+      ],
+      "definitions": [
+        {
+          "term": "User EXEC Mode (>)",
+          "ar": "وضع التنفيذ للمستخدم",
+          "meaning": "وضع البداية في Cisco IOS CLI ينتهي محثه بـ `>` ولا يسمح إلا بأوامر مراقبة أساسية محدودة.",
+          "meaningEn": "The entry CLI mode ending with the `>` prompt that permits only a limited set of basic monitoring commands.",
+          "examNote": "ننتقل منه إلى Privileged EXEC بأمر `enable`.",
+          "examNoteEn": "Transition from it to Privileged EXEC using `enable`.",
+          "page": 2
+        },
+        {
+          "term": "Privileged EXEC Mode (#)",
+          "ar": "وضع التنفيذ المميز",
+          "meaning": "وضع إداري ينتهي محثه بـ `#` ويمنح صلاحية تنفيذ جميع الأوامر مثل `show` و `copy` و `reload`.",
+          "meaningEn": "An administrative CLI mode ending with `#` that grants access to all commands including `show`, `copy`, and `reload`.",
+          "examNote": "تأمينه يتم بأمر `enable secret` من وضع الإعداد العام.",
+          "examNoteEn": "Secured with `enable secret` from Global Configuration mode.",
+          "page": 2
+        },
+        {
+          "term": "Global Configuration Mode ((config)#)",
+          "ar": "وضع الإعداد العام",
+          "meaning": "الوضع المستخدم لتعديل الإعدادات العامة للجهاز بالكامل والدخول منه إلى الأوضاع الفرعية مثل `(config-line)#` و `(config-if)#`.",
+          "meaningEn": "The mode used to modify device-wide configuration options and enter submodes such as `(config-line)#` and `(config-if)#`.",
+          "examNote": "ندخل إليه من `#` بأمر `configure terminal`.",
+          "examNoteEn": "Entered from `#` using `configure terminal`.",
+          "page": 3
+        },
+        {
+          "term": "running-config (RAM)",
+          "ar": "ملف الإعداد النشط",
+          "meaning": "ملف الإعداد الحالي المخزّن في الذاكرة المتطايرة RAM؛ أي تعديل عليه يطبق فورًا ويفقد عند إطفاء الجهاز.",
+          "meaningEn": "The active configuration stored in volatile RAM; changes take effect immediately and are lost on power off or restart.",
+          "examNote": "يُعرض بأمر `show running-config`.",
+          "examNoteEn": "Viewed with `show running-config`.",
+          "page": 15
+        },
+        {
+          "term": "startup-config (NVRAM)",
+          "ar": "ملف الإعداد المحفوظ",
+          "meaning": "ملف الإعداد المحفوظ في الذاكرة غير المتطايرة NVRAM؛ يحتوي الأوامر التي تُحمَّل عند إقلاع الجهاز ولا يضيع بانقطاع الكهرباء.",
+          "meaningEn": "The saved configuration stored in non-volatile NVRAM; holds commands loaded on startup or reboot and survives power loss.",
+          "examNote": "يُحدَّث بأمر `copy running-config startup-config` ويُمسح بـ `erase startup-config`.",
+          "examNoteEn": "Updated via `copy running-config startup-config` and cleared with `erase startup-config`.",
+          "page": 15
+        },
+        {
+          "term": "VTY Lines",
+          "ar": "خطوط الطرفية الافتراضية",
+          "meaning": "خطوط افتراضية تتيح الوصول الإداري عن بُعد إلى الجهاز عبر بروتوكولي Telnet أو SSH، وتُرقَّم غالبًا `0` إلى `15` في السويتشات.",
+          "meaningEn": "Virtual terminal lines enabling remote access via Telnet or SSH, commonly numbered 0 to 15 on Cisco switches (or 0 to 4 on routers).",
+          "examNote": "تُؤمَّن بأوامر `line vty 0 15` (أو `0 4`) ثم `password` ثم `login`.",
+          "examNoteEn": "Secured via `line vty 0 15` (or `0 4`), `password`, and `login`.",
+          "page": 11
+        }
+      ],
+      "formulas": [
+        {
+          "name": "IOS CLI Mode Hierarchy & Navigation Commands",
+          "expression": "Switch> enable → Switch# configure terminal → Switch(config)# line console 0 | interface <id> → (config-line)# | (config-if)# ; Back: exit | end | Ctrl+Z",
+          "variables": "التسلسل العملي لمحثات الأوضاع وأوامر الدخول والخروج بين الأوضاع الرئيسية والفرعية. — مثال: Switch> enable → Switch# configure terminal → Switch(config)# hostname S1 → S1(config)# exit → S1#",
+          "variablesEn": "Practical prompt progression and navigation commands across primary and subconfiguration IOS modes.",
+          "whenToUse": "`exit` خطوة واحدة للخلف، أما `end` أو `Ctrl+Z` فيعود فورًا إلى وضع `#`.",
+          "whenToUseEn": "`exit` goes up one level, while `end` or `Ctrl+Z` returns directly to `#`.",
+          "page": 4
+        },
+        {
+          "name": "Device Hostname & Banner MOTD Syntax",
+          "expression": "(config)# hostname <name> | no hostname  ;  (config)# banner motd # <message> #",
+          "variables": "تغيير اسم الجهاز (أو إرجاعه للافتراضي) وإضافة رسالة تحذير تظهر عند محاولة الدخول. — مثال: Switch(config)# hostname SW-Lab1 ; SW-Lab1(config)# banner motd # Authorized Access Only #",
+          "variablesEn": "Set or reset the device hostname and configure a legal warning banner displayed on access attempts.",
+          "whenToUse": "الاسم يجب أن يبدأ بحرف ويخلو من المسافات ويقل عن 64 حرفًا.",
+          "whenToUseEn": "Hostname must start with a letter, have no spaces, and be under 64 characters.",
+          "page": 8
+        },
+        {
+          "name": "Securing Console, Privileged & VTY Access + Encryption",
+          "expression": "(config)# enable secret <pw> ; line console 0 -> password <pw> -> login ; line vty 0 4 (or 0 15) -> password <pw> -> login ; service password-encryption",
+          "variables": "مجموعة الأوامر الإلزامية لتأمين الدخول المحلي والمميز وعن بُعد ثم تشفير كلمات المرور النصية. — مثال: S1(config)# enable secret class\nS1(config)# line console 0\nS1(config-line)# password cisco\nS1(config-line)# login\nS1(config)# line vty 0 4\nS1(config-line)# password cisco\nS1(config-line)# login\nS1(config)# service password-encryption",
+          "variablesEn": "Mandatory CLI commands to secure console, privileged EXEC, and remote VTY access, plus encrypt plaintext passwords.",
+          "whenToUse": "لا تنسَ `login` تحت `line console 0` و `line vty`، ولا تنسَ `service password-encryption`.",
+          "whenToUseEn": "Never forget `login` under console/VTY lines or `service password-encryption`.",
+          "page": 10
+        },
+        {
+          "name": "Verification, Saving & Resetting Configuration",
+          "expression": "# show running-config | # copy running-config startup-config | # erase startup-config | # reload",
+          "variables": "فحص الإعدادات النشطة، وحفظها في NVRAM، أو مسح الإعدادات المحفوظة وإعادة إقلاع الجهاز. — مثال: S1# copy running-config startup-config",
+          "variablesEn": "Inspect active config, save RAM config to NVRAM, or wipe saved NVRAM config and reboot.",
+          "whenToUse": "جميع أوامر `show` و `copy` و `erase` و `reload` تُنفذ من وضع `#` (Privileged EXEC).",
+          "whenToUseEn": "`show`, `copy`, `erase`, and `reload` are executed from Privileged EXEC (`#`) mode.",
+          "page": 15
+        },
+        {
+          "name": "Connectivity Diagnostics Commands",
+          "expression": "ping <ip-address>  ;  traceroute <ip-address>",
+          "variables": "اختبار قابلية الوصول لجهاز آخر عبر IP أو تتبع القفزات (Hops) حتى الوجهة. — مثال: ping 10.10.10.5 ; traceroute 192.168.254.254",
+          "variablesEn": "Test reachability to a destination IP or trace the hop-by-hop path to it.",
+          "whenToUse": "الأمر هو Keyword متبوع بوسيط (Argument) يحدده المستخدم مثل عنوان IP.",
+          "whenToUseEn": "Follows Cisco IOS command syntax: command keyword followed by user-defined IP argument.",
+          "page": 6
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Cisco IOS CLI Modes Summary",
+          "columns": [
+            "الوضع",
+            "المحث (Prompt)",
+            "أمر الدخول",
+            "الغرض الرئيسي"
+          ],
+          "columnsEn": [
+            "Mode",
+            "Prompt",
+            "Entry Command",
+            "Primary Purpose"
+          ],
+          "rows": [
+            [
+              "User EXEC",
+              ">",
+              "الوضع الافتراضي عند البدء",
+              "مراقبة أساسية محدودة وفحص اتصال (`ping`)"
+            ],
+            [
+              "Privileged EXEC",
+              "#",
+              "`enable`",
+              "كل الأوامر: `show running-config`, `copy`, `reload`, `erase`"
+            ],
+            [
+              "Global Config",
+              "(config)#",
+              "`configure terminal`",
+              "إعدادات الجهاز العامة: `hostname`, `enable secret`, `banner motd`"
+            ],
+            [
+              "Line Config",
+              "(config-line)#",
+              "`line console 0` أو `line vty 0 15`",
+              "تأمين الدخول عبر Console أو Telnet/SSH"
+            ],
+            [
+              "Interface Config",
+              "(config-if)#",
+              "`interface <type/num>`",
+              "إعداد منفذ Switch أو واجهة Router"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "User EXEC",
+              ">",
+              "Default initial mode",
+              "Limited basic monitoring and connectivity tests (`ping`)"
+            ],
+            [
+              "Privileged EXEC",
+              "#",
+              "`enable`",
+              "Full access: `show running-config`, `copy`, `reload`, `erase`"
+            ],
+            [
+              "Global Config",
+              "(config)#",
+              "`configure terminal`",
+              "Device-wide settings: `hostname`, `enable secret`, `banner motd`"
+            ],
+            [
+              "Line Config",
+              "(config-line)#",
+              "`line console 0` or `line vty 0 15`",
+              "Configure Console, SSH, Telnet, or AUX access"
+            ],
+            [
+              "Interface Config",
+              "(config-if)#",
+              "`interface <type/num>`",
+              "Configure a switch port or router interface"
+            ]
+          ]
+        },
+        {
+          "title": "running-config (RAM) vs. startup-config (NVRAM)",
+          "columns": [
+            "وجه المقارنة",
+            "running-config",
+            "startup-config"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "running-config",
+            "startup-config"
+          ],
+          "rows": [
+            [
+              "مكان التخزين",
+              "ذاكرة RAM (متطايرة / Volatile)",
+              "ذاكرة NVRAM (غير متطايرة / Non-volatile)"
+            ],
+            [
+              "تأثير التعديل",
+              "فوري على عمل الجهاز لحظة كتابة الأمر",
+              "يُطبق عند الإقلاع أو إعادة التشغيل فقط"
+            ],
+            [
+              "عند انقطاع الكهرباء",
+              "تُفقد جميع الإعدادات غير المحفوظة",
+              "تبقى محفوظة ولا تضيع"
+            ],
+            [
+              "أوامر الإدارة",
+              "`show running-config` / `reload` للتراجع",
+              "`copy running-config startup-config` / `erase startup-config`"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Storage Location",
+              "RAM (Volatile memory)",
+              "NVRAM (Non-volatile memory)"
+            ],
+            [
+              "Effect of Changes",
+              "Immediate effect on device operation",
+              "Loaded upon device startup or reboot"
+            ],
+            [
+              "Power Loss Behavior",
+              "All unsaved contents are lost",
+              "Contents are preserved across power cycles"
+            ],
+            [
+              "Management Commands",
+              "`show running-config` / `reload` to revert",
+              "`copy running-config startup-config` / `erase startup-config`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-04",
+      "category": "section",
+      "order": 104,
+      "track": null,
+      "shortLabel": "سكشن 4",
+      "shortLabelEn": "Sec 04",
+      "lectureNumbers": [],
+      "questionIdPrefixes": [],
+      "label": "Sec 04 — IPv4 Subnetting, CIDR & VLSM",
+      "labelAr": "سكشن 4: تقسيم شبكات IPv4 الفرعية (FLSM & VLSM) و CIDR",
+      "sources": [
+        {
+          "fileId": "computer-networks-section-04",
+          "title": "سكشن 4 — Computer Networks Section 04",
+          "kind": "section",
+          "lecture": null,
+          "sha256": "00799d7da3b2d4aa4eec65bf59c744a5608d84fcb27daa56e4063f0cfc323ce0"
+        }
+      ],
+      "overviewAr": "يتناول السكشن الرابع تقسيم شبكات IPv4 الفرعية (Subnetting) لحل مشكلة تضخم نطاقات البث (Broadcast Domains) وتحسين الأداء وتطبيق سياسات الأمان. كما يشرح التقسيم عند حدود البايت (/8, /16, /24) وداخل البايت الواحد (/25 إلى /30)، وتقسيم شبكات /16 و /8 لتلبية عدد محدد من الشبكات الفرعية والأجهزة، والتخطيط بين الشبكة الداخلية (Intranet) والـ DMZ، وأخيرًا استخدام VLSM (تقسيم الشبكة الفرعية) لتفادي إهدار العناوين خصوصًا في وصلات WAN ذات العنوانين فقط.",
+      "overviewEn": "Section 4 covers IPv4 Subnetting to break up large broadcast domains, reduce traffic, and enforce security policies. It walks through subnetting on octet boundaries (/8, /16, /24) and within an octet (/25 through /30), subnetting /16 and /8 prefixes to satisfy subnet and host requirements, separating private Intranets from public DMZ addresses, and applying Variable Length Subnet Masking (VLSM) to conserve IPv4 addresses—especially on point-to-point WAN links.",
+      "sections": [
+        {
+          "id": "sec04-network-segmentation-broadcast-domains",
+          "heading": "Network Segmentation & Broadcast Domains",
+          "headingAr": "تجزئة الشبكة ونطاقات البث (Broadcast Domains)",
+          "pages": "3–5",
+          "sourceFileId": "computer-networks-section-04",
+          "summaryAr": "تعتمد بروتوكولات مثل ARP و DHCP Discover على إرسال حزم Broadcast؛ ويقوم الـ Switch بتمرير الـ Broadcast عبر جميع منافذه عدا منفذ الاستقبال، بينما الجهاز الوحيد الذي يوقف البث هو الـ Router لأن كل واجهة فيه تمثل Broadcast Domain مستقل. لذا نُقسّم الشبكة الكبيرة بالـ Subnetting لتقليل الازدحام وتحسين الأداء وتطبيق سياسات الأمان.",
+          "summaryEn": "Protocols such as ARP and DHCP Discover rely on broadcasts. Switches propagate broadcasts out all interfaces except the incoming one, whereas a Router is the only device that stops broadcasts—each router interface defines a separate broadcast domain. Subnetting reduces domain size to lower traffic, improve performance, isolate abnormal broadcast storms, and enforce security policies.",
+          "points": [
+            "الـ Switch يمرّر رسائل Broadcast لكل المنافذ (ما عدا منفذ الدخول)، أما الـ Router فيمنع انتقال الـ Broadcast بين واجهاته.",
+            "أسباب تقسيم الشبكة (Subnetting): تقليل إجمالي حركة المرور، تحسين الأداء، حصر أثر البث الشاذ، وتطبيق سياسات الأمان بين الشبكات الفرعية.",
+            "تُصمَّم الشبكات الفرعية عادةً حسب: الموقع الجغرافي (Location)، القسم أو الوظيفة (Group/Function)، أو نوع الأجهزة (Device Type)."
+          ],
+          "pointsEn": [
+            "Switches forward broadcasts out every port except the source port; Routers stop broadcasts and isolate each interface as its own broadcast domain.",
+            "Reasons for subnetting: reduce overall traffic, improve performance, limit the impact of abnormal broadcast traffic, and implement security policies between subnets.",
+            "Subnets are commonly organized by Location, Group or Function, or Device Type."
+          ],
+          "examTrap": "تذكّر القاعدة الذهبية: الجهاز الوحيد الذي يوقف الـ Broadcast هو الـ Router، وكل واجهة راوتر تفتح Broadcast Domain جديدًا.",
+          "examTrapEn": "Golden rule: the Router is the only device that stops broadcasts, and every router interface defines a separate broadcast domain.",
+          "linkedQuestionIds": [
+            "cn-l5-029",
+            "cn-amr-621",
+            "cn-atwan-ch6-167"
+          ]
+        },
+        {
+          "id": "sec04-subnetting-octet-and-within-octet",
+          "heading": "Subnetting on & within Octet Boundaries (/24 to /30)",
+          "headingAr": "التقسيم عند حدود البايت وداخله (/24 إلى /30)",
+          "pages": "7–9",
+          "sourceFileId": "computer-networks-section-04",
+          "summaryAr": "أسهل تقسيم يكون عند حدود البايت (`/8`, `/16`, `/24`)، وكلما زاد طول البادئة (Prefix Length) قلّ عدد الأجهزة المتاحة لكل شبكة فرعية. وعند استعارة بتات داخل البايت الرابع من شبكة `/24` نحصل على 6 حالات قياسية من `/25` (شبكتان × 126 جهاز) حتى `/30` (64 شبكة × 2 جهاز).",
+          "summaryEn": "Subnetting is simplest on octet boundaries (/8, /16, /24), and longer prefix lengths decrease the number of hosts per subnet. Borrowing bits inside the fourth octet of a /24 network yields six standard masks from /25 (2 subnets × 126 hosts) down to /30 (64 subnets × 2 hosts).",
+          "points": [
+            "الحدود الكاملة للبايت: `/8` (255.0.0.0) يعطي 16,777,214 جهاز؛ `/16` (255.255.0.0) يعطي 65,534 جهاز؛ `/24` (255.255.255.0) يعطي 254 جهاز.",
+            "تقسيم `10.0.0.0/8` باستخدام `/16` ينتج 256 شبكة فرعية لكل منها 65,534 جهاز؛ وباستخدام `/24` ينتج 65,536 شبكة فرعية لكل منها 254 جهاز.",
+            "جدول تقسيم `/24`: `/25` (.128) = 2 شبكة / 126 جهاز؛ `/26` (.192) = 4 / 62؛ `/27` (.224) = 8 / 30؛ `/28` (.240) = 16 / 14؛ `/29` (.248) = 32 / 6؛ `/30` (.252) = 64 / 2."
+          ],
+          "pointsEn": [
+            "Octet boundaries: /8 (255.0.0.0) yields 16,777,214 hosts; /16 (255.255.0.0) yields 65,534 hosts; /24 (255.255.255.0) yields 254 hosts.",
+            "Subnetting 10.0.0.0/8 with /16 creates 256 subnets of 65,534 hosts each; with /24 it creates 65,536 subnets of 254 hosts each.",
+            "/24 subnetting breakdown: /25 (.128) = 2 subnets / 126 hosts; /26 (.192) = 4 / 62; /27 (.224) = 8 / 30; /28 (.240) = 16 / 14; /29 (.248) = 32 / 6; /30 (.252) = 64 / 2."
+          ],
+          "examTrap": "لاحظ أن آخر بتين (Bit 1 و Bit 0) لا يمكن استعارتهما للشبكات لأن أقل شبكة صالحة هي `/30` التي تترك بتين للأجهزة (`2^2 - 2 = 2`).",
+          "examTrapEn": "Note that the last two host bits cannot be borrowed for subnets because /30 is the smallest practical subnet leaving 2 host bits (2^2 - 2 = 2 usable hosts).",
+          "linkedQuestionIds": [
+            "cn-l9-912",
+            "cn-l5-027",
+            "cn-atwan-ch67-201"
+          ]
+        },
+        {
+          "id": "sec04-subnetting-16-and-8-prefixes",
+          "heading": "Subnetting /16 and /8 Prefixes & Meeting Requirements",
+          "headingAr": "تقسيم بادئات /16 و /8 وتخطيط الشبكة حسب المتطلبات",
+          "pages": "11–17",
+          "sourceFileId": "computer-networks-section-04",
+          "summaryAr": "عند تقسيم `/16` يمكن استعارة حتى 14 بتًا (من البايتين الثالث والرابع) وعند تقسيم `/8` يمكن استعارة حتى 22 بتًا. وعند التخطيط لشبكة مؤسسة نراعي عدد الشبكات المطلوبة وعدد الأجهزة في أكبر شبكة فرعية، مع استخدام عناوين خاصة للـ Intranet وعناوين عامة لخوادم الـ DMZ.",
+          "summaryEn": "When subnetting a /16 network, up to 14 host bits can be borrowed across the third and fourth octets; for a /8 network, up to 22 bits can be borrowed. Requirement-driven planning balances the required number of subnets and the largest host count per subnet, using private IPs for the Intranet and public IPs for DMZ servers.",
+          "points": [
+            "مثال `/16` (100 شبكة على `172.16.0.0/16`): نحتاج استعارة 7 بتات لأن `2^7 = 128 ≥ 100` (قناع `/23` = `255.255.254.0` مع 510 جهاز).",
+            "مثال `/8` (1000 شبكة على `10.0.0.0/8`): نحتاج استعارة 10 بتات لأن `2^10 = 1024 ≥ 1000` (قناع `/18` = `255.255.192.0`).",
+            "تخطيط المؤسسة: Intranet تستخدم عناوين خاصة (Private IPv4)، بينما أجهزة DMZ المواجهة للإنترنت تستخدم عناوين عامة (Public IPv4).",
+            "مثال تطبيقي (`172.16.0.0/22` — 10 شبكات فرعية وأكبرها 40 جهازًا): القناع `/26` (`255.255.255.192`) يوفر 16 شبكة فرعية لكل منها 62 عنوان جهاز."
+          ],
+          "pointsEn": [
+            "/16 example (100 subnets on 172.16.0.0/16): borrow 7 bits since 2^7 = 128 ≥ 100 (producing /23 = 255.255.254.0 with 510 hosts each).",
+            "/8 example (1000 subnets on 10.0.0.0/8): borrow 10 bits since 2^10 = 1024 ≥ 1000 (producing /18 = 255.255.192.0).",
+            "Enterprise addressing: the internal Intranet uses private IPv4 addresses, while Internet-facing DMZ servers require public IPv4 addresses.",
+            "Efficient example (172.16.0.0/22 needing 10 subnets, largest 40 hosts): assigning /26 (255.255.255.192) yields 16 subnets of 62 usable hosts each."
+          ],
+          "examTrap": "عند وجود شرطين (عدد شبكات وعدد أجهزة): ابدأ من البادئة المعطاة وتحقق أن `2^n ≥ Subnets_needed` وأن `2^h - 2 ≥ Max_hosts_needed` معًا.",
+          "examTrapEn": "When given both subnet and host counts, verify from the given prefix that both 2^n ≥ Subnets_needed and 2^h - 2 ≥ Max_hosts_needed hold simultaneously.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "sec04-vlsm-address-conservation",
+          "heading": "Variable Length Subnet Mask (VLSM) & Address Conservation",
+          "headingAr": "قناع الشبكة متغير الطول (VLSM) وترشيد استهلاك العناوين",
+          "pages": "18–22",
+          "sourceFileId": "computer-networks-section-04",
+          "summaryAr": "في التقسيم التقليدي الثابت (FLSM) تُفرض نفس البادئة على كل الشبكات الفرعية؛ فإذا احتجنا 7 شبكات (4 شبكات LAN وأكبرها 28 جهازًا، و 3 وصلات WAN) واخترنا `/27` (30 جهازًا)، ستُهدر 28 عنوانًا في كل وصلة WAN بإجمالي 84 عنوانًا مهدرًا. لذلك يُستخدم VLSM لتقسيم شبكة فرعية (Subnet a Subnet) وتخصيص `/30` لوصلات WAN، مع البدء دائمًا بأكبر شبكة مطلوبة أولًا.",
+          "summaryEn": "Traditional fixed-length subnetting (FLSM) applies the same mask to every subnet: needing 7 subnets (4 LANs with up to 28 hosts + 3 WAN links) under `/27` (30 hosts) wastes 28 addresses per WAN link (84 wasted total). VLSM avoids this waste by subnetting a subnet—carving `/30` blocks for point-to-point WAN links—always starting with the largest host requirement first.",
+          "points": [
+            "وصلات WAN من نقطة لنقطة (Point-to-Point) لا تحتاج إلا لعنواني Host فقط، لذلك يناسبها القناع `/30` (`255.255.255.252`).",
+            "VLSM تعني تقسيم شبكة فرعية إلى شبكات أصغر بأقنعة مختلفة الطول (Subnetting a Subnet) بدل إهدار العناوين في FLSM.",
+            "القاعدة الإلزامية في VLSM: رتّب الشبكات تنازليًا وابدأ بتلبية احتياج أكبر شبكة فرعية (Largest Subnet) ثم الأصغر فالأصغر دون تداخل."
+          ],
+          "pointsEn": [
+            "Point-to-point WAN links require only 2 host addresses, making /30 (255.255.255.252) ideal.",
+            "VLSM means subnetting an existing subnet with varying mask lengths rather than wasting addresses with a single fixed mask (FLSM).",
+            "Mandatory VLSM rule: always satisfy the largest host requirement first and work down to the smallest subnet without overlaps."
+          ],
+          "examTrap": "الخطأ الأشهر في مسائل VLSM هو البدء بالشبكات الصغيرة (مثل `/30`) قبل الكبيرة؛ يجب دائمًا البدء بأكبر عدد أجهزة ثم النزول للأصغر.",
+          "examTrapEn": "The most common VLSM mistake is assigning smaller subnets (like /30) before larger ones; always allocate from largest host demand down to smallest.",
+          "linkedQuestionIds": [
+            "cn-l5-028"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Broadcast Domain",
+          "ar": "نطاق البث",
+          "meaning": "مجموعة الأجهزة التي تصل إليها رسائل البث؛ يمرّرها الـ Switch ويوقفها الـ Router بحيث تمثل كل واجهة راوتر نطاق بث مستقل.",
+          "meaningEn": "The set of devices receiving a broadcast; switches propagate broadcasts while routers block them, making each router interface a separate broadcast domain.",
+          "examNote": "تقليص حجم نطاق البث هو الدافع الأساسي للـ Subnetting.",
+          "examNoteEn": "Shrinking large broadcast domains is the primary motivation for subnetting.",
+          "page": 3
+        },
+        {
+          "term": "Subnetting",
+          "ar": "التقسيم الفرعي للشبكات",
+          "meaning": "عملية تقسيم شبكة كبيرة إلى شبكات منطقية أصغر لتقليل حركة البث وتحسين الأداء وتطبيق سياسات الأمان.",
+          "meaningEn": "The process of dividing a large network into smaller logical subnets to reduce broadcast traffic, improve performance, and enforce security.",
+          "examNote": "يتم باستعارة بتات من جزء الـ Host وإضافتها لجزء الـ Network.",
+          "examNoteEn": "Performed by borrowing bits from the host portion for the network portion.",
+          "page": 4
+        },
+        {
+          "term": "DMZ (Demilitarized Zone)",
+          "ar": "المنطقة المنزوعة السلاح",
+          "meaning": "جزء من شبكة المؤسسة يضم الخوادم المواجهة للإنترنت ويُعنْوَن بعناوين IPv4 عامة (Public)، بخلاف الـ Intranet الداخلية الخاصة.",
+          "meaningEn": "The part of an enterprise network hosting Internet-facing servers configured with public IPv4 addresses, separate from the private internal Intranet.",
+          "examNote": "الـ Intranet تستخدم Private IP، والـ DMZ تستخدم Public IP.",
+          "examNoteEn": "Intranet uses private IPs; DMZ devices use public IP addresses.",
+          "page": 15
+        },
+        {
+          "term": "VLSM (Variable Length Subnet Mask)",
+          "ar": "قناع الشبكة متغير الطول",
+          "meaning": "تقنية تسمح بتقسيم الشبكة الفرعية نفسها إلى شبكات بأقنعة مختلفة الطول (مثل `/27` للـ LAN و `/30` للـ WAN) لمنع إهدار العناوين.",
+          "meaningEn": "A technique allowing subnets to be subnetted further with different mask lengths (e.g., /27 for LANs and /30 for WANs) to conserve IPv4 addresses.",
+          "examNote": "تبدأ دائمًا بتخصيص أكبر شبكة فرعية أولًا.",
+          "examNoteEn": "Always allocate the largest subnet requirement first.",
+          "page": 20
+        },
+        {
+          "term": "Point-to-Point WAN Link (/30)",
+          "ar": "وصلة ربط نقطية بين راوترين",
+          "meaning": "وصلة بين راوترين لا تحتاج سوى عنوانين صالحين للأجهزة (`2^2 - 2 = 2`)، لذا يمثل قناع `/30` (`255.255.255.252`) الخيار الأمثل لها.",
+          "meaningEn": "An inter-router link requiring only two usable host addresses (2^2 - 2 = 2), making /30 (255.255.255.252) optimal.",
+          "examNote": "استخدام `/27` لها يهدر 28 عنوانًا في كل وصلة.",
+          "examNoteEn": "Using a /27 on a point-to-point WAN link wastes 28 addresses per link.",
+          "page": 20
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Number of Subnets Formula",
+          "expression": "Number of Subnets = 2^n  (where n = borrowed host bits)",
+          "variables": "نستعير n بت من جزء الـ Host بحيث يحقق `2^n ≥ required_subnets`. — مثال: To create 100 subnets from /16: 2^7 = 128 ≥ 100 → borrow n = 7 bits → new prefix /23.",
+          "variablesEn": "Borrow n host bits such that 2^n ≥ required_subnets.",
+          "whenToUse": "البادئة الجديدة تساوي `Old_Prefix + n`.",
+          "whenToUseEn": "The new prefix length equals Old_Prefix + n.",
+          "page": 12
+        },
+        {
+          "name": "Usable Hosts per Subnet Formula",
+          "expression": "Usable Hosts = 2^h - 2  (where h = remaining host bits = 32 - new_prefix)",
+          "variables": "نطرح 2 من `2^h` لاستبعاد عنوان الشبكة (كل الـ Host أصفار) وعنوان البث (كل الـ Host وحايد). — مثال: With /26, h = 32 - 26 = 6 → 2^6 - 2 = 62 usable hosts.",
+          "variablesEn": "Subtract 2 from 2^h to exclude the Network Address (all 0s) and Broadcast Address (all 1s).",
+          "whenToUse": "استخدم هذا القانون أولًا في VLSM لتحديد أقل h يكفي احتياج كل شبكة.",
+          "whenToUseEn": "In VLSM, use this formula first to pick the smallest h satisfying each subnet's host count.",
+          "page": 9
+        },
+        {
+          "name": "Block Size (Magic Number) & Subnet Boundaries",
+          "expression": "Block Size = 256 - interesting_octet_mask ; First Host = Net + 1 ; Broadcast = Next_Net - 1 ; Last Host = Broadcast - 1",
+          "variables": "مقدار القفزة بين كل شبكة فرعية والتي تليها في البايت الذي حدث فيه التقسيم. — مثال: Mask 255.255.255.192 (/26) → Block Size = 256 - 192 = 64 → Subnets: .0, .64, .128, .192. For .0: Usable .1–.62, Broadcast .63.",
+          "variablesEn": "The increment between consecutive subnet addresses in the interesting octet.",
+          "whenToUse": "يعادل أيضًا `2^(remaining_bits_in_that_octet)`.",
+          "whenToUseEn": "Also equals 2 raised to the remaining host bits within that specific octet.",
+          "page": 8
+        },
+        {
+          "name": "VLSM Allocation Procedure",
+          "expression": "1) Sort subnets descending by hosts → 2) Pick smallest h with (2^h - 2) ≥ hosts → 3) Prefix = 32 - h → 4) Next subnet starts at (Current Broadcast + 1)",
+          "variables": "خوارزمية منع التداخل وإهدار العناوين عند تقسيم الشبكات بأحجام غير متساوية. — مثال: Building D (28 hosts) gets /27 (30 hosts); remaining /27 block is split into /30 (2 hosts) blocks for WAN links.",
+          "variablesEn": "Algorithm to avoid overlaps and address waste when allocating unequally sized subnets.",
+          "whenToUse": "لا يجوز البدء بالشبكات الأصغر قبل الأكبر في VLSM.",
+          "whenToUseEn": "Never allocate smaller subnets before larger ones in VLSM.",
+          "page": 21
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Subnetting a /24 Network (/25 through /30)",
+          "columns": [
+            "البادئة",
+            "قناع الشبكة",
+            "عدد الشبكات (من /24)",
+            "الأجهزة الصالحة لكل شبكة"
+          ],
+          "columnsEn": [
+            "Prefix",
+            "Subnet Mask",
+            "Subnets (from /24)",
+            "Usable Hosts / Subnet"
+          ],
+          "rows": [
+            [
+              "/25",
+              "255.255.255.128",
+              "2",
+              "126"
+            ],
+            [
+              "/26",
+              "255.255.255.192",
+              "4",
+              "62"
+            ],
+            [
+              "/27",
+              "255.255.255.224",
+              "8",
+              "30"
+            ],
+            [
+              "/28",
+              "255.255.255.240",
+              "16",
+              "14"
+            ],
+            [
+              "/29",
+              "255.255.255.248",
+              "32",
+              "6"
+            ],
+            [
+              "/30",
+              "255.255.255.252",
+              "64",
+              "2"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "/25",
+              "255.255.255.128",
+              "2",
+              "126"
+            ],
+            [
+              "/26",
+              "255.255.255.192",
+              "4",
+              "62"
+            ],
+            [
+              "/27",
+              "255.255.255.224",
+              "8",
+              "30"
+            ],
+            [
+              "/28",
+              "255.255.255.240",
+              "16",
+              "14"
+            ],
+            [
+              "/29",
+              "255.255.255.248",
+              "32",
+              "6"
+            ],
+            [
+              "/30",
+              "255.255.255.252",
+              "64",
+              "2"
+            ]
+          ]
+        },
+        {
+          "title": "FLSM (Fixed-Length) vs. VLSM (Variable-Length Subnet Mask)",
+          "columns": [
+            "وجه المقارنة",
+            "FLSM (التقليدي)",
+            "VLSM"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "FLSM (Traditional)",
+            "VLSM"
+          ],
+          "rows": [
+            [
+              "طول القناع",
+              "ثابت وموحّد لكل الشبكات الفرعية",
+              "متغير الطول حسب احتياج كل شبكة"
+            ],
+            [
+              "استغلال العناوين",
+              "يهدر عناوين كثيرة في الشبكات الصغيرة ووصلات WAN",
+              "يرشد الاستهلاك عبر تقسيم شبكة فرعية (`/30` للـ WAN)"
+            ],
+            [
+              "ترتيب التوزيع",
+              "متماثل في الحجم ولا يتطلب ترتيبًا",
+              "يلزم الترتيب تنازليًا من أكبر احتياج للأصغر"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Mask Length",
+              "Uniform/fixed mask across all subnets",
+              "Variable length tailored to each subnet's demand"
+            ],
+            [
+              "Address Efficiency",
+              "Wastes many addresses on small LANs and WAN links",
+              "Conserves addresses by subnetting a subnet (/30 for WANs)"
+            ],
+            [
+              "Allocation Order",
+              "Equal block sizes; order does not matter",
+              "Must allocate from largest host demand to smallest"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-05",
+      "category": "section",
+      "order": 105,
+      "track": null,
+      "shortLabel": "سكشن 5",
+      "shortLabelEn": "Sec 05",
+      "lectureNumbers": [],
+      "questionIdPrefixes": [],
+      "label": "Sec 05 — Application Layer Protocols (HTTP, Email, DNS, FTP)",
+      "labelAr": "سكشن 5: بروتوكولات طبقة التطبيقات (HTTP, Email, DNS, FTP)",
+      "sources": [
+        {
+          "fileId": "computer-networks-section-05",
+          "title": "سكشن 5 — Computer Networks Section 05",
+          "kind": "section",
+          "lecture": null,
+          "sha256": "33dfdee9296d961d2ea7f91f4d6a021121c911fea24e4a293dad2519c624e55e"
+        }
+      ],
+      "overviewAr": "يستعرض السكشن الخامس بروتوكولات طبقة التطبيقات (Application Layer) في نموذجي OSI و TCP/IP؛ بدءًا من المقارنة بين معمارية Client-Server و Peer-to-Peer (P2P)، مرورًا ببروتوكول الويب HTTP (أجزاء URL، طرق GET/POST/PUT، المنفذ 80 و HTTPS)، وبروتوكولات البريد الإلكتروني (SMTP المنفذ 25، POP3 المنفذ 110، و IMAP)، ونظام أسماء النطاقات DNS (السجلات A/NS/AAAA/MX، الهيكل الهرمي، وأمر `nslookup`)، وبروتوكول نقل الملفات FTP (اتصالا 21 و 20، الوضع النشط والسلبي، و FTPS/SFTP)، وانتهاءً بتطبيقات Packet Tracer لإعداد خادمي HTTP و FTP.",
+      "overviewEn": "Section 5 covers Application Layer protocols in both the OSI and TCP/IP models: Client-Server vs. Peer-to-Peer (P2P) architectures, HTTP (URL anatomy, GET/POST/PUT methods, TCP port 80, and HTTPS), Email protocols (SMTP port 25, POP3 port 110, and IMAP), DNS (A, NS, AAAA, MX records, hierarchical zones, caching, and `nslookup`), FTP (control port 21 vs. data port 20, Active vs. Passive modes, and FTPS vs. SFTP), plus Packet Tracer labs for HTTP and FTP servers.",
+      "sections": [
+        {
+          "id": "sec05-app-layer-and-models",
+          "heading": "Application Layer Overview & Client-Server vs. Peer-to-Peer",
+          "headingAr": "طبقة التطبيقات ومعماريتا Client-Server و Peer-to-Peer",
+          "pages": "3–7",
+          "sourceFileId": "computer-networks-section-05",
+          "summaryAr": "تقدّم طبقة التطبيقات (في OSI و TCP/IP) خدمات الشبكة مباشرة لبرامج المستخدم النهائي وتحدد صيغ الرسائل والمنافذ؛ ويجب توافق البروتوكول عند المرسل والمستقبل. وتعمل تطبيقات الشبكة وفق معماريتين: Client-Server (عميل يطلب وخادم يرد) و Peer-to-Peer حيث يعمل كل جهاز كعميل وخادم حسب كل معاملة دون خادم مركزي.",
+          "summaryEn": "The Application Layer (in both OSI and TCP/IP) delivers network services directly to user applications, defining message formats and ports; source and destination must run compatible protocols. Applications follow either the Client-Server model (client requests, server responds) or the Peer-to-Peer (P2P) model where every peer acts as both client and server on a per-request basis with no dedicated server.",
+          "points": [
+            "طبقة التطبيقات تحدد: نوع الرسائل المتبادلة، تنسيقها (Format)، ومعلومات التحكم والمنافذ (Ports) المستخدمة.",
+            "نموذج Client-Server: الجهاز الطالب للخدمة هو Client، والجهاز المستجيب بالبيانات هو Server (كالويب و FTP).",
+            "نموذج Peer-to-Peer (P2P): يتصل جهازان أو أكثر لمشاركة ملفات وطابعات دون خادم مخصص، ويتحدد دور العميل أو الخادم لكل طلب على حدة."
+          ],
+          "pointsEn": [
+            "The Application Layer specifies exchanged message types, formatting, control info, and port numbers.",
+            "Client-Server model: the device requesting data is the Client and the responding device is the Server (used by HTTP, FTP, etc.).",
+            "Peer-to-Peer (P2P) model: devices share resources without a dedicated server, assuming client or server roles per transaction."
+          ],
+          "examTrap": "في P2P لا تكون الأدوار ثابتة؛ الجهاز الواحد قد يكون خادمًا لعملية نقل وعميلًا لعملية أخرى في الوقت نفسه (Per-request basis).",
+          "examTrapEn": "In P2P, roles are not fixed: one computer can serve one transaction while acting as a client for another simultaneously (per-request basis).",
+          "linkedQuestionIds": [
+            "cn-l7-1040",
+            "cn-atwan-ch4-122",
+            "cn-atwan-lec3-416",
+            "cn-atwan-lec1-271",
+            "cn-l1-b038",
+            "cn-mahfouz-ch1-544",
+            "cn-mahfouz-ch2-559",
+            "cn-mahfouz-ch2-567"
+          ]
+        },
+        {
+          "id": "sec05-http-and-web-lab",
+          "heading": "HTTP Protocol, Methods (GET, POST, PUT) & Packet Tracer Web Lab",
+          "headingAr": "بروتوكول HTTP وطرق الطلب ومعمل الويب",
+          "pages": "8–13, 40",
+          "sourceFileId": "computer-networks-section-05",
+          "summaryAr": "بروتوكول HTTP هو بروتوكول طلب/استجابة في طبقة التطبيقات لنقل صفحات HTML والصور والملفات عبر المنفذ الافتراضي TCP 80. عند كتابة URL يحلله المتصفح إلى البروتوكول واسم الخادم واسم الملف، ثم يترجم اسم الخادم عبر DNS ويرسل طلب GET. أما HTTPS فيُستخدم للتواصل الآمن بدل HTTP غير المشفّر.",
+          "summaryEn": "HTTP is an Application Layer request/response protocol that transfers HTML pages, images, scripts, and stylesheets over default TCP port 80. When a URL is entered, the browser parses scheme, server name, and filename, resolves the server name via DNS, sends a GET request, and renders the returned HTML. Because HTTP is unencrypted, HTTPS should be used for secure traffic.",
+          "points": [
+            "أجزاء URL الثلاثة في `http://www.cisco.com/index.html`: البروتوكول (`http`)، اسم الخادم (`www.cisco.com`)، واسم الملف المطلوب (`index.html`).",
+            "طرق HTTP الثلاث: `GET` (طلب بيانات وصفحات من الخادم)، `POST` (رفع بيانات كالنماذج Form Data في جسم الطلب)، و `PUT` (رفع أو استبدال موارد/ملفات مثل صورة على الخادم).",
+            "المنفذ الافتراضي لـ HTTP هو TCP 80، وهو غير آمن؛ لذا نستخدم HTTPS للبيانات الحساسة.",
+            "معمل HTTP (Lab 1 & Lab p.40): تهيئة خادم ويب على Packet Tracer بعنوان IP و Gateway وصفحة مخصصة، واختبار الاتصال بـ `ping` والمتصفح."
+          ],
+          "pointsEn": [
+            "Three URL parts in `http://www.cisco.com/index.html`: protocol/scheme (`http`), server name (`www.cisco.com`), and requested filename (`index.html`).",
+            "Three common HTTP methods: `GET` (client requests data/HTML), `POST` (uploads data such as form input), and `PUT` (uploads/replaces resources like an image on the server).",
+            "HTTP's default port is TCP 80 and it is unencrypted; HTTPS should be used for secure communications.",
+            "HTTP Labs (p.13 & p.40): configure an HTTP server with IP/gateway and a custom webpage in Packet Tracer, then verify via `ping` and Web Browser."
+          ],
+          "examTrap": "فرّق بدقة بين طرق HTTP: `GET` للاسترجاع، `POST` لإرسال بيانات النماذج (Form Input)، و `PUT` لرفع ملف أو استبدال مورد على الخادم؛ والمنفذ القياسي لـ HTTP هو TCP 80.",
+          "examTrapEn": "Distinguish HTTP methods precisely: `GET` retrieves resources, `POST` submits form data, and `PUT` uploads/replaces a resource on the server; standard HTTP uses TCP port 80.",
+          "linkedQuestionIds": [
+            "cn-l7-1051",
+            "cn-l8-965",
+            "cn-atwan-lec2-387",
+            "cn-atwan-lec3-415",
+            "cn-atwan-lec5-453",
+            "cn-atwan-lec5-472",
+            "cn-l3-b109",
+            "cn-l3-b123",
+            "cn-mahfouz-ch1-553",
+            "cn-mahfouz-ch2-578",
+            "cn-mahfouz-ch2-587"
+          ]
+        },
+        {
+          "id": "sec05-email-protocols-smtp-pop3-imap",
+          "heading": "Email Protocols: SMTP, POP3 & IMAP",
+          "headingAr": "بروتوكولات البريد الإلكتروني: SMTP و POP3 و IMAP",
+          "pages": "14–19",
+          "sourceFileId": "computer-networks-section-05",
+          "summaryAr": "يعتمد البريد الإلكتروني على مبدأ التخزين والتمرير (Store-and-Forward) عبر ثلاثة بروتوكولات: SMTP على المنفذ 25 لإرسال الرسائل وتأجيلها (Spooling) عند انشغال الخادم المستقبِل، و POP3 على المنفذ TCP 110 لتنزيل الرسائل وحذفها من الخادم، و IMAP الذي ينزّل نسخًا مع إبقاء الأصل على الخادم ومزامنة الحذف عبر الأجهزة.",
+          "summaryEn": "Email relies on a store-and-forward architecture using three protocols: SMTP on port 25 to send and spool messages if the destination server is busy/offline, POP3 on TCP port 110 to download and delete messages from the server, and IMAP to download copies while retaining originals on the server and syncing deletions across devices.",
+          "points": [
+            "SMTP (Simple Mail Transfer Protocol): يُستخدم لإرسال البريد على المنفذ 25، ويخزّن الرسائل مؤقتًا (Spool) إذا كان الخادم المستقبِل غير متصل أو مشغولًا.",
+            "POP3 (Post Office Protocol): يستقبل البريد على منفذ TCP 110، وعند التنزيل تُحذف الرسائل من الخادم؛ لذا لا يناسب من يحتاج نسخًا احتياطيًا مركزيًا أو الوصول من عدة أجهزة.",
+            "IMAP: ينزّل نسخًا فقط من الرسائل ويبقي الأصل على الخادم حتى يحذفها المستخدم يدويًا، فيتزامن التغيير مع جميع أجهزته."
+          ],
+          "pointsEn": [
+            "SMTP (port 25): sends outgoing email and between mail servers; spools messages for later delivery if the destination server is offline or busy.",
+            "POP3 (TCP port 110): downloads email to the client and deletes messages from the server—unsuitable for centralized backups or multi-device access.",
+            "IMAP: downloads message copies while keeping originals on the server until manually deleted, synchronizing actions across devices."
+          ],
+          "examTrap": "سؤال مضمون: الإرسال دائمًا عبر SMTP (Port 25)، أما الاستقبال فإما POP3 (Port 110 يحذف من الخادم ولا يناسب تعدد الأجهزة) أو IMAP (يبقي الرسائل على الخادم ويدعم تعدد الأجهزة).",
+          "examTrapEn": "Guaranteed exam distinction: sending uses SMTP (port 25), whereas retrieval uses either POP3 (port 110, deletes from server, poor for multi-device) or IMAP (retains on server, supports multiple devices).",
+          "linkedQuestionIds": [
+            "cn-l7-1037",
+            "cn-l1-021",
+            "cn-l3-b121"
+          ]
+        },
+        {
+          "id": "sec05-dns-protocol-and-nslookup",
+          "heading": "DNS Protocol, Resource Records, Hierarchy & nslookup",
+          "headingAr": "نظام أسماء النطاقات (DNS)، السجلات، التسلسل الهرمي وأداة nslookup",
+          "pages": "20–26",
+          "sourceFileId": "computer-networks-section-05",
+          "summaryAr": "يحوّل بروتوكول DNS أسماء النطاقات المقروءة إلى عناوين IP رقمية عبر نظام قواعد بيانات هرمي مقسّم إلى نطاقات (Root → TLD مثل `.com`/`.org`/`.eg` → Second-level → Subdomains)، مع تخزين مؤقت (Caching) للنتائج. وتُستخدم أداة `nslookup` للاستعلام اليدوي وتشخيص أعطال DNS.",
+          "summaryEn": "DNS translates human-readable domain names into numeric IP addresses using a hierarchical distributed database (Root → Top-Level Domains like `.com`/`.org`/`.eg` → Second-level → Subdomains), caching resolved answers temporarily. The `nslookup` utility allows manual DNS queries and troubleshooting.",
+          "points": [
+            "أهم سجلات الموارد (Resource Records): `A` (عنوان IPv4 لجهاز)، `NS` (خادم الأسماء الموثوق)، `AAAA` (عنوان IPv6)، و `MX` (خادم تبادل البريد Mail Exchange).",
+            "آلية العمل: يبحث الخادم في سجلاته أولًا، وإن لم يجد يسأل خوادم DNS أخرى ثم يخزّن النتيجة مؤقتًا (Caching).",
+            "أقسام رسالة DNS الأربعة: Question و Answer و Authority و Additional Information.",
+            "التسلسل الهرمي: Root Level → Top-Level Domain (`.com`, `.org`, `.eg`) → Second-Level Domain (`cisco.com`) → Subdomains (`www.cisco.com`).",
+            "أداة `nslookup`: أداة في نظام التشغيل للاستعلام اليدوي من خادم DNS وفحص مشاكل الترجمة وحالة الخوادم."
+          ],
+          "pointsEn": [
+            "Key DNS Resource Records: `A` (end device IPv4 address), `NS` (authoritative name server), `AAAA` (end device IPv6 address), and `MX` (mail exchange server).",
+            "Resolution flow: a DNS server checks local records first, queries other servers if missing, and caches the resolved address temporarily.",
+            "DNS message format sections: Question, Answer, Authority, and Additional Information.",
+            "Hierarchy: Root Level → Top-Level Domain (`.com`, `.org`, `.eg`) → Second-Level Domain (`cisco.com`) → Subdomains (`www.cisco.com`).",
+            "`nslookup` utility: OS command-line tool to manually query DNS servers and troubleshoot name resolution issues."
+          ],
+          "examTrap": "احفظ أنواع السجلات الأربعة جيدًا: `A` للـ IPv4، `AAAA` للـ IPv6، `NS` لخادم الأسماء، و `MX` لربط اسم النطاق بخادم البريد (SMTP).",
+          "examTrapEn": "Memorize all four DNS record types: `A` for IPv4, `AAAA` for IPv6, `NS` for authoritative name server, and `MX` mapping a domain to its mail server.",
+          "linkedQuestionIds": [
+            "cn-l7-1048",
+            "cn-l8-963"
+          ]
+        },
+        {
+          "id": "sec05-ftp-modes-security-and-lab",
+          "heading": "FTP Connections, Modes, FTPS/SFTP & Packet Tracer FTP Lab",
+          "headingAr": "بروتوكول FTP (الاتصالات والأوضاع والبدائل الآمنة) ومعمل FTP",
+          "pages": "27–39",
+          "sourceFileId": "computer-networks-section-05",
+          "summaryAr": "يعمل FTP بمعمارية Client-Server لإدارة ونقل الملفات عبر اتصالين: اتصال تحكم (Control Connection) على المنفذ 21 لإرسال الأوامر، واتصال بيانات (Data Connection) على المنفذ 20 لنقل الملفات، مع دعم الوضع النشط (Active) والسلبي (Passive الافتراضي لتجاوز الجدار الناري). ولتأمين النقل يُستخدم FTPS (فوق SSL/TLS) أو SFTP (فوق SSH). وفي معمل Packet Tracer نفعّل خدمة FTP بصلاحيات RWDNL ونتصل من العميل بأوامر `ftp` و `dir` و `rename` و `get`.",
+          "summaryEn": "FTP operates on a Client-Server architecture using two connections: a Control Connection on port 21 for commands and a Data Connection on port 20 for file transfers, supporting Active mode and Passive mode (default for firewall traversal). Secure variants are FTPS (over SSL/TLS) and SFTP (over SSH). In the Packet Tracer FTP lab, we enable FTP service with RWDNL user permissions and connect from the client via `ftp`, `dir`, `rename`, and `get`.",
+          "points": [
+            "اتصالا FTP: Control Connection على Port 21 للأوامر، و Data Connection على Port 20 لنقل الملفات فقط.",
+            "Active Mode: يفتح العميل منفذًا وينتظر بينما يتصل الخادم به؛ Passive Mode (الافتراضي والأكثر أمانًا): يفتح الخادم منفذًا ويتصل العميل به لتجنب حظر Firewall.",
+            "النسخ الآمنة: FTPS تضيف تشفير SSL/TLS على FTP، بينما SFTP هي نظام فرعي آمن من بروتوكول SSH يرسل الأوامر والبيانات في حزم ثنائية مشفرة عبر اتصال واحد.",
+            "معمل Packet Tracer FTP (خادم `192.168.1.2`): تفعيل خدمة FTP وإضافة مستخدم بصلاحيات RWDNL (Read, Write, Delete, Rename, List)، ومن العميل: `ftp 192.168.1.2` ثم `dir` و `rename` و `get`."
+          ],
+          "pointsEn": [
+            "FTP connections: Control Connection on port 21 for commands, and Data Connection on port 20 strictly for data transfer.",
+            "Active Mode: client opens a port and listens while server connects; Passive Mode (default for safety): server opens a port and client connects, bypassing client-side firewall blocks.",
+            "Secure alternatives: FTPS adds SSL/TLS encryption to FTP, whereas SFTP runs as a subsystem of SSH sending encrypted binary packets over a single SSH connection.",
+            "Packet Tracer FTP Lab (Server 192.168.1.2): enable FTP service, create user with RWDNL permissions, and run `ftp 192.168.1.2`, `dir`, `rename`, and `get` from the client."
+          ],
+          "examTrap": "ميّز منفذي FTP: Port 21 للتحكم (Control) و Port 20 للبيانات (Data)، ولا تخلط بين FTPS (تشفير SSL/TLS) و SFTP (يعمل فوق SSH).",
+          "examTrapEn": "Separate FTP ports: port 21 is for Control and port 20 is for Data; also distinguish FTPS (uses SSL/TLS) from SFTP (runs over SSH).",
+          "linkedQuestionIds": [
+            "cn-atwan-ch5-150",
+            "cn-atwan-ch5-161",
+            "cn-l1-023",
+            "cn-l3-b172"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "HTTP (Hypertext Transfer Protocol)",
+          "ar": "بروتوكول نقل النص التشعبي",
+          "meaning": "بروتوكول طلب/استجابة في طبقة التطبيقات يستخدم منفذ TCP 80 لنقل صفحات HTML والصور والملفات عبر طرق مثل GET و POST و PUT.",
+          "meaningEn": "An Application Layer request/response protocol using TCP port 80 to transfer HTML pages, images, and web content via methods such as GET, POST, and PUT.",
+          "examNote": "غير مشفر افتراضيًا؛ وللأمان يُستخدم HTTPS.",
+          "examNoteEn": "Unencrypted by default; HTTPS should be used for secure communication.",
+          "page": 12
+        },
+        {
+          "term": "SMTP (Simple Mail Transfer Protocol)",
+          "ar": "بروتوكول نقل البريد البسيط",
+          "meaning": "بروتوكول إرسال البريد الإلكتروني عبر المنفذ 25 مع ميزة تخزين الرسائل مؤقتًا (Spooling) إذا كان الخادم المستقبِل مشغولًا أو غير متصل.",
+          "meaningEn": "An email protocol running on port 25 to send mail between clients and servers, spooling messages if the destination server is offline or busy.",
+          "examNote": "يُستخدم للإرسال فقط؛ أما الاستقبال فيتم عبر POP3 أو IMAP.",
+          "examNoteEn": "Used for sending mail; retrieval uses POP3 or IMAP.",
+          "page": 16
+        },
+        {
+          "term": "POP3 vs. IMAP",
+          "ar": "بروتوكولا استقبال البريد POP3 و IMAP",
+          "meaning": "POP3 (منفذ TCP 110) يحمّل الرسائل ويحذفها من الخادم، بينما IMAP ينزّل نسخًا ويبقي الأصل على الخادم متزامنًا عبر الأجهزة.",
+          "meaningEn": "POP3 (TCP port 110) downloads and deletes mail from the server, whereas IMAP downloads copies while retaining originals on the server synced across devices.",
+          "examNote": "POP3 غير مناسب للشركات الصغيرة التي تحتاج نسخًا احتياطيًا مركزيًا أو الوصول من عدة أجهزة.",
+          "examNoteEn": "POP3 is not recommended when centralized backup or multi-device access is needed.",
+          "page": 19
+        },
+        {
+          "term": "DNS (Domain Name Service)",
+          "ar": "خدمة أسماء النطاقات",
+          "meaning": "بروتوكول يترجم أسماء النطاقات المقروءة إلى عناوين IP رقمية عبر بنية هرمية وسجلات مثل A و NS و AAAA و MX.",
+          "meaningEn": "A hierarchical protocol that translates readable domain names into numeric IP addresses using resource records such as A, NS, AAAA, and MX.",
+          "examNote": "سجل MX يربط اسم النطاق باسم خادم البريد SMTP الخاص به.",
+          "examNoteEn": "An MX record maps a domain name to its associated SMTP mail server.",
+          "page": 21
+        },
+        {
+          "term": "nslookup",
+          "ar": "أداة فحص DNS",
+          "meaning": "أداة سطر أوامر في نظام التشغيل للاستعلام اليدوي من خوادم DNS عن عنوان IP لنطاق معين وتشخيص أعطال الترجمة.",
+          "meaningEn": "An operating system utility allowing manual DNS queries to resolve hostnames, verify name server status, and troubleshoot resolution issues.",
+          "examNote": "الأداة العملية القياسية لاختبار DNS من موجه الأوامر.",
+          "examNoteEn": "Standard CLI utility for testing and troubleshooting DNS.",
+          "page": 26
+        },
+        {
+          "term": "FTP (File Transfer Protocol)",
+          "ar": "بروتوكول نقل الملفات",
+          "meaning": "بروتوكول عميل/خادم لنقل الملفات يستخدم المنفذ 21 للتحكم والمنفذ 20 لنقل البيانات، ويدعم الوضعين Active و Passive.",
+          "meaningEn": "A Client-Server file transfer protocol using port 21 for Control and port 20 for Data transfer, operating in Active or Passive mode.",
+          "examNote": "الوضع الافتراضي هو Passive Mode لتجنب حظر الجدار الناري.",
+          "examNoteEn": "Passive mode is default because it works when client firewalls block incoming connections.",
+          "page": 30
+        },
+        {
+          "term": "FTPS & SFTP",
+          "ar": "بروتوكولا نقل الملفات الآمنان",
+          "meaning": "FTPS يضيف تشفير SSL/TLS فوق FTP، بينما SFTP هو نظام فرعي مشفّر فوق SSH ينقل الأوامر والبيانات في اتصال واحد.",
+          "meaningEn": "FTPS secures FTP using SSL/TLS encryption, whereas SFTP is an SSH subsystem transmitting encrypted binary packets over a single SSH connection.",
+          "examNote": "لا تخلط بينهما: SFTP مبني على SSH، بينما FTPS مبني على SSL/TLS.",
+          "examNoteEn": "Key distinction: SFTP runs over SSH, while FTPS adds SSL/TLS to FTP.",
+          "page": 32
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Application Layer Well-Known Ports",
+          "expression": "HTTP = TCP 80 | SMTP = Port 25 | POP3 = TCP 110 | FTP Control = Port 21 | FTP Data = Port 20",
+          "variables": "أرقام المنافذ الافتراضية المذكورة في السكشن الخامس لكل بروتوكول في طبقة التطبيقات. — مثال: HTTP client opens TCP port 80; FTP opens port 21 (commands) + port 20 (data).",
+          "variablesEn": "Default well-known port numbers covered in Section 5 for Application Layer protocols.",
+          "whenToUse": "انتبه لاختلاف منفذ التحكم (21) عن منفذ البيانات (20) في FTP.",
+          "whenToUseEn": "Note the split in FTP: port 21 is Control and port 20 is Data.",
+          "page": 30
+        },
+        {
+          "name": "URL Structure & HTTP Request Flow",
+          "expression": "URL = <scheme>://<server-name>/<filename> → DNS Resolution (Name → IP) → HTTP GET → HTML Response → Browser Render",
+          "variables": "الخطوات الأربع من كتابة URL في المتصفح حتى عرض صفحة الويب للمستخدم. — مثال: http://www.cisco.com/index.html → scheme=http, server=www.cisco.com, file=index.html.",
+          "variablesEn": "The four-step flow from typing a URL in a browser to rendering the HTML webpage.",
+          "whenToUse": "المتصفح يستعلم من DNS أولًا قبل إرسال طلب HTTP GET لعنوان IP الخاص بالخادم.",
+          "whenToUseEn": "The browser resolves the server name via DNS before sending the HTTP GET request to its IP.",
+          "page": 10
+        },
+        {
+          "name": "Packet Tracer FTP Client Commands",
+          "expression": "PC> ftp <server-ip> → Login (User/Pass) → ftp> dir → ftp> rename <old> <new> → ftp> get <filename>",
+          "variables": "تسلسل الأوامر العملية للاتصال بخادم FTP وعرض الملفات وإعادة تسميتها وتنزيلها. — مثال: PC> ftp 192.168.1.2 → dir → rename c2600-i-mz.122-28.bin ViaFile → get ViaFile",
+          "variablesEn": "Practical command sequence to connect to an FTP server, list files, rename a file, and download it.",
+          "whenToUse": "تتطلب هذه الأوامر تفعيل صلاحيات RWDNL (Read, Write, Delete, Rename, List) للمستخدم على الخادم.",
+          "whenToUseEn": "Requires enabling RWDNL (Read, Write, Delete, Rename, List) permissions on the FTP server user.",
+          "page": 36
+        },
+        {
+          "name": "DNS Manual Query Utility",
+          "expression": "nslookup <hostname-or-domain>",
+          "variables": "استخدام أداة `nslookup` للاستعلام المباشر من خادم DNS وتشخيص أخطاء ترجمة الأسماء. — مثال: nslookup www.cisco.com",
+          "variablesEn": "Use `nslookup` to manually query configured DNS servers and troubleshoot name resolution.",
+          "whenToUse": "تتحقق من حالة خوادم DNS واستجابتها للنطاق المطلوب.",
+          "whenToUseEn": "Verifies name server status and hostname-to-IP resolution.",
+          "page": 26
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Email Protocols: SMTP vs. POP3 vs. IMAP",
+          "columns": [
+            "البروتوكول",
+            "الوظيفة",
+            "المنفذ المذكور",
+            "التخزين على الخادم"
+          ],
+          "columnsEn": [
+            "Protocol",
+            "Function",
+            "Port",
+            "Server Storage Behavior"
+          ],
+          "rows": [
+            [
+              "SMTP",
+              "إرسال البريد من العميل وبين خوادم البريد",
+              "Port 25",
+              "يخزّن مؤقتًا (Spool) عند تعطل الخادم المستقبِل"
+            ],
+            [
+              "POP3",
+              "استقبال/سحب البريد إلى جهاز العميل",
+              "TCP Port 110",
+              "يحذف الرسائل من الخادم بعد التنزيل (لا يناسب النسخ المركزي)"
+            ],
+            [
+              "IMAP",
+              "استقبال ومزامنة البريد عبر عدة أجهزة",
+              "— (بروتوكول استلام)",
+              "يبقي الأصل على الخادم حتى يحذفه المستخدم يدويًا"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "SMTP",
+              "Sending email from clients and between mail servers",
+              "Port 25",
+              "Spools messages temporarily if destination server is busy/offline"
+            ],
+            [
+              "POP3",
+              "Retrieving/downloading email to a client",
+              "TCP Port 110",
+              "Deletes messages from server once downloaded (unsuitable for centralized backup)"
+            ],
+            [
+              "IMAP",
+              "Retrieving and syncing email across devices",
+              "— (Retrieval protocol)",
+              "Keeps originals on server until manually deleted by the user"
+            ]
+          ]
+        },
+        {
+          "title": "FTP Modes & Secure File Transfer (Active vs. Passive, FTPS vs. SFTP)",
+          "columns": [
+            "الآلية / البروتوكول",
+            "آلية الاتصال / التشفير",
+            "ميزة / ملاحظة الامتحان"
+          ],
+          "columnsEn": [
+            "Mode / Protocol",
+            "Connection / Encryption Mechanism",
+            "Key Advantage / Exam Note"
+          ],
+          "rows": [
+            [
+              "FTP Active Mode",
+              "يفتح العميل منفذًا وينتظر، ويتصل الخادم به",
+              "قد يُحظر إذا كان لدى العميل Firewall يمنع الاتصال الوارد"
+            ],
+            [
+              "FTP Passive Mode",
+              "يفتح الخادم منفذًا ويتصل العميل به",
+              "الوضع الافتراضي والأكثر أمانًا لتجاوز جدران الحماية"
+            ],
+            [
+              "FTPS",
+              "FTP مع طبقة تشفير SSL أو TLS",
+              "تأمين نقل البيانات فوق بروتوكول FTP التقليدي"
+            ],
+            [
+              "SFTP",
+              "نظام فرعي لبروتوكول SSH بحزم ثنائية مشفرة",
+              "يرسل الأوامر والبيانات عبر اتصال SSH آمن واحد"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "FTP Active Mode",
+              "Client opens a port and listens; server actively connects to it",
+              "Can be blocked by a client-side firewall"
+            ],
+            [
+              "FTP Passive Mode",
+              "Server opens a port and listens; client passively connects to it",
+              "Default safety mode when client cannot accept incoming connections"
+            ],
+            [
+              "FTPS",
+              "FTP enhanced with SSL or TLS encryption",
+              "Secures data transmission beyond standard plaintext FTP"
+            ],
+            [
+              "SFTP",
+              "SSH secure file transfer subsystem using encrypted binary packets",
+              "Sends both commands and data over a single secure SSH connection"
             ]
           ]
         }

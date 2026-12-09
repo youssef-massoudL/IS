@@ -1,7 +1,7 @@
 {
   "version": 1,
   "subjectId": "database-2",
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-09",
   "ignoredSourceIds": [
     "database-previous-exam-questions-first-6-lectures-midterm-youssef",
     "مراجعة-الأسئلة-المتكررة-is313p-database-system-ii-3",
@@ -11,7 +11,8 @@
     "db2-final-2023-solved",
     "db2-mid-2025",
     "db2-final-2026",
-    "db2-precedence-graph-essay-guide"
+    "db2-precedence-graph-essay-guide",
+    "database-ii-laboratory-manual"
   ],
   "presets": [
     {
@@ -91,6 +92,32 @@
       "unitIds": [
         "lec-09",
         "lec-10"
+      ]
+    },
+    {
+      "id": "sections-all",
+      "category": "section",
+      "label": "كل السكاشن والعملي (Lab 1–5 + ملخص الأكواد)",
+      "labelEn": "All Practical Labs (Lab 1–5 + SQL Summary)",
+      "unitIds": [
+        "lab-01",
+        "lab-02",
+        "lab-03",
+        "lab-04",
+        "lab-05",
+        "lab-sql-summary"
+      ]
+    },
+    {
+      "id": "sections-tsql-prog",
+      "category": "section",
+      "label": "برمجة T-SQL والدوال والإجراءات والـ Triggers (Lab 2–5)",
+      "labelEn": "T-SQL, Functions, Procedures & Triggers (Lab 2–5)",
+      "unitIds": [
+        "lab-02",
+        "lab-03",
+        "lab-04",
+        "lab-05"
       ]
     }
   ],
@@ -4043,6 +4070,1982 @@
               "Subsets of attributes (columns) + PK",
               "Separates columns accessed by different sites",
               "Reconstructed via Natural Join (⋈)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-01",
+      "category": "section",
+      "order": 101,
+      "track": null,
+      "shortLabel": "سكشن 1",
+      "shortLabelEn": "Lab 01",
+      "lectureNumbers": [],
+      "questionIdPrefixes": [],
+      "label": "Lab 01 — SQL Revision",
+      "labelAr": "السكشن الأول: مراجعة SQL الشاملة (DDL و DML والقيود والاستعلامات)",
+      "sources": [
+        {
+          "fileId": "database-ii-lab-01-sql-revision",
+          "title": "Lab 01 — SQL Revision",
+          "kind": "section",
+          "lecture": null,
+          "sha256": "758df9cc9c62fc63d357cc4dcfea977d6f46fb5b8bb37900775bf02eb3817df0"
+        }
+      ],
+      "overviewAr": "يغطي السكشن الأول مراجعة تأسيسية كاملة للعمل على SQL Server: إنشاء وحذف قواعد البيانات والجداول، تعديل الهيكل وإعادة التسمية عبر ALTER TABLE و sp_rename، قيود السلامة الستة (NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK, DEFAULT) والترقيم التلقائي، أوامر تعديل البيانات DML (INSERT, UPDATE, DELETE)، ثم استعلامات SELECT والتصفية والفرز ودوال التجميع والربط (INNER JOIN) والاستعلامات المتداخلة (Subqueries).",
+      "overviewEn": "Lab 1 provides a complete foundational revision for SQL Server: creating and dropping databases and tables, altering schemas and renaming objects via ALTER TABLE and sp_rename, the six integrity constraints (NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK, DEFAULT) plus auto-increment, DML operations (INSERT, UPDATE, DELETE), and SELECT queries with filtering, sorting, aggregates, GROUP BY/HAVING, INNER JOIN, and subqueries.",
+      "sections": [
+        {
+          "id": "ddl-database-table-alter",
+          "heading": "DDL: Database, Table Creation, Renaming & ALTER TABLE",
+          "headingAr": "لغة تعريف البيانات DDL: إنشاء قواعد البيانات والجداول وتعديلها",
+          "pages": "19–25",
+          "sourceFileId": "database-ii-lab-01-sql-revision",
+          "summaryAr": "تختص أوامر DDL بتعريف وتعديل هيكل قاعدة البيانات نفسها: إنشاء وحذف قاعدة البيانات، بناء الجداول بتحديد أسماء الأعمدة وأنواع بياناتها وقيودها، إعادة تسمية الجداول أو الأعمدة باستخدام sp_rename في SQL Server، وتعديل هيكل الجداول القائمة بإضافة أو حذف أو تعديل الأعمدة والقيود والمفاتيح عبر ALTER TABLE.",
+          "summaryEn": "DDL statements define and modify database structures: creating and dropping databases, defining tables with column data types and constraints, renaming tables or columns in SQL Server using sp_rename, and modifying existing tables by adding, dropping, or altering columns, constraints, and keys via ALTER TABLE.",
+          "points": [
+            "إنشاء قاعدة بيانات وحذفها: CREATE DATABASE DatabaseName; و DROP DATABASE DatabaseName; واستعراض القواعد عبر SHOW DATABASES;.",
+            "إنشاء جدول عبر CREATE TABLE table_name (column1 datatype constraint, ...); مثل جدول courses بأعمدة VARCHAR و TEXT و DEC(4,2).",
+            "إعادة التسمية في SQL Server باستخدام sp_rename: للجدول EXEC sp_rename TABLE Old_Table_Name, New_Table_Name; وللعمود EXEC sp_rename 'table_name.old_name', 'new_name', 'COLUMN';.",
+            "أمر ALTER TABLE يغيّر هيكل جدول موجود: إضافة/حذف/تعديل/إعادة تسمية عمود، أو إضافة/حذف قيد أو Primary Key أو Foreign Key."
+          ],
+          "pointsEn": [
+            "Creating and dropping databases: CREATE DATABASE DatabaseName; and DROP DATABASE DatabaseName;, and listing databases via SHOW DATABASES;.",
+            "Creating a table via CREATE TABLE table_name (column1 datatype constraint, ...); such as the courses table with VARCHAR, TEXT, and DEC(4,2) columns.",
+            "Renaming in SQL Server uses sp_rename: for a table EXEC sp_rename TABLE Old_Table_Name, New_Table_Name; and for a column EXEC sp_rename 'table_name.old_name', 'new_name', 'COLUMN';.",
+            "ALTER TABLE modifies an existing table's structure: adding, dropping, modifying, or renaming columns, and adding or dropping constraints, Primary Keys, or Foreign Keys."
+          ],
+          "examTrap": "أوامر DDL (CREATE / ALTER / DROP) تعدّل بنية الجدول (Schema) نفسه وليس الصفوف، بينما تعديل وحذف الصفوف يتم بأوامر DML (UPDATE / DELETE).",
+          "examTrapEn": "DDL commands (CREATE / ALTER / DROP) modify the table schema structure itself rather than row data, whereas modifying or removing rows is done with DML commands (UPDATE / DELETE).",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "sql-constraints-integrity",
+          "heading": "SQL Constraints: NOT NULL, UNIQUE, PK, FK, CHECK & DEFAULT",
+          "headingAr": "قيود SQL لضمان سلامة البيانات",
+          "pages": "26–30",
+          "sourceFileId": "database-ii-lab-01-sql-revision",
+          "summaryAr": "تُفرض قيود SQL عند إنشاء الجدول أو تعديله لمنع إدخال بيانات مخالفة للقواعد: NOT NULL يمنع القيم الفارغة، UNIQUE يمنع تكرار القيمة في العمود، PRIMARY KEY يجمع بين NOT NULL و UNIQUE ويكون واحدًا فقط لكل جدول، FOREIGN KEY يربط جدولين للحفاظ على التكامل المرجعي، CHECK يفرض شرطًا منطقيًا على القيم، و DEFAULT يضع قيمة افتراضية.",
+          "summaryEn": "SQL constraints enforce data validity rules on table columns: NOT NULL forbids NULL values, UNIQUE prevents duplicate values, PRIMARY KEY combines NOT NULL and UNIQUE (at most one per table), FOREIGN KEY links two tables for referential integrity, CHECK enforces a domain condition, and DEFAULT supplies a fallback value.",
+          "points": [
+            "NOT NULL يضمن عدم قبول العمود لقيمة NULL، و UNIQUE يضمن عدم تكرار القيم في العمود أو مجموعة الأعمدة.",
+            "PRIMARY KEY هو مزيج من NOT NULL + UNIQUE، يميّز كل صف بشكل فريد، ويُسمح بمفتاح أساسي واحد فقط لكل جدول.",
+            "FOREIGN KEY يربط جدولًا بآخر (Referential Integrity) ليضمن تطابق القيم في الجدول التابع مع قيم موجودة في الجدول المرجعي.",
+            "CHECK يقيّد القيم بشرط محدد (مثل Age INT CHECK (Age >= 18))، و DEFAULT يضع قيمة افتراضية عند عدم تمرير قيمة (مثل Quantity INT DEFAULT 0)، و AUTO_INCREMENT / IDENTITY يولّد أرقامًا متسلسلة تلقائيًا."
+          ],
+          "pointsEn": [
+            "NOT NULL ensures a column cannot hold NULL values, while UNIQUE ensures all values in a column (or group of columns) are distinct.",
+            "PRIMARY KEY combines NOT NULL + UNIQUE, uniquely identifies every row, and only one primary key is allowed per table.",
+            "FOREIGN KEY links two tables (referential integrity), ensuring values in the child table match existing values in the referenced parent table.",
+            "CHECK restricts column values to satisfy a condition (e.g., Age INT CHECK (Age >= 18)), DEFAULT assigns a default value when omitted (e.g., Quantity INT DEFAULT 0), and AUTO_INCREMENT / IDENTITY generates sequential numbers automatically."
+          ],
+          "examTrap": "الفرق الدقيق في الأسئلة: UNIQUE يسمح بـ NULL (بعكس NOT NULL)، أما PRIMARY KEY فهو NOT NULL + UNIQUE معًا ولا يتكرر في الجدول أكثر من مرة؛ و CHECK يقيّد القيم ضمن نطاق أو شرط، بينما DEFAULT يملأ القيمة عند غيابها.",
+          "examTrapEn": "Watch the exact distinction: UNIQUE prevents duplicate values without inherently forbidding NULL (unlike NOT NULL), whereas PRIMARY KEY combines NOT NULL + UNIQUE with only one per table; CHECK restricts values to a condition/range, whereas DEFAULT supplies an automatic fallback value.",
+          "linkedQuestionIds": [
+            "db-l6-318",
+            "db-l6-319",
+            "db-l6-320",
+            "db-l6-321"
+          ]
+        },
+        {
+          "id": "dml-insert-update-delete",
+          "heading": "DML Operations: INSERT, UPDATE & DELETE",
+          "headingAr": "عمليات معالجة البيانات DML: الإدخال والتعديل والحذف",
+          "pages": "31, 36",
+          "sourceFileId": "database-ii-lab-01-sql-revision",
+          "summaryAr": "تتعامل أوامر DML مع الصفوف داخل الجدول: INSERT INTO لإضافة صفوف جديدة مع مطابقة ترتيب وأنواع الأعمدة، UPDATE لتعديل صفوف محددة، و DELETE FROM لحذف صفوف محددة. نسيان جملة WHERE في UPDATE أو DELETE يؤدي لتعديل أو حذف جميع سجلات الجدول بالكامل.",
+          "summaryEn": "DML statements manipulate row data inside a table: INSERT INTO adds new rows matching column order and data types, UPDATE modifies existing rows, and DELETE FROM removes rows. Omitting the WHERE clause in UPDATE or DELETE affects every single record in the table.",
+          "points": [
+            "INSERT INTO table_name(column1, column2, ...) VALUES(value1, value2, ...); مع ضرورة وضع علامات تنصيص حول القيم النصية ومطابقة أنواع البيانات.",
+            "UPDATE table_name SET column1 = value1, column2 = value2 WHERE condition; لتحديث الصفوف المطابقة للشرط فقط.",
+            "DELETE FROM table_name WHERE condition; لحذف الصفوف المطابقة للشرط فقط.",
+            "تحذير عملي حاسم: تنفيذ UPDATE أو DELETE بدون WHERE يطبق التعديل أو الحذف على كل صفوف الجدول دفعة واحدة."
+          ],
+          "pointsEn": [
+            "INSERT INTO table_name(column1, column2, ...) VALUES(value1, value2, ...); requires proper string quoting and data-type alignment with the listed columns.",
+            "UPDATE table_name SET column1 = value1, column2 = value2 WHERE condition; updates only the rows matching the condition.",
+            "DELETE FROM table_name WHERE condition; removes only the rows matching the condition.",
+            "Critical warning: running UPDATE or DELETE without a WHERE clause updates or deletes every row in the table."
+          ],
+          "examTrap": "عند كتابة قيم نصية في INSERT بدون علامات تنصيص مثل VALUES (MOHAMED, AHMED, 4, ...) أو عند خلط ترتيب الأعمدة، يرفض الـ DBMS الجملة فورًا.",
+          "examTrapEn": "Writing unquoted string literals in INSERT VALUES—such as VALUES (MOHAMED, AHMED, 4, ...)—or mismatching column types causes the DBMS to reject the statement.",
+          "linkedQuestionIds": [
+            "db-l6-333"
+          ]
+        },
+        {
+          "id": "select-filtering-sorting-aliases",
+          "heading": "SELECT, DISTINCT, WHERE, LIKE, ORDER BY, Aliases & TOP",
+          "headingAr": "استعلامات SELECT والتصفية والفرز والأسماء المستعارة",
+          "pages": "32–39",
+          "sourceFileId": "database-ii-lab-01-sql-revision",
+          "summaryAr": "تتيح جملة SELECT استرجاع الأعمدة المطلوبة أو كل الأعمدة (*)، مع إزالة التكرار عبر DISTINCT، وتصفية الصفوف بـ WHERE، ومطابقة الأنماط النصية بـ LIKE، والفرز بـ ORDER BY [ASC|DESC]، وتخصيص أسماء مؤقتة للأعمدة والجداول عبر AS، ودمج النصوص بـ CONCAT، وتحديد عدد الصفوف العائدة بـ TOP في SQL Server.",
+          "summaryEn": "The SELECT statement retrieves specific columns or all columns (*), removes duplicates with DISTINCT, filters rows with WHERE, matches string patterns with LIKE, sorts results with ORDER BY [ASC|DESC], assigns temporary table/column names with AS aliases, concatenates strings with CONCAT(), and limits returned rows in SQL Server with TOP.",
+          "points": [
+            "SELECT DISTINCT column1, column2 FROM table_name; تحذف الصفوف المكررة من النتيجة.",
+            "WHERE مع LIKE 'Da%' تبحث عن القيم التي تبدأ بـ 'Da'، ويُستخدم ORDER BY col1, col2 DESC للفرز التصاعدي أو التنازلي.",
+            "الأسماء المستعارة (Aliases) للأعمدة مثل inv_no AS invoice_no أو للجدول FROM table_name AS alias_name تسهل القراءة والكتابة.",
+            "دالة CONCAT(string1, string2, ...) تدمج السلاسل النصية، وجملة TOP number|percent في SQL Server تحد من عدد أو نسبة الصفوف المسترجعة."
+          ],
+          "pointsEn": [
+            "SELECT DISTINCT column1, column2 FROM table_name; eliminates duplicate rows from the result set.",
+            "WHERE with LIKE 'Da%' matches values starting with 'Da', while ORDER BY col1, col2 DESC sorts by one or more expressions ascending or descending.",
+            "Column aliases (e.g., inv_no AS invoice_no) and table aliases (FROM table_name AS alias_name) provide temporary readable names during query execution.",
+            "CONCAT(string1, string2, ...) joins strings together, and the TOP number|percent clause in SQL Server limits the count or percentage of returned rows."
+          ],
+          "examTrap": "كلمة ORDER BY افتراضيًا تفرز تصاعديًا (ASC)؛ إذا أردت الفرز التنازلي يجب كتابة DESC صراحةً لكل عمود مطلوب فرزه تنازليًا.",
+          "examTrapEn": "ORDER BY defaults to ascending (ASC); if descending order is required, DESC must be specified explicitly for that sort expression.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "aggregates-groupby-having-joins-subqueries",
+          "heading": "Aggregates, GROUP BY, HAVING, INNER JOIN & Subqueries",
+          "headingAr": "دوال التجميع والتجميع والربط والاستعلامات المتداخلة",
+          "pages": "40–48",
+          "sourceFileId": "database-ii-lab-01-sql-revision",
+          "summaryAr": "تحسب دوال التجميع (COUNT, SUM, AVG, MIN, MAX) قيمة واحدة على مجموعة صفوف مع تجاهل قيم NULL. تُستخدم GROUP BY لتجميع الصفوف المتشابهة، وتأتي HAVING بعد GROUP BY لتصفية المجموعات لأن WHERE لا تقبل دوال التجميع. كما يربط INNER JOIN الصفوف المتطابقة بين جدولين، وتُنفَّذ Subqueries داخل جملة WHERE لتقييد نتائج الاستعلام الخارجي.",
+          "summaryEn": "Aggregate functions (COUNT, SUM, AVG, MIN, MAX) compute a single summary value over a set of rows while ignoring NULL values. GROUP BY groups rows sharing values, and HAVING filters those groups because WHERE cannot filter aggregate functions. INNER JOIN returns matching rows across tables, and subqueries inside WHERE restrict the outer query.",
+          "points": [
+            "دوال التجميع الخمس: COUNT(), SUM(), AVG(), MIN(), MAX() — ملحوظة: COUNT(col) و AVG() و SUM() تتجاهل قيم NULL.",
+            "GROUP BY تجمع الصفوف التي تتطابق قيمها في أعمدة محددة لتطبيق دوال التجميع على كل مجموعة.",
+            "HAVING تصفّي المجموعات الناتجة بعد GROUP BY (مثل HAVING SUM(Amount) > 10000) لأن WHERE تصفّي الصفوف قبل التجميع ولا تقبل دوال التجميع.",
+            "INNER JOIN ... ON يرجع الصفوف المتطابقة فقط في الجدولين؛ والـ Subquery داخل WHERE يجب أن يعيد عمودًا واحدًا عادةً (مثل WHERE age = (SELECT MAX(age) FROM Customers))."
+          ],
+          "pointsEn": [
+            "The five aggregate functions are COUNT(), SUM(), AVG(), MIN(), and MAX() — note that COUNT(column), AVG(), and SUM() ignore NULL values.",
+            "GROUP BY groups rows with matching values in specified columns so aggregate functions summarize each group.",
+            "HAVING filters grouped results after GROUP BY (e.g., HAVING SUM(Amount) > 10000) because WHERE filters individual rows before grouping and cannot contain aggregate functions.",
+            "INNER JOIN ... ON returns only matching rows from both tables; a Subquery in WHERE typically returns a single column (e.g., WHERE age = (SELECT MAX(age) FROM Customers))."
+          ],
+          "examTrap": "لا يمكن وضع عمود عادي بجانب دالة تجميع في SELECT بدون إدراجه في GROUP BY، ولا يمكن كتابة شرط دالة تجميع مثل SUM(Amount) > 10000 داخل WHERE بل يجب وضعه في HAVING.",
+          "examTrapEn": "A non-aggregated column cannot appear alongside an aggregate function in SELECT without being listed in GROUP BY, and aggregate conditions like SUM(Amount) > 10000 must go in HAVING rather than WHERE.",
+          "linkedQuestionIds": []
+        }
+      ],
+      "definitions": [
+        {
+          "term": "PRIMARY KEY",
+          "ar": "المفتاح الأساسي",
+          "meaning": "قيد يجمع بين NOT NULL و UNIQUE لتمييز كل صف في الجدول بشكل فريد، ولا يُسمح بأكثر من مفتاح أساسي واحد في الجدول.",
+          "meaningEn": "A constraint combining NOT NULL and UNIQUE that uniquely identifies each row in a table; at most one primary key is allowed per table.",
+          "examNote": "لا يقبل NULL ولا يقبل التكرار.",
+          "examNoteEn": "Cannot be NULL and cannot contain duplicates.",
+          "page": 28
+        },
+        {
+          "term": "FOREIGN KEY",
+          "ar": "المفتاح الأجنبي",
+          "meaning": "قيد يربط بين جدولين لتحقيق التكامل المرجعي (Referential Integrity) بحيث تطابق قيمه قيم المفتاح الأساسي أو الفريد في الجدول المرجعي.",
+          "meaningEn": "A constraint linking two tables to enforce referential integrity so values in the child column match values in the referenced parent table.",
+          "examNote": "يُعرّف بصيغة FOREIGN KEY (col) REFERENCES ParentTable(col).",
+          "examNoteEn": "Defined with FOREIGN KEY (col) REFERENCES ParentTable(col).",
+          "page": 29
+        },
+        {
+          "term": "CHECK Constraint",
+          "ar": "قيد التحقق (CHECK)",
+          "meaning": "قيد يضمن استيفاء القيم المُدخلة في العمود لشرط منطقي محدد مثل نطاق عمري أو قيمي.",
+          "meaningEn": "A constraint ensuring that all values inserted into a column satisfy a specified Boolean condition or range.",
+          "examNote": "مثال السكشن: Age INT CHECK (Age >= 18).",
+          "examNoteEn": "Lab example: Age INT CHECK (Age >= 18).",
+          "page": 30
+        },
+        {
+          "term": "DEFAULT Constraint",
+          "ar": "القيد الافتراضي (DEFAULT)",
+          "meaning": "قيد يزوّد العمود بقيمة تلقائية محددة مسبقًا عند عدم تمرير قيمة له أثناء الإدخال.",
+          "meaningEn": "A constraint that automatically supplies a preset value for a column when no explicit value is provided during INSERT.",
+          "examNote": "مثال السكشن: Quantity INT DEFAULT 0.",
+          "examNoteEn": "Lab example: Quantity INT DEFAULT 0.",
+          "page": 30
+        },
+        {
+          "term": "HAVING Clause",
+          "ar": "جملة التصفية HAVING",
+          "meaning": "جملة تُستخدم بعد GROUP BY لتصفية المجموعات الناتجة وفق شروط تعتمد على دوال التجميع لأن WHERE لا تقبل دوال التجميع.",
+          "meaningEn": "A clause placed after GROUP BY to filter aggregated groups using conditions on aggregate functions, since WHERE cannot be used with aggregates.",
+          "examNote": "ترتيب التنفيذ المنطقي: WHERE ثم GROUP BY ثم HAVING ثم ORDER BY.",
+          "examNoteEn": "Clause order: WHERE -> GROUP BY -> HAVING -> ORDER BY.",
+          "page": 44
+        },
+        {
+          "term": "Subquery (Nested Query)",
+          "ar": "الاستعلام المتداخل (الفرعي)",
+          "meaning": "استعلام SELECT مضمّن داخل استعلام آخر (غالبًا داخل جملة WHERE) لتمرير نتيجته كشرط تصفية للاستعلام الخارجي.",
+          "meaningEn": "A query embedded within another SQL query (commonly inside WHERE) whose result restricts the data retrieved by the outer query.",
+          "examNote": "الاستعلام الداخلي يُنفّذ أولًا وتُستخدم نتيجته في الاستعلام الخارجي.",
+          "examNoteEn": "The inner query executes first and supplies values to the outer query.",
+          "page": 48
+        }
+      ],
+      "formulas": [
+        {
+          "name": "DDL Create, Rename & Alter Table Syntax",
+          "expression": "CREATE DATABASE db_name;\nCREATE TABLE t_name (col1 datatype constraint, col2 datatype constraint);\nEXEC sp_rename 't_name.old_col', 'new_col', 'COLUMN';\nALTER TABLE t_name ADD | DROP | ALTER ...;",
+          "variables": "db_name اسم قاعدة البيانات؛ t_name اسم الجدول؛ sp_rename أداة إعادة التسمية في SQL Server.",
+          "variablesEn": "db_name is the database name; t_name is the table name; sp_rename is the SQL Server system stored procedure for renaming.",
+          "whenToUse": "عند إنشاء الجداول أو تعديل أعمدتها وقيودها أو إعادة تسميتها.",
+          "whenToUseEn": "Use when creating tables, modifying columns or constraints, or renaming objects.",
+          "page": 20
+        },
+        {
+          "name": "SQL Constraints Definition Syntax",
+          "expression": "CREATE TABLE Orders (\n  OrderID INT PRIMARY KEY,\n  CustomerID INT,\n  Age INT CHECK (Age >= 18),\n  Qty INT DEFAULT 0,\n  Email VARCHAR(100) UNIQUE,\n  FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)\n);",
+          "variables": "يجمع بين PRIMARY KEY و FOREIGN KEY و CHECK و DEFAULT و UNIQUE في تعريف جدول واحد.",
+          "variablesEn": "Combines PRIMARY KEY, FOREIGN KEY, CHECK, DEFAULT, and UNIQUE in a single table definition.",
+          "whenToUse": "عند فرض قيود السلامة مباشرة داخل تعريف CREATE TABLE.",
+          "whenToUseEn": "Use when declaring integrity constraints directly in CREATE TABLE.",
+          "page": 29
+        },
+        {
+          "name": "DML Insert, Update & Delete Syntax",
+          "expression": "INSERT INTO table_name(col1, col2) VALUES(val1, val2);\nUPDATE table_name SET col1 = val1, col2 = val2 WHERE condition;\nDELETE FROM table_name WHERE condition;",
+          "variables": "شرط WHERE ضروري في UPDATE و DELETE لتجنب تعديل أو حذف جميع الصفوف.",
+          "variablesEn": "The WHERE condition is essential in UPDATE and DELETE to avoid modifying or deleting every row.",
+          "whenToUse": "عند إضافة أو تحديث أو حذف صفوف داخل الجدول.",
+          "whenToUseEn": "Use when inserting, updating, or deleting table rows.",
+          "page": 31
+        },
+        {
+          "name": "SELECT with Aggregate, GROUP BY, HAVING & INNER JOIN",
+          "expression": "SELECT Company, SUM(Amount) AS TotalAmount\nFROM Sales\nWHERE Amount > 0\nGROUP BY Company\nHAVING SUM(Amount) > 10000\nORDER BY TotalAmount DESC;",
+          "variables": "WHERE تصفّي الصفوف قبل التجميع، GROUP BY تجمّع حسب الشركة، HAVING تصفّي المجموعات، ORDER BY تفرز الناتج.",
+          "variablesEn": "WHERE filters rows before grouping, GROUP BY groups by Company, HAVING filters groups, and ORDER BY sorts the output.",
+          "whenToUse": "عند تلخيص البيانات المجمعة وتصفية المجموعات بشروط إحصائية.",
+          "whenToUseEn": "Use when summarizing grouped data and filtering groups with aggregate conditions.",
+          "page": 45
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "WHERE vs. HAVING",
+          "columns": [
+            "وجه المقارنة",
+            "WHERE",
+            "HAVING"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "WHERE",
+            "HAVING"
+          ],
+          "rows": [
+            [
+              "نطاق التصفية",
+              "تصفّي الصفوف الفردية قبل التجميع",
+              "تصفّي المجموعات الناتجة بعد GROUP BY"
+            ],
+            [
+              "استخدام دوال التجميع",
+              "لا يمكن استخدام دوال التجميع (SUM, COUNT, ...) بداخلها",
+              "مخصصة للعمل مع دوال التجميع"
+            ],
+            [
+              "الترتيب في الاستعلام",
+              "تأتي قبل GROUP BY",
+              "تأتي بعد GROUP BY وقبل ORDER BY"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Filtering Scope",
+              "Filters individual rows before grouping",
+              "Filters grouped results after GROUP BY"
+            ],
+            [
+              "Aggregate Functions",
+              "Cannot contain aggregate functions (SUM, COUNT, etc.)",
+              "Designed to evaluate aggregate function conditions"
+            ],
+            [
+              "Query Position",
+              "Placed before GROUP BY",
+              "Placed after GROUP BY and before ORDER BY"
+            ]
+          ]
+        },
+        {
+          "title": "DDL vs. DML Commands",
+          "columns": [
+            "وجه المقارنة",
+            "DDL (تعريف البيانات)",
+            "DML (معالجة البيانات)"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "DDL (Data Definition)",
+            "DML (Data Manipulation)"
+          ],
+          "rows": [
+            [
+              "الأوامر الأساسية",
+              "CREATE, ALTER, DROP, sp_rename",
+              "INSERT, UPDATE, DELETE, SELECT"
+            ],
+            [
+              "الهدف",
+              "إنشاء وتعديل وحذف هيكل القاعدة والجداول والقيود",
+              "إضافة وتعديل وحذف واسترجاع الصفوف داخل الجداول"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Core Commands",
+              "CREATE, ALTER, DROP, sp_rename",
+              "INSERT, UPDATE, DELETE, SELECT"
+            ],
+            [
+              "Target",
+              "Creates, alters, and drops schemas, tables, and constraints",
+              "Inserts, updates, deletes, and retrieves rows inside tables"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-02",
+      "category": "section",
+      "order": 102,
+      "track": null,
+      "shortLabel": "سكشن 2",
+      "shortLabelEn": "Lab 02",
+      "lectureNumbers": [],
+      "questionIdPrefixes": [],
+      "label": "Lab 02 — T-SQL Control Flow & Session Script",
+      "labelAr": "السكشن الثاني: برمجة T-SQL (المتغيرات والشروط والحلقات و CASE) وتطبيق العملي",
+      "sources": [
+        {
+          "fileId": "database-ii-lab-02-t-sql",
+          "title": "Lab 02 — T-SQL",
+          "kind": "section",
+          "lecture": null,
+          "sha256": "0692668351b6d3c61b3f9532037dc5389d259215d51d571711577c134a69b25f"
+        },
+        {
+          "fileId": "database-ii-lab-02-session-sql",
+          "title": "Lab 02 — Session SQL Script",
+          "kind": "section",
+          "lecture": null,
+          "sha256": "ba4a530e543c176c9ae99a75cc3f40d42286ca46a65857c152126760427abf61"
+        }
+      ],
+      "overviewAr": "يركّز السكشن الثاني على برمجة Transact-SQL (T-SQL) في SQL Server: الإعلان عن المتغيرات المحلية (@) وتعيين قيمها بـ SET و SELECT، جمل الشرط IF...ELSE و IF EXISTS وتكوين كتل الكود بـ BEGIN...END، حلقات التكرار WHILE مع BREAK و CONTINUE، وتعبيرات CASE...WHEN بنوعيها Simple و Searched، بالإضافة إلى سكريبت التطبيق العملي للسكشن على قاعدة بيانات CollegeDB واستخدام الدوال الجاهزة ودوال النظام وبناء أول UDFs.",
+      "overviewEn": "Lab 2 focuses on Transact-SQL (T-SQL) programming in SQL Server: declaring local variables (@) and assigning them with SET and SELECT, conditional branching with IF...ELSE and IF EXISTS using BEGIN...END blocks, WHILE loops with BREAK and CONTINUE, Simple and Searched CASE...WHEN expressions, plus the practical session SQL script on CollegeDB demonstrating built-in scalar, aggregate, system functions, and hands-on UDFs.",
+      "sections": [
+        {
+          "id": "tsql-variables-declare-set-select",
+          "heading": "Declaring & Assigning Local Variables (DECLARE, SET, SELECT)",
+          "headingAr": "الإعلان عن المتغيرات المحلية وتعيين قيمها",
+          "pages": "3–6",
+          "sourceFileId": "database-ii-lab-02-t-sql",
+          "summaryAr": "المتغير المحلي في T-SQL يُعرَّف عبر DECLARE ويبدأ اسمه دائمًا بعلامة @، ولا يكون مرئيًا إلا داخل الـ batch أو الإجراء أو الكتلة البرمجية التي عُرِّف بها، وتبدأ قيمته الابتدائية بـ NULL. يمكن تعريف عدة متغيرات في جملة DECLARE واحدة مفصولة بفاصلة، وإسناد القيم إما بـ SET لقيمة مباشرة أو بـ SELECT لالتقاط ناتج استعلام، ثم استخدام المتغير داخل شرط WHERE.",
+          "summaryEn": "A T-SQL local variable is declared with DECLARE, must start with @, is scoped only to the current batch, stored procedure, or code block, and defaults initially to NULL. Multiple variables can be declared in one comma-separated DECLARE statement, assigned using SET or SELECT (from a query result), and referenced directly inside WHERE clauses.",
+          "points": [
+            "كل متغير محلي يبدأ بـ @ مثل DECLARE @Count INT; ويأخذ قيمة NULL افتراضيًا عند تعريفه.",
+            "تعريف أكثر من متغير في جملة واحدة: DECLARE @Count INT, @X INT, @Y INT, @Z CHAR(10);.",
+            "تعيين القيمة بـ SET (مثل SET @Count = 1;) أو بـ SELECT لالتقاط نتيجة استعلام (SELECT @ROWCNT = (SELECT COUNT(*) FROM employee);).",
+            "توظيف المتغير برمجيًا في الاستعلام: Declare @Country varchar(25); set @Country = 'Germany'; select CompanyName from Sales.dbo.Customer where Country = @Country;."
+          ],
+          "pointsEn": [
+            "Every local variable begins with @ (e.g., DECLARE @Count INT;) and is initialized to NULL by default.",
+            "Multiple variables can be declared in a single statement: DECLARE @Count INT, @X INT, @Y INT, @Z CHAR(10);.",
+            "Values are assigned with SET (SET @Count = 1;) or SELECT to capture a query output (SELECT @ROWCNT = (SELECT COUNT(*) FROM employee);).",
+            "Variables can parameterize queries dynamically inside WHERE: Declare @Country varchar(25); set @Country = 'Germany'; select CompanyName from Sales.dbo.Customer where Country = @Country;."
+          ],
+          "examTrap": "تذكّر أن المتغير المحلي في T-SQL يبدأ بعلامة @ مفردة، بينما متغيرات النظام العامة الجاهزة مثل @@VERSION و @@ERROR تبدأ بعلامتي @@؛ ونسيان تعيين قيمة للمتغير يبقيه NULL.",
+          "examTrapEn": "Remember that user local variables start with a single @, whereas built-in system global variables like @@VERSION and @@ERROR start with @@; an unassigned local variable holds NULL.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "tsql-if-else-exists-blocks",
+          "heading": "Conditional Execution: IF...ELSE, BEGIN...END & IF EXISTS",
+          "headingAr": "جمل الشرط IF...ELSE وكتل BEGIN...END و IF EXISTS",
+          "pages": "7–12",
+          "sourceFileId": "database-ii-lab-02-t-sql",
+          "summaryAr": "تتحكم جملة IF...ELSE في تنفيذ سطر واحد أو كتلة أوامر متعددة اعتمادًا على تعبير منطقي (Boolean expression). إذا احتوى الفرع على أكثر من جملة واحدة يجب حصرها بين BEGIN و END. كما يمكن تضمين استعلام SELECT داخل الشرط بين قوسين أو استخدام IF EXISTS للتحقق من وجود صفوف قبل التحديث أو الإدراج أو فحص db_name().",
+          "summaryEn": "The IF...ELSE statement selectively executes a single statement or a multi-statement block based on a Boolean condition. Whenever a branch executes multiple statements, they must be wrapped in BEGIN ... END. Conditions may also test a parenthesized SELECT expression, check db_name(), or use IF EXISTS(...) to decide between updating or inserting records.",
+          "points": [
+            "صيغة سطر واحد: IF @x = 29 PRINT 'The number is 29'; وبدون ELSE ينتقل التنفيذ للسطر التالي عند عدم تحقق الشرط.",
+            "عند تنفيذ أكثر من جملة داخل IF أو ELSE IF أو ELSE يجب استخدام BEGIN ... END لتغليف الكتلة.",
+            "استخدام استعلام داخل الشرط يتطلب أقواسًا: if (select count(*) from Sales.dbo.Customer where fname like '[A-D]%') > 0 print '...';.",
+            "استخدام IF EXISTS(...) لفحص الوجود: if exists(select * from HR.dbo.Employee where CustomerId = 'Abebe123') Print 'Need to update...' else Print 'Need to add...'."
+          ],
+          "pointsEn": [
+            "Single-line form: IF @x = 29 PRINT 'The number is 29'; — without ELSE, execution simply continues to the next statement if false.",
+            "Executing multiple statements inside IF, ELSE IF, or ELSE requires wrapping the block in BEGIN ... END.",
+            "A SELECT expression inside an IF condition must be enclosed in parentheses: if (select count(*) from Sales.dbo.Customer where fname like '[A-D]%') > 0 print '...';.",
+            "IF EXISTS(...) checks record existence for upsert decisions: if exists(select * from HR.dbo.Employee where CustomerId = 'Abebe123') Print 'Need to update...' else Print 'Need to add...'."
+          ],
+          "examTrap": "في T-SQL لا توجد أقواس معقوصة {} لتجميع الأوامر؛ إذا كتبت أكثر من جملة بعد IF أو ELSE بدون BEGIN ... END فستنفّذ الجملة الأولى فقط شرطيًا بينما تُنفَّذ الثانية دائمًا!",
+          "examTrapEn": "T-SQL does not use curly braces {}; if you place multiple statements after IF or ELSE without BEGIN ... END, only the first statement is conditional and the rest always execute.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "tsql-while-break-continue",
+          "heading": "WHILE Loops with BREAK and CONTINUE",
+          "headingAr": "حلقات WHILE مع BREAK و CONTINUE",
+          "pages": "13–15",
+          "sourceFileId": "database-ii-lab-02-t-sql",
+          "summaryAr": "تكرر جملة WHILE تنفيذ جملة أو كتلة BEGIN...END طالما التعبير المنطقي صحيح. تُستخدم كلمة BREAK للخروج الفوري من أعمق حلقة WHILE وتنفيذ ما بعد END، بينما تتجاهل CONTINUE بقية الأوامر داخل الدورة الحالية وتعيد فحص شرط WHILE من البداية.",
+          "summaryEn": "The WHILE loop repeats a statement or BEGIN...END block as long as its Boolean expression evaluates to true. BREAK exits the innermost WHILE loop immediately and transfers control after END, whereas CONTINUE skips the remaining statements in the current iteration and restarts the loop condition check.",
+          "points": [
+            "الصيغة العامة: WHILE Boolean_expression BEGIN ... [BREAK | CONTINUE] ... END.",
+            "BREAK توقف الحلقة فورًا وتنقل التحكم إلى أول جملة بعد END (مثال: الخروج عند وصول @intFlag = 4).",
+            "CONTINUE تتخطى ما تبقى من جمل داخل الدورة الحالية وتعود لبداية حلقة WHILE.",
+            "مثال السكشن التطبيقي: مضاعفة ListPrice طالما AVG(ListPrice) < 300 مع فحص IF (SELECT MAX(ListPrice) ...) > 500 BREAK ELSE CONTINUE."
+          ],
+          "pointsEn": [
+            "General syntax: WHILE Boolean_expression BEGIN ... [BREAK | CONTINUE] ... END.",
+            "BREAK terminates the innermost loop immediately and moves control to the statement after END (e.g., breaking when @intFlag = 4).",
+            "CONTINUE skips all remaining statements in the current iteration and jumps back to the start of the WHILE loop.",
+            "Lab example: doubling ListPrice while AVG(ListPrice) < 300, checking IF (SELECT MAX(ListPrice) ...) > 500 BREAK ELSE CONTINUE."
+          ],
+          "examTrap": "احرص دائمًا على تحديث متغير العداد (@intFlag = @intFlag + 1) قبل CONTINUE أو داخل الحلقة حتى لا تدخل في حلقة لا نهائية (Infinite Loop).",
+          "examTrapEn": "Always update the loop counter (@intFlag = @intFlag + 1) before any CONTINUE branch to avoid an infinite loop.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "tsql-case-when-expressions",
+          "heading": "Simple and Searched CASE ... WHEN Expressions",
+          "headingAr": "تعبيرات CASE ... WHEN البسيطة والشرطية",
+          "pages": "16–18",
+          "sourceFileId": "database-ii-lab-02-t-sql",
+          "summaryAr": "يقوم تعبير CASE بتقييم قائمة من الحالات وإرجاع نتيجة مطابقة واحدة، وله صيغتان في T-SQL: الصيغة البسيطة (Simple CASE) التي تقارن تعبيرًا واحدًا بقيم محددة، والصيغة الشرطية (Searched CASE) التي تقيّم سلسلة من التعبيرات المنطقية المستقلة (مثل >= و <) في كل فرع WHEN.",
+          "summaryEn": "The CASE expression evaluates a list of conditions and returns one matching result expression in two formats: Simple CASE compares a single input expression against discrete values, while Searched CASE evaluates independent Boolean expressions (such as range comparisons) in each WHEN branch.",
+          "points": [
+            "Simple CASE: CASE Qualification WHEN 'Bsc' THEN 'Graduate Assistant' WHEN 'Msc' THEN 'Lecturer' WHEN 'Phd' THEN 'Assistant Professor' ELSE 'Technical Assistant' END.",
+            "Searched CASE: تُكتب بدون input_expression بعد CASE وتضع الشرط المنطقي كاملًا بعد كل WHEN (مثال تصنيف الرواتب: WHEN salary >= 8000 THEN 'High paid').",
+            "يُستخدم ELSE لتحديد القيمة الافتراضية عند عدم تحقق أي فرع WHEN (وإلا يرجع NULL) وتنتهي دائمًا بكلمة END."
+          ],
+          "pointsEn": [
+            "Simple CASE: CASE Qualification WHEN 'Bsc' THEN 'Graduate Assistant' WHEN 'Msc' THEN 'Lecturer' WHEN 'Phd' THEN 'Assistant Professor' ELSE 'Technical Assistant' END.",
+            "Searched CASE: omits the input expression after CASE and places full Boolean predicates in each WHEN clause (e.g., classifying salary >= 8000 as 'High paid').",
+            "ELSE provides the fallback value when no WHEN matches (otherwise NULL is returned), and every CASE expression must close with END."
+          ],
+          "examTrap": "لا يمكن استخدام عوامل المقارنة النطاقية (>= أو <) داخل Simple CASE؛ لتصنيف نطاقات الرواتب أو الدرجات يجب استخدام Searched CASE.",
+          "examTrapEn": "Range operators (>= or <) cannot be placed in a Simple CASE value list; grading or salary-tier ranges require a Searched CASE expression.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "session-sql-collegedb-builtin-and-udf",
+          "heading": "Lab 2 Session Script: CollegeDB, Built-in Functions & UDF Demo",
+          "headingAr": "سكريبت السكشن العملي: قاعدة CollegeDB والدوال الجاهزة والمخصّصة",
+          "pages": "1",
+          "sourceFileId": "database-ii-lab-02-session-sql",
+          "summaryAr": "يطبّق ملف السكشن العملي (.sql) المفاهيم على قاعدة بيانات CollegeDB وجدول Students (مع IDENTITY PRIMARY KEY و DECIMAL(3,2) و BIT)، ويستعرض الدوال الجاهزة (UPPER, LEN, ROUND, GETDATE)، دوال التجميع (COUNT, AVG, MAX, MIN)، دوال النظام (db_name(), @@VERSION, DATEADD, CONVERT بصيغة 103)، مع أمثلة حية للدوال المعرّفة من المستخدم (Scalar و Inline TVF و Multi-Statement TVF).",
+          "summaryEn": "The hands-on Lab 2 session SQL script builds CollegeDB with a Students table (IDENTITY PRIMARY KEY, DECIMAL(3,2), BIT), demonstrates built-in scalar functions (UPPER, LEN, ROUND, GETDATE), aggregate functions (COUNT, AVG, MAX, MIN), and system functions (db_name(), @@VERSION, DATEADD, CONVERT style 103), and previews custom Scalar, Inline TVF, and Multi-Statement TVF functions.",
+          "points": [
+            "إعداد قاعدة بيانات التجربة: CREATE DATABASE CollegeDB; ثم USE CollegeDB; وإنشاء جدول Students بـ StudentID INT IDENTITY PRIMARY KEY.",
+            "الدوال النصية والرياضية والوقتية الجاهزة: UPPER(FirstName)، LEN(LastName)، ROUND(GPA, 1)، GETDATE()، DATEADD(YEAR, 1, GETDATE())، و CONVERT(VARCHAR(10), GETDATE(), 103).",
+            "دوال التجميع والنظام في السكشن: COUNT(*)، AVG(GPA)، MAX(GPA)، MIN(GPA)، مع db_name() و @@VERSION.",
+            "أمثلة الدوال المطبقة في السكشن: fn_GetFullName و fn_GetStudentGrade (تستخدم DECLARE و IF...ELSE IF)، و fn_ActiveStudents() (Inline TVF)، و fn_Students(@nameType) (Multi-Statement TVF)."
+          ],
+          "pointsEn": [
+            "Lab database setup: CREATE DATABASE CollegeDB; followed by USE CollegeDB; and creating Students with StudentID INT IDENTITY PRIMARY KEY.",
+            "Built-in scalar and date functions: UPPER(FirstName), LEN(LastName), ROUND(GPA, 1), GETDATE(), DATEADD(YEAR, 1, GETDATE()), and CONVERT(VARCHAR(10), GETDATE(), 103).",
+            "Aggregates and system functions used in session: COUNT(*), AVG(GPA), MAX(GPA), MIN(GPA), alongside db_name() and @@VERSION.",
+            "Live UDF examples in the script: scalar fn_GetFullName and fn_GetStudentGrade (using DECLARE and IF...ELSE IF), inline TVF fn_ActiveStudents(), and MSTVF fn_Students(@nameType)."
+          ],
+          "examTrap": "عند استدعاء دالة Scalar مثل fn_GetFullName أو fn_GetStudentGrade في SQL Server يجب كتابة بادئة الـ schema (مثل dbo.fn_GetStudentGrade(GPA))، بينما تُستدعى Table-Valued Functions داخل FROM بدون اشتراط بادئة dbo.",
+          "examTrapEn": "Scalar UDFs such as dbo.fn_GetFullName and dbo.fn_GetStudentGrade must be invoked with their schema prefix (dbo.) in SQL Server, whereas Table-Valued Functions are queried in FROM.",
+          "linkedQuestionIds": []
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Local Variable (@var)",
+          "ar": "المتغير المحلي",
+          "meaning": "متغير يُعرّف بجملة DECLARE ويبدأ بـ @، وتنحصر رؤيته داخل الـ batch أو الإجراء المخزن أو الكتلة البرمجية الحالية، وتكون قيمته الأولية NULL.",
+          "meaningEn": "A variable declared with DECLARE starting with @, scoped to the current batch, stored procedure, or block, initially assigned NULL.",
+          "examNote": "يُشترط البدء بـ @ ويُخصص بـ SET أو SELECT.",
+          "examNoteEn": "Must begin with @ and is assigned via SET or SELECT.",
+          "page": 3
+        },
+        {
+          "term": "BEGIN ... END Block",
+          "ar": "كتلة الأوامر البرمجية",
+          "meaning": "كلمتان محجوزتان لتجميع عدة جمل T-SQL معًا لتُعامل ككتلة واحدة داخل IF أو ELSE أو WHILE أو الدوال والإجراءات.",
+          "meaningEn": "Delimiters that group multiple T-SQL statements into a single executable block inside IF, ELSE, WHILE, functions, or procedures.",
+          "examNote": "إلزامية عند وجود أكثر من جملة واحدة في الفرع.",
+          "examNoteEn": "Mandatory whenever a control branch contains more than one statement.",
+          "page": 8
+        },
+        {
+          "term": "IF EXISTS()",
+          "ar": "فحص الوجود الشرطي",
+          "meaning": "تعبير منطقي يُستخدم مع IF للتحقق مما إذا كان استعلام فرعي يعيد صفًا واحدًا على الأقل (True) أو لا يعيد أي صفوف (False).",
+          "meaningEn": "A Boolean predicate used with IF to test whether a subquery returns at least one row (True) or zero rows (False).",
+          "examNote": "شائع جدًا لاتخاذ قرار التحديث مقابل الإدخال.",
+          "examNoteEn": "Commonly used to decide between updating an existing record or inserting a new one.",
+          "page": 12
+        },
+        {
+          "term": "BREAK vs. CONTINUE",
+          "ar": "أوامر التحكم في الحلقة (BREAK و CONTINUE)",
+          "meaning": "BREAK تنهي أعمق حلقة WHILE فورًا وتكمل بعد END، بينما CONTINUE تتخطى باقي الجمل في الدورة الحالية وتعود لفحص شرط WHILE.",
+          "meaningEn": "BREAK immediately exits the innermost WHILE loop to the statement after END, whereas CONTINUE skips the rest of the current iteration and re-evaluates the WHILE condition.",
+          "examNote": "يُحفظ الفارق بين الخروج الكلي وتخطي الدورة.",
+          "examNoteEn": "Distinguish full loop exit (BREAK) from skipping the remainder of the current iteration (CONTINUE).",
+          "page": 13
+        },
+        {
+          "term": "Simple vs. Searched CASE",
+          "ar": "تعبير CASE البسيط والشرطي",
+          "meaning": "Simple CASE يقارن تعبيرًا واحدًا بقيم ثابتة بعد WHEN، بينما Searched CASE يقيّم شروطًا منطقية كاملة بعد كل WHEN.",
+          "meaningEn": "Simple CASE matches one input expression against equality values, whereas Searched CASE evaluates full Boolean expressions in each WHEN branch.",
+          "examNote": "تنتهي كلتا الصيغتين بكلمة END.",
+          "examNoteEn": "Both forms must terminate with END.",
+          "page": 16
+        }
+      ],
+      "formulas": [
+        {
+          "name": "DECLARE, SET & SELECT Variable Assignment",
+          "expression": "DECLARE @Count INT, @X INT, @Country VARCHAR(25);\nSET @Count = 1;\nSET @Country = 'Germany';\nSELECT @Count = (SELECT COUNT(*) FROM employee);\nSELECT CompanyName FROM Sales.dbo.Customer WHERE Country = @Country;",
+          "variables": "@Count و @X و @Country متغيرات محلية تبدأ بـ @ وتُقرأ داخل WHERE.",
+          "variablesEn": "@Count, @X, and @Country are @-prefixed local variables usable inside WHERE predicates.",
+          "whenToUse": "عند تخزين قيم مؤقتة أو نتائج استعلامات لإعادة استخدامها في الدفعة.",
+          "whenToUseEn": "Use when storing temporary values or query results for reuse within a batch.",
+          "page": 5
+        },
+        {
+          "name": "IF ... ELSE IF ... ELSE & IF EXISTS Pattern",
+          "expression": "IF EXISTS (SELECT * FROM HR.dbo.Employee WHERE CustomerId = 'Abebe123')\nBEGIN\n  PRINT 'Need to update Record';\nEND\nELSE\nBEGIN\n  PRINT 'Need to add Employee Record';\nEND",
+          "variables": "IF EXISTS تختبر وجود صف مطابق؛ BEGIN...END تحيط بكتلة الأوامر.",
+          "variablesEn": "IF EXISTS tests whether a matching row exists; BEGIN...END encloses each branch block.",
+          "whenToUse": "عند تنفيذ منطق مختلف حسب وجود السجل أو تحقق شرط منطقي.",
+          "whenToUseEn": "Use when branching execution based on record existence or Boolean conditions.",
+          "page": 12
+        },
+        {
+          "name": "WHILE Loop with BREAK & CONTINUE",
+          "expression": "DECLARE @intFlag INT = 1;\nWHILE (@intFlag <= 5)\nBEGIN\n  PRINT @intFlag;\n  SET @intFlag = @intFlag + 1;\n  IF (@intFlag = 4)\n    BREAK;\nEND",
+          "variables": "@intFlag عداد الحلقة؛ BREAK تخرج من الحلقة عند تحقق الشرط.",
+          "variablesEn": "@intFlag is the loop counter; BREAK exits the loop once the condition triggers.",
+          "whenToUse": "عند تكرار عمليات T-SQL عددًا من المرات أو حتى تحقق شرط التوقف.",
+          "whenToUseEn": "Use when repeating T-SQL statements until a Boolean condition or BREAK is reached.",
+          "page": 15
+        },
+        {
+          "name": "Simple & Searched CASE ... WHEN Syntax",
+          "expression": "-- Simple CASE\nSELECT FName, AcademicRank = CASE Qualification\n  WHEN 'Bsc' THEN 'Graduate Assistant'\n  WHEN 'Msc' THEN 'Lecturer'\n  ELSE 'Technical Assistant' END\nFROM employee;\n-- Searched CASE\nSELECT FName, PayTier = CASE\n  WHEN salary >= 8000 THEN 'High paid'\n  WHEN salary >= 4000 THEN 'Medium paid'\n  ELSE 'Low paid' END\nFROM employee;",
+          "variables": "Qualification تعبير مقارنة مباشر في Simple CASE؛ شروط salary >= ... في Searched CASE.",
+          "variablesEn": "Qualification is matched directly in Simple CASE; full salary >= ... predicates are evaluated in Searched CASE.",
+          "whenToUse": "عند تحويل القيم أو تصنيف النطاقات الرقمية إلى تسميات داخل SELECT.",
+          "whenToUseEn": "Use when mapping discrete codes or numeric ranges into labeled categories inside SELECT.",
+          "page": 17
+        },
+        {
+          "name": "Session SQL Script: Built-in, System & Custom Functions",
+          "expression": "SELECT UPPER(FirstName), LEN(LastName), ROUND(GPA, 1) FROM Students;\nSELECT COUNT(*), AVG(GPA), MAX(GPA), MIN(GPA) FROM Students WHERE IsActive = 1;\nSELECT db_name() AS CurrentDB, @@VERSION AS SQLVer, CONVERT(VARCHAR(10), GETDATE(), 103);\nSELECT FirstName, GPA, dbo.fn_GetStudentGrade(GPA) AS Grade FROM Students;\nSELECT * FROM fn_ActiveStudents();\nSELECT * FROM fn_Students('FullName');",
+          "variables": "دوال نصية وتجميعية ودوال نظام جاهزة مع استدعاء Scalar UDF و Inline TVF و MSTVF.",
+          "variablesEn": "Built-in scalar, aggregate, and system functions alongside Scalar UDF, Inline TVF, and MSTVF invocations.",
+          "whenToUse": "في التطبيق العملي للسكشن الثاني على قاعدة بيانات CollegeDB.",
+          "whenToUseEn": "Use for hands-on Lab 2 practice on the CollegeDB database.",
+          "page": 1
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "SET vs. SELECT for Variable Assignment",
+          "columns": [
+            "وجه المقارنة",
+            "SET",
+            "SELECT"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "SET",
+            "SELECT"
+          ],
+          "rows": [
+            [
+              "الاستخدام الرئيسي",
+              "تعيين قيمة واحدة أو تعبير واحد لمتغير واحد في كل مرة",
+              "تعيين قيم ناتجة من استعلام (أو عدة متغيرات في جملة واحدة)"
+            ],
+            [
+              "مثال السكشن",
+              "SET @Country = 'Germany';",
+              "SELECT @ROWCNT = (SELECT COUNT(*) FROM employee);"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Primary Usage",
+              "Assigns a single literal or expression to one variable per statement",
+              "Assigns query results (or multiple variables in one statement)"
+            ],
+            [
+              "Lab Example",
+              "SET @Country = 'Germany';",
+              "SELECT @ROWCNT = (SELECT COUNT(*) FROM employee);"
+            ]
+          ]
+        },
+        {
+          "title": "Simple CASE vs. Searched CASE",
+          "columns": [
+            "وجه المقارنة",
+            "Simple CASE",
+            "Searched CASE"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "Simple CASE",
+            "Searched CASE"
+          ],
+          "rows": [
+            [
+              "التركيب",
+              "CASE input_expr WHEN val THEN res ... END",
+              "CASE WHEN bool_expr THEN res ... END"
+            ],
+            [
+              "نوع المقارنة",
+              "مساواة مباشرة (=) مع تعبير الإدخال فقط",
+              "أي شروط منطقية مستقلة (مثل >= و < و AND و OR)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Syntax",
+              "CASE input_expr WHEN val THEN res ... END",
+              "CASE WHEN bool_expr THEN res ... END"
+            ],
+            [
+              "Comparison Type",
+              "Direct equality check against one input expression",
+              "Arbitrary independent Boolean predicates (>=, <, AND, OR)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-03",
+      "category": "section",
+      "order": 103,
+      "track": null,
+      "shortLabel": "سكشن 3",
+      "shortLabelEn": "Lab 03",
+      "lectureNumbers": [],
+      "questionIdPrefixes": [],
+      "label": "Lab 03 — User-Defined Functions (UDFs)",
+      "labelAr": "السكشن الثالث: الدوال المعرّفة من المستخدم (User-Defined Functions)",
+      "sources": [
+        {
+          "fileId": "database-ii-lab-03-user-defined-functions",
+          "title": "Lab 03 — User-Defined Functions",
+          "kind": "section",
+          "lecture": null,
+          "sha256": "862d6a2ef771b5a861d0e91a43911ff42db6b9a9163da2f7eba09be078a6fec2"
+        }
+      ],
+      "overviewAr": "يشرح السكشن الثالث الدوال المعرّفة من المستخدم (UDFs) في SQL Server كامتداد للدوال الجاهزة: أنواعها الثلاثة (Scalar، و Inline Table-Valued، و Multi-Statement Table-Valued)، قيود المعاملات وتنفيذ التعديلات، تعديل الدوال وحذفها عبر ALTER FUNCTION و CREATE OR ALTER FUNCTION و DROP FUNCTION، وصلاحيات الإنشاء والتنفيذ والربط بقيود الجداول.",
+      "overviewEn": "Lab 3 covers User-Defined Functions (UDFs) in SQL Server as extensions to built-in functions: the three UDF forms (Scalar, Inline Table-Valued, and Multi-Statement Table-Valued), parameter type restrictions and read-only rules, altering and dropping functions with ALTER FUNCTION, CREATE OR ALTER FUNCTION, and DROP FUNCTION, plus permissions and schema-binding constraints.",
+      "sections": [
+        {
+          "id": "udf-scalar-functions",
+          "heading": "Scalar User-Defined Functions & Rules",
+          "headingAr": "الدوال القياسية (Scalar UDFs) وقواعدها",
+          "pages": "3–5, 8",
+          "sourceFileId": "database-ii-lab-03-user-defined-functions",
+          "summaryAr": "تأخذ الدالة القياسية (Scalar UDF) صفرًا أو أكثر من المعاملات (بأي نوع بيانات عدا timestamp و cursor و table) وتُرجع قيمة واحدة فقط عبر جملة RETURN داخل BEGIN...END. وإذا لم يُحدَّد اسم schema عند الإنشاء يستخدم SQL Server المخطط dbo افتراضيًا. يمكن للدالة استخدام IF و WHILE واستدعاء دوال أخرى، لكنها لا تستطيع تعديل بيانات الجداول.",
+          "summaryEn": "A Scalar UDF accepts zero or more input parameters (any data type except timestamp, cursor, or table) and returns a single scalar value via RETURN inside a BEGIN...END body. If no schema is specified, SQL Server defaults to dbo. Scalar UDFs can contain IF or WHILE logic and call other functions, but they cannot modify table data.",
+          "points": [
+            "المعاملات الممنوعة في UDFs: لا يجوز أن يكون نوع المعامل timestamp أو cursor أو table.",
+            "الصيغة الأساسية: CREATE FUNCTION [schema.]name (params) RETURNS data_type AS BEGIN ... RETURN value END; (الـ schema الافتراضي هو dbo).",
+            "استدعاء الدالة القياسية يتطلب ذكر اسم الـ schema: SELECT sales.udfNetSale(10, 100, 0.1) AS net_sale;.",
+            "خصائص Scalar UDF: تقبل IF و WHILE وتستطيع استدعاء دوال أخرى، ولا يمكنها تعديل/تحديث البيانات (Read-only)، ولا بد أن تنتهي بـ RETURN value."
+          ],
+          "pointsEn": [
+            "Forbidden parameter types in UDFs: input parameters can be any data type except timestamp, cursor, or table.",
+            "Core syntax: CREATE FUNCTION [schema.]name (params) RETURNS data_type AS BEGIN ... RETURN value END; (default schema is dbo).",
+            "Calling a scalar UDF requires the schema prefix: SELECT sales.udfNetSale(10, 100, 0.1) AS net_sale;.",
+            "Scalar UDF rules: can use IF/WHILE logic and call other functions, cannot update/modify base table data (read-only), and must always end with RETURN value."
+          ],
+          "examTrap": "ثلاثة أنواع ممنوعة كمعاملات إدخال للـ UDFs في الامتحان: timestamp و cursor و table؛ كما أن الدوال عمومًا في SQL Server لا يُسمح لها بتعديل حالة قاعدة البيانات (INSERT/UPDATE/DELETE على جداول دائمة).",
+          "examTrapEn": "Three data types are disallowed as UDF input parameters: timestamp, cursor, and table; additionally, UDFs cannot update/modify persistent database tables.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "udf-alter-drop-permissions",
+          "heading": "Altering, Dropping & Permissions for UDFs",
+          "headingAr": "تعديل الدوال وحذفها وصلاحيات التعامل معها",
+          "pages": "6–9",
+          "sourceFileId": "database-ii-lab-03-user-defined-functions",
+          "summaryAr": "لتعديل دالة موجودة نستخدم ALTER FUNCTION أو CREATE OR ALTER FUNCTION (التي تنشئ الدالة إن لم تكن موجودة وتعدّلها إن كانت موجودة)، ولحذفها نستخدم DROP FUNCTION [IF EXISTS]. أما أمنيًا فيلزم إذن CREATE FUNCTION للإنشاء والتعديل والحذف، وإذن EXECUTE لغير المالك لتشغيلها، وإذن REFERENCE عند استخدام SCHEMABINDING.",
+          "summaryEn": "Existing functions are modified with ALTER FUNCTION or CREATE OR ALTER FUNCTION (which creates the function if absent or updates it if present), and removed with DROP FUNCTION [IF EXISTS]. Security requires CREATE FUNCTION permission to create/alter/drop, EXECUTE permission for non-owners to call a UDF, and REFERENCE permission for schema-bound references.",
+          "points": [
+            "ALTER FUNCTION يعدّل دالة قائمة؛ بينما CREATE OR ALTER FUNCTION ينشئها إذا لم تكن موجودة أو يحدّثها إذا وُجدت.",
+            "الحذف: DROP FUNCTION [IF EXISTS] [schema_name.]function_name; مثل DROP FUNCTION sales.udfNetSale;.",
+            "الصلاحيات: يلزم CREATE FUNCTION للإنشاء والتعديل والحذف، و EXECUTE لغير المالك لاستخدام الدالة في جمل T-SQL.",
+            "عند ربط الدالة بـ schema-bound يلزم وجود صلاحية REFERENCE على الجداول والـ Views والدوال المشار إليها؛ وإذا أشارت CHECK أو DEFAULT أو عمود محسوب إلى UDF يجب أن يملك مالك الجدول الدالة أيضًا."
+          ],
+          "pointsEn": [
+            "ALTER FUNCTION modifies an existing UDF, whereas CREATE OR ALTER FUNCTION creates it if missing or modifies it if it already exists.",
+            "Dropping a function: DROP FUNCTION [IF EXISTS] [schema_name.]function_name; (e.g., DROP FUNCTION sales.udfNetSale;).",
+            "Permissions: CREATE FUNCTION is required to create/alter/drop; EXECUTE must be granted to non-owners before they can call the function.",
+            "Schema-bound functions require REFERENCE permission on referenced tables, views, and functions; if a CHECK constraint, DEFAULT clause, or computed column references a UDF, the table owner must also own the function."
+          ],
+          "examTrap": "لاحظ الفارق بين الكلمتين في بناء الدالة: في رأس الدالة نكتب RETURNS (بالجمع) لتحديد نوع الإرجاع، أما داخل الجسم نكتب RETURN (بالمفرد) لإرجاع القيمة!",
+          "examTrapEn": "Note the keyword spelling difference: the function header uses RETURNS (plural) for the return type, whereas the body uses RETURN (singular) to return the value.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "udf-inline-table-valued",
+          "heading": "Inline Table-Valued Functions (ITVF)",
+          "headingAr": "دوال الجدول المضمنة (Inline Table-Valued Functions)",
+          "pages": "10",
+          "sourceFileId": "database-ii-lab-03-user-defined-functions",
+          "summaryAr": "تُرجع دالة الجدول المضمنة (ITVF) جدولًا ناتجًا عن جملة SELECT واحدة فقط دون الحاجة لتعريف متغير جدولي أو استخدام BEGIN...END. تُكتب بصيغة RETURNS TABLE AS RETURN (SELECT ...)، وتُعامل في الاستعلامات كجدول أو View ذي معاملات عبر FROM.",
+          "summaryEn": "An Inline Table-Valued Function (ITVF) returns a table produced by a single SELECT statement without declaring a table variable or using BEGIN...END. Defined with RETURNS TABLE AS RETURN SELECT ..., it acts like a parameterized view and is queried directly inside the FROM clause.",
+          "points": [
+            "تعريف ITVF: RETURNS TABLE AS RETURN SELECT product_name, model_year, list_price FROM production.products WHERE model_year = @model_year;.",
+            "لا تحتوي على BEGIN...END ولا على INSERT داخل متغير جدولي لأنها قائمة على جملة استعلام واحدة فقط.",
+            "تُستدعى مثل الجداول في جملة FROM: SELECT * FROM udfProductInYear(2017); ويمكن ربط ناتجها عبر JOIN."
+          ],
+          "pointsEn": [
+            "ITVF definition: RETURNS TABLE AS RETURN SELECT product_name, model_year, list_price FROM production.products WHERE model_year = @model_year;.",
+            "Contains no BEGIN...END block and no table variable declaration because its logic is a single SELECT statement.",
+            "Queried just like a table in the FROM clause (SELECT * FROM udfProductInYear(2017);) and can be joined with tables or views."
+          ],
+          "examTrap": "في Inline TVF نكتب RETURNS TABLE ثم AS RETURN ثم جملة SELECT مباشرة بدون BEGIN...END وبدون تعريف أعمدة الجدول الناتج.",
+          "examTrapEn": "In an Inline TVF, you write RETURNS TABLE AS RETURN followed directly by a single SELECT—no BEGIN...END and no explicit column list for the returned table.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "udf-multi-statement-table-valued",
+          "heading": "Multi-Statement Table-Valued Functions (MSTVF)",
+          "headingAr": "دوال الجدول متعددة الجمل (Multi-Statement TVFs)",
+          "pages": "11–12",
+          "sourceFileId": "database-ii-lab-03-user-defined-functions",
+          "summaryAr": "تُستخدم دالة الجدول متعددة الجمل (MSTVF) عندما يتطلب بناء الجدول الناتج تنفيذ عدة أوامر SQL أو منطق معقد (مثل أكثر من INSERT أو IF/WHILE). يُعرّف في رأسها اسم وشكل متغير الجدول المحلي (RETURNS @contacts TABLE (...))، وتُحدَّد حدود الجسم بـ BEGIN...END، وتُنهى بـ RETURN; فقط دون قيمة بعدها.",
+          "summaryEn": "A Multi-Statement Table-Valued Function (MSTVF) is used when constructing the returned table requires multiple SQL statements or complex logic. Its header declares a local table variable and schema (RETURNS @contacts TABLE (...)), its body is delimited by BEGIN...END with INSERT statements populating the table variable, and it ends with a bare RETURN;.",
+          "points": [
+            "عبارة RETURNS تحدد اسم المتغير الجدولي المحلي وهيكل أعمدته: RETURNS @contacts TABLE (first_name VARCHAR(50), last_name VARCHAR(50)).",
+            "نطاق المتغير الجدولي (@contacts) محلي داخل الدالة فقط، وتُملأ صفوفه بجمل INSERT INTO @contacts SELECT ....",
+            "جسم الدالة محاط بـ BEGIN ... END وينتهي بـ RETURN; (بدون ذكر اسم المتغير الجدولي بعد RETURN).",
+            "تُستدعى في FROM مثل الـ ITVF: SELECT * FROM udfContacts();."
+          ],
+          "pointsEn": [
+            "The RETURNS clause defines both the local table variable name and its column layout: RETURNS @contacts TABLE (first_name VARCHAR(50), last_name VARCHAR(50)).",
+            "The scope of @contacts is local to the function; multiple INSERT INTO @contacts SELECT ... statements populate it.",
+            "The body is wrapped in BEGIN ... END and ends with a bare RETURN; statement (without repeating the variable name).",
+            "Invoked in FROM like an ITVF: SELECT * FROM udfContacts();."
+          ],
+          "examTrap": "تنتهي الـ MSTVF بـ RETURN; فارغة (لأن البيانات أُدرجت بالفعل في متغير @table_variable)، وليس RETURN @contacts;!",
+          "examTrapEn": "An MSTVF ends with a bare RETURN; statement (since rows were already inserted into @table_variable), not RETURN @contacts;.",
+          "linkedQuestionIds": []
+        }
+      ],
+      "definitions": [
+        {
+          "term": "User-Defined Function (UDF)",
+          "ar": "الدالة المعرّفة من المستخدم",
+          "meaning": "دالة يطوّرها مستخدم قاعدة البيانات لتوسيع الدوال الجاهزة، تستقبل صفرًا أو أكثر من المعاملات وتُرجع إما قيمة قياسية أو جدولًا.",
+          "meaningEn": "A function created by database users to supplement built-in functions, accepting zero or more parameters and returning either a scalar value or a table.",
+          "examNote": "لا تقبل معاملات من نوع timestamp أو cursor أو table.",
+          "examNoteEn": "Cannot accept timestamp, cursor, or table parameters.",
+          "page": 3
+        },
+        {
+          "term": "Scalar UDF",
+          "ar": "الدالة القياسية",
+          "meaning": "دالة تستقبل معاملات وتُرجع قيمة واحدة فقط (مثل رقم أو نص) ويمكن استدعاؤها في معظم تعبيرات T-SQL مثل قائمة SELECT.",
+          "meaningEn": "A function that accepts parameters and returns a single scalar value, callable almost anywhere in T-SQL expressions such as a SELECT list.",
+          "examNote": "قراءة فقط؛ لا يمكنها تعديل بيانات الجداول.",
+          "examNoteEn": "Read-only; cannot update base table data.",
+          "page": 4
+        },
+        {
+          "term": "Inline Table-Valued Function (ITVF)",
+          "ar": "دالة الجدول المضمنة",
+          "meaning": "دالة تُرجع جدولًا بناءً على جملة SELECT واحدة فقط بصيغة RETURNS TABLE AS RETURN (...) دون BEGIN...END.",
+          "meaningEn": "A function returning a table from a single SELECT statement using RETURNS TABLE AS RETURN (...) with no BEGIN...END block.",
+          "examNote": "تُستدعى في FROM مثل الجداول والـ Views.",
+          "examNoteEn": "Queried in FROM just like tables and views.",
+          "page": 10
+        },
+        {
+          "term": "Multi-Statement TVF (MSTVF)",
+          "ar": "دالة الجدول متعددة الجمل",
+          "meaning": "دالة تُرجع جدولًا مُجمَّعًا من عدة أوامر SQL داخل BEGIN...END عبر متغير جدولي محلي يُعرّف في RETURNS @var TABLE (...).",
+          "meaningEn": "A function returning a table built by multiple SQL statements inside BEGIN...END via a local table variable declared in RETURNS @var TABLE (...).",
+          "examNote": "تنتهي بـ RETURN; دون متغير بعدها.",
+          "examNoteEn": "Ends with a bare RETURN; statement.",
+          "page": 11
+        },
+        {
+          "term": "CREATE OR ALTER FUNCTION",
+          "ar": "الإنشاء أو التعديل التلقائي للدالة",
+          "meaning": "صيغة موحدة تنشئ الدالة إذا لم تكن موجودة أو تعدّل تعريفها إذا كانت موجودة بالفعل.",
+          "meaningEn": "A combined statement that creates a user-defined function if it does not exist or modifies it if it already exists.",
+          "examNote": "تغني عن كتابة DROP ثم CREATE عند التطوير.",
+          "examNoteEn": "Avoids needing separate DROP/CREATE steps during development.",
+          "page": 7
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Scalar UDF Syntax & Invocation",
+          "expression": "CREATE FUNCTION sales.udfNetSale(@quantity INT, @list_price DEC(10,2), @discount DEC(4,2))\nRETURNS DEC(10,2)\nAS\nBEGIN\n  RETURN @quantity * @list_price * (1 - @discount);\nEND;\n-- Call:\nSELECT sales.udfNetSale(10, 100, 0.1) AS net_sale;",
+          "variables": "sales اسم الـ schema؛ RETURNS يحدد نوع الناتج؛ RETURN يعيد القيمة.",
+          "variablesEn": "sales is the schema; RETURNS specifies the return type; RETURN outputs the single computed value.",
+          "whenToUse": "عند حساب قيمة واحدة من معاملات إدخال واستدعائها في SELECT.",
+          "whenToUseEn": "Use when computing a single scalar value from input parameters inside SELECT.",
+          "page": 5
+        },
+        {
+          "name": "Inline Table-Valued Function (ITVF) Syntax",
+          "expression": "CREATE FUNCTION udfProductInYear(@model_year INT)\nRETURNS TABLE\nAS\nRETURN\n(\n  SELECT product_name, model_year, list_price\n  FROM production.products\n  WHERE model_year = @model_year\n);\n-- Call:\nSELECT * FROM udfProductInYear(2017);",
+          "variables": "RETURNS TABLE بدون تعريف أعمدة؛ RETURN تعيد ناتج SELECT مباشرة.",
+          "variablesEn": "RETURNS TABLE has no column schema; RETURN directly returns the SELECT query.",
+          "whenToUse": "عند إرجاع جدول مفلتر بجملة SELECT واحدة.",
+          "whenToUseEn": "Use when returning a filtered result set defined by a single SELECT query.",
+          "page": 10
+        },
+        {
+          "name": "Multi-Statement Table-Valued Function (MSTVF) Syntax",
+          "expression": "CREATE FUNCTION udfContacts()\nRETURNS @contacts TABLE (first_name VARCHAR(50), last_name VARCHAR(50))\nAS\nBEGIN\n  INSERT INTO @contacts SELECT first_name, last_name FROM sales.staffs;\n  INSERT INTO @contacts SELECT first_name, last_name FROM sales.customers;\n  RETURN;\nEND;\n-- Call:\nSELECT * FROM udfContacts();",
+          "variables": "@contacts متغير جدولي محلي يُملأ بعدة أوامر INSERT ثم يخرج بـ RETURN;.",
+          "variablesEn": "@contacts is a local table variable populated by multiple INSERT statements before a bare RETURN;.",
+          "whenToUse": "عند الحاجة لأكثر من استعلام أو منطق شرطي لتجميع الجدول الناتج.",
+          "whenToUseEn": "Use when multiple queries or procedural logic are needed to assemble the returned table.",
+          "page": 12
+        },
+        {
+          "name": "Alter, Create or Alter & Drop Function Syntax",
+          "expression": "CREATE OR ALTER FUNCTION [schema_name.]function_name (parameter_list)\nRETURNS data_type AS BEGIN statements; RETURN value; END;\nDROP FUNCTION [IF EXISTS] [schema_name.]function_name;",
+          "variables": "CREATE OR ALTER ينشئ أو يحدث الدالة؛ DROP FUNCTION يحذفها.",
+          "variablesEn": "CREATE OR ALTER creates or updates the function; DROP FUNCTION removes it.",
+          "whenToUse": "عند تعديل دالة قائمة أو إزالتها بأمان.",
+          "whenToUseEn": "Use when updating an existing UDF or safely dropping it.",
+          "page": 8
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Scalar UDF vs. Inline TVF vs. Multi-Statement TVF",
+          "columns": [
+            "وجه المقارنة",
+            "Scalar UDF",
+            "Inline TVF (ITVF)",
+            "Multi-Statement TVF (MSTVF)"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "Scalar UDF",
+            "Inline TVF (ITVF)",
+            "Multi-Statement TVF (MSTVF)"
+          ],
+          "rows": [
+            [
+              "القيمة المُرجعة",
+              "قيمة واحدة (Scalar)",
+              "جدول (Table)",
+              "جدول (Table)"
+            ],
+            [
+              "صيغة RETURNS",
+              "RETURNS data_type",
+              "RETURNS TABLE",
+              "RETURNS @var TABLE (cols...)"
+            ],
+            [
+              "كتلة BEGIN ... END",
+              "مطلوبة",
+              "غير مسموح بها (SELECT واحدة فقط)",
+              "مطلوبة (تحتوي عدة جمل و INSERT)"
+            ],
+            [
+              "جملة RETURN",
+              "RETURN value",
+              "RETURN (SELECT ...)",
+              "RETURN; (فارغة)"
+            ],
+            [
+              "طريقة الاستدعاء",
+              "SELECT dbo.fn(...)",
+              "SELECT * FROM fn(...)",
+              "SELECT * FROM fn(...)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Return Value",
+              "Single scalar value",
+              "Table",
+              "Table"
+            ],
+            [
+              "RETURNS Clause",
+              "RETURNS data_type",
+              "RETURNS TABLE",
+              "RETURNS @var TABLE (cols...)"
+            ],
+            [
+              "BEGIN ... END Body",
+              "Required",
+              "Not used (single SELECT only)",
+              "Required (multiple statements & INSERT)"
+            ],
+            [
+              "RETURN Statement",
+              "RETURN value",
+              "RETURN (SELECT ...)",
+              "RETURN; (bare)"
+            ],
+            [
+              "Invocation",
+              "SELECT dbo.fn(...)",
+              "SELECT * FROM fn(...)",
+              "SELECT * FROM fn(...)"
+            ]
+          ]
+        },
+        {
+          "title": "CREATE vs. ALTER vs. CREATE OR ALTER FUNCTION",
+          "columns": [
+            "الأمر",
+            "السلوك إذا كانت الدالة غير موجودة",
+            "السلوك إذا كانت الدالة موجودة"
+          ],
+          "columnsEn": [
+            "Statement",
+            "If Function Does Not Exist",
+            "If Function Already Exists"
+          ],
+          "rows": [
+            [
+              "CREATE FUNCTION",
+              "ينشئ الدالة",
+              "يفشل بخطأ (موجودة مسبقًا)"
+            ],
+            [
+              "ALTER FUNCTION",
+              "يفشل بخطأ (غير موجودة)",
+              "يعدّل الدالة"
+            ],
+            [
+              "CREATE OR ALTER FUNCTION",
+              "ينشئ الدالة",
+              "يعدّل الدالة"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "CREATE FUNCTION",
+              "Creates the function",
+              "Fails with an error (already exists)"
+            ],
+            [
+              "ALTER FUNCTION",
+              "Fails with an error (does not exist)",
+              "Modifies the function"
+            ],
+            [
+              "CREATE OR ALTER FUNCTION",
+              "Creates the function",
+              "Modifies the function"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-04",
+      "category": "section",
+      "order": 104,
+      "track": null,
+      "shortLabel": "سكشن 4",
+      "shortLabelEn": "Lab 04",
+      "lectureNumbers": [],
+      "questionIdPrefixes": [],
+      "label": "Lab 04 — Stored Procedures",
+      "labelAr": "السكشن الرابع: الإجراءات المخزنة (Stored Procedures)",
+      "sources": [
+        {
+          "fileId": "database-ii-lab-04-stored-procedures",
+          "title": "Lab 04 — Stored Procedures",
+          "kind": "section",
+          "lecture": null,
+          "sha256": "b5b450c966dffff9cbdd73c70660cc3e596917b3523df01db404c22f04b65849"
+        }
+      ],
+      "overviewAr": "يتناول السكشن الرابع الإجراءات المخزنة (Stored Procedures) في SQL Server: كيفية تجميع أوامر T-SQL ككائن مسمى داخل الخادم، آلية حفظ وإعادة استخدام خطة التنفيذ (Execution Plan Cache) لتحسين الأداء، صيغ الإنشاء والتنفيذ والتعديل والحذف (CREATE, EXEC/EXECUTE, ALTER, DROP PROC)، تمرير المعاملات (@param)، والفروق الجوهرية الأربعة بين Stored Procedures و Functions.",
+      "overviewEn": "Lab 4 covers SQL Server Stored Procedures: grouping T-SQL statements as named server objects, execution plan compilation and cache reuse for fast reliable performance, creating, executing, altering, and dropping procedures (CREATE, EXEC/EXECUTE, ALTER, DROP PROC), passing @-prefixed parameters, and the four core differences between Stored Procedures and Functions.",
+      "sections": [
+        {
+          "id": "sp-concept-and-execution-plan",
+          "heading": "Stored Procedure Concept & Execution Plan Caching",
+          "headingAr": "مفهوم الإجراء المخزن وتخزين خطة التنفيذ (Execution Plan)",
+          "pages": "3",
+          "sourceFileId": "database-ii-lab-04-stored-procedures",
+          "summaryAr": "الإجراء المخزن (Stored Procedure) هو وحدة منطقية تجمع جملة أو أكثر من أوامر T-SQL وتُحفظ ككائن مسمى داخل قاعدة البيانات في SQL Server (فتنتقل تلقائيًا مع القاعدة عند نسخها لخادم آخر). عند استدعائه لأول مرة ينشئ SQL Server خطة تنفيذ ويحفظها في الذاكرة المؤقتة (Cache)، ثم يعيد استخدامها في الاستدعاءات اللاحقة لتنفيذ أسرع وأكثر استقرارًا.",
+          "summaryEn": "A Stored Procedure groups one or more T-SQL statements into a logical reusable unit stored as a named object inside the database server (preserved automatically when copying the database across servers). On first execution, SQL Server compiles an execution plan and stores it in cache, reusing that cached plan in subsequent calls for fast, reliable performance.",
+          "points": [
+            "يُخزن الإجراء المخزن ككائن مسمى داخل قاعدة البيانات، فينتقل معها عند نقل القاعدة من خادم لآخر.",
+            "عند أول استدعاء، يُولِّد SQL Server خطة تنفيذ (Execution Plan) ويحفظها في الـ Cache.",
+            "في التشغيلات التالية، يعيد SQL Server استخدام الخطة المخزنة مما يحقق سرعة وأداءً موثوقًا مع إعادة استخدام الكود."
+          ],
+          "pointsEn": [
+            "Stored procedures are saved as named database objects, so copying a database to another server preserves all procedures.",
+            "On the first execution of a stored procedure, SQL Server creates an execution plan and stores it in the cache.",
+            "On subsequent executions, SQL Server reuses the cached plan to execute rapidly with reliable performance and code reuse."
+          ],
+          "examTrap": "تُبنى خطة التنفيذ وتُحفظ في الـ Cache عند أول تشغيل فعلي للإجراء (First Execution)، وليس فقط عند كتابة أمر CREATE PROCEDURE.",
+          "examTrapEn": "The execution plan is generated and cached when the stored procedure is called for the first time, then reused on subsequent calls.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "sp-create-exec-alter-drop",
+          "heading": "Creating, Executing, Modifying & Dropping Procedures",
+          "headingAr": "إنشاء الإجراءات المخزنة وتشغيلها وتعديلها وحذفها",
+          "pages": "4–6",
+          "sourceFileId": "database-ii-lab-04-stored-procedures",
+          "summaryAr": "يُنشأ الإجراء المخزن بأمر CREATE PROCEDURE sp_name AS BEGIN ... END، حيث تفصل AS بين الرأس والجسم، وتبقى BEGIN...END اختيارية للجملة الواحدة ولكن يُنصح بها للوضوح. يُشغّل بأمر EXECUTE sp_name أو EXEC sp_name، ويُعدَّل بـ ALTER PROCEDURE، ويُحذف بـ DROP PROCEDURE أو DROP PROC.",
+          "summaryEn": "A stored procedure is defined with CREATE PROCEDURE sp_name AS BEGIN ... END, where AS separates the header and body and BEGIN...END is optional for a single statement yet recommended for clarity. Procedures are invoked with EXECUTE sp_name; or EXEC sp_name;, updated with ALTER PROCEDURE, and removed with DROP PROCEDURE or DROP PROC.",
+          "points": [
+            "الإنشاء: CREATE PROCEDURE uspProductList AS BEGIN SELECT product_name, list_price FROM production.products ORDER BY product_name; END;.",
+            "التشغيل: EXECUTE uspProductList; أو الاختصار EXEC uspProductList;.",
+            "التعديل: ALTER PROCEDURE uspProductList AS BEGIN ... END; لتحديث منطق إجراء موجود دون حذفه.",
+            "الحذف: DROP PROCEDURE sp_name; أو الاختصار DROP PROC sp_name;."
+          ],
+          "pointsEn": [
+            "Creation: CREATE PROCEDURE uspProductList AS BEGIN SELECT product_name, list_price FROM production.products ORDER BY product_name; END;.",
+            "Execution: EXECUTE uspProductList; or the shorthand EXEC uspProductList;.",
+            "Modification: ALTER PROCEDURE uspProductList AS BEGIN ... END; updates an existing procedure in place.",
+            "Deletion: DROP PROCEDURE sp_name; or the shorthand DROP PROC sp_name;."
+          ],
+          "examTrap": "لا تُستدعى الإجراءات المخزنة عبر SELECT مثل الدوال، بل عبر EXEC أو EXECUTE متبوعًا باسم الإجراء والمعاملات.",
+          "examTrapEn": "Stored procedures are never invoked inside SELECT; they are executed with EXEC or EXECUTE followed by the procedure name and arguments.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "sp-parameters-and-practical-patterns",
+          "heading": "Procedure Parameters, SET NOCOUNT ON & Practical Patterns",
+          "headingAr": "معاملات الإجراءات المخزنة وأنماطها العملية",
+          "pages": "8–9",
+          "sourceFileId": "database-ii-lab-04-stored-procedures",
+          "summaryAr": "تتيح المعاملات تمرير قيم ديناميكية إلى الإجراء المخزن بحيث تتغير نتائجه أو تعديلاته حسب المدخلات. كل معامل يجب أن يبدأ بعلامة @، وتُكتب قائمة المعاملات بين قوسين مع تحديد نوع البيانات (مثل (@min_list_price AS DECIMAL))، كما يُستخدم SET NOCOUNT ON لمنع رسائل عدّ الصفوف وتُدعم معاملات OUTPUT لإرجاع قيم للمستدعي.",
+          "summaryEn": "Parameters pass dynamic input values into a stored procedure so its queries or updates adapt per call. Every parameter must start with @ and include its data type inside parentheses (e.g., (@min_list_price AS DECIMAL)); procedures can also use OUTPUT parameters and SET NOCOUNT ON to suppress row-count messages.",
+          "points": [
+            "كل معامل يبدأ بـ @ ويُحاط بأقواس مع نوعه: ALTER PROCEDURE uspFindProducts(@min_list_price AS DECIMAL) AS BEGIN ... WHERE list_price >= @min_list_price ... END;.",
+            "كلمة AS قبل نوع البيانات في تعريف المعامل اختيارية، والبيانات الممررة تتبع ترتيب أو أسماء المعاملات عند EXEC.",
+            "تُستخدم الإجراءات في التعديلات المشروطة (مثل زيادة Pocket_Money بنسبة 50% للطالب ذي الـ @studentID إذا كان GPA > 3.75) وفي عرض تقارير التصنيف.",
+            "يُفضّل وضع SET NOCOUNT ON داخل الإجراءات المتصلة بالتطبيقات أو الـ Triggers لتقليل رسائل الشبكة الزائدة."
+          ],
+          "pointsEn": [
+            "Every parameter starts with @ and is wrapped in parentheses with its data type: ALTER PROCEDURE uspFindProducts(@min_list_price AS DECIMAL) AS BEGIN ... WHERE list_price >= @min_list_price ... END;.",
+            "The AS keyword before the parameter data type is optional; arguments are passed after EXEC by position or parameter name.",
+            "Procedures handle conditional state changes (such as incrementing Pocket_Money by 50% for a given @studentID when GPA > 3.75) as well as status reporting.",
+            "Including SET NOCOUNT ON avoids returning extra '(N rows affected)' messages in production procedures and triggers."
+          ],
+          "examTrap": "تأكّد من وضع الأقواس حول قائمة معاملات الإجراء المخزن عند التعريف مثل uspFindProducts(@min_list_price DECIMAL)، والبدء دائمًا بعلامة @.",
+          "examTrapEn": "Always enclose stored procedure parameter definitions in parentheses (e.g., uspFindProducts(@min_list_price DECIMAL)) and prefix every parameter name with @.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "sp-vs-functions-comparison",
+          "heading": "Stored Procedures vs. Functions",
+          "headingAr": "المقارنة الجوهرية بين Stored Procedures و Functions",
+          "pages": "7",
+          "sourceFileId": "database-ii-lab-04-stored-procedures",
+          "summaryAr": "رغم تشابه الإجراءات المخزنة مع الدوال، يفرّق SQL Server بينهما في أربعة محاور رئيسية: القدرة على تعديل حالة قاعدة البيانات، إمكانية الاستدعاء داخل جملة SELECT، إمكانية الربط (JOIN) مع الجداول والـ Views، وإلزامية إرجاع قيمة.",
+          "summaryEn": "Although stored procedures resemble functions, SQL Server enforces four key distinctions: modifying database state, calling within a SELECT statement, joining results with tables or views, and whether returning a value is mandatory.",
+          "points": [
+            "تعديل البيانات: تستطيع Stored Procedures تعديل حالة قاعدة البيانات (INSERT/UPDATE/DELETE)، بينما Functions للقراءة فقط (Fetch/Read).",
+            "الاستدعاء داخل SELECT: يمكن استدعاء Functions داخل جملة SELECT مباشرة، بينما لا يمكن ذلك مع Stored Procedures.",
+            "الربط (JOIN): ناتج Table-Valued Functions يمكن ربطه بـ JOIN مع جداول أو Views أو دوال أخرى، ولا يمكن فعل ذلك مع Stored Procedures.",
+            "إرجاع القيمة: Functions يجب أن تُرجع قيمة دائمًا، بينما Stored Procedures قد تُرجع أو لا تُرجع قيمة."
+          ],
+          "pointsEn": [
+            "Database State: Stored procedures can modify database state (INSERT/UPDATE/DELETE), whereas functions are read-only (fetch/read data).",
+            "Usage in SELECT: Functions can be called directly inside a SELECT statement; stored procedures cannot.",
+            "Joining: Table-valued function results can be joined to tables, views, and other functions; stored procedures cannot be joined.",
+            "Return Values: Functions must always return a value, whereas stored procedures may or may not return a value."
+          ],
+          "examTrap": "السؤال المتكرر في المقارنة: إذا طلب المهمة تعديل جدول (UPDATE/INSERT/DELETE) أو تنفيذ معاملة (Transaction)، استخدم Stored Procedure وليس Function.",
+          "examTrapEn": "Classic rule: if a task must modify base tables (UPDATE/INSERT/DELETE) or manage explicit transactions, you must use a Stored Procedure rather than a Function.",
+          "linkedQuestionIds": []
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Stored Procedure",
+          "ar": "الإجراء المخزن",
+          "meaning": "وحدة منطقية مجمّعة من أوامر T-SQL تُحفظ ككائن مسمى داخل خادم قاعدة البيانات لإعادة الاستخدام وتعديل البيانات أو استرجاعها.",
+          "meaningEn": "A named reusable database object grouping one or more T-SQL statements stored inside the SQL Server database.",
+          "examNote": "يمكنه تعديل حالة قاعدة البيانات واستخدام Transactions.",
+          "examNoteEn": "Can modify database state and use transactions.",
+          "page": 3
+        },
+        {
+          "term": "Execution Plan Cache",
+          "ar": "ذاكرة خطط التنفيذ المؤقتة",
+          "meaning": "آلية في SQL Server تبني خطة تنفيذ للإجراء المخزن عند أول تشغيل وتحفظها في الذاكرة لإعادة استخدامها بسرعة في المرات اللاحقة.",
+          "meaningEn": "A SQL Server mechanism that compiles a stored procedure's execution plan on its first call and caches it for fast reuse on subsequent runs.",
+          "examNote": "تمنح أداءً سريعًا وموثوقًا عند التكرار.",
+          "examNoteEn": "Provides fast, reliable performance across repeated calls.",
+          "page": 3
+        },
+        {
+          "term": "EXECUTE / EXEC",
+          "ar": "أمر تشغيل الإجراء",
+          "meaning": "الكلمة المحجوزة المستخدمة لتشغيل إجراء مخزن وتمرير قيم معاملاته.",
+          "meaningEn": "The T-SQL command used to invoke a stored procedure and pass its parameter arguments.",
+          "examNote": "EXEC اختصار قياسي لـ EXECUTE.",
+          "examNoteEn": "EXEC is the standard shorthand for EXECUTE.",
+          "page": 5
+        },
+        {
+          "term": "Procedure Parameter (@param)",
+          "ar": "معامل الإجراء المخزن",
+          "meaning": "متغير يُعرّف بين قوسي الإجراء المخزن مسبوقًا بـ @ ونوع البيانات لتمرير قيم ديناميكية عند التشغيل (إدخال أو إخراج OUTPUT).",
+          "meaningEn": "An @-prefixed typed variable declared in a procedure's parentheses to accept dynamic inputs or return OUTPUT values.",
+          "examNote": "مثال: (@min_list_price AS DECIMAL).",
+          "examNoteEn": "Example: (@min_list_price AS DECIMAL).",
+          "page": 8
+        },
+        {
+          "term": "DROP PROC / DROP PROCEDURE",
+          "ar": "حذف الإجراء المخزن",
+          "meaning": "أمر يزيل تعريف الإجراء المخزن نهائيًا من قاعدة البيانات.",
+          "meaningEn": "Statement that permanently removes a stored procedure definition from the database.",
+          "examNote": "كلا الصيغتين DROP PROCEDURE و DROP PROC صحيحتان.",
+          "examNoteEn": "Both DROP PROCEDURE and DROP PROC are valid syntax.",
+          "page": 6
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Create & Execute Simple Stored Procedure",
+          "expression": "CREATE PROCEDURE uspProductList\nAS\nBEGIN\n  SELECT product_name, list_price\n  FROM production.products\n  ORDER BY product_name;\nEND;\n-- Execute:\nEXEC uspProductList;",
+          "variables": "uspProductList اسم الإجراء؛ AS تفصل الرأس عن الجسم؛ EXEC لتنفيذ الإجراء.",
+          "variablesEn": "uspProductList is the procedure name; AS separates header and body; EXEC runs the procedure.",
+          "whenToUse": "عند تغليف استعلام أو منطق متكرر بدون معاملات.",
+          "whenToUseEn": "Use when wrapping a parameterless query or routine for reuse.",
+          "page": 4
+        },
+        {
+          "name": "Stored Procedure with Parameters",
+          "expression": "CREATE PROCEDURE uspFindProducts(@min_list_price AS DECIMAL)\nAS\nBEGIN\n  SELECT product_name, list_price\n  FROM production.products\n  WHERE list_price >= @min_list_price\n  ORDER BY list_price;\nEND;\n-- Execute:\nEXEC uspFindProducts 500;",
+          "variables": "@min_list_price معامل الإدخال؛ AS DECIMAL نوع البيانات.",
+          "variablesEn": "@min_list_price is the input parameter with data type DECIMAL.",
+          "whenToUse": "عند تغيير سلوك الإجراء المخزن بناءً على قيم يمررها المستدعي.",
+          "whenToUseEn": "Use when procedure filtering or updates depend on caller-supplied inputs.",
+          "page": 8
+        },
+        {
+          "name": "Alter & Drop Stored Procedure",
+          "expression": "ALTER PROCEDURE uspProductList\nAS\nBEGIN\n  SELECT product_name, list_price FROM production.products ORDER BY list_price;\nEND;\nDROP PROCEDURE uspProductList; -- or: DROP PROC uspProductList;",
+          "variables": "ALTER PROCEDURE للتعديل؛ DROP PROCEDURE أو DROP PROC للحذف.",
+          "variablesEn": "ALTER PROCEDURE updates the body; DROP PROCEDURE / DROP PROC deletes it.",
+          "whenToUse": "عند تحديث إجراء قائم أو إزالته من قاعدة البيانات.",
+          "whenToUseEn": "Use when updating an existing procedure or deleting it.",
+          "page": 6
+        },
+        {
+          "name": "Procedure with SET NOCOUNT ON & Conditional Update",
+          "expression": "CREATE PROCEDURE uspBoostPocketMoney(@studentID INT)\nAS\nBEGIN\n  SET NOCOUNT ON;\n  UPDATE Students SET Pocket_Money = Pocket_Money * 1.5\n  WHERE StudentID = @studentID AND GPA > 3.75;\nEND;",
+          "variables": "SET NOCOUNT ON تمنع رسائل عدد الصفوف؛ @studentID يحدد الطالب المستهدف.",
+          "variablesEn": "SET NOCOUNT ON suppresses row-count messages; @studentID targets the specific student.",
+          "whenToUse": "عند تعديل بيانات الجداول بشروط محددة داخل إجراء مخزن.",
+          "whenToUseEn": "Use when performing conditional data modifications inside a stored procedure.",
+          "page": 9
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Stored Procedures vs. User-Defined Functions",
+          "columns": [
+            "وجه المقارنة",
+            "Stored Procedure",
+            "User-Defined Function (UDF)"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "Stored Procedure",
+            "User-Defined Function (UDF)"
+          ],
+          "rows": [
+            [
+              "تعديل حالة قاعدة البيانات",
+              "نعم (INSERT / UPDATE / DELETE)",
+              "لا (قراءة واسترجاع بيانات فقط)"
+            ],
+            [
+              "الاستدعاء داخل SELECT",
+              "لا يمكن استدعاؤه داخل SELECT",
+              "نعم، يمكن استدعاؤها داخل SELECT"
+            ],
+            [
+              "الربط (JOIN) مع الجداول والـ Views",
+              "غير ممكن",
+              "نعم (Table-Valued Functions قابلة للربط)"
+            ],
+            [
+              "إرجاع قيمة",
+              "اختياري (قد يرجع أو لا يرجع قيمة)",
+              "إلزامي دائمًا (قيمة قياسية أو جدول)"
+            ],
+            [
+              "أسلوب التشغيل",
+              "EXEC / EXECUTE sp_name",
+              "SELECT dbo.fn(...) أو FROM fn(...)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Modify DB State",
+              "Yes (INSERT / UPDATE / DELETE allowed)",
+              "No (fetch / read data only)"
+            ],
+            [
+              "Callable inside SELECT",
+              "No",
+              "Yes"
+            ],
+            [
+              "Joinable with Tables / Views",
+              "No",
+              "Yes (Table-Valued Functions can be joined)"
+            ],
+            [
+              "Return Value",
+              "Optional (may or may not return a value)",
+              "Mandatory (must always return a scalar or table)"
+            ],
+            [
+              "Invocation Syntax",
+              "EXEC / EXECUTE sp_name",
+              "SELECT dbo.fn(...) or FROM fn(...)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-05",
+      "category": "section",
+      "order": 105,
+      "track": null,
+      "shortLabel": "سكشن 5",
+      "shortLabelEn": "Lab 05",
+      "lectureNumbers": [],
+      "questionIdPrefixes": [],
+      "label": "Lab 05 — Triggers",
+      "labelAr": "السكشن الخامس: المشغلات (Triggers — DML و DDL و Logon)",
+      "sources": [
+        {
+          "fileId": "database-ii-lab-05-triggers",
+          "title": "Lab 05 — Triggers",
+          "kind": "section",
+          "lecture": null,
+          "sha256": "0c099a2b0fa6ba3db69c0e35cfc60c23d2343c4aafb25753a8a81fba2638e549"
+        }
+      ],
+      "overviewAr": "يشرح السكشن الخامس المشغلات (Triggers) في SQL Server بوصفها نوعًا خاصًا من الإجراءات المخزنة يعمل تلقائيًا استجابةً للأحداث دون استدعاء مباشر أو معاملات. يغطي أنواعها الثلاثة (DML و DDL و Logon)، الفرق بين AFTER/FOR و INSTEAD OF، جدولي الذاكرة السحريين inserted و deleted، فحص تعديل عمود محدد بـ IF UPDATE(col)، إلغاء العمليات بـ RAISERROR و ROLLBACK، تعطيل وتفعيل وحذف المشغلات، واستدعاء الإجراءات المخزنة من داخلها.",
+      "overviewEn": "Lab 5 covers Triggers in SQL Server as a special class of stored procedures that fire automatically on database events without direct calls or parameters. It details the three trigger categories (DML, DDL, Logon), AFTER/FOR vs. INSTEAD OF behavior, the inserted and deleted magic tables, column-level checks with IF UPDATE(col), rolling back violations with RAISERROR and ROLLBACK, enabling/disabling/dropping triggers, and calling stored procedures from triggers.",
+      "sections": [
+        {
+          "id": "triggers-overview-and-categories",
+          "heading": "What is a Trigger & Trigger Categories (DML, DDL, Logon)",
+          "headingAr": "مفهوم الـ Trigger وتصنيفاته الثلاثة",
+          "pages": "3–4",
+          "sourceFileId": "database-ii-lab-05-triggers",
+          "summaryAr": "الـ Trigger هو نوع خاص من الإجراءات المخزنة ينفَّذ تلقائيًا عند وقوع حدث محدد؛ وعلى عكس الإجراءات المخزنة العادية لا يمكن استدعاؤه يدويًا ولا يقبل تمرير معاملات. ينقسم إلى ثلاث فئات: DML Triggers لمراقبة تعديلات البيانات (INSERT, UPDATE, DELETE)، و DDL Triggers لمراقبة تعديلات البنية (CREATE, ALTER, DROP, GRANT)، و Logon Triggers لمراقبة وتدقيق تسجيلات الدخول للخادم.",
+          "summaryEn": "A Trigger is a special kind of stored procedure that executes automatically when an event occurs; unlike standard stored procedures, triggers cannot be called directly and do not accept parameters. SQL Server provides three categories: DML triggers (data modifications), DDL triggers (object schema changes), and Logon triggers (login auditing and control).",
+          "points": [
+            "الفئات الثلاث: DML Triggers (INSERT/UPDATE/DELETE)، و DDL Triggers (CREATE/ALTER/DROP/GRANT)، و Logon Triggers (تسجيل الدخول).",
+            "لا يمكن استدعاء الـ Trigger مباشرًة بـ EXEC ولا يستقبل معاملات إدخال.",
+            "استخدامات DML Triggers: تحديث أعمدة/جداول أخرى تلقائيًا، تسجيل التدقيق (Auditing من عدّل ومتى)، التراجع عن تعديلات غير مسموحة (ROLLBACK)، وإصدار رسائل خطأ مخصصة."
+          ],
+          "pointsEn": [
+            "Three categories: DML triggers (INSERT/UPDATE/DELETE), DDL triggers (CREATE/ALTER/DROP/GRANT), and Logon triggers (login control and auditing).",
+            "Unlike standard stored procedures, triggers cannot be called directly and do not take parameters.",
+            "Common DML trigger uses: cascading updates to other columns/tables, auditing who modified data and when, rolling back invalid modifications, and raising custom error messages."
+          ],
+          "examTrap": "الـ Trigger لا يُستدعى بـ EXEC ولا تُمرر له parameters؛ بل ينشط تلقائيًا فقط عند حدوث الحدث المرتبط به.",
+          "examTrapEn": "A trigger cannot be invoked with EXEC and cannot accept parameters; it fires strictly automatically in response to its registered event.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "dml-triggers-after-vs-instead-of",
+          "heading": "AFTER / FOR vs. INSTEAD OF Triggers & Magic Tables",
+          "headingAr": "مشغلات AFTER/FOR مقابل INSTEAD OF وجدولا inserted و deleted",
+          "pages": "5–9",
+          "sourceFileId": "database-ii-lab-05-triggers",
+          "summaryAr": "تنقسم مشغلات DML حسب توقيت التنفيذ إلى AFTER (ويكافئها FOR) التي تعمل بعد إتمام تعديل البيانات وتُنشأ على الجداول فقط وليس على الـ Views، وإلى INSTEAD OF التي تعمل بدلًا من العملية الأصلية وتمنع تنفيذها الافتراضي. تعتمد هذه المشغلات على جدولين خاصين مؤقتين: inserted (يحوي الصفوف الجديدة في INSERT و UPDATE) و deleted (يحوي الصفوف القديمة أو المحذوفة في DELETE و UPDATE).",
+          "summaryEn": "DML triggers run either AFTER (synonym FOR)—firing after the data modification occurs, allowed only on tables and never on views—or INSTEAD OF—firing in place of the modification and preventing the original action. Both rely on two trigger-scoped magic tables: inserted (new rows for INSERT and UPDATE) and deleted (old/removed rows for DELETE and UPDATE).",
+          "points": [
+            "AFTER (أو FOR): ينفذ التعديل أولًا ثم يعمل الـ Trigger، ويُسمح به على الجداول فقط (لا يعمل على Views).",
+            "INSTEAD OF: يمنع تنفيذ التعديل الأصلي وينفذ كود الـ Trigger بدلًا منه (ويعمل على الجداول والـ Views).",
+            "جدول inserted يحتفظ بالصفوف الناتجة من آخر INSERT أو القيم الجديدة في UPDATE؛ وجدول deleted يحتفظ بالصفوف المحذوفة من DELETE أو القيم القديمة في UPDATE.",
+            "دالة IF (UPDATE(salary)) تفحص إن كان العمود مستهدفًا بالتعديل، وعند المنع نستخدم RAISERROR(..., 16, 1) ثم ROLLBACK TRANSACTION."
+          ],
+          "pointsEn": [
+            "AFTER (or FOR): fires after the data change completes; valid only on tables and cannot be defined on views.",
+            "INSTEAD OF: intercepts and replaces the original data modification with the trigger body (supported on both tables and views).",
+            "The inserted table holds rows from INSERT or new values from UPDATE; the deleted table holds rows from DELETE or old values from UPDATE.",
+            "IF (UPDATE(salary)) detects whether a specific column was updated; combined with RAISERROR(..., 16, 1) and ROLLBACK TRANSACTION, it blocks forbidden edits (e.g., preventing salary edits or deleting > 5 books)."
+          ],
+          "examTrap": "تذكّر أن عملية UPDATE تملأ الجدولين معًا: القيم القديمة في deleted والقيم الجديدة في inserted! كما أن AFTER Triggers لا تُنشأ على الـ Views أبدًا، بينما تُستخدم INSTEAD OF على الـ Views.",
+          "examTrapEn": "Remember that UPDATE populates BOTH magic tables: old row values go into deleted and new row values go into inserted! Also, AFTER triggers cannot be placed on views—views require INSTEAD OF triggers.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "ddl-and-logon-triggers",
+          "heading": "DDL Triggers (ON DATABASE / SERVER) & Logon Triggers",
+          "headingAr": "مشغلات DDL ومشغلات تسجيل الدخول (Logon Triggers)",
+          "pages": "10",
+          "sourceFileId": "database-ii-lab-05-triggers",
+          "summaryAr": "تستجيب مشغلات DDL لأحداث تعديل الهيكل مثل CREATE_TABLE و ALTER_TABLE و DROP_TABLE و GRANT، وتُعرَّف على مستوى قاعدة البيانات الحالية (ON DATABASE) أو الخادم بالكامل (ON SERVER). أما مشغلات Logon فتُعرَّف على ALL SERVER FOR LOGON للتحكم في الجلسات وتدقيقها.",
+          "summaryEn": "DDL triggers fire in response to schema-level DDL events such as CREATE_TABLE, ALTER_TABLE, DROP_TABLE, and GRANT, scoped either ON DATABASE or ON SERVER. Logon triggers are defined ON ALL SERVER FOR LOGON to audit or restrict user connections.",
+          "points": [
+            "صيغة DDL Trigger: CREATE TRIGGER trigger_name ON { DATABASE | SERVER } FOR event_type AS BEGIN ... END.",
+            "مثال السكشن لمنع تعديل الجداول: CREATE TRIGGER trgNoTableChange ON DATABASE FOR ALTER_TABLE AS PRINT 'Tables may not be modified' ROLLBACK;.",
+            "Logon Triggers تعمل عند محاولة تسجيل الدخول على مستوى الخادم (ON ALL SERVER FOR LOGON) ويجب اختبارها بحذر لتجنب حظر جميع المستخدمين."
+          ],
+          "pointsEn": [
+            "DDL trigger syntax: CREATE TRIGGER trigger_name ON { DATABASE | SERVER } FOR event_type AS BEGIN ... END.",
+            "Lab example preventing table alterations: CREATE TRIGGER trgNoTableChange ON DATABASE FOR ALTER_TABLE AS PRINT 'Tables may not be modified' ROLLBACK;.",
+            "Logon triggers fire on login events (ON ALL SERVER FOR LOGON) and require care because a failing logon trigger can lock users out of the server."
+          ],
+          "examTrap": "لاحظ فرق النطاق في جملة ON: مشغلات DML تُكتب ON table_name (أو view_name)، بينما مشغلات DDL تُكتب ON DATABASE أو ON SERVER.",
+          "examTrapEn": "Watch the ON target clause: DML triggers target ON table_name, whereas DDL triggers target ON DATABASE or ON SERVER.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "managing-triggers-enable-disable-drop",
+          "heading": "Enabling, Disabling & Dropping Triggers",
+          "headingAr": "تفعيل المشغلات وتعطيلها وحذفها",
+          "pages": "11–12",
+          "sourceFileId": "database-ii-lab-05-triggers",
+          "summaryAr": "يمكن تعطيل مشغل محدد أو جميع المشغلات على جدول مؤقتًا باستخدام ALTER TABLE ... DISABLE TRIGGER بحيث يبقى تعريفه محفوظًا دون أن يعمل عند تنفيذ DML، ثم إعادة تفعيله بـ ENABLE TRIGGER. كما يمكن إزالته نهائيًا بـ DROP TRIGGER (ويُحذف تلقائيًا إذا حُذف جدوله المرتبط).",
+          "summaryEn": "A specific trigger (or all triggers on a table) can be temporarily disabled via ALTER TABLE ... DISABLE TRIGGER—keeping its definition intact while bypassing execution during DML—and re-enabled with ENABLE TRIGGER. Permanent removal uses DROP TRIGGER (triggers are also dropped automatically when their parent table is dropped).",
+          "points": [
+            "تعطيل أو تفعيل مشغل: ALTER TABLE TABLE_NAME { ENABLE | DISABLE } TRIGGER TRIGGER_NAME; (مثل ALTER TABLE Employee DISABLE TRIGGER trig_emp_update;).",
+            "المشغل المعطّل يظل موجودًا ومُعرّفًا للجدول لكنه لا ينفذ أوامره أثناء INSERT/UPDATE/DELETE حتى يُعاد تفعيله.",
+            "حذف المشغل نهائيًا: DROP TRIGGER trigger_name; كما يُحذف تلقائيًا عند حذف الجدول المرتبط به."
+          ],
+          "pointsEn": [
+            "Enable or disable syntax: ALTER TABLE TABLE_NAME { ENABLE | DISABLE } TRIGGER TRIGGER_NAME; (e.g., ALTER TABLE Employee DISABLE TRIGGER trig_emp_update;).",
+            "A disabled trigger remains defined on the table, but its actions are skipped on INSERT, UPDATE, or DELETE until re-enabled.",
+            "Permanent removal uses DROP TRIGGER trigger_name; triggers are also dropped automatically whenever their associated table is dropped."
+          ],
+          "examTrap": "لتعطيل مشغل DML لا نكتب DISABLE TRIGGER وحده، بل عبر تعديل الجدول: ALTER TABLE Employee DISABLE TRIGGER trig_emp_update.",
+          "examTrapEn": "Disabling a table trigger uses ALTER TABLE table_name DISABLE TRIGGER trigger_name, keeping the trigger definition intact until re-enabled.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "calling-procedures-from-triggers",
+          "heading": "Calling Stored Procedures Within Triggers",
+          "headingAr": "استدعاء الإجراءات المخزنة من داخل المشغلات",
+          "pages": "13",
+          "sourceFileId": "database-ii-lab-05-triggers",
+          "summaryAr": "بدلًا من كتابة كتلة كود ضخمة داخل جسم الـ Trigger، يُفضّل عزل المنطق البرمجي أو عملية التدقيق داخل Stored Procedure مستقل ثم استدعاؤه من الـ Trigger عبر EXEC مع استخدام SET NOCOUNT ON لتنظيم الكود وإعادة استخدامه.",
+          "summaryEn": "Rather than embedding large blocks of code inside a trigger body, business or auditing logic can be encapsulated in a stored procedure and invoked from the trigger using EXEC alongside SET NOCOUNT ON.",
+          "points": [
+            "مثال السكشن: CREATE OR ALTER TRIGGER trg_order_making_audit ON production.order_making AFTER INSERT AS BEGIN SET NOCOUNT ON; EXEC production.insert_order_audit; END;.",
+            "يحسّن هذا النمط قابلية القراءة والصيانة وإعادة استخدام منطق التدقيق."
+          ],
+          "pointsEn": [
+            "Lab example: CREATE OR ALTER TRIGGER trg_order_making_audit ON production.order_making AFTER INSERT AS BEGIN SET NOCOUNT ON; EXEC production.insert_order_audit; END;.",
+            "This modular pattern keeps triggers clean while reusing audited stored procedure logic."
+          ],
+          "examTrap": "العلاقة أحادية الاتجاه في الاستدعاء المباشر: يمكن للـ Trigger استدعاء Stored Procedure عبر EXEC، لكن لا يمكن لـ Stored Procedure استدعاء Trigger مباشرةً.",
+          "examTrapEn": "A trigger can call a stored procedure via EXEC, whereas a stored procedure cannot directly invoke a trigger.",
+          "linkedQuestionIds": []
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Trigger",
+          "ar": "المُشغِّل",
+          "meaning": "نوع خاص من الإجراءات المخزنة يعمل تلقائيًا استجابةً لحدث DML أو DDL أو Logon ولا يُستدعى مباشرةً ولا يقبل معاملات.",
+          "meaningEn": "A special stored procedure that fires automatically in response to DML, DDL, or Logon events; cannot be called directly or take parameters.",
+          "examNote": "يُنشأ بأمر CREATE TRIGGER.",
+          "examNoteEn": "Created using CREATE TRIGGER.",
+          "page": 3
+        },
+        {
+          "term": "AFTER / FOR Trigger",
+          "ar": "المُشغِّل البَعدي (AFTER / FOR)",
+          "meaning": "مشغل DML يعمل بعد إتمام تعديل البيانات الفعلي في الجدول، ويُطبّق على الجداول فقط دون الـ Views.",
+          "meaningEn": "A DML trigger that fires after the data modification completes; valid only on tables and not on views.",
+          "examNote": "الكلمتان AFTER و FOR متكافئتان في SQL Server.",
+          "examNoteEn": "AFTER and FOR are equivalent keywords in SQL Server.",
+          "page": 5
+        },
+        {
+          "term": "INSTEAD OF Trigger",
+          "ar": "مُشغِّل الاستبدال (INSTEAD OF)",
+          "meaning": "مشغل DML يمنع تنفيذ عملية التعديل الأصلية وينفذ منطق المشغل بدلًا منها، ويصلح للجداول والـ Views.",
+          "meaningEn": "A DML trigger that cancels the triggering modification and executes the trigger logic instead; valid on both tables and views.",
+          "examNote": "يُستخدم بكثرة للسماح بالتعديل على الـ Views أو للأرشفة بدل الحذف.",
+          "examNoteEn": "Commonly used on views or to archive rows instead of deleting them.",
+          "page": 5
+        },
+        {
+          "term": "inserted & deleted Magic Tables",
+          "ar": "جدولا inserted و deleted المؤقتان",
+          "meaning": "جدولان خاصان في الذاكرة متاحان فقط داخل المشغل: inserted يحمل الصفوف الجديدة (INSERT/UPDATE) و deleted يحمل الصفوف القديمة/المحذوفة (DELETE/UPDATE).",
+          "meaningEn": "Two trigger-scoped memory tables: inserted holds rows from INSERT or new values from UPDATE, while deleted holds rows from DELETE or old values from UPDATE.",
+          "examNote": "في UPDATE يمتلئ الجدولان معًا.",
+          "examNoteEn": "Both tables are populated during an UPDATE.",
+          "page": 6
+        },
+        {
+          "term": "IF UPDATE(column_name)",
+          "ar": "فحص تعديل عمود محدد",
+          "meaning": "دالة شرطية داخل مشغل DML تعيد True إذا شملت عملية INSERT أو UPDATE العمود المحدد.",
+          "meaningEn": "A Boolean function inside a DML trigger that evaluates to True when the specified column was targeted by an INSERT or UPDATE.",
+          "examNote": "تُستخدم لمنع تعديل أعمدة حساسة مثل salary.",
+          "examNoteEn": "Used to guard sensitive columns such as salary.",
+          "page": 6
+        },
+        {
+          "term": "DDL Trigger",
+          "ar": "مشغل تعريف البيانات (DDL)",
+          "meaning": "مشغل يعمل على مستوى قاعدة البيانات أو الخادم استجابةً لأحداث CREATE أو ALTER أو DROP أو GRANT.",
+          "meaningEn": "A trigger scoped to DATABASE or SERVER that fires on CREATE, ALTER, DROP, or GRANT events.",
+          "examNote": "يمكنه استخدام ROLLBACK لمنع تغيير هيكل الجداول.",
+          "examNoteEn": "Can issue ROLLBACK to block unwanted schema modifications.",
+          "page": 10
+        }
+      ],
+      "formulas": [
+        {
+          "name": "DML Trigger General Syntax",
+          "expression": "CREATE TRIGGER trigger_name\nON table_name\n{ AFTER | FOR | INSTEAD OF } { INSERT | UPDATE | DELETE }\nAS\nBEGIN\n  IF (UPDATE(column_name))\n  BEGIN\n    -- SQL statements using inserted / deleted\n  END\nEND;",
+          "variables": "AFTER/FOR بعد الحدث؛ INSTEAD OF بدل الحدث؛ inserted و deleted جداول التغيير المؤقتة.",
+          "variablesEn": "AFTER/FOR runs post-event; INSTEAD OF replaces the event; inserted and deleted hold row snapshots.",
+          "whenToUse": "عند كتابة أي مشغل DML على جدول أو View.",
+          "whenToUseEn": "Use when authoring any DML trigger on a table or view.",
+          "page": 6
+        },
+        {
+          "name": "Validation & Rollback DML Trigger Pattern",
+          "expression": "CREATE TRIGGER tr_book_delete ON Books FOR DELETE\nAS\nBEGIN\n  IF (SELECT COUNT(*) FROM deleted) > 5\n  BEGIN\n    RAISERROR('You cannot delete more than 5 books at once', 16, 1);\n    ROLLBACK TRANSACTION;\n  END\nEND;",
+          "variables": "COUNT(*) FROM deleted يحسب عدد الصفوف المحذوفة؛ RAISERROR + ROLLBACK يلغيان العملية.",
+          "variablesEn": "COUNT(*) FROM deleted counts removed rows; RAISERROR + ROLLBACK abort the statement.",
+          "whenToUse": "عند فرض قواعد أعمال ومنع تعديلات أو حذف يتجاوز الحد المسموح.",
+          "whenToUseEn": "Use when enforcing business rules and rolling back disallowed updates or bulk deletes.",
+          "page": 8
+        },
+        {
+          "name": "DDL Trigger Syntax (ON DATABASE / ON SERVER)",
+          "expression": "CREATE TRIGGER trgNoTableChange\nON DATABASE\nFOR ALTER_TABLE\nAS\nBEGIN\n  PRINT 'Tables may not be modified';\n  ROLLBACK;\nEND;",
+          "variables": "ON DATABASE يراقب القاعدة الحالية؛ ALTER_TABLE اسم الحدث؛ ROLLBACK يمنع التعديل.",
+          "variablesEn": "ON DATABASE scopes to the current DB; ALTER_TABLE is the DDL event; ROLLBACK reverts the change.",
+          "whenToUse": "عند حماية هيكل الجداول من التعديل أو الحذف.",
+          "whenToUseEn": "Use when protecting database schema objects from unauthorized alteration or dropping.",
+          "page": 10
+        },
+        {
+          "name": "Enable, Disable, Drop & Procedure-Calling Trigger",
+          "expression": "ALTER TABLE Employee DISABLE TRIGGER trig_emp_update;\nALTER TABLE Employee ENABLE TRIGGER trig_emp_update;\nDROP TRIGGER trig_emp_update;\nCREATE OR ALTER TRIGGER trg_order_making_audit ON production.order_making AFTER INSERT\nAS BEGIN SET NOCOUNT ON; EXEC production.insert_order_audit; END;",
+          "variables": "DISABLE/ENABLE للتعطيل والتفعيل المؤقت؛ DROP للحذف؛ EXEC لتشغيل إجراء من داخل المشغل.",
+          "variablesEn": "DISABLE/ENABLE toggles trigger execution; DROP deletes it; EXEC delegates work to a stored procedure.",
+          "whenToUse": "عند إدارة دورة حياة المشغلات أو تفويض كودها لإجراءات مخزنة.",
+          "whenToUseEn": "Use when managing trigger lifecycle or delegating logic to stored procedures.",
+          "page": 13
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "AFTER (FOR) Trigger vs. INSTEAD OF Trigger",
+          "columns": [
+            "وجه المقارنة",
+            "AFTER / FOR Trigger",
+            "INSTEAD OF Trigger"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "AFTER / FOR Trigger",
+            "INSTEAD OF Trigger"
+          ],
+          "rows": [
+            [
+              "توقيت التنفيذ",
+              "يعمل بعد نجاح تنفيذ العملية (INSERT/UPDATE/DELETE)",
+              "يمنع العملية الأصلية ويعمل بدلًا منها"
+            ],
+            [
+              "العمل على الـ Views",
+              "غير مسموح (على الجداول فقط)",
+              "مسموح (يعمل على الجداول والـ Views)"
+            ],
+            [
+              "آلية الإلغاء",
+              "يحتاج ROLLBACK TRANSACTION للتراجع عن العملية",
+              "العملية الأصلية لم تُنفذ أصلًا إلا إذا نفذها المشغل"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Execution Timing",
+              "Fires after the DML statement completes",
+              "Prevents the original DML action and executes instead"
+            ],
+            [
+              "Supported on Views",
+              "No (tables only)",
+              "Yes (both tables and views)"
+            ],
+            [
+              "Reversal Behavior",
+              "Requires ROLLBACK TRANSACTION to undo the already-applied change",
+              "Original change never runs unless explicitly performed inside the trigger"
+            ]
+          ]
+        },
+        {
+          "title": "DML Triggers vs. DDL Triggers vs. Logon Triggers",
+          "columns": [
+            "النوع",
+            "نطاق التعريف (ON)",
+            "الأحداث المستهدفة"
+          ],
+          "columnsEn": [
+            "Trigger Type",
+            "Scope (ON Clause)",
+            "Target Events"
+          ],
+          "rows": [
+            [
+              "DML Trigger",
+              "ON table_name (أو view_name لـ INSTEAD OF)",
+              "INSERT, UPDATE, DELETE"
+            ],
+            [
+              "DDL Trigger",
+              "ON DATABASE أو ON SERVER",
+              "CREATE, ALTER, DROP, GRANT"
+            ],
+            [
+              "Logon Trigger",
+              "ON ALL SERVER",
+              "LOGON (التدقيق والتحكم في جلسات الدخول)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "DML Trigger",
+              "ON table_name (or view_name for INSTEAD OF)",
+              "INSERT, UPDATE, DELETE"
+            ],
+            [
+              "DDL Trigger",
+              "ON DATABASE or ON SERVER",
+              "CREATE, ALTER, DROP, GRANT"
+            ],
+            [
+              "Logon Trigger",
+              "ON ALL SERVER",
+              "LOGON (auditing and controlling login sessions)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-sql-summary",
+      "category": "section",
+      "order": 106,
+      "track": null,
+      "shortLabel": "ملخص العملي",
+      "shortLabelEn": "SQL Summary",
+      "lectureNumbers": [],
+      "questionIdPrefixes": [],
+      "label": "SQL Practical Summary — Complete Lab Cheat Sheet",
+      "labelAr": "ملخص العملي الشامل: مراجعة أكواد SQL و T-SQL والأمان والمعاملات",
+      "sources": [
+        {
+          "fileId": "database-ii-practical-sql-summary",
+          "title": "ملخص أكواد العملي (SQL Practical Summary)",
+          "kind": "section",
+          "lecture": null,
+          "sha256": "2ae3d1533bc334ce8ff046b890aaf148f140cb4360777e3672ba6f468ce17984"
+        }
+      ],
+      "overviewAr": "يمثل هذا الملخص المرجع التنفيذي السريع لكل أكواد العملي في مقرر قواعد البيانات 2: من إدارة قواعد البيانات وهيكلة الجداول والقيود و DML، مرورًا بأشكال الـ 7 Joins والاستعلامات المتداخلة، وبرمجة T-SQL (المتغيرات، IF...ELSE، WHILE، CASE) والدوال الثلاث والإجراءات المخزنة والـ Triggers، وصولًا إلى موضوعي الأمان في SQL Server (Logins, Users, GRANT/REVOKE/DENY, Roles, Schemas, System Views) وإدارة المعاملات (Auto-commit, Implicit, Explicit, @@ERROR, Isolation Levels).",
+      "overviewEn": "This practical summary serves as the complete quick-reference cheat sheet for Database II labs: database management, DDL/constraints, DML, the 7 SQL Join forms and subqueries, T-SQL control flow, all 3 UDF types, Stored Procedures, and Triggers, plus SQL Server Security (Logins, Users, GRANT/REVOKE/DENY, Roles, Schemas, System Views) and Transactions (Auto-commit, Implicit, Explicit, @@ERROR error handling, and Isolation Levels).",
+      "sections": [
+        {
+          "id": "summary-ddl-dml-joins-subqueries",
+          "heading": "DDL, Constraints, DML, Aggregates, 7 Joins & Subqueries",
+          "headingAr": "ملخص DDL والقيود و DML وأشكال الربط السبعة والاستعلامات المتداخلة",
+          "pages": "1–5",
+          "sourceFileId": "database-ii-practical-sql-summary",
+          "summaryAr": "يلخص القسم الأول أوامر إدارة القواعد (CREATE/DROP DATABASE) وتعديل الجداول والقيود (ALTER TABLE ADD/DROP CONSTRAINT, PRIMARY KEY, FOREIGN KEY, sp_rename)، والقيود الستة، وأوامر INSERT/UPDATE/DELETE، و SELECT/LIKE/ORDER BY/GROUP BY/HAVING، ثم الاستعلامات المتداخلة وأشكال الـ Joins السبعة شاملةً الربط الداخلي والخارجي واستبعاد التقاطعات بـ IS NULL.",
+          "summaryEn": "Part 1 consolidates database management (CREATE/DROP DATABASE), table alteration and renaming (ALTER TABLE ADD/DROP CONSTRAINT, PK/FK, sp_rename), the 6 constraints, INSERT/UPDATE/DELETE, SELECT/LIKE/ORDER BY/GROUP BY/HAVING, nested subqueries, and the 7 SQL Join patterns including outer joins and IS NULL anti-joins.",
+          "points": [
+            "تعديل القيود عبر ALTER TABLE: ADD CONSTRAINT / DROP CONSTRAINT / ADD PRIMARY KEY / DROP PRIMARY KEY / ADD FOREIGN KEY.",
+            "قواعد التجميع: لا يمكن دمج عمود غير مجمَّع مع دالة تجميع دون GROUP BY، و HAVING تصفّي المجموعات بعد GROUP BY عكس WHERE التي تصفّي الصفوف.",
+            "أشكال الـ 7 Joins: LEFT JOIN، و LEFT JOIN (A فقط عبر WHERE B.Key IS NULL)، و INNER JOIN، و RIGHT JOIN، و RIGHT JOIN (B فقط عبر WHERE A.Key IS NULL)، و FULL OUTER JOIN، والاختلاف المتناظر (WHERE A.Key IS NULL OR B.Key IS NULL)."
+          ],
+          "pointsEn": [
+            "Altering constraints via ALTER TABLE: ADD CONSTRAINT / DROP CONSTRAINT / ADD PRIMARY KEY / DROP PRIMARY KEY / ADD FOREIGN KEY.",
+            "Grouping rule: non-aggregated columns cannot appear with aggregates without GROUP BY; HAVING filters groups after GROUP BY whereas WHERE filters rows.",
+            "The 7 Join forms: LEFT JOIN, LEFT JOIN (A only via WHERE B.Key IS NULL), INNER JOIN, RIGHT JOIN, RIGHT JOIN (B only via WHERE A.Key IS NULL), FULL OUTER JOIN, and symmetric difference (WHERE A.Key IS NULL OR B.Key IS NULL)."
+          ],
+          "examTrap": "عند سؤالك عن استخراج الصفوف الموجودة في الجدول A وغير الموجودة في B: استخدم LEFT JOIN مع شرط WHERE B.Key IS NULL.",
+          "examTrapEn": "To retrieve rows present in table A that have no match in table B, use LEFT JOIN ... WHERE B.Key IS NULL.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "summary-tsql-control-flow",
+          "heading": "T-SQL Control Flow: Variables, IF..ELSE, WHILE & CASE",
+          "headingAr": "ملخص التحكم البرمجي في T-SQL: المتغيرات والشروط والحلقات و CASE",
+          "pages": "3, 6–8",
+          "sourceFileId": "database-ii-practical-sql-summary",
+          "summaryAr": "يجمع كل أنماط التحكم البرمجي في T-SQL: تعريف وتعيين المتغيرات المحلية بـ DECLARE و SET و SELECT، جمل IF / ELSE IF / ELSE مع BEGIN...END و IF EXISTS، حلقات WHILE مع BREAK و CONTINUE، وصيغتي Simple CASE و Searched CASE.",
+          "summaryEn": "Consolidates all T-SQL control-flow patterns: local variable declaration and assignment via DECLARE, SET, and SELECT; IF / ELSE IF / ELSE with BEGIN...END and IF EXISTS; WHILE loops with BREAK and CONTINUE; and both Simple and Searched CASE expressions.",
+          "points": [
+            "تعريف المتغيرات وتخصيصها: DECLARE @Count INT; SET @Count = 1; أو SELECT @ROWCNT = (SELECT COUNT(*) FROM employee);.",
+            "الكتل الشرطية: IF EXISTS(SELECT * FROM ...) BEGIN ... END ELSE BEGIN ... END، واستخدام db_name() للتحقق من قاعدة البيانات الحالية.",
+            "حلقة WHILE مع BREAK للخروج الفوري و CONTINUE لتخطي بقية الدورة الحالية، و Simple مقابل Searched CASE WHEN ... THEN ... ELSE ... END."
+          ],
+          "pointsEn": [
+            "Variables: DECLARE @Count INT; SET @Count = 1; or SELECT @ROWCNT = (SELECT COUNT(*) FROM employee);.",
+            "Conditional blocks: IF EXISTS(SELECT * FROM ...) BEGIN ... END ELSE BEGIN ... END, and db_name() environment checks.",
+            "WHILE loops with BREAK (exit) and CONTINUE (restart iteration), plus Simple vs. Searched CASE WHEN ... THEN ... ELSE ... END."
+          ],
+          "examTrap": "راجع صيغة Searched CASE جيدًا: لا يُكتب اسم العمود بعد كلمة CASE مباشرة، بل يُكتب الشرط كاملًا بعد كل WHEN (مثل WHEN Qualification = 'Bsc').",
+          "examTrapEn": "Verify Searched CASE syntax carefully: no expression follows CASE directly; each WHEN carries a full Boolean condition (e.g., WHEN Qualification = 'Bsc').",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "summary-udfs-procedures-triggers",
+          "heading": "UDFs, Stored Procedures & Triggers Reference",
+          "headingAr": "ملخص الدوال والإجراءات المخزنة والمشغلات",
+          "pages": "8–16",
+          "sourceFileId": "database-ii-practical-sql-summary",
+          "summaryAr": "مرجع سريع لصيغ الدوال الثلاث (Scalar و Inline TVF و MSTVF)، وأوامر CREATE/ALTER/DROP/EXEC للإجراءات المخزنة مع جدول مقارنة بينها وبين الدوال، ومشغلات DML (AFTER/FOR و INSTEAD OF و inserted/deleted و IF UPDATE) ومشغلات DDL (ON DATABASE/SERVER) و Logon Triggers (ON ALL SERVER FOR LOGON) وتعطيلها واستدعاء الإجراءات من داخلها.",
+          "summaryEn": "Quick reference for all 3 UDF types (Scalar, Inline TVF, MSTVF), Stored Procedure CREATE/ALTER/DROP/EXEC syntax with its comparison against functions, DML triggers (AFTER/FOR, INSTEAD OF, inserted/deleted, IF UPDATE), DDL triggers (ON DATABASE/SERVER), Logon triggers (ON ALL SERVER FOR LOGON), trigger toggling, and procedure calls from triggers.",
+          "points": [
+            "الـ UDFs الثلاث: Scalar (قيمة واحدة، read-only)، Inline TVF (جملة SELECT واحدة)، MSTVF (تملأ @table_variable بعدة جمل وتنتهي بـ RETURN;).",
+            "الإجراءات المخزنة: تحفظ Execution Plan في الـ Cache عند أول تشغيل، تعدّل حالة القاعدة، ولا تُستدعى داخل SELECT ولا تُربط بـ JOIN.",
+            "المشغلات: AFTER على الجداول فقط، INSTEAD OF يعمل على Views أيضًا (مثل الأرشفة في Employee_Archive)، و Logon Trigger على ALL SERVER FOR LOGON قد يقفل الخادم على الجميع إذا احتوى خطأً."
+          ],
+          "pointsEn": [
+            "The 3 UDFs: Scalar (single value, read-only), Inline TVF (single SELECT), MSTVF (populates @table_variable with multiple statements, ends with bare RETURN;).",
+            "Stored Procedures: cache execution plans on first run, can modify DB state, and cannot be called in SELECT or joined.",
+            "Triggers: AFTER works on tables only; INSTEAD OF works on views too (e.g., archiving into Employee_Archive); Logon triggers on ALL SERVER FOR LOGON can lock out every user if buggy."
+          ],
+          "examTrap": "احذر عند كتابة Logon Trigger على الخادم (ON ALL SERVER FOR LOGON): أي خطأ منطقي أو ROLLBACK غير مشروط فيه قد يمنع كل المستخدمين — بمن فيهم أنت — من تسجيل الدخول!",
+          "examTrapEn": "Use extreme caution with Logon Triggers (ON ALL SERVER FOR LOGON): any bug or unconditional error can lock everyone—including the administrator—out of the server.",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "summary-sql-server-security",
+          "heading": "SQL Server Security: Logins, Users, GRANT/REVOKE/DENY, Roles & Schemas",
+          "headingAr": "أمان SQL Server: Logins و Users والصلاحيات والأدوار والمخططات",
+          "pages": "16–18",
+          "sourceFileId": "database-ii-practical-sql-summary",
+          "summaryAr": "ينقسم أمان SQL Server إلى 3 مستويات: مستوى الخادم (Logins)، ومستوى قاعدة البيانات (Users و Schemas)، ومستوى المخطط (Tables و Views). يُنشأ الـ Login أولًا على الخادم ثم يُربط به Database User مع DEFAULT_SCHEMA، وتُدار الصلاحيات عبر GRANT (مع إمكانية WITH GRANT OPTION) و REVOKE و DENY، وتُجمع عبر Roles (مثل db_datareader و db_owner)، وتُنقل الجداول بين المخططات بـ ALTER SCHEMA ... TRANSFER.",
+          "summaryEn": "SQL Server security operates across 3 scopes: Server level (Logins), Database level (Users and Schemas), and Schema level (Tables and Views). A server Login is mapped to a Database User with DEFAULT_SCHEMA; permissions are managed via GRANT (optionally WITH GRANT OPTION), REVOKE, and DENY; Roles group permissions (including fixed roles like db_datareader and db_owner); and schemas organize and transfer tables via ALTER SCHEMA ... TRANSFER.",
+          "points": [
+            "مستوى الخادم (Logins): CREATE LOGIN [Name] WITH PASSWORD = '...'; و ALTER LOGIN / DROP LOGIN (بدون Login لا يستطيع الـ User رؤية الجداول).",
+            "مستوى القاعدة (Users): CREATE USER [UserName] FOR LOGIN [LoginName] WITH DEFAULT_SCHEMA = [dbo];.",
+            "الصلاحيات: GRANT يمنح الإذن (ومع WITH GRANT OPTION يسمح للمستفيد بمنحه لغيره)، REVOKE يسحب الإذن، و DENY يمنع الإذن بشكل قاطع حتى لو مُنح عبر Role.",
+            "الأدوار والمخططات: CREATE ROLE [Librarian]; و ALTER ROLE ... ADD/DROP MEMBER؛ الأدوار الثابتة db_datareader و db_owner؛ نقل جدول للمخطط بـ ALTER SCHEMA [Lib] TRANSFER [dbo].[Books]؛ وعروض النظام sys.server_principals و sys.database_principals."
+          ],
+          "pointsEn": [
+            "Server level (Logins): CREATE LOGIN [Name] WITH PASSWORD = '...'; along with ALTER LOGIN / DROP LOGIN (a database User without a Login cannot access tables).",
+            "Database level (Users): CREATE USER [UserName] FOR LOGIN [LoginName] WITH DEFAULT_SCHEMA = [dbo];.",
+            "Permissions: GRANT gives access (WITH GRANT OPTION lets the grantee pass it on), REVOKE removes a granted permission, and DENY explicitly blocks access even if inherited via a Role.",
+            "Roles & Schemas: CREATE ROLE / ALTER ROLE ADD|DROP MEMBER; fixed roles db_datareader and db_owner; moving objects via ALTER SCHEMA ... TRANSFER; and inspecting principals via sys.server_principals and sys.database_principals."
+          ],
+          "examTrap": "تذكّر الفرق بين REVOKE و DENY: REVOKE تلغي الإذن المباشر فقط (فقد يرث المستخدم الصلاحية من Role)، بينما DENY تمنع الصلاحية نهائيًا وتتغلب على أي GRANT أو Role! كما يبحث SQL Server افتراضيًا في [dbo] إذا أُهمل اسم الـ Schema.",
+          "examTrapEn": "Distinguish REVOKE vs. DENY: REVOKE only removes a direct grant (so a user may still inherit access from a Role), whereas DENY overrides all grants and Roles to block access outright! Also, omitted schema prefixes default to [dbo].",
+          "linkedQuestionIds": []
+        },
+        {
+          "id": "summary-transactions-and-isolation",
+          "heading": "Transactions: Modes, @@ERROR Handling & Isolation Levels",
+          "headingAr": "المعاملات: أنماط التشغيل ومعالجة الأخطاء بـ @@ERROR ومستويات العزل",
+          "pages": "19–20",
+          "sourceFileId": "database-ii-practical-sql-summary",
+          "summaryAr": "تعمل المعاملات في SQL Server بثلاثة أنماط: Auto-commit (الافتراضي حيث كل جملة معاملة مستقلة)، و Implicit (تُفعَّل بـ SET IMPLICIT_TRANSACTIONS ON وتفتح معاملة تلقائيًا تنتظر COMMIT أو ROLLBACK يدويًا)، و Explicit (تُحدَّد يدويًا بـ BEGIN TRANSACTION ... COMMIT/ROLLBACK). داخل الإجراءات المخزنة نتحقق من @@ERROR <> 0 للتراجع أو الاعتماد، كما نضبط العزل بين READ UNCOMMITTED و READ COMMITTED.",
+          "summaryEn": "SQL Server supports three transaction modes: Auto-commit (default, committing each statement immediately), Implicit (SET IMPLICIT_TRANSACTIONS ON, auto-starting a transaction on DML until manual COMMIT or ROLLBACK), and Explicit (manually bounded by BEGIN TRANSACTION ... COMMIT/ROLLBACK). Stored procedures pair BEGIN TRANSACTION with IF (@@ERROR <> 0) for rollback/commit, and isolation levels such as READ UNCOMMITTED vs. READ COMMITTED control dirty-read visibility.",
+          "points": [
+            "الأنماط الثلاثة: Auto-commit (الافتراضي)، Implicit عبر SET IMPLICIT_TRANSACTIONS ON، و Explicit عبر BEGIN TRANSACTION T1 ... COMMIT/ROLLBACK TRANSACTION T1.",
+            "معالجة الأخطاء في الإجراءات: بعد تنفيذ جمل UPDATE متتالية نفحص IF (@@ERROR <> 0) لننفّذ ROLLBACK TRANSACTION T1 وإلا COMMIT TRANSACTION T1.",
+            "SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED: أقل حماية، يسمح بقراءة بيانات غير معتمدة (Dirty Reads).",
+            "SET TRANSACTION ISOLATION LEVEL READ COMMITTED: أكثر أمانًا، يمنع قراءة البيانات غير المعتمدة (يمنع Dirty Reads)."
+          ],
+          "pointsEn": [
+            "Three modes: Auto-commit (default), Implicit via SET IMPLICIT_TRANSACTIONS ON, and Explicit via BEGIN TRANSACTION T1 ... COMMIT/ROLLBACK TRANSACTION T1.",
+            "Error checking inside procedures: after sequential UPDATE statements, check IF (@@ERROR <> 0) to run ROLLBACK TRANSACTION T1, otherwise COMMIT TRANSACTION T1.",
+            "SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED: lowest protection, permits dirty reads of uncommitted data.",
+            "SET TRANSACTION ISOLATION LEVEL READ COMMITTED: safer level that prevents reading uncommitted data (prevents dirty reads)."
+          ],
+          "examTrap": "قيمة @@ERROR تساوي 0 عند نجاح آخر جملة T-SQL ولا تساوي 0 عند حدوث خطأ؛ لذا يجب فحص @@ERROR <> 0 للقيام بـ ROLLBACK، والاعتماد (COMMIT) فقط عند بقائه 0.",
+          "examTrapEn": "@@ERROR equals 0 when the preceding T-SQL statement succeeded and non-zero when an error occurred; always check IF (@@ERROR <> 0) to trigger ROLLBACK.",
+          "linkedQuestionIds": []
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Login vs. Database User",
+          "ar": "تسجيل الدخول على الخادم مقابل مستخدم قاعدة البيانات",
+          "meaning": "الـ Login كائن على مستوى الخادم للمصادقة (Authentication)، بينما الـ User كائن على مستوى قاعدة بيانات محددة مرتبط بـ Login لتحديد الصلاحيات بداخلها.",
+          "meaningEn": "A Login is a server-level principal for authentication, whereas a Database User is a database-level principal mapped to a Login for in-database authorization.",
+          "examNote": "بدون Login لا يستطيع الـ User رؤية الجداول.",
+          "examNoteEn": "Without a linked Login, a User cannot access tables.",
+          "page": 16
+        },
+        {
+          "term": "GRANT vs. REVOKE vs. DENY",
+          "ar": "أوامر الصلاحيات (GRANT و REVOKE و DENY)",
+          "meaning": "GRANT يمنح الصلاحية، و REVOKE يسحب الصلاحية الممنوحة سابقًا، و DENY يمنع الصلاحية صراحةً ويتغلب حتى على صلاحيات الـ Roles.",
+          "meaningEn": "GRANT assigns a permission, REVOKE removes a previously granted permission, and DENY explicitly blocks a permission even if granted via a Role.",
+          "examNote": "DENY أقوى من أي GRANT موروث من Role.",
+          "examNoteEn": "DENY overrides grants inherited from Roles.",
+          "page": 17
+        },
+        {
+          "term": "WITH GRANT OPTION",
+          "ar": "خيار تفويض المنح",
+          "meaning": "خيار يُضاف لأمر GRANT يسمح للمستخدم الحاصل على الصلاحية بمنح نفس الصلاحية لمستخدمين آخرين.",
+          "meaningEn": "A GRANT option that permits the recipient user to grant the same permission onward to other users.",
+          "examNote": "يُكتب في نهاية جملة GRANT.",
+          "examNoteEn": "Appended at the end of a GRANT statement.",
+          "page": 18
+        },
+        {
+          "term": "Schema & Default [dbo]",
+          "ar": "المخطط والمخطط الافتراضي [dbo]",
+          "meaning": "حاوية منطقية داخل قاعدة البيانات تضم الجداول والـ Views؛ وعند إهمال اسم المخطط يبحث SQL Server تلقائيًا في [dbo].",
+          "meaningEn": "A logical container inside a database holding tables and views; when no schema prefix is given, SQL Server searches [dbo] by default.",
+          "examNote": "يُنقل الجدول بين المخططات بـ ALTER SCHEMA ... TRANSFER.",
+          "examNoteEn": "Objects move across schemas via ALTER SCHEMA ... TRANSFER.",
+          "page": 18
+        },
+        {
+          "term": "sys.server_principals & sys.database_principals",
+          "ar": "عروض النظام للأمان",
+          "meaning": "عروض نظام (System Views) في SQL Server للاستعلام عن قائمة الـ Logins على مستوى الخادم وقائمة الـ Users والأدوار داخل قاعدة البيانات.",
+          "meaningEn": "SQL Server system catalog views for inspecting server-level logins and database-level users/roles respectively.",
+          "examNote": "تُستعلم بـ SELECT * FROM sys.server_principals.",
+          "examNoteEn": "Queried via SELECT * FROM sys.server_principals.",
+          "page": 18
+        },
+        {
+          "term": "Auto-commit vs. Implicit vs. Explicit Mode",
+          "ar": "أنماط المعاملات الثلاثة",
+          "meaning": "Auto-commit يعتمد كل أمر فورًا، Implicit يبدأ معاملة تلقائيًا بـ SET IMPLICIT_TRANSACTIONS ON، و Explicit يحدّد المعاملة يدويًا بـ BEGIN/COMMIT/ROLLBACK TRANSACTION.",
+          "meaningEn": "Auto-commit commits each statement immediately; Implicit starts a transaction automatically under SET IMPLICIT_TRANSACTIONS ON; Explicit manually brackets work with BEGIN/COMMIT/ROLLBACK TRANSACTION.",
+          "examNote": "الوضع الافتراضي في SQL Server هو Auto-commit.",
+          "examNoteEn": "SQL Server's default mode is Auto-commit.",
+          "page": 19
+        },
+        {
+          "term": "READ UNCOMMITTED vs. READ COMMITTED",
+          "ar": "مستويا العزل READ UNCOMMITTED و READ COMMITTED",
+          "meaning": "READ UNCOMMITTED أقل مستوى حماية ويسمح بقراءة بيانات غير معتمدة (Dirty Reads)، بينما READ COMMITTED يمنع قراءة البيانات غير المعتمدة.",
+          "meaningEn": "READ UNCOMMITTED provides the weakest isolation and allows dirty reads of uncommitted data, whereas READ COMMITTED prevents reading uncommitted data.",
+          "examNote": "يُضبطان بأمر SET TRANSACTION ISOLATION LEVEL.",
+          "examNoteEn": "Set via SET TRANSACTION ISOLATION LEVEL.",
+          "page": 20
+        }
+      ],
+      "formulas": [
+        {
+          "name": "7 SQL Join Patterns (Including Anti-Joins)",
+          "expression": "1. INNER JOIN: FROM A INNER JOIN B ON A.k = B.k\n2. LEFT JOIN: FROM A LEFT JOIN B ON A.k = B.k\n3. LEFT Anti-Join (A only): FROM A LEFT JOIN B ON A.k = B.k WHERE B.k IS NULL\n4. RIGHT JOIN: FROM A RIGHT JOIN B ON A.k = B.k\n5. RIGHT Anti-Join (B only): FROM A RIGHT JOIN B ON A.k = B.k WHERE A.k IS NULL\n6. FULL OUTER JOIN: FROM A FULL OUTER JOIN B ON A.k = B.k\n7. Symmetric Difference: FROM A FULL OUTER JOIN B ON A.k = B.k WHERE A.k IS NULL OR B.k IS NULL",
+          "variables": "A و B الجدولان؛ k مفتاح الربط؛ شرط IS NULL يعزل الصفوف غير المتطابقة.",
+          "variablesEn": "A and B are joined tables; k is the join key; IS NULL isolates unmatched rows.",
+          "whenToUse": "عند كتابة استعلامات الربط بكافة أشكالها السبعة من الرسم البياني للـ Joins.",
+          "whenToUseEn": "Use when writing any of the 7 standard SQL Join and anti-join queries.",
+          "page": 5
+        },
+        {
+          "name": "Server Login, Database User & Role Syntax",
+          "expression": "CREATE LOGIN [LoginName] WITH PASSWORD = 'YourPassword123';\nCREATE USER [UserName] FOR LOGIN [LoginName] WITH DEFAULT_SCHEMA = [dbo];\nCREATE ROLE [Librarian];\nALTER ROLE [Librarian] ADD MEMBER [UserName];",
+          "variables": "Login على مستوى الخادم؛ User و Role على مستوى قاعدة البيانات.",
+          "variablesEn": "Login is server-scoped; User and Role are database-scoped.",
+          "whenToUse": "عند إنشاء حسابات الوصول وربط المستخدمين بالأدوار.",
+          "whenToUseEn": "Use when provisioning logins, database users, and role memberships.",
+          "page": 17
+        },
+        {
+          "name": "GRANT, REVOKE, DENY & Schema Transfer Syntax",
+          "expression": "GRANT SELECT, INSERT ON [TableName] TO [UserName] WITH GRANT OPTION;\nREVOKE SELECT ON [TableName] FROM [UserName];\nDENY DELETE ON [TableName] TO [UserName];\nCREATE SCHEMA [Library_Resources] AUTHORIZATION [UserName];\nALTER SCHEMA [Library_Resources] TRANSFER [dbo].[Books];",
+          "variables": "GRANT/REVOKE/DENY تدير الصلاحيات؛ ALTER SCHEMA تنقل الجدول لمخطط آخر.",
+          "variablesEn": "GRANT/REVOKE/DENY control object permissions; ALTER SCHEMA moves tables across schemas.",
+          "whenToUse": "عند إدارة صلاحيات الجداول وتنظيم المخططات.",
+          "whenToUseEn": "Use when assigning or blocking table permissions and organizing schemas.",
+          "page": 18
+        },
+        {
+          "name": "Explicit Transaction with @@ERROR Check inside Procedure",
+          "expression": "CREATE PROCEDURE changeval (@oldstid INT, @newstid INT, @oldDnum INT, @newDnum INT)\nAS\nBEGIN\n  BEGIN TRANSACTION T1;\n  UPDATE student SET stid = @newstid WHERE stid = @oldstid;\n  UPDATE department SET dnum = @newDnum WHERE dnum = @oldDnum;\n  IF (@@ERROR <> 0)\n    BEGIN ROLLBACK TRANSACTION T1; PRINT 'Error occurred, rolled back'; END\n  ELSE\n    BEGIN COMMIT TRANSACTION T1; PRINT 'Updated successfully'; END\nEND;",
+          "variables": "T1 اسم المعاملة؛ @@ERROR يتحقق من نجاح التعديلات قبل COMMIT أو التراجع بـ ROLLBACK.",
+          "variablesEn": "T1 is the transaction name; @@ERROR validates updates before COMMIT or ROLLBACK.",
+          "whenToUse": "عند تنفيذ تحديثات مترابطة تتطلب الذرية (النجاح معًا أو التراجع معًا).",
+          "whenToUseEn": "Use when coordinating multi-table updates requiring all-or-nothing atomicity.",
+          "page": 20
+        },
+        {
+          "name": "Transaction Modes & Isolation Level Statements",
+          "expression": "SET IMPLICIT_TRANSACTIONS ON;\nBEGIN TRANSACTION T1;\nCOMMIT TRANSACTION T1; -- or ROLLBACK TRANSACTION T1;\nSET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;\nSET TRANSACTION ISOLATION LEVEL READ COMMITTED;",
+          "variables": "تبديل نمط المعاملة الضمني والصريح وضبط مستوى العزل.",
+          "variablesEn": "Configures implicit/explicit transaction behavior and transaction isolation level.",
+          "whenToUse": "عند التحكم في بداية المعاملة وإغلاقها ومنع القراءة القذرة (Dirty Reads).",
+          "whenToUseEn": "Use when controlling transaction boundaries and dirty-read protection.",
+          "page": 20
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Auto-commit vs. Implicit vs. Explicit Transaction Modes",
+          "columns": [
+            "النمط",
+            "كيفية بدء المعاملة",
+            "كيفية الإغلاق (Commit / Rollback)"
+          ],
+          "columnsEn": [
+            "Mode",
+            "How Transaction Starts",
+            "How Transaction Ends"
+          ],
+          "rows": [
+            [
+              "Auto-commit (الافتراضي)",
+              "كل أمر SQL يُعد معاملة مستقلة تلقائيًا",
+              "يُعتمد (Commit) تلقائيًا فور نجاح الأمر"
+            ],
+            [
+              "Implicit (SET IMPLICIT_TRANSACTIONS ON)",
+              "يبدأ تلقائيًا عند تنفيذ أوامر مثل INSERT/UPDATE",
+              "يتطلب كتابة COMMIT أو ROLLBACK يدويًا"
+            ],
+            [
+              "Explicit",
+              "يبدأ يدويًا بأمر BEGIN TRANSACTION",
+              "يتطلب COMMIT TRANSACTION أو ROLLBACK TRANSACTION يدويًا"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Auto-commit (Default)",
+              "Each SQL statement automatically starts its own transaction",
+              "Commits automatically as soon as the statement succeeds"
+            ],
+            [
+              "Implicit (SET IMPLICIT_TRANSACTIONS ON)",
+              "Starts automatically on statements such as INSERT or UPDATE",
+              "Requires manual COMMIT or ROLLBACK"
+            ],
+            [
+              "Explicit",
+              "Started manually with BEGIN TRANSACTION",
+              "Requires manual COMMIT TRANSACTION or ROLLBACK TRANSACTION"
+            ]
+          ]
+        },
+        {
+          "title": "GRANT vs. REVOKE vs. DENY",
+          "columns": [
+            "الأمر",
+            "التأثير على الصلاحية المباشرة",
+            "التأثير عند وجود Role مانح"
+          ],
+          "columnsEn": [
+            "Command",
+            "Direct Permission Effect",
+            "Effect with Inherited Role Grant"
+          ],
+          "rows": [
+            [
+              "GRANT",
+              "يمنح المستخدم الصلاحية المطلوبة",
+              "يعمل مع صلاحيات الـ Role (ويمكن إضافة WITH GRANT OPTION)"
+            ],
+            [
+              "REVOKE",
+              "يلغي الصلاحية الممنوحة سابقًا",
+              "قد يظل المستخدم يملك الصلاحية إذا ورثها من Role"
+            ],
+            [
+              "DENY",
+              "يمنع الصلاحية صراحةً",
+              "يحجب الصلاحية تمامًا حتى لو كان المستخدم عضوًا في Role مانح"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "GRANT",
+              "Grants the specified permission to the user",
+              "Combines with Role permissions (supports WITH GRANT OPTION)"
+            ],
+            [
+              "REVOKE",
+              "Removes a previously granted permission",
+              "User may still retain access if inherited through a Role"
+            ],
+            [
+              "DENY",
+              "Explicitly forbids the permission",
+              "Blocks access completely even if inherited from a Role"
+            ]
+          ]
+        },
+        {
+          "title": "SQL Server Security Scopes (Server vs. Database vs. Schema)",
+          "columns": [
+            "المستوى (Scope)",
+            "الكائنات الأساسية",
+            "أوامر أو عروض مرتبطة"
+          ],
+          "columnsEn": [
+            "Security Scope",
+            "Core Objects",
+            "Related Commands / System Views"
+          ],
+          "rows": [
+            [
+              "Server Level",
+              "Logins",
+              "CREATE/ALTER/DROP LOGIN, sys.server_principals"
+            ],
+            [
+              "Database Level",
+              "Users, Roles, Schemas",
+              "CREATE USER FOR LOGIN, CREATE ROLE, sys.database_principals"
+            ],
+            [
+              "Schema Level",
+              "Tables, Views",
+              "CREATE/ALTER SCHEMA ... TRANSFER, GRANT/REVOKE/DENY ON [Table]"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Server Level",
+              "Logins",
+              "CREATE/ALTER/DROP LOGIN, sys.server_principals"
+            ],
+            [
+              "Database Level",
+              "Users, Roles, Schemas",
+              "CREATE USER FOR LOGIN, CREATE ROLE, sys.database_principals"
+            ],
+            [
+              "Schema Level",
+              "Tables, Views",
+              "CREATE/ALTER SCHEMA ... TRANSFER, GRANT/REVOKE/DENY ON [Table]"
             ]
           ]
         }

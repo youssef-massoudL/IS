@@ -1,7 +1,7 @@
 {
   "version": 1,
   "subjectId": "system-analysis",
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-09",
   "ignoredSourceIds": [
     "system-analysis-logical-design-is312p-solved-exams-1",
     "previous-exam-questions-first-5-lectures-midterm-youssef-nageh",
@@ -57,6 +57,33 @@
         "lec-10",
         "lec-11",
         "lec-12"
+      ]
+    },
+    {
+      "id": "sections-all",
+      "category": "section",
+      "label": "كل السكاشن والعملي (Lab 1–8)",
+      "labelEn": "All Sections & Labs (Lab 1–8)",
+      "unitIds": [
+        "lab-01",
+        "lab-02",
+        "lab-03",
+        "lab-04",
+        "lab-05",
+        "lab-07",
+        "lab-08"
+      ]
+    },
+    {
+      "id": "sections-uml",
+      "category": "section",
+      "label": "مخططات UML العملية (Use Case, Activity, Sequence, Class)",
+      "labelEn": "UML Diagrams Labs (Lab 3, 4, 5, 7)",
+      "unitIds": [
+        "lab-03",
+        "lab-04",
+        "lab-05",
+        "lab-07"
       ]
     }
   ],
@@ -4366,6 +4393,2436 @@
               "Activity Diagram",
               "Dynamic",
               "Models workflow actions and decisions like a horizontal flowchart (Actions + Decision diamonds)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-01",
+      "category": "section",
+      "order": 101,
+      "track": null,
+      "shortLabel": "سكشن 1",
+      "shortLabelEn": "Lab 01",
+      "lectureNumbers": [],
+      "questionIdPrefixes": [],
+      "label": "Lab 01 — Introduction to System Analysis & SDLC",
+      "labelAr": "السكشن الأول: مقدمة تحليل النظم ودورة حياة تطوير النظم (SDLC)",
+      "sources": [
+        {
+          "fileId": "system-analysis-lab-01",
+          "title": "سكشن 1 — System Analysis Lab 01",
+          "kind": "section",
+          "lecture": null,
+          "sha256": "089673aa85e78bc1e262da0fd51debeb8983d4bfe36619f87387481a20985f01"
+        }
+      ],
+      "overviewAr": "مدخل عملي لمفاهيم تحليل وتصميم النظم: الفرق الجوهري بين System Analysis (ماذا نريد؟ What?) و System Design (كيف ننفذه؟ How?)، والتمييز بين Method و Methodology، ثم استعراض مناهج التطوير الثلاثة الأشهر (Structured Analysis و Object-Oriented Analysis و Agile Development)، وأخيرًا تفصيل مراحل دورة حياة تطوير النظم الخمس (SDLC Phases) ومخرجات كل مرحلة.",
+      "overviewEn": "A practical introduction to systems analysis and design: distinguishing System Analysis (\"What?\") from System Design (\"How?\"), differentiating Method from Methodology, surveying the three major development approaches (Structured Analysis, Object-Oriented Analysis, and Agile Development), and detailing the five SDLC phases and their deliverables.",
+      "sections": [
+        {
+          "id": "sa-vs-sd-and-methods",
+          "heading": "System Analysis vs. System Design & Development Methods",
+          "headingAr": "الفرق بين تحليل النظم وتصميمها ومناهج التطوير",
+          "pages": "3–9",
+          "sourceFileId": "system-analysis-lab-01",
+          "summaryAr": "نظام المعلومات (Information System) يدمج بين تكنولوجيا المعلومات (IT) والأفراد (People) والبيانات (Data) لدعم متطلبات الأعمال. يركز System Analysis على فهم وتحديد ما يجب أن ينجزه النظام الجديد (What is required)، بينما يشرح System Design بالتفصيل كيف سيتم تنفيذ النظام فعليًا (How it will operate). ولتطوير النظم نختار من بين ثلاث طرق رئيسية: Structured Analysis (التقليدية المعتمدة على العمليات)، و Object-Oriented Analysis (الحديثة المعتمدة على الكائنات)، و Agile Methods (التكيفية السريعة).",
+          "summaryEn": "An information system combines information technology, people, and data to support business requirements. System Analysis focuses on understanding and specifying what the new system should accomplish (\"What?\"), whereas System Design describes in detail how the system will be implemented and operate (\"How?\"). Three major development approaches dominate: Structured Analysis (traditional, process-centered), Object-Oriented Analysis (modern, object-centered), and Agile Methods (adaptive, incremental).",
+          "points": [
+            "Method هو طريقة منظمة أو خطة دقيقة للقيام بشيء ما، بينما Methodology هي مجموعة من الطرق والقواعد والأفكار التي تحكم مجالًا علميًا أو هندسيًا كاملًا.",
+            "System Analysis يحدد المتطلبات والمشاكل ويصوغ النموذج المنطقي (What?)، بينما System Design يضع خطة التنفيذ التقنية والنموذج الفيزيائي (How?).",
+            "الطرق الثلاث الرئيسية لتطوير النظم: Structured Analysis (تقليدية واسعة الاستخدام)، و Object-Oriented Analysis (مفضلة لسهولة ربطها بالبرمجة)، و Agile/Adaptive Methods (أحدث التوجهات).",
+            "محلل النظم (Systems Analyst) هو المسؤول عن تخطيط وتطوير وصيانة نظم المعلومات عبر عملية منهجية خطوة بخطوة."
+          ],
+          "pointsEn": [
+            "A Method is a specific way of doing something or an organized plan, whereas a Methodology is a set of methods, rules, or ideas important to a discipline.",
+            "System Analysis specifies requirements and builds a logical model (\"What?\"), while System Design details technical implementation and builds a physical model (\"How?\").",
+            "The three popular systems development approaches are Structured Analysis (traditional and widely used), Object-Oriented Analysis (preferred by many modern analysts), and Agile/Adaptive Methods (latest trends).",
+            "A Systems Analyst plans, develops, and maintains information systems through a structured step-by-step process."
+          ],
+          "examTrap": "احذر من الخلط بين Method (أسلوب محدد) و Methodology (منظومة متكاملة من الأساليب والقواعد)، وكذلك من عكس سؤال What? (Analysis) و How? (Design) في أسئلة الصح والخطأ.",
+          "examTrapEn": "Do not confuse Method (a specific way of doing something) with Methodology (a broader set of methods and rules), nor reverse \"What?\" (Analysis) and \"How?\" (Design) in True/False questions.",
+          "linkedQuestionIds": [
+            "sa-l1-086",
+            "sa-l1-087",
+            "sa-l1-088",
+            "sa-l1-089",
+            "sa-l1-003",
+            "sa-l1-004",
+            "sa-l1-321"
+          ]
+        },
+        {
+          "id": "structured-analysis-and-waterfall",
+          "heading": "Structured Analysis & Waterfall Model",
+          "headingAr": "التحليل المهيكل ونموذج الشلال (Waterfall)",
+          "pages": "11–15",
+          "sourceFileId": "system-analysis-lab-01",
+          "summaryAr": "التحليل المهيكل (Structured Analysis) أسلوب تقليدي مُختبر زمنيًا يعتمد على خطة شاملة مسبقة (Predictive Approach) أشبه بمخطط بناء هندسي، ويُعد Process-Centered Technique لأنه يركز على العمليات التي تحول المدخلات إلى معلومات مفيدة باستخدام نماذج مثل Data Flow Diagram (DFD). يعتمد عادةً على نموذج الشلال (Waterfall Model) حيث يسلم كل طور مخرجاته (Deliverable) للطور التالي.",
+          "summaryEn": "Structured Analysis is a traditional, time-tested technique built on an overall upfront blueprint (a predictive approach). It is a process-centered technique focusing on processes that transform input data into useful information via process models such as Data Flow Diagrams (DFDs). It traditionally follows the Waterfall Model, where each phase produces a deliverable that flows into the next phase.",
+          "points": [
+            "يُطلق على Structured Analysis وصف Predictive Approach و Process-Centered Technique لأنه يركز على العمليات وتحويل البيانات عبر نماذج رسومية مثل DFD.",
+            "مخرجات كل مرحلة في Waterfall تُسمى Deliverable وتتدفق مباشرة إلى المرحلة التي تليها.",
+            "مزايا Waterfall: سهل الفهم بسبب هيكله الخطي البسيط، ويساعد على تحديد الأهداف والمخرجات مبكرًا في المشروع.",
+            "عيوب Waterfall: غير مناسب للمشاريع المعقدة وطويلة المدى، يصعب إجراء تعديلات في المراحل المتأخرة، ويستغرق وقتًا طويلًا (وللحل يُعامل أحيانًا كنموذج ثنائي الاتجاه Two-way water flow مع تكرار ومشاركة المستخدم)."
+          ],
+          "pointsEn": [
+            "Structured Analysis is described as a predictive approach and a process-centered technique because it models how processes transform data (e.g., via DFDs).",
+            "In the Waterfall model, the output of each phase is called a deliverable, which flows into the next phase.",
+            "Waterfall advantages: easy to understand due to its simple linear structure, and defines goals and deliverables at an early stage.",
+            "Waterfall disadvantages: poor fit for complex and long-term projects, very hard to accommodate late changes, and time-consuming (mitigated by viewing it as a two-way model with iteration and user input)."
+          ],
+          "examTrap": "الامتحان يسأل كثيرًا عن سبب تسمية Structured Analysis بـ Predictive أو Process-Centered، وكذلك عن عدم مناسبة Waterfall للمشاريع المعقدة وطويلة الأجل.",
+          "examTrapEn": "Exams frequently test why Structured Analysis is called predictive/process-centered and why Waterfall is unsuitable for complex, long-term projects.",
+          "linkedQuestionIds": [
+            "sa-l2-123",
+            "sa-l2-125",
+            "sa-l2-002",
+            "sa-l2-006"
+          ]
+        },
+        {
+          "id": "ooa-and-agile-overview",
+          "heading": "Object-Oriented Analysis & Agile Development Overview",
+          "headingAr": "نظرة عامة على التحليل كائني التوجه والتطوير الرشيق (Agile)",
+          "pages": "17–20",
+          "sourceFileId": "system-analysis-lab-01",
+          "summaryAr": "على عكس Structured Analysis الذي يفصل العمليات عن البيانات، يدمج Object-Oriented Analysis (O-O) البيانات والعمليات التي تعمل عليها داخل وحدات واحدة تُسمى Objects تمثل الأشخاص والأشياء والمعاملات والأحداث الحقيقية، ليقوم المبرمج لاحقًا بإنشائها بلغة برمجة كائنية التوجه. أما Agile Development فهو أحدث المناهج التكيفية التي تتجنب الاعتماد الصارم على مخطط ثابت مسبقًا.",
+          "summaryEn": "Whereas Structured Analysis treats processes and data as separate components, Object-Oriented Analysis (O-O) combines data and the processes acting on that data into objects representing real-world people, things, transactions, and events. Agile Development represents the newest adaptive methods that contrast with rigid blueprint-first approaches.",
+          "points": [
+            "Structured Analysis يفصل بين Processes و Data، بينما Object-Oriented Analysis يجمعهما معًا في Objects.",
+            "مخرجات OOA هي مجموعة Software Objects تمثل كيانات العالم الحقيقي وتُترجم مباشرة إلى كود بلغة O-O.",
+            "Agile Methods (تُعرف أيضًا بـ Adaptive Methods) تمثل التوجه الأحدث مقارنة بالخطة المسبقة الثابتة في Structured Analysis."
+          ],
+          "pointsEn": [
+            "Structured Analysis separates processes and data, whereas Object-Oriented Analysis combines them into objects.",
+            "OOA yields software objects representing real-world people, things, transactions, and events that programmers implement in an O-O language.",
+            "Agile (adaptive) methods represent the newest approach, contrasting with Structured Analysis's upfront blueprint."
+          ],
+          "examTrap": "إذا جاءت جملة تقول إن OOA يعالج العمليات والبيانات كعناصر منفصلة فهي False فورًا؛ المنفصلة هي Structured Analysis.",
+          "examTrapEn": "Any statement claiming OOA treats processes and data as separate components is immediately False—that describes Structured Analysis.",
+          "linkedQuestionIds": [
+            "sa-l1-321"
+          ]
+        },
+        {
+          "id": "sdlc-five-phases",
+          "heading": "The Five SDLC Phases & Deliverables",
+          "headingAr": "مراحل دورة حياة تطوير النظم الخمس (SDLC) ومخرجاتها",
+          "pages": "22–28",
+          "sourceFileId": "system-analysis-lab-01",
+          "summaryAr": "يتكون نموذج SDLC القياسي من 5 مراحل متتابعة: (1) System Planning تبدأ بـ Systems Request ودراسة الجدوى (Feasibility Study) بأبعادها الأربعة، (2) System Analysis لبناء النموذج المنطقي (Logical Model) عبر جمع الحقائق وتنتهي بـ System Requirements Document، (3) System Design لبناء النموذج الفيزيائي (Physical Model) وتصميم الواجهات وتنتهي بـ System Design Specification، (4) System Implementation لبناء واختبار وتثبيت النظام وتقييمه، و (5) System Maintenance للدعم والأمن والتطوير المستمر.",
+          "summaryEn": "The standard SDLC model comprises five phases: (1) System Planning, initiated by a systems request and evaluated through a four-factor feasibility study; (2) System Analysis, building a logical model via fact-finding and delivering the System Requirements Document; (3) System Design, creating a physical model with UI, inputs, outputs, and processes and delivering the System Design Specification; (4) System Implementation, coding, testing, documenting, converting data, training users, and evaluating the system; and (5) System Maintenance, handling corrections, enhancements, and security controls.",
+          "points": [
+            "مرحلة Planning: تبدأ بـ Systems Request وتشمل Preliminary Investigation و Feasibility Study بأربعة عوامل: Operational و Technical و Economic و Time.",
+            "مرحلة Analysis: تركز على Requirements Modeling و Fact-Finding (Interviews, Surveys, Document Review, Observation, Sampling) ومخرجها النهائي System Requirements Document.",
+            "مرحلة Design: تنشئ Physical Model يحدد User Interface و Outputs و Inputs و Processes ومخرجها System Design Specification.",
+            "مرحلة Implementation: كتابة البرامج واختبارها وتوثيقها وتحويل البيانات وتدريب المستخدمين وإجراء Systems Evaluation.",
+            "مرحلة Maintenance: تصحيح الأخطاء والتكيف مع التغيرات (مثل قوانين الضرائب) وإضافة تحسينات وتأمين النظام ليظل Secure و Reliable و Maintainable و Scalable."
+          ],
+          "pointsEn": [
+            "Planning phase: starts with a systems request and conducts a preliminary investigation and feasibility study across operational, technical, economic, and time factors.",
+            "Analysis phase: performs requirements modeling and fact-finding (interviews, surveys, document review, observation, sampling) to build a logical model; deliverable is the System Requirements Document.",
+            "Design phase: builds a physical model defining UI, outputs, inputs, and processes; deliverable is the System Design Specification.",
+            "Implementation phase: writes, tests, and documents programs, converts data, trains users, transitions to production, and performs systems evaluation.",
+            "Maintenance phase: fixes errors, adapts to external changes (e.g., tax rates), adds enhancements, and applies security controls so the system remains secure, reliable, maintainable, and scalable."
+          ],
+          "examTrap": "عدد خطوات SDLC في المنهج 5 خطوات (مش 4!)، ومخرج مرحلة Analysis هو System Requirements Document، ومخرج Design هو System Design Specification، واختبار البرمجيات (Testing) يتبع Implementation وليس Analysis.",
+          "examTrapEn": "The SDLC model in this course has 5 steps (not 4!). Analysis delivers the System Requirements Document, Design delivers the System Design Specification, and software testing belongs to Implementation rather than Analysis.",
+          "linkedQuestionIds": [
+            "sa-l2-127",
+            "sa-l1-077",
+            "sa-l2-131",
+            "sa-l2-132",
+            "sa-l2-133",
+            "sa-l2-134",
+            "sa-l2-135",
+            "sa-l2-004",
+            "sa-l2-337",
+            "sa-l5-252",
+            "sa-l7-411",
+            "sa-l10-619",
+            "sa-l10-620",
+            "sa-l11-625",
+            "sa-l1-641"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Information System",
+          "ar": "نظام المعلومات",
+          "meaning": "نظام يجمع بين تكنولوجيا المعلومات (IT) والأفراد (People) والبيانات (Data) لدعم متطلبات الأعمال.",
+          "meaningEn": "A combination of information technology, people, and data designed to support business requirements.",
+          "examNote": "لا يقتصر على البرمجيات أو الأجهزة وحدها بل يدمج العنصر البشري والبيانات.",
+          "examNoteEn": "Not hardware or software alone—it integrates people and data with IT.",
+          "page": 3
+        },
+        {
+          "term": "System Analysis vs. System Design",
+          "ar": "تحليل النظم مقابل تصميم النظم",
+          "meaning": "التحليل يحدد ما يجب أن ينجزه النظام الجديد (What?) ويبني نموذجًا منطقيًا، بينما التصميم يصف كيف سيتم تنفيذ النظام فعليًا (How?) ويبني نموذجًا فيزيائيًا.",
+          "meaningEn": "Analysis specifies what the new system should accomplish (logical model, \"What?\"), while Design describes in detail how it will be implemented (physical model, \"How?\").",
+          "examNote": "Analysis = Logical + What? | Design = Physical + How?.",
+          "examNoteEn": "Analysis = Logical + What? | Design = Physical + How?.",
+          "page": 6
+        },
+        {
+          "term": "Method vs. Methodology",
+          "ar": "الطريقة مقابل المنهجية",
+          "meaning": "Method هي أسلوب أو خطة منظمة لتنفيذ مهمة محددة، بينما Methodology هي مجموعة مترابطة من الطرق والقواعد والأفكار والإجراءات المعتمدة في مجال معين.",
+          "meaningEn": "A Method is a careful, organized plan for doing something, whereas a Methodology is a comprehensive set of methods, rules, ideas, and procedures.",
+          "examNote": "Methodology أعم وأشمل من Method.",
+          "examNoteEn": "Methodology is broader and encompasses a set of methods.",
+          "page": 8
+        },
+        {
+          "term": "Structured Analysis",
+          "ar": "التحليل المهيكل",
+          "meaning": "أسلوب تقليدي متمركز حول العمليات (Process-Centered) وتنبؤي (Predictive) يعتمد على مراحل SDLC ونماذج العمليات مثل DFD لوصف تحويل البيانات.",
+          "meaningEn": "A traditional, predictive, process-centered development technique that uses SDLC phases and process models (such as DFDs) to describe how processes transform data.",
+          "examNote": "يعامل العمليات والبيانات كمكونين منفصلين بعكس OOA.",
+          "examNoteEn": "Treats processes and data as separate components, unlike OOA.",
+          "page": 11
+        },
+        {
+          "term": "SDLC (Systems Development Life Cycle)",
+          "ar": "دورة حياة تطوير النظم",
+          "meaning": "إطار عمل منظم من 5 مراحل (التخطيط، التحليل، التصميم، التنفيذ والاختبار، الصيانة) يصف الأنشطة والوظائف الأساسية لبناء نظم المعلومات.",
+          "meaningEn": "A structured five-phase framework (Planning, Analysis, Design, Implementation & Testing, Maintenance) describing the core activities of developing an information system.",
+          "examNote": "في منهجنا يتكون من 5 مراحل رئيسية.",
+          "examNoteEn": "Consists of 5 main phases in this curriculum.",
+          "page": 22
+        },
+        {
+          "term": "Feasibility Study",
+          "ar": "دراسة الجدوى",
+          "meaning": "جزء أساسي من التحقيق الأولي (Preliminary Investigation) يراجع التكاليف والفوائد المتوقعة ويوصي بمسار العمل بناءً على العوامل التشغيلية والتقنية والاقتصادية والزمنية.",
+          "meaningEn": "A key component of the preliminary investigation that reviews anticipated costs and benefits and recommends action based on operational, technical, economic, and time factors.",
+          "examNote": "تقع ضمن مرحلة System Planning عقب تقديم Systems Request.",
+          "examNoteEn": "Performed during System Planning after receiving a systems request.",
+          "page": 23
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Analysis vs. Design Core Rule",
+          "expression": "System Analysis = What? + Logical Model (Requirements Doc)  |  System Design = How? + Physical Model (Design Spec)",
+          "variables": "يركز التحليل على السؤال «ماذا» وبناء النموذج المنطقي، بينما يركز التصميم على السؤال «كيف» وبناء النموذج الفيزيائي.",
+          "variablesEn": "Analysis answers \"What?\" by building a logical model, while Design answers \"How?\" by building a physical model.",
+          "whenToUse": "ربط الكلمات المفتاحية (What/Logical/Requirements) بالتحليل و(How/Physical/Design Spec) بالتصميم يحسم أغلب أسئلة الاختيار.",
+          "whenToUseEn": "Matching (What/Logical/Requirements) to Analysis and (How/Physical/Design Spec) to Design resolves most MCQs.",
+          "page": 6
+        },
+        {
+          "name": "SDLC Five-Phase Sequence",
+          "expression": "1. Planning (Feasibility) → 2. Analysis (Requirements Doc) → 3. Design (Design Spec) → 4. Implementation (Working System + Evaluation) → 5. Maintenance (Support & Security)",
+          "variables": "كل مرحلة في نموذج الشلال تنتج مخرجًا محددًا (Deliverable) يُسلّم للمرحلة التالية.",
+          "variablesEn": "Each phase in the Waterfall SDLC produces a specific deliverable that feeds into the next phase.",
+          "whenToUse": "تحويل البيانات وتدريب المستخدمين والتقييم تقع في مرحلة Implementation.",
+          "whenToUseEn": "Data conversion, user training, and evaluation occur in the Implementation phase.",
+          "page": 22
+        },
+        {
+          "name": "Four Feasibility Factors",
+          "expression": "Feasibility = Operational + Technical + Economic + Time (Schedule)",
+          "variables": "تُقيّم دراسة الجدوى في مرحلة التخطيط الجدوى التشغيلية والتقنية والاقتصادية والزمنية لطلب النظام.",
+          "variablesEn": "A feasibility study evaluates a systems request across operational, technical, economic, and time factors.",
+          "whenToUse": "أي عامل غير هذه الأربعة (مثل تفضيلات الألوان) ليس معيار جدوى.",
+          "whenToUseEn": "Any factor outside these four (e.g., cosmetic preferences) is not a feasibility criterion.",
+          "page": 23
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Systems Development Approaches (Structured vs. O-O vs. Agile)",
+          "columns": [
+            "وجه المقارنة",
+            "Structured Analysis",
+            "Object-Oriented Analysis (O-O)",
+            "Agile Methods"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "Structured Analysis",
+            "Object-Oriented Analysis (O-O)",
+            "Agile Methods"
+          ],
+          "rows": [
+            [
+              "طبيعة المنهج",
+              "تقليدي تنبؤي (Predictive) يعتمد على خطة شاملة مسبقة",
+              "حديث يعتمد على النمذجة الكائنية التفاعلية",
+              "تكيفي (Adaptive) وتدريجي عبر تكرارات سريعة"
+            ],
+            [
+              "البيانات والعمليات",
+              "منفصلان (Process-centered: عمليات تحول البيانات)",
+              "مدمجان معًا في وحدات تُسمى Objects",
+              "تتطور تدريجيًا عبر نماذج أولية وتغذية راجعة مستمرة"
+            ],
+            [
+              "نموذج التطبيق الشائع",
+              "Waterfall Model + Process Models (مثل DFD)",
+              "نماذج كائنية تترجم إلى لغات O-O (Java, Python, C++)",
+              "نماذج تكرارية (مثل Scrum و XP)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Approach Nature",
+              "Traditional predictive approach built on an overall blueprint",
+              "Modern interactive object-modeling approach",
+              "Adaptive, incremental approach through rapid iterations"
+            ],
+            [
+              "Data & Processes",
+              "Separated (process-centered: processes transform data)",
+              "Combined together inside Objects",
+              "Evolve incrementally via prototypes and continuous feedback"
+            ],
+            [
+              "Typical Artifact / Flow",
+              "Waterfall Model + Process Models (e.g., DFD)",
+              "Object models easily translated into O-O code (Java, Python, C++)",
+              "Iterative cycles (e.g., Scrum and XP)"
+            ]
+          ]
+        },
+        {
+          "title": "SDLC Five Phases Summary",
+          "columns": [
+            "المرحلة",
+            "النشاط الرئيسي",
+            "المخرج الأساسي (Deliverable)"
+          ],
+          "columnsEn": [
+            "Phase",
+            "Core Activity",
+            "Primary Deliverable"
+          ],
+          "rows": [
+            [
+              "1. System Planning",
+              "تحقيق أولي ودراسة جدوى (تشغيلية، تقنية، اقتصادية، زمنية)",
+              "توصية المسار / تقرير دراسة الجدوى"
+            ],
+            [
+              "2. System Analysis",
+              "نمذجة المتطلبات وجمع الحقائق وبناء النموذج المنطقي",
+              "System Requirements Document"
+            ],
+            [
+              "3. System Design",
+              "بناء النموذج الفيزيائي وتصميم الواجهات والمدخلات والمخرجات",
+              "System Design Specification"
+            ],
+            [
+              "4. System Implementation",
+              "البرمجة، الاختبار، التوثيق، تحويل البيانات، التدريب، التقييم",
+              "نظام عامل ومُوثق وجاهز للتشغيل"
+            ],
+            [
+              "5. System Maintenance",
+              "إصلاح الأخطاء، التكيف والتحسين، وتطبيق ضوابط الأمن",
+              "نظام آمن وموثوق وقابل للتوسع والصيانة"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "1. System Planning",
+              "Preliminary investigation and feasibility study (operational, technical, economic, time)",
+              "Recommended course of action / Feasibility report"
+            ],
+            [
+              "2. System Analysis",
+              "Requirements modeling, fact-finding, and building a logical model",
+              "System Requirements Document"
+            ],
+            [
+              "3. System Design",
+              "Building a physical model (UI, outputs, inputs, processes)",
+              "System Design Specification"
+            ],
+            [
+              "4. System Implementation",
+              "Coding, testing, documenting, data conversion, training, and evaluation",
+              "Functioning, documented information system"
+            ],
+            [
+              "5. System Maintenance",
+              "Error correction, adaptation, enhancements, and security controls",
+              "Secure, reliable, maintainable, and scalable system"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-02",
+      "category": "section",
+      "order": 102,
+      "track": null,
+      "shortLabel": "سكشن 2",
+      "shortLabelEn": "Lab 02",
+      "lectureNumbers": [],
+      "questionIdPrefixes": [],
+      "label": "Lab 02 — OOA, Agile/Scrum, SWOT Analysis & Business Model Canvas",
+      "labelAr": "السكشن الثاني: التحليل كائني التوجه وأجايل وتحليل SWOT ونموذج العمل التجاري",
+      "sources": [
+        {
+          "fileId": "system-analysis-lab-02",
+          "title": "سكشن 2 — System Analysis Lab 02",
+          "kind": "section",
+          "lecture": null,
+          "sha256": "1c67b75dec183de54dbfe3126616bdfd504f89b00cc47151b7da33345dfd4421"
+        }
+      ],
+      "overviewAr": "تعمق عملي في مفاهيم Object-Oriented Analysis (الكائنات والفئات والخصائص والأساليب والرسائل)، وآلية عمل Agile Methods والنموذج الحلزوني (Spiral Model) وإطار Scrum و XP ومزاياها وعيوبها، ثم الانتقال إلى التخطيط الاستراتيجي طويل المدى وتحليل SWOT الرباعي وتطبيقه على حالة Yahoo!، وأخيرًا النمذجة وبناء Business Model Canvas ذي البلوكات التسعة.",
+      "overviewEn": "A deep dive into Object-Oriented Analysis (objects, classes, properties, methods, and messages), Agile development via the Spiral Model, Scrum, and Extreme Programming (XP) along with their trade-offs, long-term strategic planning using SWOT Analysis (applied to Yahoo!), and system modeling with the 9-block Business Model Canvas.",
+      "sections": [
+        {
+          "id": "ooa-concepts-and-elements",
+          "heading": "Object-Oriented Analysis: Objects, Classes, Methods & Messages",
+          "headingAr": "التحليل كائني التوجه: الكائنات والفئات والخصائص والأساليب والرسائل",
+          "pages": "3–6",
+          "sourceFileId": "system-analysis-lab-02",
+          "summaryAr": "يدمج OOA البيانات والعمليات معًا في Objects تمثل أشخاصًا أو أشياء أو معاملات أو أحداثًا حقيقية. كل Object ينتمي إلى Class (مجموعة كائنات متشابهة)، ويمتلك Properties (خصائص يرثها من فئته أو يختص بها)، و Methods (عمليات مدمجة تستطيع تغيير خصائص الكائن)، ويتواصل مع غيره عبر Messages تطلب سلوكًا أو معلومة محددة.",
+          "summaryEn": "OOA combines data and processes into objects representing real-world people, things, transactions, and events. Each object is a member of a class (a collection of similar objects), possesses properties (inherited from its class or its own), has built-in processes called methods that can modify its properties, and communicates with other objects by sending messages.",
+          "points": [
+            "Object هو عضو في Class، والـ Class هي مجموعة من الكائنات المتشابهة في الدور والخصائص.",
+            "Properties هي السمات التي يمتلكها الكائن، بينما Methods هي عمليات مدمجة (Built-in processes) تغيّر خصائص الكائن.",
+            "Message هي وسيلة إرسال المعلومات من كائن لآخر لطلب سلوك أو معلومة محددة.",
+            "تتفاعل مراحل التخطيط والتحليل والتصميم باستمرار في نموذج O-O لإنتاج نماذج أولية، وتتميز بسهولة الانتقال إلى لغات البرمجة كائنية التوجه مثل Java و C++ و Python و Smalltalk و Perl."
+          ],
+          "pointsEn": [
+            "An Object is a member of a Class, which is a collection of similar objects.",
+            "Properties are characteristics an object inherits from its class or owns, whereas Methods are built-in processes that can change an object's properties.",
+            "A Message allows one object to send information to another object to request specific behavior or data.",
+            "Planning, analysis, and design tasks interact continuously in O-O modeling, providing a smooth transition to O-O languages like Java, Smalltalk, C++, Python, and Perl."
+          ],
+          "examTrap": "الامتحان يختبر الفرق بين Method (العملية التي تغير خصائص الكائن) و Message (طلب السلوك أو المعلومة بين كائنين)، وقد يستبدل كلمة objects بكلمة sprints في جمل صح وغلط خادعة!",
+          "examTrapEn": "Exams test the difference between a Method (changing an object's properties) and a Message (requesting behavior from another object), and may sneakily replace \"objects\" with \"sprints\" in True/False traps.",
+          "linkedQuestionIds": [
+            "sa-l1-351",
+            "sa-l2-141",
+            "sa-l2-142",
+            "sa-l2-143"
+          ]
+        },
+        {
+          "id": "agile-spiral-and-scrum",
+          "heading": "Agile Methods, Spiral Model, Scrum & XP",
+          "headingAr": "مناهج أجايل والنموذج الحلزوني وإطار Scrum و XP",
+          "pages": "8–14",
+          "sourceFileId": "system-analysis-lab-02",
+          "summaryAr": "تبني مناهج Agile النظام تدريجيًا عبر سلسلة من النماذج الأولية (Prototypes) والتعديل المستمر بناءً على تغذية المستخدم الراجعة. تعتمد عادةً على Spiral Model الذي يمر في كل تكرار بأربع خطوات: Planning و Risk Analysis و Engineering و Evaluation، ومن أشهر أمثلتها Scrum و Extreme Programming (XP).",
+          "summaryEn": "Agile methods develop a system incrementally by building a series of prototypes and continually adjusting them to user feedback. They typically use a Spiral Model—where each iteration includes planning, risk analysis, engineering, and evaluation—with prominent examples being Scrum and Extreme Programming (XP).",
+          "points": [
+            "كل تكرار (Iteration) في Spiral Model يجب أن يملك هدفًا محددًا يقبله العميل أو يرفضه أو يعدله، ويشمل: Planning و Risk Analysis و Engineering و Evaluation.",
+            "من أشهر أطر العمل الرشيقة: Scrum (يعتمد على Sprints مدتها 2–4 أسابيع، و Daily Standup، و Velocity، و Scrum Master) و Extreme Programming (XP).",
+            "المزايا: مرونة عالية، استجابة سريعة لمتطلبات المستخدم، وتقليل المخاطر وتسريع التطوير.",
+            "العيوب: أعلى مخاطرة من الطرق التقليدية عند غياب متطلبات تفصيلية (قد تتعارض ميزات المستخدمين مع الخطة الكبرى للشركة)، كما أن كثرة التكرارات قد تزيد التكلفة والوقت."
+          ],
+          "pointsEn": [
+            "Each iteration in a Spiral Model has a specific goal accepted, rejected, or changed by the user, and typically covers planning, risk analysis, engineering, and evaluation.",
+            "Popular Agile examples include Scrum (2–4 week sprints, daily standups, velocity, Scrum Master, potentially shippable increment) and Extreme Programming (XP).",
+            "Advantages: high flexibility, responsiveness to feedback, reduced risk, and faster delivery.",
+            "Disadvantages: riskier without detailed requirements (user requests may clash with the company's larger game plan), and excessive iterations can increase cost and time."
+          ],
+          "examTrap": "انتبه: Scrum و Kanban ليستا متطابقتين (False)، وطول الـ Sprint النموذجي في Scrum من 2 إلى 4 أسابيع، والـ Scrum Master هو المسؤول عن وضوح فهم Scrum، والـ Velocity تقيس الـ Story Points المكتملة في الـ Sprint.",
+          "examTrapEn": "Watch out: Scrum and Kanban are NOT identical (False), a typical Scrum sprint is 2–4 weeks, the Scrum Master ensures clear understanding of Scrum, and Velocity measures story points completed per sprint.",
+          "linkedQuestionIds": [
+            "sa-l2-013",
+            "sa-l4-242",
+            "sa-l5-318",
+            "sa-l5-319",
+            "sa-l6-370",
+            "sa-l6-371",
+            "sa-l6-372",
+            "sa-l6-373",
+            "sa-l6-375",
+            "sa-l6-377",
+            "sa-l6-382",
+            "sa-l6-390",
+            "sa-l6-392",
+            "sa-l6-397",
+            "sa-l6-402"
+          ]
+        },
+        {
+          "id": "strategic-planning-and-swot",
+          "heading": "Strategic Planning & SWOT Analysis Matrix",
+          "headingAr": "التخطيط الاستراتيجي وتحليل SWOT الرباعي",
+          "pages": "16–25",
+          "sourceFileId": "system-analysis-lab-02",
+          "summaryAr": "التخطيط الاستراتيجي (Strategic Planning) يحدد أهداف المؤسسة واستراتيجياتها ومواردها على أفق زمني طويل (3 إلى 10 سنوات أو أكثر) انطلاقًا من Mission Statement. ويبدأ عادةً بمراجعة إدارية تُسمى SWOT Analysis تفحص الموارد التقنية والبشرية والمالية عبر 4 محاور: Strengths و Weaknesses (عوامل داخلية) و Opportunities و Threats (عوامل خارجية).",
+          "summaryEn": "Strategic planning identifies long-term organizational goals, strategies, and resources over a 3–10+ year horizon, starting from a mission statement. It begins with a management review called SWOT Analysis—examining technical, human, and financial resources across four dimensions: Strengths and Weaknesses (internal) and Opportunities and Threats (external).",
+          "points": [
+            "Strengths (نقاط القوة): عوامل داخلية مفيدة يجب استثمارها (مثل علامة Yahoo! القوية وقاعدة مستخدميها الكبيرة وخدماتها المجانية).",
+            "Weaknesses (نقاط الضعف): عوامل داخلية ضارة يجب تقليلها أو إزالتها (مثل حصة البحث المحدودة 6% مقارنة بجوجل وتراجع استخدام بريد Yahoo!).",
+            "Opportunities (الفرص): عوامل خارجية مفيدة يجب استغلالها (مثل نمو أسواق الصين والهند وزيادة مستخدمي الهواتف المحمولة وإعلانات السوشيال ميديا).",
+            "Threats (التهديدات): عوامل خارجية ضارة يجب تقييمها والتصدي لها (مثل دخول مبتكرين جدد واستحواذ شبكات التواصل مثل Facebook على سوق الإعلانات)."
+          ],
+          "pointsEn": [
+            "Strengths: helpful internal factors to leverage (e.g., Yahoo!'s strong brand, 350M+ users, and free search).",
+            "Weaknesses: harmful internal factors to reduce or eliminate (e.g., 6% search share vs. Google's 83% and declining Yahoo! Mail adoption).",
+            "Opportunities: helpful external factors to capitalize on (e.g., expansion in China/India, growing mobile usage, and social media advertising).",
+            "Threats: harmful external factors to manage (e.g., rising young competitors and social platforms like Facebook capturing ad revenue)."
+          ],
+          "examTrap": "كلمة \"Strategies\" ليست ضمن حروف SWOT الأربعة! وانتبه للتصنيف الثابت: S و W عوامل داخلية (Internal)، بينما O و T عوامل خارجية (External).",
+          "examTrapEn": "\"Strategies\" is NOT one of the SWOT letters! Always keep the 2×2 split straight: S and W are Internal factors, whereas O and T are External factors.",
+          "linkedQuestionIds": [
+            "sa-l3-199",
+            "sa-l3-161",
+            "sa-l3-162",
+            "sa-l3-163",
+            "sa-l3-164",
+            "sa-l3-165",
+            "sa-l3-166",
+            "sa-l3-003",
+            "sa-l3-004"
+          ]
+        },
+        {
+          "id": "modeling-and-business-model-canvas",
+          "heading": "System Modeling & the 9-Block Business Model Canvas",
+          "headingAr": "النمذجة وبناء نموذج العمل التجاري (Business Model Canvas)",
+          "pages": "27–30",
+          "sourceFileId": "system-analysis-lab-02",
+          "summaryAr": "النمذجة (Modeling) تنتج تمثيلًا رسوميًا لمفهوم أو عملية يمكن لمطوري النظم تحليله واختباره وتعديله باستخدام نماذج الأعمال والبيانات والكائنات والشبكات والعمليات. ويصف Business Model Canvas المعلومات التي يجب أن يوفرها النظام والقيمة المقدمة للعملاء في 9 بلوكات مختصرة تسهل فهم المؤسسة وجدواها.",
+          "summaryEn": "Modeling produces a graphical representation of a concept or process that systems developers can analyze, test, and modify using business, data, object, network, and process models. A Business Model Canvas describes the information a system must provide and the value delivered to customers across 9 concise blocks.",
+          "points": [
+            "أنواع النماذج التي يستخدمها محلل النظم: Business, Data, Object, Network, and Process models.",
+            "Business Model Canvas يتكون من 9 بلوكات (9 blocks) لعرض القيمة المقدمة للعملاء ومعلومات النظام الأساسية بصورة موجزة وواضحة.",
+            "عرض السكشن أمثلة تطبيقية لنموذج الأعمال شملت نموذج فيسبوك (Facebook) كمنصة تواصل اجتماعي."
+          ],
+          "pointsEn": [
+            "Systems analysts simplify and describe information systems using business, data, object, network, and process models.",
+            "The Business Model Canvas uses 9 blocks to present the value delivered to customers and the key information the system must provide.",
+            "Lab 02 illustrates Business Model Canvas examples including social media platforms such as Facebook."
+          ],
+          "examTrap": "رقم مضمون في الامتحانات: الـ Business Model Canvas يتكون من 9 blocks بالضبط.",
+          "examTrapEn": "A guaranteed exam number: the Business Model Canvas consists of exactly 9 blocks.",
+          "linkedQuestionIds": [
+            "sa-l1-108",
+            "sa-l1-116",
+            "sa-l2-129"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Object & Class",
+          "ar": "الكائن والفئة",
+          "meaning": "الكائن (Object) كيان برمجي يجمع البيانات والعمليات ويمثل شخصًا أو شيئًا أو حدثًا حقيقيًا، وهو عضو في فئة (Class) تضم مجموعة من الكائنات المتشابهة.",
+          "meaningEn": "An Object combines data and processes to represent a real-world person, thing, transaction, or event, and is a member of a Class (a collection of similar objects).",
+          "examNote": "تذكر: Kائن ينتمي إلى Class ويرث منها Properties.",
+          "examNoteEn": "An object belongs to a class and inherits properties from it.",
+          "page": 4
+        },
+        {
+          "term": "Method & Message (O-O)",
+          "ar": "الأسلوب والرسالة في التحليل الكائني",
+          "meaning": "Method هي عملية مدمجة داخل الكائن تغير خصائصه، بينما Message هي إرسال معلومات من كائن لآخر لطلب سلوك أو معلومة محددة.",
+          "meaningEn": "A Method is a built-in process that can change an object's properties, while a Message is information sent from one object to another requesting specific behavior or data.",
+          "examNote": "الـ Method تغير الخصائص؛ الـ Message تطلب السلوك بين الكائنات.",
+          "examNoteEn": "Methods modify properties; messages request behavior between objects.",
+          "page": 4
+        },
+        {
+          "term": "Spiral Model (Agile)",
+          "ar": "النموذج الحلزوني في أجايل",
+          "meaning": "نموذج تطوير تكراري يعتمد على سلسلة من الدورات (Iterations) تشمل كل منها التخطيط وتحليل المخاطر والهندسة والتقييم استنادًا لتغذية المستخدم الراجعة.",
+          "meaningEn": "An iterative model representing a series of revisions based on user feedback, where each iteration includes planning, risk analysis, engineering, and evaluation.",
+          "examNote": "يُستخدم غالبًا في مناهج Agile لتقليل المخاطر وتطوير المنتج تدريجيًا.",
+          "examNoteEn": "Commonly used in Agile methods to reduce risk and evolve the system gradually.",
+          "page": 9
+        },
+        {
+          "term": "Scrum",
+          "ar": "إطار عمل سكرم",
+          "meaning": "إطار عمل رشيق خفيف الوزن يعتمد على فترات زمنية محددة (Sprints من 2 إلى 4 أسابيع) واجتماعات يومية (Daily Standup) لتوليد حلقات تعلم وتسليم مخرج قابل للشحن.",
+          "meaningEn": "A lightweight Agile framework using fixed-length iterations (2–4 week sprints) and daily standups to create fast learning loops and shippable product increments.",
+          "examNote": "الـ Scrum Master يضمن الفهم الصحيح للإطار، والـ Velocity تقيس الـ Story Points في الـ Sprint.",
+          "examNoteEn": "Scrum Master ensures Scrum understanding; Velocity measures completed story points per sprint.",
+          "page": 13
+        },
+        {
+          "term": "Strategic Planning",
+          "ar": "التخطيط الاستراتيجي",
+          "meaning": "عملية تحديد الأهداف والاستراتيجيات والموارد طويلة المدى للمؤسسة عبر أفق زمني يمتد 3 أو 5 أو 10 سنوات فأكثر انطلاقًا من بيان الرسالة.",
+          "meaningEn": "The process of identifying long-term organizational goals, strategies, and resources over a 3-, 5-, or 10+ year horizon, starting from a mission statement.",
+          "examNote": "يبدأ بمراجعة إدارية هي تحليل SWOT.",
+          "examNoteEn": "Starts with a management review called SWOT analysis.",
+          "page": 18
+        },
+        {
+          "term": "SWOT Analysis",
+          "ar": "تحليل سوات الرباعي",
+          "meaning": "أداة تخطيط استراتيجي تفحص الموارد التقنية والبشرية والمالية للمنظمة عبر أربعة محاور: القوة (Strengths) والضعف (Weaknesses) والفرص (Opportunities) والتهديدات (Threats).",
+          "meaningEn": "A strategic planning foundation examining technical, human, and financial resources across Strengths, Weaknesses, Opportunities, and Threats.",
+          "examNote": "الهدف العام: تجنب الأهداف غير الواقعية أو غير المربحة أو غير القابلة للتحقيق.",
+          "examNoteEn": "Overall aim: to avoid unrealistic, unprofitable, or unachievable goals.",
+          "page": 20
+        },
+        {
+          "term": "Business Model Canvas",
+          "ar": "مخطط نموذج العمل التجاري",
+          "meaning": "نموذج يصف المعلومات التي يجب أن يوفرها النظام والقيمة المقدمة للعملاء في 9 بلوكات لتقديم رؤية موجزة وقابلة للتطبيق عن المؤسسة.",
+          "meaningEn": "A modeling canvas describing the information a system must provide and the value delivered to customers across 9 blocks to convey concise, viable organizational insight.",
+          "examNote": "يتكون من 9 بلوكات أساسية.",
+          "examNoteEn": "Consists of 9 core blocks.",
+          "page": 27
+        }
+      ],
+      "formulas": [
+        {
+          "name": "SWOT 2×2 Classification Matrix",
+          "expression": "Internal = { Strengths (+), Weaknesses (−) }  |  External = { Opportunities (+), Threats (−) }",
+          "variables": "القوة والضعف عوامل داخلية تخضع لسيطرة المنظمة، بينما الفرص والتهديدات عوامل خارجية من البيئة المحيطة.",
+          "variablesEn": "Strengths and Weaknesses are internal factors within the organization, while Opportunities and Threats are external environmental factors.",
+          "whenToUse": "مثال متكرر: Helpful + External = Opportunities | Harmful + Internal = Weaknesses.",
+          "whenToUseEn": "Common MCQ: Helpful + External = Opportunities | Harmful + Internal = Weaknesses.",
+          "page": 20
+        },
+        {
+          "name": "Spiral Iteration Cycle",
+          "expression": "Iteration(k) = Planning → Risk Analysis → Engineering → User Evaluation → Feedback",
+          "variables": "كل لفة في النموذج الحلزوني تمر بأربع مراحل وتنتهي بتقييم العميل لتحديد القبول أو التعديل.",
+          "variablesEn": "Each spiral iteration executes four phases and concludes with user evaluation to accept, reject, or refine the goal.",
+          "whenToUse": "الهدف هو تقليل المخاطر والاستجابة المستمرة لتغييرات المستخدم.",
+          "whenToUseEn": "Designed to reduce risk and continuously adapt to user feedback.",
+          "page": 11
+        },
+        {
+          "name": "Object-Oriented Structure Formula",
+          "expression": "Object (instance of Class) = Properties (Data) + Methods (Behavior) + Messages (Inter-Object Calls)",
+          "variables": "الكائن يجمع البيانات والسلوك معًا ويتفاعل مع بقية الكائنات عبر الرسائل.",
+          "variablesEn": "An object encapsulates data and behavior and interacts with other objects via messages.",
+          "whenToUse": "يسهل التحويل المباشر إلى لغات مثل Java و C++ و Python.",
+          "whenToUseEn": "Enables direct transition to O-O languages like Java, C++, and Python.",
+          "page": 4
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "SWOT Analysis Four Dimensions",
+          "columns": [
+            "البُعد",
+            "المصدر (داخلي/خارجي)",
+            "التأثير (مفيد/ضار)",
+            "الهدف العملي"
+          ],
+          "columnsEn": [
+            "Dimension",
+            "Origin (Internal/External)",
+            "Impact (Helpful/Harmful)",
+            "Strategic Action"
+          ],
+          "rows": [
+            [
+              "Strengths (S)",
+              "داخلي (Internal)",
+              "مفيد (Helpful)",
+              "استثمارها لتحقيق أهداف العمل"
+            ],
+            [
+              "Weaknesses (W)",
+              "داخلي (Internal)",
+              "ضار (Harmful)",
+              "تقليلها أو القضاء عليها"
+            ],
+            [
+              "Opportunities (O)",
+              "خارجي (External)",
+              "مفيد (Helpful)",
+              "التخطيط لاستغلالها"
+            ],
+            [
+              "Threats (T)",
+              "خارجي (External)",
+              "ضار (Harmful)",
+              "تقييم المخاطر وإدارتها والاستجابة لها"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Strengths (S)",
+              "Internal",
+              "Helpful",
+              "Leverage to achieve business goals"
+            ],
+            [
+              "Weaknesses (W)",
+              "Internal",
+              "Harmful",
+              "Reduce or eliminate"
+            ],
+            [
+              "Opportunities (O)",
+              "External",
+              "Helpful",
+              "Plan to take advantage of"
+            ],
+            [
+              "Threats (T)",
+              "External",
+              "Harmful",
+              "Assess, manage, and respond to risks"
+            ]
+          ]
+        },
+        {
+          "title": "Agile / Scrum vs. Extreme Programming (XP) vs. Kanban",
+          "columns": [
+            "المنهجية",
+            "آلية العمل الأساسية",
+            "سمة مميزة في الامتحان"
+          ],
+          "columnsEn": [
+            "Method",
+            "Core Mechanism",
+            "Key Exam Distinction"
+          ],
+          "rows": [
+            [
+              "Scrum",
+              "فرق ذاتية التنظيم تعمل في Sprints مدتها 2–4 أسابيع مع Daily Standup",
+              "تنتج Increment قابل للشحن وتقاس بـ Velocity بإشراف Scrum Master"
+            ],
+            [
+              "Extreme Programming (XP)",
+              "تبدأ من User Stories وتبرمج وحدات صغيرة وبسيطة بتكرار مستمر",
+              "تركيز قوي على الممارسات الهندسية والبرمجة في وحدات صغيرة"
+            ],
+            [
+              "Kanban",
+              "إدارة تدفق العمل المستمر بلوحة مرئية دون Sprints إلزامية ثابتة",
+              "مختلفة عن Scrum (جملة تشابهما التام False)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Scrum",
+              "Self-organized teams working in 2–4 week sprints with daily standups",
+              "Delivers shippable increments, tracked by Velocity, guided by Scrum Master"
+            ],
+            [
+              "Extreme Programming (XP)",
+              "Starts from user stories and codes small, simple modules iteratively",
+              "Strong focus on engineering practices and small simple increments"
+            ],
+            [
+              "Kanban",
+              "Continuous workflow visualization without mandatory fixed sprints",
+              "Distinct from Scrum (claiming they are quite similar is False)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-03",
+      "category": "section",
+      "order": 103,
+      "track": null,
+      "shortLabel": "سكشن 3",
+      "shortLabelEn": "Lab 03",
+      "lectureNumbers": [],
+      "questionIdPrefixes": [],
+      "label": "Lab 03 — UML Overview & Use Case Diagram",
+      "labelAr": "السكشن الثالث: لغة النمذجة الموحدة (UML) ومخطط حالات الاستخدام (Use Case)",
+      "sources": [
+        {
+          "fileId": "system-analysis-lab-03",
+          "title": "سكشن 3 — System Analysis Lab 03",
+          "kind": "section",
+          "lecture": null,
+          "sha256": "5d1b7c40cd3386a933a2eb4273753ee5c3fa81f4e60bc06d4444a79b38a253cb"
+        }
+      ],
+      "overviewAr": "مدخل إلى لغة النمذجة الموحدة (UML) وأهدافها وتصنيف مخططاتها إلى هيكلية (Structural) وسلوكية (Behavioral)، ثم شرح تفصيلي لمخطط حالات الاستخدام (Use Case Diagram) المستخدم في مرحلة جمع وتحليل المتطلبات: الممثلون (Actors)، وحالات الاستخدام (Use Cases)، وحدود النظام (System Boundary)، والعلاقات الأربع (Association و Generalization و <<include>> و <<extend>>).",
+      "overviewEn": "An introduction to the Unified Modeling Language (UML), its primary goals, and its classification into Structural and Behavioral diagrams, followed by a complete breakdown of Use Case Diagrams used during requirements analysis: actors, use cases, system boundary, and the four relationships (Association, Generalization, <<include>>, and <<extend>>).",
+      "sections": [
+        {
+          "id": "uml-goals-and-categories",
+          "heading": "UML Goals & Structural vs. Behavioral Diagrams",
+          "headingAr": "أهداف لغة UML وتصنيف المخططات الهيكلية والسلوكية",
+          "pages": "3–7",
+          "sourceFileId": "system-analysis-lab-03",
+          "summaryAr": "لغة UML هي لغة قياسية لتحديد وبناء وتصور وتوثيق مكونات النظام البرمجي دون فرض منهجية تطوير أو لغة برمجة معينة. تنقسم مخططات UML الرئيسية إلى فئتين: Structural Diagrams التي تصف العلاقات الساكنة بين المكونات، و Behavioral Diagrams التي تصف السلوك والتفاعلات الديناميكية.",
+          "summaryEn": "UML is a standard language for specifying, constructing, visualizing, and documenting the artifacts of a software system, independent of any specific programming language or development methodology. Its main diagrams fall into two categories: Structural diagrams (describing static relationships) and Behavioral diagrams (describing dynamic behavior).",
+          "points": [
+            "الأهداف الثلاثة لـ UML: توفير لغة نمذجة بصرية معبرة وجاهزة للاستخدام، الاستقلال عن لغات البرمجة ومناهج التطوير، وتوفير أساس رسمي لفهم لغة النمذجة.",
+            "Structural Diagrams (المخططات الهيكلية الساكنة): Class Diagrams، Object Diagrams، Component Diagrams، Deployment Diagrams.",
+            "Behavioral Diagrams (المخططات السلوكية الديناميكية): Use Case Diagrams، Sequence Diagrams، Collaboration Diagrams، Statechart Diagrams، Activity Diagrams."
+          ],
+          "pointsEn": [
+            "Primary UML goals: provide an expressive ready-to-use visual modeling language, remain independent of programming languages and development processes, and offer a formal basis for understanding.",
+            "Structural diagrams (static relationships): Class, Object, Component, and Deployment diagrams.",
+            "Behavioral diagrams (dynamic relationships): Use Case, Sequence, Collaboration, Statechart, and Activity diagrams."
+          ],
+          "examTrap": "احفظ التصنيف بدقة: Use Case و Activity و Sequence تتبع Behavioral Diagrams، بينما Class Diagram يتبع Structural Diagrams.",
+          "examTrapEn": "Memorize the split: Use Case, Activity, and Sequence are Behavioral diagrams, whereas Class Diagram is a Structural diagram.",
+          "linkedQuestionIds": [
+            "sa-l6-410",
+            "sa-l5-259"
+          ]
+        },
+        {
+          "id": "use-case-components",
+          "heading": "Use Case Diagram Components: Actors, Use Cases & System Boundary",
+          "headingAr": "مكونات مخطط حالات الاستخدام: الممثلون وحالات الاستخدام وحدود النظام",
+          "pages": "8–10",
+          "sourceFileId": "system-analysis-lab-03",
+          "summaryAr": "تُستخدم مخططات Use Case في مرحلة جمع وتحليل المتطلبات لعرض الوظائف عالية المستوى التي يقدمها النظام والمستخدمين المتفاعلين معه. يتكون المخطط من Actor (شخص أو نظام خارجي يُرسم على شكل Stick Figure)، و Use Case (شكل بيضاوي Ellipse يصف تسلسل أفعال يحقق وظيفة ويُسمى بفعل + مفعول)، و System Boundary (مستطيل يحدد نطاق النظام وما يدخل في مسؤوليته).",
+          "summaryEn": "Use Case diagrams are used during requirements collection and analysis to represent high-level system functionality. They consist of Actors (human users or external applications drawn as stick figures), Use Cases (ellipses representing a sequence of actions named with a verb + object), and a System Boundary (a rectangle indicating what is inside vs. outside system scope).",
+          "points": [
+            "Actor يُرسم كـ Stick Figure ويُكتب دوره أسفل الرمز، ولا يقتصر على البشر بل يشمل أي نظام أو تطبيق خارجي يرسل مدخلات أو يستقبل مخرجات.",
+            "Use Case يُرسم كشكل بيضاوي (Ellipse) ويُسمى عادةً بفعل متبوعًا بمفعول به (Verb + Object) مثل View property أو Lease property.",
+            "كل Use Case يبدأ دائمًا بواسطة Actor (مباشرة أو عبر Use Case أخرى).",
+            "System Boundary هو الصندوق المحيط بحالات الاستخدام: ما بداخله داخل نطاق النظام (In scope)، وما خارجه (مثل الـ Actors) خارج نطاق النظام."
+          ],
+          "pointsEn": [
+            "An Actor is represented by a stick figure with its role written beneath; actors are not limited to humans and include external applications exchanging input/output.",
+            "A Use Case is represented by an ellipse and typically named with a verb followed by an object (e.g., View property, Lease property).",
+            "A use case is always initiated by an actor (directly or indirectly via another use case).",
+            "The System Boundary box defines system scope: anything inside is in scope, and anything outside (like actors) is out of scope."
+          ],
+          "examTrap": "الـ Actor ليس بالضرورة إنسانًا؛ أي نظام خارجي يتواصل مع نظامنا يُعد Actor، وتوضع الـ Actors دائمًا خارج صندوق System Boundary.",
+          "examTrapEn": "An actor does not have to be human—any external application communicating with the system is an actor, and actors are always placed outside the system boundary box.",
+          "linkedQuestionIds": [
+            "sa-l5-294",
+            "sa-l5-340",
+            "sa-l12-561",
+            "sa-l12-562",
+            "sa-l12-563",
+            "sa-l12-565",
+            "sa-l12-567",
+            "sa-l12-568"
+          ]
+        },
+        {
+          "id": "use-case-relationships",
+          "heading": "Use Case Relationships: Association, Generalization, <<include>> & <<extend>>",
+          "headingAr": "العلاقات في مخطط حالات الاستخدام: الارتباط والتعميم والتضمين والتوسيع",
+          "pages": "11–12",
+          "sourceFileId": "system-analysis-lab-03",
+          "summaryAr": "توضح العلاقات طريقة تفاعل الممثلين وحالات الاستخدام مع بعضها: (1) Association خط متصل يربط Actor بـ Use Case، (2) Generalization سهم برأس مثلث مفرغ يشير من الابن الخاص إلى الأب العام، (3) <<include>> علاقة إلزامية تعيد استخدام سلوك مشترك وتتجه من القاعدة إلى الحالة المضمَّنة، و(4) <<extend>> علاقة اختيارية تضيف سلوكًا عند Extension Points وتتجه من الحالة الموسِّعة إلى القاعدة.",
+          "summaryEn": "Four key relationships structure Use Case diagrams: (1) Association (a solid line connecting an actor and a use case), (2) Generalization (a line with a triangular arrowhead pointing from a specific child to a general parent), (3) <<include>> (mandatory inclusion of shared behavior, pointing to the included use case), and (4) <<extend>> (optional behavior added at extension points, pointing from the extending use case to the base use case).",
+          "points": [
+            "Association: تواصل بين Actor و Use Case ويُمثَّل بخط متصل (Solid line).",
+            "Generalization: علاقة وراثة بين حالة عامة وحالة خاصة (أو ممثل عام وممثل خاص) برأس سهم مثلث يتجه نحو العنصر العام (Parent).",
+            "<<include>>: الحالة المضمَّنة تجسد سلوكًا مشتركًا وإلزاميًا مع الحالة الأساسية، والسهم المتقطع يتجه نحو الحالة المستخدمة/المضمَّنة.",
+            "<<extend>>: الحالة الموسِّعة قد تضيف سلوكًا اختياريًا أو شرطيًا إلى الحالة الأساسية التي تعرّف نقاط توسيع (Extension points)."
+          ],
+          "pointsEn": [
+            "Association: communication between an actor and a use case, drawn as a solid line.",
+            "Generalization: relationship between a general element and a specific element, drawn with a triangular arrowhead pointing toward the parent.",
+            "<<include>>: the included use case encapsulates common mandatory behavior shared with the base use case, with the arrow pointing to the included use case.",
+            "<<extend>>: the extending use case may add optional behavior to the base use case, where the base declares extension points."
+          ],
+          "examTrap": "اتجاه السهم بين <<include>> و <<extend>> فخ كلاسيكي: في <<include>> السهم يخرج من Base إلى Included، بينما في <<extend>> السهم يخرج من Extending إلى Base!",
+          "examTrapEn": "Arrow direction is a classic exam trap: <<include>> points FROM Base TO Included, whereas <<extend>> points FROM Extending TO Base!",
+          "linkedQuestionIds": [
+            "sa-l1-329",
+            "sa-l12-564"
+          ]
+        },
+        {
+          "id": "use-case-naming-and-practice",
+          "heading": "Use Case Naming, Descriptions & Practical Modeling",
+          "headingAr": "تسمية حالات الاستخدام وتوصيفها والتطبيق العملي",
+          "pages": "9–15",
+          "sourceFileId": "system-analysis-lab-03",
+          "summaryAr": "المخطط البصري وحده يوضح الصورة العامة، بينما يوثق Use Case Description الخطوات التفصيلية اللازمة لإتمام حالة الاستخدام بنجاح بما في ذلك المسارات البديلة (Variants). ولضمان وضوح المخطط في الأدوات العملية (مثل Visual Paradigm)، تُسمى كل حالة استخدام بعبارة فعلية واضحة وتُربط بالممثلين المباشرين فقط.",
+          "summaryEn": "While the diagram gives a clear visual vehicle for communication, a Use Case Description documents the step-by-step tasks and variants required for successful completion. In practical CASE tools, clear verb–object naming and clean actor associations keep requirements readable for both stakeholders and developers.",
+          "points": [
+            "كل Use Case يحدد تسلسل خطوات (Sequence of actions) شاملًا المسارات البديلة أو الاستثنائية (Variants).",
+            "تُكتب تسمية Use Case بصيغة Verb + Object (مثل: Register Course أو Prepare Work Order) وتُكتب تسمية Actor بصيغة اسم دور (مثل: Student, Service Writer).",
+            "Use Case Description يوثق الخطوات التفصيلية والشروط المسبقة واللاحقة لإتمام حالة الاستخدام."
+          ],
+          "pointsEn": [
+            "Each use case specifies a sequence of actions, including variants, performed by the system.",
+            "Name use cases as Verb + Object (e.g., Register Course, Prepare Work Order) and actors as role nouns (e.g., Student, Service Writer).",
+            "A Use Case Description documents the detailed step-by-step tasks required for successful completion."
+          ],
+          "examTrap": "لا تسمِّ Use Case باسم كيان ثابت (مثل \"Student\")؛ هذا اسم Actor أو Class، بينما الـ Use Case دائمًا نشاط يبدأ بفعل.",
+          "examTrapEn": "Never name a Use Case as a static noun (like \"Student\")—that is an Actor or Class; a Use Case must describe an action starting with a verb.",
+          "linkedQuestionIds": [
+            "sa-l12-562",
+            "sa-l12-568"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "UML (Unified Modeling Language)",
+          "ar": "لغة النمذجة الموحدة",
+          "meaning": "لغة قياسية لتحديد وبناء وتصور وتوثيق مكونات أنظمة البرمجيات، مستقلة عن لغات البرمجة ومناهج التطوير.",
+          "meaningEn": "A standard language for specifying, constructing, visualizing, and documenting software system artifacts, independent of programming languages and processes.",
+          "examNote": "تستخدم مفاهيم O-O وتصلح لنمذجة متطلبات الأعمال عمومًا.",
+          "examNoteEn": "Uses O-O concepts while remaining independent of any specific language.",
+          "page": 4
+        },
+        {
+          "term": "Actor",
+          "ar": "الممثل",
+          "meaning": "كيان خارجي (إنسان أو نظام/تطبيق آخر) يتفاعل مع النظام ويبدأ حالة الاستخدام، ويُمثَّل بشكل Stick Figure خارج حدود النظام.",
+          "meaningEn": "An external entity (human user or external application) that interacts with and initiates a use case, drawn as a stick figure outside the system boundary.",
+          "examNote": "يمكن للنظام الخارجي أن يكون Actor إذا تبادل مدخلات أو مخرجات مع نظامنا.",
+          "examNoteEn": "External systems exchanging input/output with the system also qualify as actors.",
+          "page": 9
+        },
+        {
+          "term": "Use Case",
+          "ar": "حالة الاستخدام",
+          "meaning": "مجموعة سيناريوهات تصف تفاعلًا بين المستخدم والنظام لتنفيذ وظيفة محددة، وتُمثَّل بشكل بيضاوي (Ellipse) وتبدأ دائمًا بمبادرة من Actor.",
+          "meaningEn": "A set of scenarios describing a user–system interaction (a sequence of actions with variants) drawn as an ellipse and initiated by an actor.",
+          "examNote": "تُسمى بصيغة Verb + Object مثل View property.",
+          "examNoteEn": "Typically named using Verb + Object (e.g., View property).",
+          "page": 10
+        },
+        {
+          "term": "System Boundary",
+          "ar": "حدود النظام",
+          "meaning": "المستطيل الذي يحدد نطاق النظام في مخطط Use Case؛ كل ما بداخله يمثل وظائف ضمن النطاق وما خارجه خارج النطاق.",
+          "meaningEn": "The rectangle indicating system scope; everything inside represents in-scope functionality and everything outside is out of scope.",
+          "examNote": "الـ Use Cases داخل المستطيل، والـ Actors خارجه.",
+          "examNoteEn": "Use cases sit inside the box; actors sit outside.",
+          "page": 10
+        },
+        {
+          "term": "Association (Use Case)",
+          "ar": "علاقة الارتباط",
+          "meaning": "علاقة تواصل مباشرة بين Actor و Use Case تُمثَّل بخط متصل (Solid line).",
+          "meaningEn": "Communication between an actor and a use case, represented by a solid line.",
+          "examNote": "لا تحمل رأس سهم مثلث للتعميم ولا أسهم متقطعة.",
+          "examNoteEn": "Drawn as a simple solid line between actor and use case.",
+          "page": 11
+        },
+        {
+          "term": "<<include>> Relationship",
+          "ar": "علاقة التضمين",
+          "meaning": "علاقة بين حالتي استخدام تعني أن الحالة الأساسية تتضمن حتمًا سلوكًا مشتركًا موجودًا في الحالة المضمَّنة.",
+          "meaningEn": "A relationship where a base use case mandatorily incorporates common behavior encapsulated in an included use case.",
+          "examNote": "السهم يتجه نحو الحالة المضمَّنة (Used use case).",
+          "examNoteEn": "Arrow points toward the included (used) use case.",
+          "page": 12
+        },
+        {
+          "term": "<<extend>> Relationship",
+          "ar": "علاقة التوسيع",
+          "meaning": "علاقة اختيارية أو شرطية تضيف فيها الحالة الموسِّعة سلوكًا إضافيًا للحالة الأساسية عند نقاط توسيع (Extension points) محددة.",
+          "meaningEn": "An optional relationship in which an extending use case adds behavior to a base use case at declared extension points.",
+          "examNote": "السهم يتجه من الحالة الموسِّعة إلى الحالة الأساسية.",
+          "examNoteEn": "Arrow points from the extending use case to the base use case.",
+          "page": 12
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Actor & Use Case Naming Syntax",
+          "expression": "Actor = Role Noun (e.g., Client, Payment Gateway)  |  Use Case = Verb + Object (e.g., Lease Property)",
+          "variables": "الممثل يُسمى بدوره الوظيفي والنظامية، بينما حالة الاستخدام تبدأ بفعل متبوع بمفعول به.",
+          "variablesEn": "Actors are named by role nouns (human or external system), whereas use cases are named as Verb + Object.",
+          "whenToUse": "الـ Use Case يُرسم بـ Ellipse والـ Actor بـ Stick Figure.",
+          "whenToUseEn": "Use case = Ellipse; Actor = Stick figure.",
+          "page": 9
+        },
+        {
+          "name": "<<include>> vs. <<extend>> Arrow Rule",
+          "expression": "Base  - - <<include>> - -▶  Included (Mandatory)   |   Extending  - - <<extend>> - -▶  Base (Optional)",
+          "variables": "في التضمين يشير السهم إلى الجزء المشترك المطلوب، وفي التوسيع يشير السهم من الإضافة الاختيارية إلى الحالة الأصلية.",
+          "variablesEn": "In <<include>>, the dashed arrow points to the required sub-behavior; in <<extend>>, it points from the optional addition back to the base.",
+          "whenToUse": "حفظ هذا الاتجاه يمنع أكثر أخطاء الرسم شيوعًا.",
+          "whenToUseEn": "Remembering these opposite directions prevents the most common diagramming error.",
+          "page": 12
+        },
+        {
+          "name": "Generalization Arrow Rule",
+          "expression": "Specific (Child) Actor / Use Case  ────▷  General (Parent) Actor / Use Case",
+          "variables": "المثلث الفارغ يشير دائمًا نحو العنصر الأب الأكثر عمومية.",
+          "variablesEn": "The hollow triangular arrowhead always points toward the more general parent element.",
+          "whenToUse": "تصلح بين ممثلين أو بين حالتي استخدام.",
+          "whenToUseEn": "Valid between two actors or between two use cases.",
+          "page": 11
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "UML Structural vs. Behavioral Diagrams",
+          "columns": [
+            "الفئة",
+            "ماذا تصف؟",
+            "المخططات المدرجة في السكشن"
+          ],
+          "columnsEn": [
+            "Category",
+            "What It Describes",
+            "Diagrams Listed in Lab"
+          ],
+          "rows": [
+            [
+              "Structural Diagrams",
+              "العلاقات الساكنة (Static) بين مكونات النظام",
+              "Class, Object, Component, Deployment"
+            ],
+            [
+              "Behavioral Diagrams",
+              "السلوك والعلاقات الديناميكية (Dynamic) وتدفق التفاعلات",
+              "Use Case, Sequence, Collaboration, Statechart, Activity"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Structural Diagrams",
+              "Static relationships between system components",
+              "Class, Object, Component, Deployment"
+            ],
+            [
+              "Behavioral Diagrams",
+              "Dynamic relationships and behavioral flows",
+              "Use Case, Sequence, Collaboration, Statechart, Activity"
+            ]
+          ]
+        },
+        {
+          "title": "Use Case Relationships: <<include>> vs. <<extend>> vs. Generalization",
+          "columns": [
+            "العلاقة",
+            "الطبيعة",
+            "اتجاه السهم",
+            "الاستخدام النموذجي"
+          ],
+          "columnsEn": [
+            "Relationship",
+            "Nature",
+            "Arrow Direction",
+            "Typical Use"
+          ],
+          "rows": [
+            [
+              "<<include>>",
+              "إلزامية (Mandatory)",
+              "من Base إلى Included",
+              "إعادة استخدام خطوة مشتركة مثل تسجيل الدخول قبل العملية"
+            ],
+            [
+              "<<extend>>",
+              "اختيارية / شرطية (Optional)",
+              "من Extending إلى Base",
+              "إضافة خطوة عند شرط معين عبر Extension Points"
+            ],
+            [
+              "Generalization",
+              "وراثة / تخصيص (Is-a)",
+              "من Child إلى Parent (مثلث مفرغ)",
+              "توريث ممثل أو حالة استخدام عامة إلى حالات متخصصة"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "<<include>>",
+              "Mandatory",
+              "Base ──▶ Included",
+              "Reusing shared required behavior (e.g., Authenticate)"
+            ],
+            [
+              "<<extend>>",
+              "Optional / Conditional",
+              "Extending ──▶ Base",
+              "Adding conditional behavior at Base extension points"
+            ],
+            [
+              "Generalization",
+              "Inheritance (Is-a)",
+              "Child ──▷ Parent (hollow triangle)",
+              "Specializing a parent actor or parent use case"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-04",
+      "category": "section",
+      "order": 104,
+      "track": null,
+      "shortLabel": "سكشن 4",
+      "shortLabelEn": "Lab 04",
+      "lectureNumbers": [],
+      "questionIdPrefixes": [],
+      "label": "Lab 04 — UML Activity Diagram",
+      "labelAr": "السكشن الرابع: مخطط الأنشطة (UML Activity Diagram)",
+      "sources": [
+        {
+          "fileId": "system-analysis-lab-04",
+          "title": "سكشن 4 — System Analysis Lab 04",
+          "kind": "section",
+          "lecture": null,
+          "sha256": "7bba9772a93c60cf4cede1f357fcb979fbea2a57955b1d561d0e5de9e4e51dba"
+        }
+      ],
+      "overviewAr": "شرح متكامل لمخطط الأنشطة (Activity Diagram) باعتباره المكافئ كائني التوجه لمخططات التدفق (Flowchart)، ودوره في تمثيل ديناميكيات النظام وتدفق التحكم والمسارات المتفرعة والمتوازية: عقدة البداية والنهاية، والفرق بين Activity و Action، وعقد Decision و Merge، وقضبان التزامن Fork و Join، وأخيرًا تقسيم المسؤوليات عبر Swimlanes.",
+      "overviewEn": "A complete guide to UML Activity Diagrams as the object-oriented equivalent of flowcharts and DFDs for modeling dynamic system control flow, branching, and parallelism: start/stop states, Activity vs. Action, Decision and Merge diamonds, Fork and Join synchronization bars, and Swimlanes for organizational responsibilities.",
+      "sections": [
+        {
+          "id": "activity-diagram-purpose-and-nodes",
+          "heading": "Purpose, Start/Stop States & Activity vs. Action",
+          "headingAr": "الهدف من مخطط الأنشطة وعقد البداية والنهاية والفرق بين النشاط والفعل",
+          "pages": "4–9",
+          "sourceFileId": "system-analysis-lab-04",
+          "summaryAr": "مخطط الأنشطة يمثل ديناميكيات النظام وتدفق التحكم (Flow of Control) من نشاط لآخر، ويشبه Flowchart أفقيًا أو عموديًا. يبدأ المخطط بعقدة البداية (Filled circle) وينتهي بعقدة نهاية أو أكثر (Filled circle with a border). ويميز السكشن بدقة بين Activity (تسلسل أفعال يستغرق وقتًا ويمكن مقاطعته) و Action (مهمة ذرية Atomic لا يمكن تجزئتها أو مقاطعتها من منظور المستخدم).",
+          "summaryEn": "UML Activity Diagrams model system dynamics and flow of control from activity to activity, resembling a flowchart. Execution starts at a filled black circle (Start state) and ends at zero or more bordered filled circles (Stop state). The lab distinguishes an Activity (a sequence of actions taking finite time that can be interrupted) from an Action (an atomic, non-decomposable, non-interruptible task).",
+          "points": [
+            "يمثل Activity Diagram تدفق التحكم، والأنشطة القابلة للتنفيذ بالتوازي (Parallel)، والمسارات البديلة (Alternate paths).",
+            "Start State: دائرة سوداء ممتلئة؛ Stop State: دائرة سوداء ممتلئة محاطة بإطار (يمكن وجود 0 أو أكثر من حالات النهاية).",
+            "Activity: مواصفة سلوك تتكون من تسلسل أفعال تستغرق وقتًا محدودًا ويمكن مقاطعتها.",
+            "Action: مهمة ذرية (Atomic) لا تتحلل ولا تقبل المقاطعة من منظور المستخدم، ويمكنها استدعاء Activity لتفصيلها."
+          ],
+          "pointsEn": [
+            "Activity diagrams show flow of control, parallel activities, and alternate paths through a workflow.",
+            "Start state is a filled circle; Stop state is a filled circle with a border (a diagram can have zero or more final states).",
+            "Activity: a sequence of actions that take finite time and can be interrupted.",
+            "Action: an atomic task that cannot be decomposed or interrupted from the user's perspective."
+          ],
+          "examTrap": "لاحظ التعريفين: Action = Atomic و Cannot be interrupted، بينما Activity = Sequence of actions و Can be interrupted.",
+          "examTrapEn": "Keep the contrast sharp: Action = atomic and cannot be interrupted; Activity = sequence of actions that can be interrupted.",
+          "linkedQuestionIds": [
+            "sa-l1-295",
+            "sa-l12-585",
+            "sa-l12-560"
+          ]
+        },
+        {
+          "id": "control-flow-decision-merge",
+          "heading": "Transitions, Guard Conditions, Decision & Merge",
+          "headingAr": "الانتقالات وشروط الحراسة وعقد القرار والدمج",
+          "pages": "8–11",
+          "sourceFileId": "system-analysis-lab-04",
+          "summaryAr": "الانتقالات (Transitions) هي أسهم تُظهر اكتمال فعل أو نشاط والانتقال للتالي. وعند الحاجة لتفريع المسار تُستخدم عقدة Decision (معين Diamond) تخرج منها انتقالات بديلة يحكم كل منها شرط منطقي (Guard Condition) بين قوسين مربعين، بينما تجمع عقدة Merge (معين أيضًا) مسارين أو أكثر في مسار واحد.",
+          "summaryEn": "Transitions indicate completion of an action or sub-activity and show sequencing. A Decision node (a small diamond) branches control flow based on Boolean guard conditions, whereas a Merge node (also a diamond) combines two or more incoming transitions into a single outgoing transition.",
+          "points": [
+            "Transition يدل على إتمام فعل والانتقال لما بعده في التسلسل.",
+            "Decision (معين): مدخل واحد وعدة مخارج (غالبًا مخرجان Boolean) يحدد كل مخرج شرط حراسة (Guard condition).",
+            "Merge (معين): عدة مداخل ومخرج واحد يمرر أي تدفق يصل إليه مباشرة دون انتظار بقية المسارات.",
+            "مثال Login و ATM يوضحان كيف تتفرع المسارات حسب تحقق كلمة المرور أو توفر الرصيد الكافي."
+          ],
+          "pointsEn": [
+            "A transition marks the completion of an action and leads to the next step in sequence.",
+            "A Decision diamond has one inflow and two or more guarded outflows (typically two Boolean branches).",
+            "A Merge diamond accepts two or more inflows into one outflow and passes each arriving flow straight through.",
+            "The Login and ATM examples illustrate guard branching (e.g., notifying the customer if funds are insufficient)."
+          ],
+          "examTrap": "الـ Decision له مدخل واحد وعدة مخارج؛ الـ Merge له عدة مداخل ومخرج واحد — كلاهما يأخذ شكل Diamond!",
+          "examTrapEn": "Decision has 1 inflow and multiple guarded outflows; Merge has multiple inflows and 1 outflow—both use a diamond shape!",
+          "linkedQuestionIds": [
+            "sa-l12-586"
+          ]
+        },
+        {
+          "id": "parallelism-fork-and-join",
+          "heading": "Concurrency & Synchronization: Fork and Join",
+          "headingAr": "التوازي والتزامن: قضبان التفريع (Fork) والالتقاء (Join)",
+          "pages": "12–15",
+          "sourceFileId": "system-analysis-lab-04",
+          "summaryAr": "لتمثيل المهام المتزامنة التي تعمل بالتوازي (Concurrent)، نستخدم قضبان التزامن السوداء (Synchronization Bars): يُطلق Fork مسارين متوازيين أو أكثر من مدخل واحد، بينما ينتظر Join اكتمال جميع المسارات المتوازية الداخلة ليخرج بتدفق تحكم واحد بعد الالتقاء.",
+          "summaryEn": "To visualize simultaneous parallel workflows, Activity Diagrams use black horizontal or vertical synchronization bars: a Fork splits one incoming flow into two or more concurrent outgoing flows, while a Join waits until all incoming flows arrive before releasing a single outgoing flow.",
+          "points": [
+            "Fork: شريط أسود (أفقي أو رأسي) له مدخل واحد ومخرجان أو أكثر؛ يعلن بداية الأنشطة المتوازية (Concurrent).",
+            "Join: شريط أسود له مدخلان أو أكثر ومخرج واحد؛ ينتظر وصول كل المسارات المتوازية (Synchronizes) قبل متابعة التنفيذ.",
+            "الفرق الحرج بين Join و Merge: الـ Join ينتظر جميع التدفقات الداخلة وينفذ المخرج مرة واحدة بعد التزامن، بينما الـ Merge لا ينتظر وإذا وصله تدفقان ينفذ الفعل التالي مرتين!"
+          ],
+          "pointsEn": [
+            "Fork: a black bar with 1 incoming transition and 2+ outgoing transitions, denoting the start of parallel concurrent activities.",
+            "Join: a black bar with 2+ incoming transitions and 1 outgoing transition, synchronizing flows by waiting until all arrive.",
+            "Critical distinction (Join vs. Merge): Join synchronizes inflows and fires once after all arrive, whereas Merge passes every inflow straight through (firing the next action multiple times if multiple inflows arrive)."
+          ],
+          "examTrap": "سؤال مضمون: شريط أسود بمدخل واحد وعدة مخارج = Fork؛ شريط أسود بعدة مداخل ومخرج واحد = Join. ولا تخلط أبدًا بين Join (تزامن إجباري) و Merge (تمرير مباشر).",
+          "examTrapEn": "Guaranteed exam question: black bar with 1 in / many out = Fork; many in / 1 out = Join. Never confuse Join (waits for all) with Merge (passes straight through).",
+          "linkedQuestionIds": [
+            "sa-l1-313",
+            "sa-l1-338",
+            "sa-l1-339"
+          ]
+        },
+        {
+          "id": "swimlanes-and-workflows",
+          "heading": "Swimlanes (Partitions) & Process Ownership",
+          "headingAr": "مسارات السباحة (Swimlanes) وتحديد مسؤوليات التنفيذ",
+          "pages": "16–19",
+          "sourceFileId": "system-analysis-lab-04",
+          "summaryAr": "تُستخدم Swimlanes لتقسيم مخطط الأنشطة إلى مسارات مستقلة تمثل الكيانات أو الأقسام أو الفئات المسؤولة عن تنفيذ كل نشاط، مما يوضح «من يفعل ماذا» عبر المخطط دون تعطيل تدفق الانتقالات بين المسارات.",
+          "summaryEn": "Swimlanes partition an activity diagram into independent lanes representing real-world entities, departments, or classes responsible for performing each activity, clarifying \"who does what\" while allowing transitions to cross lanes.",
+          "points": [
+            "لكل Swimlane اسم فريد داخل المخطط ويمثل كيانًا حقيقيًا أو قسمًا أو يُنفَّذ عبر Class أو أكثر.",
+            "كل نشاط (Activity) ينتمي إلى Swimlane واحد فقط بالضبط.",
+            "الانتقالات (Transitions) مسموح لها بعبور الحدود بين المسارات المختلفة لإظهار تسليم العمل من طرف لآخر."
+          ],
+          "pointsEn": [
+            "Each swimlane has a unique name within the diagram and may represent a real-world entity or be implemented by one or more classes.",
+            "Every activity belongs to exactly one swimlane.",
+            "Transitions are allowed to cross lane boundaries to illustrate handoffs between responsibilities."
+          ],
+          "examTrap": "القاعدة: النشاط الواحد لا يقع في مسارين معًا (Belongs to exactly one swimlane)، لكن الأسهم (Transitions) تعبر بين المسارات بحرية.",
+          "examTrapEn": "Rule: each activity belongs to exactly one swimlane, whereas transitions freely cross between lanes.",
+          "linkedQuestionIds": [
+            "sa-l1-295"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Activity Diagram",
+          "ar": "مخطط الأنشطة",
+          "meaning": "مخطط سلوكي في UML يمثل تدفق التحكم من نشاط لآخر والمسارات البديلة والمتوازية، ويُعد المكافئ كائني التوجه للـ Flowchart.",
+          "meaningEn": "A UML behavioral diagram modeling the flow of control from activity to activity, alternate paths, and parallel execution—the O-O equivalent of a flowchart.",
+          "examNote": "يشبه Horizontal Flowchart في كثير من الأسئلة.",
+          "examNoteEn": "Frequently described in exams as resembling a horizontal flowchart.",
+          "page": 4
+        },
+        {
+          "term": "Start State & Stop State",
+          "ar": "عقدة البداية وعقدة النهاية",
+          "meaning": "البداية تُرسم بدائرة سوداء ممتلئة، والنهاية بدائرة سوداء ممتلئة محاطة بإطار خارجي (يمكن أن يحتوي المخطط على صفر أو أكثر من عقد النهاية).",
+          "meaningEn": "Start state is a filled black circle; Stop (activity final) state is a filled black circle with a border (zero or more allowed).",
+          "examNote": "لا تنسَ أن النهاية لها إطار خارجي حول الدائرة الممتلئة.",
+          "examNoteEn": "Remember the outer border distinguishing the stop state from the start state.",
+          "page": 6
+        },
+        {
+          "term": "Activity vs. Action",
+          "ar": "النشاط مقابل الفعل",
+          "meaning": "Activity هو تسلسل أفعال يستغرق وقتًا ويمكن مقاطعته، بينما Action هو مهمة ذرية (Atomic) لا تتحلل ولا تقبل المقاطعة.",
+          "meaningEn": "An Activity is a sequence of actions taking finite time that can be interrupted, whereas an Action is an atomic task that cannot be decomposed or interrupted.",
+          "examNote": "يمكن للفعل (Action) استدعاء نشاط (Activity) لشرحه بتفصيل أكبر.",
+          "examNoteEn": "An action can invoke an activity to describe its behavior more finely.",
+          "page": 9
+        },
+        {
+          "term": "Decision Node",
+          "ar": "عقدة القرار",
+          "meaning": "معين (Diamond) يمثل نقطة تفرع في سير العمل بناءً على شروط حراسة (Guard Conditions) منطقية.",
+          "meaningEn": "A diamond symbol representing a branching point where workflow splits based on Boolean guard conditions.",
+          "examNote": "مدخل واحد ومخرجان أو أكثر بشروط متنافية.",
+          "examNoteEn": "One incoming flow and two or more guarded outgoing flows.",
+          "page": 10
+        },
+        {
+          "term": "Fork",
+          "ar": "التفريع المتوازي",
+          "meaning": "شريط أسود (أفقي أو رأسي) يدخل إليه مسار واحد وتخرج منه مسارات متعددة تمثل بداية أنشطة متزامنة متوازية.",
+          "meaningEn": "A black synchronization bar with one incoming transition and two or more outgoing transitions denoting the start of parallel activities.",
+          "examNote": "1 Inflow → 2+ Outflows.",
+          "examNoteEn": "1 Inflow → 2+ Outflows.",
+          "page": 13
+        },
+        {
+          "term": "Join",
+          "ar": "الالتقاء والتزامن",
+          "meaning": "شريط أسود تدخل إليه عدة مسارات متوازية ويخرج منه مسار واحد؛ ينتظر اكتمال جميع المسارات الداخلة قبل المتابعة.",
+          "meaningEn": "A black synchronization bar with two or more incoming transitions and one outgoing transition that waits until all incoming flows arrive.",
+          "examNote": "2+ Inflows → 1 Outflow (مع انتظار التزامن).",
+          "examNoteEn": "2+ Inflows → 1 Outflow (synchronizes all inflows).",
+          "page": 14
+        },
+        {
+          "term": "Swimlane",
+          "ar": "مسار السباحة (التقسيم)",
+          "meaning": "عمود أو صف مستقل باسم فريد داخل مخطط الأنشطة يمثل كيانًا أو قسمًا مسؤولًا عن تنفيذ الأنشطة الواقعة داخله.",
+          "meaningEn": "A uniquely named partition representing a real-world entity or class responsible for every activity placed inside it.",
+          "examNote": "كل نشاط يخص Swimlane واحد فقط، لكن الانتقالات تعبر المسارات.",
+          "examNoteEn": "Each activity belongs to exactly one swimlane, while transitions may cross lanes.",
+          "page": 16
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Initial & Final Node Notation",
+          "expression": "Start (Initial) = ● (Filled Circle)  |  Stop (Activity Final) = ◉ (Filled Circle + Border, count ≥ 0)",
+          "variables": "تمييز رمزي نقاط بدء وانتهاء التدفق داخل المخطط.",
+          "variablesEn": "Visual notation for workflow start and termination points.",
+          "whenToUse": "عدد عقد النهاية قد يكون صفرًا أو أكثر.",
+          "whenToUseEn": "A diagram may have zero or more activity final nodes.",
+          "page": 6
+        },
+        {
+          "name": "Fork vs. Join Synchronization Rule",
+          "expression": "Fork: 1 In ──▶ ▮ ──▶ N Out (Parallel Start)   |   Join: N In ──▶ ▮ ──▶ 1 Out (Wait for ALL)",
+          "variables": "يبدأ Fork التوازي من مسار واحد، ويغلق Join التوازي بعد انتظار كل المسارات.",
+          "variablesEn": "Fork launches concurrent flows from one input; Join closes concurrency only after every input arrives.",
+          "whenToUse": "الخلط بين Fork و Join من أشهر أسئلة الفراغات والاختيارات.",
+          "whenToUseEn": "Distinguishing Fork from Join is a staple fill-in-the-blank and MCQ item.",
+          "page": 13
+        },
+        {
+          "name": "Decision & Merge Guard Syntax",
+          "expression": "Decision ◇: 1 In → [cond1] / [cond2] Out   |   Merge ◇: N In → 1 Out (Immediate pass-through)",
+          "variables": "عقدة القرار تفرّع التدفق بشروط منطقية، وعقدة الدمج تعيد توحيد التدفقات البديلة دون انتظار.",
+          "variablesEn": "Decision branches using bracketed guard conditions; Merge reunites alternate paths immediately without waiting.",
+          "whenToUse": "الـ Merge لا يزامن المسارات مثل Join.",
+          "whenToUseEn": "Merge does not synchronize concurrent inflows like Join does.",
+          "page": 15
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Join vs. Merge in Activity Diagrams",
+          "columns": [
+            "وجه المقارنة",
+            "Join (التزامن)",
+            "Merge (الدمج)"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "Join (Synchronization)",
+            "Merge (Reunion)"
+          ],
+          "rows": [
+            [
+              "الشكل الهندسي",
+              "شريط أسود (Synchronization Bar)",
+              "معين (Diamond)"
+            ],
+            [
+              "عدد المداخل والمخارج",
+              "مدخلان أو أكثر ← مخرج واحد",
+              "مدخلان أو أكثر ← مخرج واحد"
+            ],
+            [
+              "آلية الانتظار",
+              "ينتظر وصول جميع التدفقات الداخلة قبل تشغيل المخرج",
+              "لا ينتظر؛ يمرر أي تدفق يصل مباشرة (قد يُشغل الفعل التالي أكثر من مرة)"
+            ],
+            [
+              "الاستخدام",
+              "إغلاق مسارات متوازية بدأها Fork",
+              "توحيد مسارات بديلة بدأها Decision"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Symbol",
+              "Black bar (Synchronization Bar)",
+              "Diamond"
+            ],
+            [
+              "Inflows / Outflows",
+              "2+ inflows → 1 outflow",
+              "2+ inflows → 1 outflow"
+            ],
+            [
+              "Waiting Behavior",
+              "Waits until ALL incoming flows arrive before continuing",
+              "Does NOT wait; passes each inflow straight through (next action may run multiple times)"
+            ],
+            [
+              "Paired With",
+              "Fork (closes parallel concurrency)",
+              "Decision (reunites alternative branches)"
+            ]
+          ]
+        },
+        {
+          "title": "Activity vs. Action",
+          "columns": [
+            "العنصر",
+            "التجزئة والمقاطعة",
+            "التمثيل والعلاقة"
+          ],
+          "columnsEn": [
+            "Element",
+            "Atomicity & Interruptibility",
+            "Representation & Relationship"
+          ],
+          "rows": [
+            [
+              "Activity",
+              "تسلسل أفعال يستغرق وقتًا ويمكن مقاطعته",
+              "مواصفة سلوك كاملة يمكن تفصيلها بأفعال فرعية"
+            ],
+            [
+              "Action",
+              "مهمة ذرية (Atomic) لا تتجزأ ولا تقبل المقاطعة",
+              "وحدة أساسية يمكنها استدعاء Activity لشرح تفصيلي"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Activity",
+              "Sequence of actions taking finite time; interruptible",
+              "Specification of behavior decomposable into actions"
+            ],
+            [
+              "Action",
+              "Atomic task; cannot be decomposed or interrupted",
+              "Primitive step that can invoke an activity for detail"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-05",
+      "category": "section",
+      "order": 105,
+      "track": null,
+      "shortLabel": "سكشن 5",
+      "shortLabelEn": "Lab 05",
+      "lectureNumbers": [],
+      "questionIdPrefixes": [],
+      "label": "Lab 05 — UML Sequence Diagram",
+      "labelAr": "السكشن الخامس: مخطط التسلسل الزمني (UML Sequence Diagram)",
+      "sources": [
+        {
+          "fileId": "system-analysis-lab-05",
+          "title": "سكشن 5 — System Analysis Lab 05",
+          "kind": "section",
+          "lecture": null,
+          "sha256": "f24d21510864dfb1ef685ad09574674256fecff363bfb9f345f2e080c951912a"
+        }
+      ],
+      "overviewAr": "شرح مخططات التفاعل (Interaction Diagrams) مع التركيز على مخطط التسلسل (Sequence Diagram): ترتيب الكائنات أفقيًا وتقدم الزمن رأسيًا من أعلى لأسفل، وخطوط الحياة (Lifelines) ونهايتها بعلامة X، ومستطيلات التنشيط (Activation Bars)، وأنواع الرسائل (Synchronous و Asynchronous و Return و Self و Recursive)، بالإضافة إلى الأطر المجمعة (Combined Fragments: alt, opt, loop) للتحكم في الشروط والتكرار.",
+      "overviewEn": "An exploration of UML Interaction Diagrams focusing on Sequence Diagrams: horizontal object ordering (X-axis) and top-to-bottom time flow (Y-axis), lifelines and object destruction (X), activation bars (focus of control), message types (synchronous, asynchronous, return, self, and recursive), and combined fragments (alt, opt, loop) for conditional and iterative flows.",
+      "sections": [
+        {
+          "id": "interaction-diagrams-and-axes",
+          "heading": "Interaction Diagrams & Sequence Diagram Axes",
+          "headingAr": "مخططات التفاعل ومحاور مخطط التسلسل الزمني",
+          "pages": "4–7",
+          "sourceFileId": "system-analysis-lab-05",
+          "summaryAr": "تُستخدم Interaction Diagrams لوصف التفاعل الديناميكي بين عناصر النظام، وتشمل مخططين متكاملين: Sequence Diagram الذي يركز على التسلسل الزمني للرسائل (Time sequence of messages)، و Collaboration Diagram الذي يركز على التنظيم الهيكلي للكائنات المتراسلة. في Sequence Diagram يمثل المحور الأفقي (X-axis) الكائنات بحيث يكون البادئ في أقصى اليسار، ويمثل المحور الرأسي (Y-axis) الزمن متزايدًا من الأعلى إلى الأسفل.",
+          "summaryEn": "Interaction diagrams model dynamic interactions among system elements via two diagrams: Sequence Diagrams (emphasizing the time sequence of messages) and Collaboration Diagrams (emphasizing the structural organization of interacting objects). In a Sequence Diagram, the X-axis orders objects with the initiator leftmost and subordinates to the right, while the Y-axis represents time increasing from top to bottom.",
+          "points": [
+            "مخطط التسلسل (Sequence Diagram) ينتمي إلى Behavioral Diagrams ويركز على الترتيب الزمني للرسائل.",
+            "مخطط التعاون (Collaboration Diagram) يركز على البنية التنظيمية للكائنات المرسلة والمستقبلة للرسائل.",
+            "X-axis = الكائنات (المُبادئ أقصى اليسار والتابعون يمينًا)؛ Y-axis = الزمن من الأعلى للأسفل.",
+            "يمثل System Sequence Diagram سيناريو تفاعل النظام مع البيئة (External Actors) لحالة استخدام محددة."
+          ],
+          "pointsEn": [
+            "A Sequence Diagram is a Behavioral diagram emphasizing the time sequence of messages.",
+            "A Collaboration Diagram emphasizes the structural organization of the objects sending and receiving messages.",
+            "X-axis represents objects (initiator leftmost, subordinates rightward); Y-axis represents time increasing from top to bottom.",
+            "A System Sequence Diagram models interactions between the system and external actors for a given use case."
+          ],
+          "examTrap": "سؤال مقارنة مكرر: Sequence يركز على Time sequence of messages، بينما Collaboration يركز على Structural organization of objects.",
+          "examTrapEn": "Recurring comparison question: Sequence emphasizes the time sequence of messages, whereas Collaboration emphasizes the structural organization of objects.",
+          "linkedQuestionIds": [
+            "sa-l1-345",
+            "sa-l11-628",
+            "sa-l1-303",
+            "sa-l1-330",
+            "sa-l12-578"
+          ]
+        },
+        {
+          "id": "lifelines-and-activation-bars",
+          "heading": "Participants, Lifelines, Destruction & Activation Bars",
+          "headingAr": "المشاركون وخطوط الحياة وحذف الكائن وأشرطة التنشيط",
+          "pages": "8–11",
+          "sourceFileId": "system-analysis-lab-05",
+          "summaryAr": "Participant هو أي كائن أو كيان يشارك في التفاعل. يمتد من أسفله خط رأسي متقطع يُسمى Lifeline يمثل فترة وجود الكائن أثناء التفاعل، وإذا انتهى عمر الكائن وحُذف توضع علامة X في أسفل الـ Lifeline. أما Activation Bar (أو Focus of Control) فهو مستطيل ضيق يوضع فوق خط الحياة عندما تكون دالة الكائن قيد التنفيذ أو منتظرة على المكدس (Stack).",
+          "summaryEn": "A Participant is an object or entity acting in the diagram, with a vertical dashed Lifeline representing its existence over time; an X at the bottom of a lifeline denotes object deletion. An Activation Bar (focus of control) is a narrow rectangle drawn over a lifeline whenever the object's method is executing or waiting on the stack for another call to finish.",
+          "points": [
+            "Lifeline: يمثل فترة حياة ووجود الكائن عبر الزمن أثناء السيناريو.",
+            "Deletion: علامة X أسفل خط الحياة تدل على تدمير أو حذف الكائن.",
+            "Activation Bar (Focus): مستطيل فوق الـ Lifeline يدل على أن الكائن ينفذ كوده أو ينتظر عودة دالة استدعاها (على الـ Stack).",
+            "تتداخل مستطيلات التنشيط (Nested activations) لتمثيل الاستدعاء الذاتي أو العودي (Recursion)."
+          ],
+          "pointsEn": [
+            "Lifeline represents an object's existence and active period during the interaction.",
+            "Deletion is marked by an X at the bottom of the object's lifeline.",
+            "Activation bar (focus) appears on a lifeline when an object is running its method or waiting on the stack for a called method to finish.",
+            "Nested activation bars indicate recursion or self-invocation."
+          ],
+          "examTrap": "الـ Focus / Activation Bar لا يدل على وجود الكائن فقط، بل يدل تحديدًا على أنه نشط ينفذ رسالة أو يستقبلها على الـ Stack.",
+          "examTrapEn": "The activation bar (focus) indicates when an object is actively executing/waiting on a call, not merely existing (which is the lifeline).",
+          "linkedQuestionIds": [
+            "sa-l12-579",
+            "sa-l12-580"
+          ]
+        },
+        {
+          "id": "message-types-and-arrows",
+          "heading": "Message Passing: Synchronous, Asynchronous, Return, Self & Recursive",
+          "headingAr": "أنواع الرسائل وأشكال أسهمها (متزامنة وغير متزامنة وعائدة وذاتية)",
+          "pages": "12–17",
+          "sourceFileId": "system-analysis-lab-05",
+          "summaryAr": "الرسائل (Messages) هي التواصل بين الكائنات وتُكتب أسماؤها ومعاملاتها أعلى السهم. يفرق UML بين الرسالة المتزامنة (Synchronous: سهم برأس مثلث مصمت ينتظر الرد)، والرسالة غير المتزامنة (Asynchronous: سهم برأس مفتوح لا ينتظر الرد)، ورسالة العودة (Return: خط متقطع يعيد النتيجة للمستدعي)، والرسالة الذاتية (Self Message) والرسالة العودية (Recursive Message) التي تتجه إلى شريط تنشيط متداخل فوق نفس خط الحياة.",
+          "summaryEn": "Messages represent communication between lifelines, with the message name and arguments written above the arrow. UML distinguishes Synchronous calls (solid triangle arrowhead, caller waits for return), Asynchronous calls (open arrowhead, caller does not wait), Return messages (dashed line returning data to the caller), Self messages (invoking an operation on the same lifeline), and Recursive messages (targeting a nested activation on top of the current activation).",
+          "points": [
+            "Synchronous Call: المرسل ينتظر قيمة العودة — يُرسم بسهم ذي رأس مثلث ممتلئ (Triangle arrowhead).",
+            "Asynchronous Call: المرسل لا ينتظر الرد — يُرسم بسهم ذي رأس مفتوح (Open arrowhead).",
+            "Return Message: يمرر البيانات عائدةً إلى الكائن المستدعي — يُرسم بخط متقطع (Dashed line).",
+            "Self Message يستدعي عملية على نفس الـ Lifeline؛ و Recursive Message يستهدف Activation متداخلًا أعلى الـ Activation الحالي على نفس الـ Lifeline."
+          ],
+          "pointsEn": [
+            "Synchronous call (waiting for a return value): drawn with a filled triangle arrowhead.",
+            "Asynchronous call (not waiting for a return): drawn with an open arrowhead.",
+            "Return message (passing information back to the caller): drawn as a dashed line.",
+            "Self message invokes a message on the same lifeline; Recursive message targets a nested activation stacked on top of the invoking activation."
+          ],
+          "examTrap": "احفظ شكل الرأس بدقة: Synchronous = رأس مثلث ممتلئ | Asynchronous = رأس مفتوح | Return = خط متقطع.",
+          "examTrapEn": "Memorize the arrowheads: Synchronous = filled triangle; Asynchronous = open arrowhead; Return = dashed arrow.",
+          "linkedQuestionIds": [
+            "sa-l12-581"
+          ]
+        },
+        {
+          "id": "combined-fragments-and-scenarios",
+          "heading": "Combined Fragments (alt, opt, loop) & Practical Sequence Scenarios",
+          "headingAr": "الأطر المجمعة (alt / opt / loop) وتطبيقات التسلسل الزمني",
+          "pages": "18–21",
+          "sourceFileId": "system-analysis-lab-05",
+          "summaryAr": "لتمثيل الشروط والتفرعات والتكرار داخل مخطط التسلسل بطريقة منظمة تُستخدم الأطر المجمعة (Combined Fragments): إطار alt للمسارات البديلة (If/Else)، وإطار opt للتنفيذ الاختياري عند تحقق شرط، وإطار loop لتكرار مجموعة رسائل حتى انتفاء الشرط، مما يتيح نمذجة سيناريوهات واقعية مثل حجز الحصص الرياضية أو التحقق من الطلبات.",
+          "summaryEn": "To express branching and repetition cleanly within sequence diagrams, UML provides Combined Fragments: alt for alternative paths (if/else branches separated by dashed horizontal lines), opt for optional execution when a guard holds, and loop for repeating a sequence of messages while a condition holds—allowing realistic scenario modeling such as fitness-class checks and order workflows.",
+          "points": [
+            "alt (Alternatives): يمثل عدة مسارات بديلة (مثل if / else) مفصولة بخط أفقي متقطع ولكل جزء شرط حراسة [guard].",
+            "opt (Option): يمثل مقطعًا اختياريًا يُنفذ فقط إذا تحقق شرط الحراسة (مكافئ لـ if بدون else).",
+            "loop (Loop): يمثل تكرار الرسائل داخل الإطار بناءً على شرط التكرار أو عدد المرات.",
+            "مثال Fitness-class في السكشن والتدريب العملي يوضح تتبع إرسال رسائل مثل Check من الـ Manager."
+          ],
+          "pointsEn": [
+            "alt (Alternatives): models mutually exclusive branches (if/else) separated by dashed lines with [guard] conditions.",
+            "opt (Option): models an optional fragment executed only if its guard condition is true (if without else).",
+            "loop (Loop): models repeated execution of the enclosed message sequence while a guard holds.",
+            "Practical examples (such as the fitness-class diagram) trace actors/objects like Manager sending messages (e.g., Check) across lifelines."
+          ],
+          "examTrap": "فرّق بين alt (بديلين أو أكثر متنافيين) و opt (شرط واحد اختياري) و loop (تكرار).",
+          "examTrapEn": "Distinguish alt (mutually exclusive alternatives), opt (single optional block), and loop (iteration).",
+          "linkedQuestionIds": [
+            "sa-l12-578",
+            "sa-l12-581"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Interaction Diagrams",
+          "ar": "مخططات التفاعل",
+          "meaning": "فئة من المخططات السلوكية في UML تصف التفاعل الديناميكي بين عناصر النموذج، وتشمل Sequence Diagram و Collaboration Diagram.",
+          "meaningEn": "UML behavioral diagrams describing dynamic interactions among model elements, comprising Sequence Diagrams and Collaboration Diagrams.",
+          "examNote": "تندرج تحت Behavioral Diagrams.",
+          "examNoteEn": "Classified under Behavioral Diagrams.",
+          "page": 4
+        },
+        {
+          "term": "Sequence Diagram",
+          "ar": "مخطط التسلسل الزمني",
+          "meaning": "مخطط تفاعلي يعرض سلسلة الرسائل المتبادلة بين مجموعة كائنات مرتبة زمنيًا من الأعلى إلى الأسفل.",
+          "meaningEn": "An interaction diagram showing a series of messages exchanged by selected objects ordered chronologically from top to bottom.",
+          "examNote": "يركز على Time sequence of messages.",
+          "examNoteEn": "Emphasizes the time sequence of messages.",
+          "page": 6
+        },
+        {
+          "term": "Lifeline",
+          "ar": "خط الحياة",
+          "meaning": "الخط الرأسي المتقطع الذي يمثل فترة وجود وبقاء الكائن نشطًا أو متاحًا خلال زمن التفاعل.",
+          "meaningEn": "The vertical dashed line representing an object's existence and active duration during an interaction.",
+          "examNote": "تنتهي حياته بحذف الكائن عند وضع علامة X أسفله.",
+          "examNoteEn": "An X at the bottom of the lifeline indicates object deletion.",
+          "page": 8
+        },
+        {
+          "term": "Activation Bar (Focus of Control)",
+          "ar": "شريط التنشيط",
+          "meaning": "مستطيل رأسي فوق خط حياة الكائن يوضح الفترة التي ينفذ فيها الكائن عمليته أو ينتظر فيها استكمال استدعاء على المكدس.",
+          "meaningEn": "A rectangle over an object's lifeline drawn when its method is on the stack executing or waiting for another method to finish.",
+          "examNote": "يشير إلى وقت إرسال أو استقبال الكائن للرسالة وتنفيذها.",
+          "examNoteEn": "Indicates when an object sends, receives, or executes a message.",
+          "page": 10
+        },
+        {
+          "term": "Synchronous vs. Asynchronous Call",
+          "ar": "الاستدعاء المتزامن مقابل غير المتزامن",
+          "meaning": "الاستدعاء المتزامن (رأس مثلث ممتلئ) ينتظر فيه المرسل قيمة العودة، أما غير المتزامن (رأس مفتوح) فلا ينتظر فيه المرسل ردًا.",
+          "meaningEn": "In a synchronous call (triangle arrowhead), the sender waits for a return value; in an asynchronous call (open arrowhead), it does not wait.",
+          "examNote": "رسالة العودة Return تُرسم بخط متقطع.",
+          "examNoteEn": "Return messages use a dashed line.",
+          "page": 12
+        },
+        {
+          "term": "Self & Recursive Message",
+          "ar": "الرسالة الذاتية والرسالة العودية",
+          "meaning": "الرسالة الذاتية تستدعي عملية على نفس خط الحياة، والرسالة العودية تستهدف مستطيل تنشيط متداخلًا فوق التنشيط الحالي على نفس خط الحياة.",
+          "meaningEn": "A self message invokes an operation on the same lifeline; a recursive message targets a nested activation stacked on top of the invoking activation.",
+          "examNote": "تُظهر الـ Recursion عبر Nesting لمستطيلات التنشيط.",
+          "examNoteEn": "Recursion is shown via nested activation bars.",
+          "page": 16
+        },
+        {
+          "term": "Combined Fragments (alt, opt, loop)",
+          "ar": "الأطر المجمعة للتحكم",
+          "meaning": "صناديق منطقية داخل مخطط التسلسل لتمثيل التفرعات البديلة (alt)، والمقاطع الاختيارية (opt)، والحلقات التكرارية (loop).",
+          "meaningEn": "Structured frames in a sequence diagram representing alternative branches (alt), optional execution (opt), and iteration (loop).",
+          "examNote": "تعتمد على Guard conditions داخل أقواس مربعة [condition].",
+          "examNoteEn": "Controlled by bracketed [guard] conditions.",
+          "page": 18
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Sequence Diagram Coordinate Axes",
+          "expression": "X-axis = Objects (Initiator leftmost → Subordinates right)   |   Y-axis = Time (Top → Bottom)",
+          "variables": "الترتيب الأفقي يحدد الأدوار والترتيب الرأسي يحدد التتابع الزمني للرسائل.",
+          "variablesEn": "Horizontal layout places the initiator leftmost; vertical layout orders events strictly downward in time.",
+          "whenToUse": "لا يمكن أن يرجع سهم رسالة عادي للأعلى زمنيًا.",
+          "whenToUseEn": "Time strictly advances downward along the Y-axis.",
+          "page": 7
+        },
+        {
+          "name": "Message Arrow Syntax Table",
+          "expression": "Synchronous: ────▶ (solid + filled triangle) | Asynchronous: ────> (solid + open) | Return: - - -> (dashed)",
+          "variables": "شكل الخط ورأس السهم يحددان نوع الاستدعاء وانتظار الرد من عدمه.",
+          "variablesEn": "Line style and arrowhead denote synchronous blocking, asynchronous fire-and-forget, or return flow.",
+          "whenToUse": "يُكتب اسم الرسالة والمعاملات فوق السهم: methodName(args).",
+          "whenToUseEn": "Write message name and arguments above the arrow.",
+          "page": 12
+        },
+        {
+          "name": "Combined Fragment Operators",
+          "expression": "alt [if / else]  |  opt [optional if]  |  loop [while / for condition]",
+          "variables": "استخدام الأطر المجمعة لإضافة منطق الاختيار والتكرار لمخطط التسلسل.",
+          "variablesEn": "Standard fragment operators for branching and iteration in sequence diagrams.",
+          "whenToUse": "يُفصل بين حالات alt بخط أفقي متقطع.",
+          "whenToUseEn": "Operands inside alt are separated by a dashed horizontal line.",
+          "page": 18
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Sequence Diagram vs. Collaboration Diagram",
+          "columns": [
+            "وجه المقارنة",
+            "Sequence Diagram",
+            "Collaboration Diagram"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "Sequence Diagram",
+            "Collaboration Diagram"
+          ],
+          "rows": [
+            [
+              "نقطة التركيز الأساسية",
+              "التسلسل الزمني للرسائل (Time sequence of messages)",
+              "التنظيم الهيكلي للكائنات التي ترسل وتستقبل الرسائل (Structural organization)"
+            ],
+            [
+              "محور التمثيل",
+              "خطوط حياة رأسية مع تقدم الزمن من أعلى لأسفل",
+              "شبكة روابط بين الكائنات مع ترقيم تسلسلي للرسائل"
+            ],
+            [
+              "التصنيف في UML",
+              "Behavioral Interaction Diagram",
+              "Behavioral Interaction Diagram"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Primary Emphasis",
+              "Time sequence of messages",
+              "Structural organization of objects sending and receiving messages"
+            ],
+            [
+              "Visual Layout",
+              "Vertical lifelines with top-to-bottom time progression",
+              "Object link network with numbered message order"
+            ],
+            [
+              "UML Category",
+              "Behavioral Interaction Diagram",
+              "Behavioral Interaction Diagram"
+            ]
+          ]
+        },
+        {
+          "title": "Sequence Message Types",
+          "columns": [
+            "نوع الرسالة",
+            "شكل السهم",
+            "ينتظر المرسل ردًا؟",
+            "الهدف"
+          ],
+          "columnsEn": [
+            "Message Type",
+            "Arrow Notation",
+            "Caller Waits?",
+            "Target"
+          ],
+          "rows": [
+            [
+              "Synchronous Call",
+              "خط متصل + رأس مثلث ممتلئ",
+              "نعم (ينتظر قيمة العودة)",
+              "خط حياة كائن آخر"
+            ],
+            [
+              "Asynchronous Call",
+              "خط متصل + رأس مفتوح",
+              "لا (يكمل دون انتظار)",
+              "خط حياة كائن آخر"
+            ],
+            [
+              "Return Message",
+              "خط متقطع (Dashed)",
+              "يعيد النتيجة للمرسل الأصلي",
+              "خط حياة المستدعي"
+            ],
+            [
+              "Self / Recursive",
+              "سهم يعود لنفس خط الحياة",
+              "حسب التنشيط (متداخل في Recursive)",
+              "نفس الـ Lifeline"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Synchronous Call",
+              "Solid line + filled triangle arrowhead",
+              "Yes (waits for return)",
+              "Target object lifeline"
+            ],
+            [
+              "Asynchronous Call",
+              "Solid line + open arrowhead",
+              "No (does not wait)",
+              "Target object lifeline"
+            ],
+            [
+              "Return Message",
+              "Dashed line",
+              "Passes data back to caller",
+              "Caller lifeline"
+            ],
+            [
+              "Self / Recursive",
+              "Arrow looping back to same lifeline",
+              "Executes on same lifeline (nested bar for recursive)",
+              "Same lifeline"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-07",
+      "category": "section",
+      "order": 106,
+      "track": null,
+      "shortLabel": "سكشن 7",
+      "shortLabelEn": "Lab 07",
+      "lectureNumbers": [],
+      "questionIdPrefixes": [],
+      "label": "Lab 07 — UML Class Diagram",
+      "labelAr": "السكشن السابع: مخطط الفئات (UML Class Diagram)",
+      "sources": [
+        {
+          "fileId": "system-analysis-lab-07",
+          "title": "سكشن 7 — System Analysis Lab 07",
+          "kind": "section",
+          "lecture": null,
+          "sha256": "38c42197108269409066fa331fe1784519021f31165727cf790ca5a9a768e2d6"
+        }
+      ],
+      "overviewAr": "دراسة تفصيلية لأهم المخططات الهيكلية الساكنة في UML وهو مخطط الفئات (Class Diagram): تكوين الفئة من ثلاثة أقسام (الاسم، الخصائص Attributes، والعمليات Operations) ومحددات الرؤية (+ Public و - Private و # Protected)، ثم العلاقات الأربع الرئيسية (Simple Association، و Inheritance/Generalization، و Aggregation، و Composition)، ومفهوم التعددية (Multiplicity / Cardinality) وتطبيقاتها العملية.",
+      "overviewEn": "A detailed guide to UML's central structural diagram—the Class Diagram: three-compartment class notation (name, attributes, operations), visibility modifiers (+ Public, - Private, # Protected), the four relationship types (Simple Association, Inheritance/Generalization, Aggregation, and Composition), and multiplicity (cardinality) specifications.",
+      "sections": [
+        {
+          "id": "class-structure-and-visibility",
+          "heading": "Class 3-Compartment Notation & Visibility (+, -, #)",
+          "headingAr": "هيكل الفئة ومحددات الرؤية (+، -، #)",
+          "pages": "3–7, 22",
+          "sourceFileId": "system-analysis-lab-07",
+          "summaryAr": "مخطط الفئات (Class Diagram) هو مخطط هيكلي ساكن (Static Structure Diagram) يصف بنية النظام عبر الفئات وخصائصها وعملياتها والعلاقات بينها، ويتحول أثناء التنفيذ إلى وحدات كود وكائنات بيانات. تتكون الفئة من 3 أقسام: الاسم، ثم Attributes (ما «يعرفه» الكائن)، ثم Operations (ما «يستطيع فعله» الكائن)، مع تحديد مستوى الرؤية: + عام (Public)، - خاص (Private)، # محمي (Protected).",
+          "summaryEn": "A UML Class Diagram is a static structure diagram showing the system's classes, attributes, operations, and relationships, which later evolve into code modules and data objects. Full class notation has three compartments: Class Name, Attributes (structural features defining what objects \"know\"), and Operations (behavioral features defining what objects \"can do\"), prefixed with visibility symbols: + (public), - (private), and # (protected).",
+          "points": [
+            "Class Diagram هو Structural Diagram يُعد الأداة الأشهر في النمذجة الكائنية (Object Modeling).",
+            "الخصائص (Attributes) تمثل Structural features (ما يعرفه الكائن)، والعمليات (Operations/Methods) تمثل Behavioral features (ما يستطيع فعله).",
+            "التدوين الكامل للفئة (Full Notation): 1- Class Name، 2- Class Attributes، 3- Class Operations.",
+            "محددات الرؤية (Visibility): (+) تعني Public، (-) تعني Private، (#) تعني Protected."
+          ],
+          "pointsEn": [
+            "The Class Diagram is a Structural diagram and the most widely used tool in object modeling.",
+            "Attributes are structural features defining what objects \"know\"; Operations (methods) are behavioral features defining what objects \"can do\".",
+            "Class full notation comprises three compartments: Class Name, Class Attributes, and Class Operations (Methods).",
+            "Visibility modifiers: + denotes public, - denotes private, and # denotes protected."
+          ],
+          "examTrap": "احذر من الخلط في الرموز: (-) تعني Private و (#) تعني Protected و (+) تعني Public. وتذكر أن Class Diagram مخطط Structural وليس Behavioral.",
+          "examTrapEn": "Never mix up visibility symbols: - is Private, # is Protected, and + is Public. Remember that Class Diagram is Structural, not Behavioral.",
+          "linkedQuestionIds": [
+            "sa-l1-344",
+            "sa-l11-627",
+            "sa-l1-304",
+            "sa-l5-266",
+            "sa-l5-312",
+            "sa-l12-569",
+            "sa-l12-570",
+            "sa-l12-575",
+            "sa-l12-577"
+          ]
+        },
+        {
+          "id": "association-and-multiplicity",
+          "heading": "Simple Association & Multiplicity (Cardinality)",
+          "headingAr": "علاقة الارتباط البسيط والتعددية (Multiplicity)",
+          "pages": "10, 17–20",
+          "sourceFileId": "system-analysis-lab-07",
+          "summaryAr": "تنشأ Simple Association عندما يحتاج صف إلى معرفة صف آخر لأداء عمله (مثل تواصل Client مع Server أو ارتباط Bank مع ATM)، ويمكن إضافة اسم العلاقة والأدوار والاتجاهية (Navigability) والتعددية (Multiplicity). وتحدد Multiplicity/Cardinality عدد نسخ فئة واحدة المرتبطة بنسخ فئة أخرى (مثل: 0..* أو 1 أو 0..1 أو 1..*).",
+          "summaryEn": "A Simple Association exists when one class must know about another to do its work (e.g., Client communicating with Server, or Bank with ATM), optionally labeled with association name, role names, multiplicity, and navigability. Multiplicity (cardinality) specifies how many instances of one class relate to instances of another class (e.g., 1, 0..1, 0..*, 1..*).",
+          "points": [
+            "خصائص Simple Association الاختيارية: Association name، Role names، Multiplicity، Navigability/direction.",
+            "Multiplicity (أو Cardinality) تحدد عدد الكائنات المرتبطة من كل طرف (مثل: موظف له 0 أو 1 زوجة، أو 0 إلى كثير من أيام الإجازة).",
+            "في مثال Sales Order: مكتب المبيعات له مدير مبيعات واحد (1)، ومدير المبيعات يشرف على 0 إلى كثير (0..*) من مندوبي المبيعات، ولكل عميل مندوب مبيعات واحد فقط.",
+            "في مثال البنك: العميل الواحد يمكنه امتلاك حساب واحد أو عدة حسابات (1..*)."
+          ],
+          "pointsEn": [
+            "A Simple Association may optionally include an association name, role names, multiplicity, and navigability/direction.",
+            "Multiplicity (cardinality) specifies how instances of one class relate to instances of another (e.g., 0 or 1 spouse; 0, 1, or many vacation days).",
+            "In the Sales Order example: one sales office has 1 sales manager, 0..* sales reps, and each customer has exactly 1 sales rep.",
+            "In the Bank example: one customer can have one or many (1..*) accounts."
+          ],
+          "examTrap": "اقرأ اتجاه الـ Multiplicity بعناية: الرقم المكتوب عند طرف الفئة B يحدد كم نسخة من B ترتبط بنسخة واحدة من A!",
+          "examTrapEn": "Read multiplicity carefully: the bound placed at Class B's end states how many B instances link to one instance of A!",
+          "linkedQuestionIds": [
+            "sa-l12-571",
+            "sa-l12-573",
+            "sa-l12-574"
+          ]
+        },
+        {
+          "id": "aggregation-vs-composition",
+          "heading": "Whole–Part Relationships: Aggregation vs. Composition",
+          "headingAr": "علاقات الجزء بالكل: التجميع (Aggregation) والتركيب (Composition)",
+          "pages": "13–15",
+          "sourceFileId": "system-analysis-lab-07",
+          "summaryAr": "كلاهما يمثل علاقة «جزء من / يمتلك» (Whole/Part أو Has-a)، لكن بدرجتي ارتباط مختلفتين: Aggregation علاقة ضعيفة لا تفترض ملكية حصرية (مثل أستاذ جامعي جزء من كلية)، وتُرسم بمعين مفرغ (Empty diamond) عند طرف الكل؛ أما Composition فهي صورة قوية من Aggregation تفترض الملكية الكاملة والتبعية الحياتية (Is entirely made of) وتُرسم بمعين مصمت (Solid diamond) عند طرف الكل.",
+          "summaryEn": "Both represent Whole/Part (\"Has-a\" / \"part-of\") associations, but with different ownership strength: Aggregation is a weak collection relationship (e.g., an Instructor is part of a Faculty) drawn with an empty diamond on the Whole side, whereas Composition is a strong form implying exclusive ownership (\"is entirely made of\") drawn with a solid filled diamond on the Whole side.",
+          "points": [
+            "Aggregation (تجميع): الفئة 2 تنتمي إلى مجموعة في الفئة 1 (Part-of / Has-a)، والجزء يمكنه الاستمرار مستقلًا؛ يُرسم بمعين فارغ ◇ عند جهة الكل (Collection).",
+            "Composition (تركيب): شكل قوي من التجميع يفيد الملكية التامة (Ownership / Is entirely made of)، حيث يرتبط وجود الجزء بوجود الكل؛ يُرسم بمعين ممتلئ ◆ عند جهة الكل.",
+            "مثال Aggregation في السكشن: Instructor جزء من Faculty."
+          ],
+          "pointsEn": [
+            "Aggregation: Class 2 belongs to a collection in Class 1 (\"part of\" / \"has-a\"), drawn with an empty diamond ◇ on the collection (whole) side.",
+            "Composition: a strong form of aggregation implying ownership (\"is entirely made of\"), drawn with a solid diamond ◆ on the collection (whole) side.",
+            "Lab example of Aggregation: an Instructor is part of a Faculty."
+          ],
+          "examTrap": "المعين (سواء فارغ ◇ أو مصمت ◆) يوضع دائمًا عند طرف الكل (Whole/Collection) وليس عند طرف الجزء!",
+          "examTrapEn": "The diamond (whether empty ◇ or filled ◆) ALWAYS sits on the Whole/Collection side, never on the Part side!",
+          "linkedQuestionIds": [
+            "sa-l1-304",
+            "sa-l12-569"
+          ]
+        },
+        {
+          "id": "inheritance-generalization-realization",
+          "heading": "Inheritance (Generalization) & Interface Realization",
+          "headingAr": "الوراثة (التعميم) وتحقيق الواجهات (Realization)",
+          "pages": "11–12",
+          "sourceFileId": "system-analysis-lab-07",
+          "summaryAr": "الوراثة أو التعميم (Inheritance / Generalization) تمثل علاقة «هو نوع من» (Is-a أو Is-kind-of) حيث ترث الفئات الفرعية (Subclasses) الخصائص والعمليات والارتباطات من الفئة الأب (Superclass)، وتُرسم بسهم متصل ذي رأس مثلث مفرغ يشير نحو الـ Superclass، مما يعزز إعادة استخدام الكود. وعند تنفيذ واجهة مجردة (Interface) تُستخدم علاقة Realization بخط متقطع ومثلث مفرغ يشير للواجهة.",
+          "summaryEn": "Inheritance (or Generalization) represents an \"is-a\" or \"is-kind-of\" relationship where SubClass1 and SubClass2 inherit attributes, operations, and associations from a Superclass—promoting code reusability. It is drawn with a hollow triangle pointing to the superclass. Similarly, implementing an interface uses Realization (dashed line with a hollow triangle pointing to the interface).",
+          "points": [
+            "Inheritance (Generalization) = علاقة \"is-a\" أو \"is-kind-of\" بين Subclass و Superclass.",
+            "ترث الفئة الفرعية Attributes و Associations و Operations من الفئة الأب، مما يعزز إعادة استخدام الكود (Code reusability).",
+            "الرمز: خط متصل برأس مثلث مفرغ يشير دائمًا إلى Superclass.",
+            "Realization: فئة تنفذ عقد واجهة (Interface) وتُرسم بخط متقطع برأس مثلث مفرغ نحو الواجهة."
+          ],
+          "pointsEn": [
+            "Inheritance (Generalization) represents an \"is-a\" or \"is-kind-of\" relationship between subclass and superclass.",
+            "Subclasses inherit attributes, associations, and operations from the superclass, promoting code reusability.",
+            "Notation: a solid line with a hollow triangle pointing toward the superclass.",
+            "Realization: a class implements an interface contract, drawn as a dashed line with a hollow triangle pointing to the interface."
+          ],
+          "examTrap": "المثلث في الوراثة يتجه دائمًا نحو الـ Superclass (الأب)، وليس نحو الـ Subclass (الابن)!",
+          "examTrapEn": "In UML inheritance, the hollow triangle ALWAYS points to the superclass (parent), never to the subclass!",
+          "linkedQuestionIds": [
+            "sa-l5-305",
+            "sa-l11-551",
+            "sa-l11-557"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Class Diagram",
+          "ar": "مخطط الفئات",
+          "meaning": "مخطط هيكلي ساكن (Static Structure Diagram) في UML يصف بنية النظام بإظهار الفئات وخصائصها وعملياتها والعلاقات بين الكائنات.",
+          "meaningEn": "A UML static structure diagram describing system structure by showing classes, their attributes, operations, and relationships.",
+          "examNote": "يتحول أثناء التنفيذ إلى وحدات كود وكائنات بيانات.",
+          "examNoteEn": "Evolves into code modules, data objects, and components during implementation.",
+          "page": 3
+        },
+        {
+          "term": "Class (Attributes & Operations)",
+          "ar": "الفئة والخصائص والعمليات",
+          "meaning": "وصف لمجموعة كائنات ذات أدوار متشابهة: تتضمن خصائص هيكلية (Attributes = ما يعرفه الكائن) وعمليات سلوكية (Operations = ما يفعله الكائن).",
+          "meaningEn": "A blueprint for similar objects containing structural features (attributes: what objects \"know\") and behavioral features (operations: what objects \"can do\").",
+          "examNote": "تُرسم في مستطيل من 3 أقسام: الاسم، الخصائص، العمليات.",
+          "examNoteEn": "Drawn as a 3-compartment box: Name, Attributes, Operations.",
+          "page": 4
+        },
+        {
+          "term": "Visibility (+, -, #)",
+          "ar": "محددات الرؤية",
+          "meaning": "رموز تحدد مستوى الوصول للخصائص والعمليات: (+) عام Public، (-) خاص Private، (#) محمي Protected.",
+          "meaningEn": "Access specifiers for class attributes and operations: + (public), - (private), and # (protected).",
+          "examNote": "علامة (-) تعني Private وليس Protected.",
+          "examNoteEn": "Minus (-) means Private, while hash (#) means Protected.",
+          "page": 22
+        },
+        {
+          "term": "Simple Association",
+          "ar": "الارتباط البسيط",
+          "meaning": "علاقة بين فئتين تحتاج فيها إحداهما إلى معرفة الأخرى لإنجاز عملها، وقد تحمل اسمًا وأدوارًا وتعددية واتجاهية.",
+          "meaningEn": "A relationship where one class must know about another to do its work, optionally carrying a name, role names, multiplicity, and navigability.",
+          "examNote": "مثال: Client يتواصل مع Server.",
+          "examNoteEn": "Example: Client communicates with Server.",
+          "page": 10
+        },
+        {
+          "term": "Inheritance (Generalization)",
+          "ar": "الوراثة (التعميم)",
+          "meaning": "علاقة \"is-a\" ترث فيها الفئات الفرعية الخصائص والعمليات والارتباطات من الفئة الأب، وتُرسم بمثلث يشير إلى Superclass.",
+          "meaningEn": "An \"is-a\" or \"is-kind-of\" relationship in which subclasses inherit attributes, associations, and operations from a superclass, drawn with a triangle pointing to the superclass.",
+          "examNote": "تعزز إعادة استخدام الكود (Code reusability).",
+          "examNoteEn": "Promotes code reusability.",
+          "page": 11
+        },
+        {
+          "term": "Aggregation",
+          "ar": "التجميع",
+          "meaning": "ارتباط يمثل علاقة \"part-of\" أو \"has-a\" حيث تنتمي فئة إلى مجموعة في فئة أخرى، وتُرسم بمعين فارغ ◇ عند جهة الكل.",
+          "meaningEn": "A \"part-of\" or \"has-a\" association where one class belongs to a collection, indicated by an empty diamond on the collection side.",
+          "examNote": "مثال: Instructor جزء من Faculty.",
+          "examNoteEn": "Example: Instructor is part of Faculty.",
+          "page": 13
+        },
+        {
+          "term": "Composition",
+          "ar": "التركيب",
+          "meaning": "صورة قوية من Aggregation تفترض الملكية الكاملة (Is entirely made of)، وتُرسم بمعين ممتلئ ◆ عند جهة الكل.",
+          "meaningEn": "A strong form of aggregation implying ownership (\"is entirely made of\"), indicated by a solid diamond on the collection side.",
+          "examNote": "ترابط حياتي أقوى من التجميع العادي.",
+          "examNoteEn": "Implies strong ownership unlike loose aggregation.",
+          "page": 15
+        },
+        {
+          "term": "Multiplicity (Cardinality)",
+          "ar": "التعددية",
+          "meaning": "توصيف على روابط العلاقات يحدد عدد نسخ فئة واحدة المرتبطة بنسخة من الفئة الأخرى (مثل 1، 0..1، 0..*، 1..*).",
+          "meaningEn": "Annotations on associations specifying how many instances of one class relate to instances of another class.",
+          "examNote": "تحدد قيود الأعداد مثل عميل له 1..* حساب.",
+          "examNoteEn": "Captures numeric bounds such as a customer having 1..* accounts.",
+          "page": 17
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Class 3-Compartment & Visibility Syntax",
+          "expression": "[ClassName] | [+ / - / # attrName: Type] | [+ / - / # methodName(params): ReturnType]",
+          "variables": "الصيغة القياسية لتحديد الفئة ومستويات الوصول (+ Public, - Private, # Protected).",
+          "variablesEn": "Standard UML three-compartment notation with visibility modifiers (+ Public, - Private, # Protected).",
+          "whenToUse": "الأقسام الثلاثة بالترتيب: الاسم ثم الخصائص ثم العمليات.",
+          "whenToUseEn": "Strict top-to-bottom order: Name, Attributes, Operations.",
+          "page": 6
+        },
+        {
+          "name": "Multiplicity Notation Rules",
+          "expression": "1 (exactly one) | 0..1 (zero or one) | 0..* or * (zero or many) | 1..* (one or many) | m..n (range)",
+          "variables": "اختصارات التعددية القياسية الموضوعة على طرفي خط العلاقة.",
+          "variablesEn": "Standard multiplicity bounds placed at the ends of an association line.",
+          "whenToUse": "النجمة (*) وحدها تكافئ 0..* (صفر إلى كثير).",
+          "whenToUseEn": "A standalone * is equivalent to 0..* (zero or more).",
+          "page": 18
+        },
+        {
+          "name": "Aggregation vs. Composition & Inheritance Arrows",
+          "expression": "Whole ◇─── Part (Aggregation) | Whole ◆─── Part (Composition) | Sub ───▷ Super (Generalization) | Class - -▷ Interface (Realization)",
+          "variables": "ملخص اتجاه وموضع الأشكال الهندسية لكل علاقة في مخطط الفئات.",
+          "variablesEn": "Summary of diamond placement (on Whole) and hollow triangle direction (toward Superclass/Interface).",
+          "whenToUse": "المعين دائمًا عند الكل، والمثلث دائمًا عند الأب أو الواجهة.",
+          "whenToUseEn": "Diamonds always attach to the Whole; hollow triangles always point to Superclass/Interface.",
+          "page": 11
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "Aggregation vs. Composition",
+          "columns": [
+            "وجه المقارنة",
+            "Aggregation (التجميع)",
+            "Composition (التركيب)"
+          ],
+          "columnsEn": [
+            "Aspect",
+            "Aggregation",
+            "Composition"
+          ],
+          "rows": [
+            [
+              "المعنى الدلالي",
+              "علاقة تجميع ضعيفة (Part-of / Has-a) دون تملك حصري",
+              "شكل قوي من التجميع يفيد الملكية (Ownership / Is entirely made of)"
+            ],
+            [
+              "الرمز عند طرف الكل",
+              "معين فارغ ◇ (Empty Diamond)",
+              "معين ممتلئ ◆ (Solid Diamond)"
+            ],
+            [
+              "استقلالية الجزء",
+              "الجزء ينتمي لمجموعة ويمكنه البقاء خارجها (مثل Instructor و Faculty)",
+              "الجزء مملوك بالكامل للكل ومرتبط بوجوده"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Semantic Meaning",
+              "Weak \"part-of\" / \"has-a\" collection relationship",
+              "Strong aggregation implying ownership (\"is entirely made of\")"
+            ],
+            [
+              "Whole-Side Symbol",
+              "Empty diamond ◇",
+              "Solid filled diamond ◆"
+            ],
+            [
+              "Part Independence",
+              "Part belongs to a collection and can exist independently (e.g., Instructor / Faculty)",
+              "Part is owned by the whole and tied to its lifecycle"
+            ]
+          ]
+        },
+        {
+          "title": "Class Visibility Modifiers",
+          "columns": [
+            "الرمز",
+            "مستوى الرؤية",
+            "نطاق الوصول"
+          ],
+          "columnsEn": [
+            "Symbol",
+            "Visibility",
+            "Access Scope"
+          ],
+          "rows": [
+            [
+              "+",
+              "Public",
+              "متاح لأي فئة أخرى في النظام"
+            ],
+            [
+              "-",
+              "Private",
+              "مقيد داخل نفس الفئة فقط"
+            ],
+            [
+              "#",
+              "Protected",
+              "متاح لنفس الفئة والفئات الفرعية الموروثة (Subclasses)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "+",
+              "Public",
+              "Accessible to any class in the system"
+            ],
+            [
+              "-",
+              "Private",
+              "Restricted to the defining class only"
+            ],
+            [
+              "#",
+              "Protected",
+              "Accessible to the defining class and its subclasses"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-08",
+      "category": "section",
+      "order": 107,
+      "track": null,
+      "shortLabel": "سكشن 8",
+      "shortLabelEn": "Lab 08",
+      "lectureNumbers": [],
+      "questionIdPrefixes": [],
+      "label": "Lab 08 — Data Flow Diagram (DFD)",
+      "labelAr": "السكشن الثامن: مخطط تدفق البيانات (Data Flow Diagram - DFD)",
+      "sources": [
+        {
+          "fileId": "system-analysis-lab-08",
+          "title": "سكشن 8 — System Analysis Lab 08",
+          "kind": "section",
+          "lecture": null,
+          "sha256": "560615d1592e79311c70b84bccd3c81da35c7629512b279b4e67103c167ac86c"
+        }
+      ],
+      "overviewAr": "تغطية شاملة لمخططات تدفق البيانات (Data Flow Diagram - DFD) في التحليل المهيكل: المكونات والرموز الأربعة الأساسية (External Entity و Process و Data Store و Data Flow)، والقواعد الصارمة لتوصيلها، والتسلسل الهرمي للمستويات بدءًا من Context Diagram (عملية واحدة ولا مخازن بيانات) مرورًا بـ Level 0 ثم Level 1 و Level 2 وصولًا إلى Functional Primitives، مع شرح التوازن (Balancing) وأخطاء العمليات الشهيرة (Black Hole و Miracle و Gray Hole).",
+      "overviewEn": "Comprehensive coverage of Data Flow Diagrams (DFD) in structured analysis: the four fundamental symbols (External Entity, Process, Data Store, Data Flow), connection rules, the hierarchical decomposition from Context Diagram (one process, no data stores) to Level 0, Level 1, Level 2, and functional primitives, plus DFD Balancing and classic process errors (Black Hole, Miracle, and Gray Hole).",
+      "sections": [
+        {
+          "id": "dfd-four-symbols",
+          "heading": "DFD Purpose & Four Core Symbols",
+          "headingAr": "الهدف من مخطط تدفق البيانات ورموزه الأربعة الأساسية",
+          "pages": "3–8",
+          "sourceFileId": "system-analysis-lab-08",
+          "summaryAr": "مخطط تدفق البيانات (DFD) هو تمثيل بصري تقليدي لحركة البيانات داخل النظام؛ يوضح ما الذي يدخل للعمليات، وكيف تتحول البيانات، وأين تُخزن، ومن أين تأتي وإلى أين تذهب. يعتمد المخطط على 4 رموز أساسية: External Entity (مستطيل لمصدر أو وجهة خارجية)، و Process (دائرة أو مستطيل دائري الزوايا لتحويل البيانات)، و Data Store (مخزن للبيانات المستمرة)، و Data Flow (سهم يحدد اتجاه تدفق المعلومات).",
+          "summaryEn": "A Data Flow Diagram (DFD) is a traditional visual representation of information flows within a system, showing data inputs, outputs, transformation processes, and storage points. It uses four fundamental symbols: External Entity (rectangle for an outside human, system, or subsystem), Process (circle or rounded rectangle where data is manipulated/transformed), Data Store (persistent data storage), and Data Flow (arrow indicating data direction).",
+          "points": [
+            "External Entity (مستطيل): يمثل إنسانًا أو نظامًا أو نظامًا فرعيًا خارج حدود النظام المدروس كمصدر للبيانات أو وجهة نهائية لها (يرسم غالبًا على أطراف المخطط).",
+            "Process (دائرة أو مستطيل بحواف دائرية): نشاط أو وظيفة أعمال تعالج البيانات وتحولها، ويمكن تفكيكها إلى مستويات أدق.",
+            "Data Store: يمثل تخزين البيانات الدائمة (Persistent data) المطلوبة أو المنتجة بواسطة العمليات.",
+            "Data Flow (سهم): يمثل تدفق المعلومات من نقطة لأخرى مع رأس سهم يوضح الاتجاه."
+          ],
+          "pointsEn": [
+            "External Entity (rectangle): a human, system, or subsystem outside our system that acts as a data origin or destination (drawn at the edges).",
+            "Process (circle or rounded rectangle): a business activity or function that manipulates and transforms data, decomposable into finer details.",
+            "Data Store: persistent storage of data required and/or produced by processes.",
+            "Data Flow (arrow): movement of information with an arrowhead indicating direction."
+          ],
+          "examTrap": "تذكر: DFD يركز على تدفق البيانات وتحويلها (ليس تسلسلًا زمنيًا أو تدفق تحكم مثل Flowchart!). والمستطيل الحاد يمثل External Entity بينما الدائرة/المستطيل الدائري يمثل Process.",
+          "examTrapEn": "Remember: a DFD models data flow and transformation (not control flow like a flowchart). Sharp rectangles represent External Entities; circles/rounded rectangles represent Processes.",
+          "linkedQuestionIds": [
+            "sa-l1-298",
+            "sa-l2-361",
+            "sa-l5-262",
+            "sa-l5-263",
+            "sa-l5-008",
+            "sa-l9-460",
+            "sa-l9-462",
+            "sa-l9-463",
+            "sa-l9-472",
+            "sa-l9-475",
+            "sa-l9-480",
+            "sa-l9-597",
+            "sa-l9-598"
+          ]
+        },
+        {
+          "id": "dfd-hierarchy-and-balancing",
+          "heading": "DFD Hierarchy: Context Diagram, Level 0, Level 1/2 & Balancing",
+          "headingAr": "التسلسل الهرمي لمخططات DFD ومفهوم التوازن (Balancing)",
+          "pages": "4, 10–13",
+          "sourceFileId": "system-analysis-lab-08",
+          "summaryAr": "يتكون DFD من هرم مستويات متدرجة التفاصيل: (1) Context Diagram هو مدخل النموذج ويحتوي على عملية واحدة فقط تحمل اسم النظام بالكامل ولا يُظهر أي Data Store، (2) Level 0 DFD يفكك العملية المركزية إلى العمليات الرئيسية ومخازن البيانات والتدفقات، و(3) Level 1 و Level 2 يفككان عمليات Level 0 لمزيد من التفاصيل (ونادرًا ما يُتجاوز Level 3). ويجب الحفاظ على Balancing أي تطابق مدخلات ومخرجات العملية الأب مع مخططها الفرعي.",
+          "summaryEn": "DFDs form a functional decomposition hierarchy: (1) Context Diagram is the top-level entry point containing one and only one process (named after the information system) and zero data stores; (2) Level-0 DFD explodes the context process into major internal processes, data flows, and data stores; and (3) Level-1 and Level-2 DFDs decompose processes further (rarely going beyond Level 3). Balancing ensures input and output data flows remain consistent between parent processes and child diagrams.",
+          "points": [
+            "Context Diagram: يحتوي على عملية واحدة فقط (One and only one process) تحمل اسم النظام الرئيسي، ولا يعرض أي Data Store.",
+            "DFD Level 0: يكسر العملية العليا في Context Diagram إلى العمليات الفرعية الرئيسية مع إظهار Data Stores.",
+            "DFD Level 1 / 2: يتعمق أكثر في تفصيل عمليات Level 0 (وتُستخدم أرقام مرجعية Reference numbers لربط العمليات عبر المستويات)؛ نادرًا ما نتجاوز Level 3 لتجنب التعقيد.",
+            "Balancing: يحافظ على الاتساق عبر المستويات بمطابقة تدفقات الدخل والخرج بين العملية الأب ومخططها الابن (Child diagram)."
+          ],
+          "pointsEn": [
+            "Context Diagram: contains one and only one process (usually named after the main system) and shows NO data stores.",
+            "Level-0 DFD: breaks the single context process into major internal sub-processes, data flows, and data stores.",
+            "Level-1 / Level-2 DFDs: zoom deeper into Level-0 processes using reference numbers to link parent and child levels; rarely exceed Level 3.",
+            "Balancing: maintains consistency across DFD levels by ensuring input and output data flows of a parent process match its child diagram."
+          ],
+          "examTrap": "الامتحان يسأل كثيرًا: هل يظهر Data Store في Context Diagram؟ الجواب: لا! Context Diagram به عملية واحدة فقط ولا يحتوي على Data Stores.",
+          "examTrapEn": "Classic exam question: Does a Context Diagram show any Data Store? No! It has exactly ONE process and NO data stores.",
+          "linkedQuestionIds": [
+            "sa-l1-347",
+            "sa-l6-408",
+            "sa-l9-467",
+            "sa-l9-468",
+            "sa-l9-469",
+            "sa-l9-471",
+            "sa-l9-482",
+            "sa-l9-486",
+            "sa-l9-604"
+          ]
+        },
+        {
+          "id": "dfd-rules-and-common-errors",
+          "heading": "DFD Rules & Common Errors (Black Hole, Miracle, Gray Hole)",
+          "headingAr": "قواعد بناء DFD والأخطاء الشائعة (الثقب الأسود والمعجزة والثقب الرمادي)",
+          "pages": "9",
+          "sourceFileId": "system-analysis-lab-08",
+          "summaryAr": "تفرض قواعد DFD أن تمتلك كل عملية مدخلًا واحدًا ومخرجًا واحدًا على الأقل، وأن يمتلك كل مخزن بيانات تدفقًا داخلًا وآخر خارجًا، وأن تمر كل البيانات المخزنة أو المتبادلة عبر Process (لا اتصال مباشر بين Entity و Entity أو Data Store و Data Store أو Entity و Data Store). ومخالفة قواعد المدخلات والمخرجات للعملية تسبب 3 أخطاء شهيرة: Black Hole و Miracle و Gray Hole.",
+          "summaryEn": "DFD syntax rules require that every process has at least one input and one output, every data store has at least one flow in and one flow out, and stored or exchanged data must pass through a process (forbidding direct Entity-to-Entity, Store-to-Store, or Entity-to-Store flows). Violating process input/output rules causes three classic errors: Black Hole, Miracle, and Gray Hole.",
+          "points": [
+            "كل Process يجب أن يكون له مدخل واحد ومخرج واحد على الأقل؛ وكل Data Store يجب أن يرتبط بعملية وله تدفق داخل وتدفق خارج على الأقل.",
+            "كل عملية أو مخزن يتصل عبر Process — لا توجد أسهم مباشرة بين External Entity وأخرى، أو بين Data Store وآخر، أو بين Entity و Data Store.",
+            "Black Hole: عملية لها مدخلات ولكن ليس لها أي مخرجات (بيانات تدخل وتختفي).",
+            "Miracle: عملية لها مخرجات دون أي مدخلات (مخرجات تظهر من العدم).",
+            "Gray Hole: عملية لها مدخلات ومخرجات، لكن المدخلات غير كافية منطقيًا لإنتاج المخرجات المطلوبة."
+          ],
+          "pointsEn": [
+            "Every process must have at least one input and one output; every data store must connect to a process with at least one inflow and one outflow.",
+            "Data must always flow through a process—never directly between two entities, two data stores, or an entity and a data store.",
+            "Black Hole: a process with input(s) but NO output.",
+            "Miracle: a process with output(s) but NO input.",
+            "Gray Hole: a process with both input and output, where the inputs are insufficient to produce the output."
+          ],
+          "examTrap": "احفظ الثلاثي جيدًا: Black Hole = دخول بلا خروج | Miracle = خروج بلا دخول | Gray Hole = دخول غير كافٍ للخروج.",
+          "examTrapEn": "Memorize the trio: Black Hole = input with no output; Miracle = output with no input; Gray Hole = insufficient input for the output.",
+          "linkedQuestionIds": [
+            "sa-l9-465",
+            "sa-l9-466",
+            "sa-l9-477",
+            "sa-l9-602"
+          ]
+        },
+        {
+          "id": "dfd-examples-and-primitives",
+          "heading": "Functional Primitives & Multi-Level DFD Walkthrough",
+          "headingAr": "العمليات الأولية (Functional Primitives) وتطبيقات مستويات DFD",
+          "pages": "14–23",
+          "sourceFileId": "system-analysis-lab-08",
+          "summaryAr": "عند استمرار تفكيك مخططات DFD من Context إلى Level 0 ثم Level 1 و 2، نصل في النهاية إلى وحدات منطقية صغيرة لا تُفكك أكثر تُسمى Functional Primitives، ويُوثق منطقها ومكونات تدفقاتها في Data Dictionary. وقد استعرض السكشن 4 أمثلة متدرجة من Context Diagram إلى Level 0 و Level 1 لترسيخ الترقيم والتوازن.",
+          "summaryEn": "As a DFD set is decomposed from Context through Level 0, Level 1, and Level 2, processing logic is broken down into smallest atomic processes that are not decomposed further, called Functional Primitives, whose flows and elements are documented in a Data Dictionary. Lab 08 provides four multi-level examples demonstrating numbering and balancing.",
+          "points": [
+            "Functional Primitive: عملية في أدنى مستوى تفصيل بالـ DFD لا تخضع لتفكيك إضافي.",
+            "يُستخدم Data Dictionary لتوثيق تفاصيل كل Data Flow و Data Store وعناصر البيانات المستخدمة في الـ DFD.",
+            "تُربط العمليات الأب بالعمليات الابنة باستخدام أرقام مرجعية (مثل العملية 1 تتفكك إلى 1.1 و 1.2)."
+          ],
+          "pointsEn": [
+            "A Functional Primitive is an atomic DFD process at the lowest level of decomposition that is not broken down further.",
+            "A Data Dictionary stores metadata about the system's data flows, data stores, and data elements.",
+            "Reference numbers (e.g., Process 1 exploding into 1.1, 1.2) uniquely identify processes and link them across DFD levels."
+          ],
+          "examTrap": "تذكر تعريف Functional Primitive: هي العملية التي لا تتفكك إلى مستوى أدنى (A process that is not decomposed further).",
+          "examTrapEn": "Remember the exact definition of a Functional Primitive: a process that is not decomposed further.",
+          "linkedQuestionIds": [
+            "sa-l1-348",
+            "sa-l10-489",
+            "sa-l10-505",
+            "sa-l9-484"
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Data Flow Diagram (DFD)",
+          "ar": "مخطط تدفق البيانات",
+          "meaning": "تمثيل بصري تقليدي يوضح حركة البيانات داخل النظام ومصادرها ووجهاتها ونقاط تخزينها والعمليات التي تحولها.",
+          "meaningEn": "A traditional visual representation showing how data moves through a system—its inputs, outputs, transformation processes, and storage points.",
+          "examNote": "أفضل أداة لنمذجة البيانات والعمليات في التحليل المهيكل.",
+          "examNoteEn": "Best tool for data and process modeling in structured analysis.",
+          "page": 3
+        },
+        {
+          "term": "External Entity",
+          "ar": "الكيان الخارجي",
+          "meaning": "إنسان أو نظام أو نظام فرعي يقع خارج حدود النظام المدروس ويمثل مصدرًا أو وجهة للبيانات، ويُرسم كمستطيل على أطراف المخطط.",
+          "meaningEn": "A human, system, or subsystem outside the modeled system acting as a data origin or destination, drawn as a rectangle at the diagram edge.",
+          "examNote": "مثال: Customer submitting payment.",
+          "examNoteEn": "Example: Customer submitting payment.",
+          "page": 5
+        },
+        {
+          "term": "Process (DFD)",
+          "ar": "العملية",
+          "meaning": "نشاط أو وظيفة أعمال تعالج البيانات وتحولها من مدخلات إلى مخرجات، وتُرسم كدائرة أو مستطيل بحواف دائرية.",
+          "meaningEn": "A business activity or function where manipulation and transformation of data takes place, drawn as a circle or rounded rectangle.",
+          "examNote": "يجب أن تمتلك مدخلًا واحدًا ومخرجًا واحدًا على الأقل.",
+          "examNoteEn": "Must have at least one input and one output.",
+          "page": 6
+        },
+        {
+          "term": "Data Store",
+          "ar": "مخزن البيانات",
+          "meaning": "مستودع لتخزين البيانات الدائمة (Persistent data) المطلوبة أو المنتجة بواسطة العمليات.",
+          "meaningEn": "A repository representing persistent data storage required and/or produced by processes for later use.",
+          "examNote": "لا يظهر في Context Diagram، ويجب أن يتصل بعملية بتدفق داخل وخارج.",
+          "examNoteEn": "Omitted from Context Diagram; must connect to processes with at least one inflow and one outflow.",
+          "page": 7
+        },
+        {
+          "term": "Data Flow",
+          "ar": "تدفق البيانات",
+          "meaning": "سهم يوضح مسار واتجاه انتقال المعلومات بين العمليات ومخازن البيانات والكيانات الخارجية.",
+          "meaningEn": "An arrow connector showing the movement and direction of information between processes, data stores, and external entities.",
+          "examNote": "لا يربط بين كيانين أو مخزنين مباشرة دون المرور بـ Process.",
+          "examNoteEn": "Never connects two entities or two stores directly without a process.",
+          "page": 7
+        },
+        {
+          "term": "Context Diagram",
+          "ar": "مخطط السياق",
+          "meaning": "أعلى مستوى في هرم DFD يعرض النظام كعملية واحدة فقط تحمل اسم النظام الرئيسي وعلاقتها بالكيانات الخارجية دون إظهار مخازن البيانات.",
+          "meaningEn": "The highest-level DFD overview showing the entire system as one single process (named after the system) interacting with external entities, with no data stores.",
+          "examNote": "عملية واحدة فقط + صفر Data Stores.",
+          "examNoteEn": "One and only one process + zero data stores.",
+          "page": 10
+        },
+        {
+          "term": "Balancing (DFD)",
+          "ar": "التوازن بين المستويات",
+          "meaning": "قاعدة تحافظ على اتساق مجموعة مخططات DFD بضمان تطابق تدفقات الدخل والخرج بين العملية الأب ومخططها الفرعي (Child diagram).",
+          "meaningEn": "Maintaining consistency across a set of DFDs by ensuring that input and output data flows of a parent process align with its child diagram.",
+          "examNote": "يمنع ظهور تدفقات مفقودة أو زائدة عند التفكيك.",
+          "examNoteEn": "Prevents orphaned or missing flows during functional decomposition.",
+          "page": 11
+        },
+        {
+          "term": "Functional Primitive",
+          "ar": "العملية الأولية",
+          "meaning": "عملية في أدنى مستوى من تفصيل DFD لا تُفكك إلى مستوى أدنى وتُكتب مواصفات منطقها مباشرة.",
+          "meaningEn": "An atomic process in a DFD set that is not decomposed further into a lower-level diagram.",
+          "examNote": "تنتج عند نهاية التفكيك الوظيفي.",
+          "examNoteEn": "Reached at the leaf level of DFD decomposition.",
+          "page": 12
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Context Diagram Structural Constraint",
+          "expression": "Context Diagram: Processes = 1 (System Name)  AND  Data Stores = 0  AND  External Entities ≥ 1",
+          "variables": "مخطط السياق يختزل النظام كله في عملية واحدة ويتصل فقط بالكيانات الخارجية.",
+          "variablesEn": "A Context Diagram collapses the entire system into a single process connected only to external entities.",
+          "whenToUse": "ظهور أي مخزن بيانات في Context Diagram خطأ هيكلي.",
+          "whenToUseEn": "Showing any data store in a Context Diagram is an error.",
+          "page": 10
+        },
+        {
+          "name": "DFD Balancing Equation",
+          "expression": "Inputs(Parent Process P) ≡ Inputs(Child Diagram of P)   AND   Outputs(Parent Process P) ≡ Outputs(Child Diagram of P)",
+          "variables": "مجموع التدفقات الداخلة والخارجة لعملية أب يجب أن يطابق التدفقات المكشوفة في مخططها التفصيلي.",
+          "variablesEn": "Net inflows and outflows of a parent process must match those entering/leaving its exploded child diagram.",
+          "whenToUse": "أساس التحقق من صحة Level 0 و Level 1.",
+          "whenToUseEn": "Key validation rule across Level 0 and Level 1 DFDs.",
+          "page": 11
+        },
+        {
+          "name": "Prohibited Direct Connections Rule",
+          "expression": "Entity ↛ Entity  |  Data Store ↛ Data Store  |  Entity ↛ Data Store  (Must pass through a Process)",
+          "variables": "كل تدفق بيانات من مخزن أو كيان خارجي أو إليهما لا بد أن يمر عبر Process.",
+          "variablesEn": "Every data flow involving an entity or data store must originate from or terminate at a Process.",
+          "whenToUse": "البيانات لا تنتقل تلقائيًا دون عملية معالجة.",
+          "whenToUseEn": "Data cannot move or store itself without a process.",
+          "page": 9
+        },
+        {
+          "name": "Process Anomaly Detection Rules",
+          "expression": "Black Hole: In ≥ 1, Out = 0  |  Miracle: In = 0, Out ≥ 1  |  Gray Hole: In ≥ 1, Out ≥ 1 (Inputs insufficient for Output)",
+          "variables": "معيار فحص صحة كل عملية (Process) من حيث كفاية المدخلات ووجود المخرجات.",
+          "variablesEn": "Diagnostic rule for spotting Black Hole, Miracle, and Gray Hole process anomalies.",
+          "whenToUse": "العملية الصحيحة تمتلك مدخلًا كافيًا ومخرجًا واحدًا على الأقل.",
+          "whenToUseEn": "A valid process has sufficient inputs and at least one output.",
+          "page": 9
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "DFD Hierarchy Levels (Context vs. Level 0 vs. Level 1/2)",
+          "columns": [
+            "المستوى",
+            "عدد العمليات",
+            "ظهور مخازن البيانات",
+            "الغرض الأساسي"
+          ],
+          "columnsEn": [
+            "DFD Level",
+            "Processes Shown",
+            "Data Stores Shown?",
+            "Primary Purpose"
+          ],
+          "rows": [
+            [
+              "Context Diagram",
+              "عملية واحدة فقط (باسم النظام)",
+              "لا (0 مخازن)",
+              "نظرة عامة على حدود النظام وتفاعله مع الكيانات الخارجية"
+            ],
+            [
+              "DFD Level 0",
+              "العمليات الرئيسية للنظام (مرقمة 1، 2، 3...)",
+              "نعم",
+              "تفكيك عملية السياق إلى الوظائف الداخلية الرئيسية ومخازنها"
+            ],
+            [
+              "DFD Level 1 / 2",
+              "تفصيل لعملية واحدة من المستوى الأعلى (مثل 1.1، 1.2)",
+              "نعم (المرتبطة بالعملية)",
+              "التعمق في المنطق الداخلي وصولًا إلى Functional Primitives"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Context Diagram",
+              "One and only one process (system name)",
+              "No (0 data stores)",
+              "At-a-glance system scope and external entity interfaces"
+            ],
+            [
+              "DFD Level 0",
+              "Major internal sub-processes (1, 2, 3...)",
+              "Yes",
+              "Explode context process into main functions and data stores"
+            ],
+            [
+              "DFD Level 1 / 2",
+              "Decomposition of a parent process (1.1, 1.2...)",
+              "Yes (relevant stores)",
+              "Model detailed logic down to functional primitives"
+            ]
+          ]
+        },
+        {
+          "title": "DFD Common Process Errors",
+          "columns": [
+            "الخطأ",
+            "المدخلات",
+            "المخرجات",
+            "التشخيص"
+          ],
+          "columnsEn": [
+            "Error Name",
+            "Inputs",
+            "Outputs",
+            "Diagnosis"
+          ],
+          "rows": [
+            [
+              "Black Hole (ثقب أسود)",
+              "مدخل واحد أو أكثر",
+              "لا يوجد (0)",
+              "بيانات تدخل العملية وتختفي دون إنتاج أي مخرج"
+            ],
+            [
+              "Miracle (معجزة)",
+              "لا يوجد (0)",
+              "مخرج واحد أو أكثر",
+              "بيانات تخرج من العملية دون أي مدخلات لتوليدها"
+            ],
+            [
+              "Gray Hole (ثقب رمادي)",
+              "مدخلات موجودة لكنها ناقصة",
+              "مخرج واحد أو أكثر",
+              "المدخلات الموجودة لا تكفي منطقيًا لإنتاج المخرج الظاهر"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Black Hole",
+              "1 or more inputs",
+              "0 outputs",
+              "Process absorbs data and produces nothing"
+            ],
+            [
+              "Miracle",
+              "0 inputs",
+              "1 or more outputs",
+              "Process produces output out of nowhere"
+            ],
+            [
+              "Gray Hole",
+              "Insufficient inputs",
+              "1 or more outputs",
+              "Inputs are present but insufficient to produce the stated output"
             ]
           ]
         }

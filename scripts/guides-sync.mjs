@@ -6,7 +6,10 @@ import { listAllHubPaths, resolveHubPaths } from "./hub-config.mjs";
 
 const SITE = path.resolve(import.meta.dirname, "..");
 const WATERMARK_RE = /Quick Revision\s*BY\s*:|BY\s*:\s*Ahmed\s+M\s+Elsayyad|Prepared\s+by\s*:|🔁/i;
-const TRACKABLE_KINDS = new Set(["lecture", "summary", "review"]);
+const TRACKABLE_KINDS = new Set(["lecture", "summary", "review", "section"]);
+const VALID_UNIT_CATEGORIES = new Set(["lecture", "section"]);
+const VALID_PRESET_CATEGORIES = new Set(["lecture", "section", "all"]);
+const EXTRACTABLE_EXTS = new Set(["pdf", "md", "sql"]);
 const UNIT_ID_RE = /^[a-z0-9-]+$/;
 const SHA256_RE = /^[a-f0-9]{64}$/i;
 
@@ -24,7 +27,7 @@ function collectSubjectFiles(subject) {
   const map = new Map();
   const isPreferred = (f) => {
     const ext = String(f?.ext || path.extname(f?.path || "").slice(1)).toLowerCase();
-    return ext === "pdf" || ext === "md";
+    return EXTRACTABLE_EXTS.has(ext);
   };
   for (const section of subject?.sections || []) {
     for (const file of section?.files || []) {
@@ -132,6 +135,9 @@ export function validateGuideDocument({
     }
     if (unit.track !== undefined && unit.track !== null && typeof unit.track !== "string") {
       errors.push(`${uLoc}: track must be null or a string`);
+    }
+    if (unit.category !== undefined && !VALID_UNIT_CATEGORIES.has(unit.category)) {
+      errors.push(`${uLoc}: category "${unit.category}" must be "lecture" or "section"`);
     }
     if (typeof unit.label !== "string" || !unit.label.trim()) {
       errors.push(`${uLoc}: label is required`);
@@ -308,6 +314,9 @@ export function validateGuideDocument({
           errors.push(`${pLoc}: preset must include id and label`);
           return;
         }
+        if (preset.category !== undefined && !VALID_PRESET_CATEGORIES.has(preset.category)) {
+          errors.push(`${pLoc}: category "${preset.category}" must be "lecture", "section", or "all"`);
+        }
         if (!Array.isArray(preset.unitIds) || preset.unitIds.length === 0) {
           errors.push(`${pLoc}: unitIds must be a non-empty array`);
           return;
@@ -344,8 +353,13 @@ export function buildGuidesIndex(hubId, guidesBySubject) {
     }
     const updatedAt = String(guide.updatedAt || "");
     if (updatedAt > latestUpdated) latestUpdated = updatedAt;
+    const allUnits = Array.isArray(guide.units) ? guide.units : [];
+    const sectionUnitCount = allUnits.filter((u) => u && u.category === "section").length;
+    const lectureUnitCount = allUnits.length - sectionUnitCount;
     subjects[subjectId] = {
-      unitCount: Array.isArray(guide.units) ? guide.units.length : 0,
+      unitCount: allUnits.length,
+      lectureUnitCount,
+      sectionUnitCount,
       tracks,
       updatedAt,
     };
@@ -456,7 +470,7 @@ function getHubStatus(siteDir, hub, subjectFilter = null) {
     const diskHashes = new Map();
     for (const [fid, file] of fileMap.entries()) {
       const ext = String(file.ext || path.extname(file.path || "").slice(1)).toLowerCase();
-      if (ext !== "pdf" && ext !== "md") continue;
+      if (!EXTRACTABLE_EXTS.has(ext)) continue;
       const abs = path.join(siteDir, String(file.path || "").replace(/\//g, path.sep));
       if (fs.existsSync(abs)) {
         diskHashes.set(fid, computeFileSha256(abs));
@@ -668,7 +682,7 @@ async function preparePackets({ siteDir, hub, subjectId, unitFilter, outDir }) {
   const fileManifest = [];
   for (const [fid, file] of fileMap.entries()) {
     const ext = String(file.ext || path.extname(file.path || "").slice(1)).toLowerCase();
-    if (ext !== "pdf" && ext !== "md") continue;
+    if (!EXTRACTABLE_EXTS.has(ext)) continue;
     const abs = path.join(siteDir, String(file.path || "").replace(/\//g, path.sep));
     if (!fs.existsSync(abs)) continue;
     const sha256 = computeFileSha256(abs);
@@ -691,10 +705,10 @@ async function preparePackets({ siteDir, hub, subjectId, unitFilter, outDir }) {
     };
 
     if (shouldExtract) {
-      if (ext === "md") {
-        const mdText = fs.readFileSync(abs, "utf8").trim();
+      if (ext === "md" || ext === "sql") {
+        const plainText = fs.readFileSync(abs, "utf8").trim();
         const outName = `${fid}.txt`;
-        fs.writeFileSync(path.join(sourcesDir, outName), mdText + "\n", "utf8");
+        fs.writeFileSync(path.join(sourcesDir, outName), plainText + "\n", "utf8");
         entry.extractedFile = `sources/${outName}`;
         entry.pageCount = 1;
       } else if (ext === "pdf") {

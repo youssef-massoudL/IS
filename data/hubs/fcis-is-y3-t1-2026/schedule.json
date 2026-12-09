@@ -1158,6 +1158,18 @@
   ],
   "announcements": [
     {
+      "id": "announcement-section-guides-20261209",
+      "title": "تم اضافة ملخص السكاشن في الملخصات",
+      "meta": "ملخصات السكاشن والعملي بالتعريفات والأكواد وجداول المقارنة",
+      "href": "#guides",
+      "ctaLabel": "الملخصات",
+      "tag": "جديد",
+      "accent": "#4e8d9c",
+      "topBarOnce": true,
+      "push": true,
+      "createdAt": "2026-12-09T02:30:00+02:00"
+    },
+    {
       "id": "announcement-sections-videos-20261208b",
       "title": "فيديوهات سكاشن النيتورك + سكاشن الداتابيز اتضافت كاملة",
       "href": "#database-2",

@@ -24,6 +24,7 @@
   var ui = {
     lang: loadInitialLang(), // "en" (default) | "ar"
     subjectId: null,
+    category: "lecture", // "lecture" | "section"
     mode: "single", // "single" | "merge"
     mergeDrawerOpen: false,
     tocOpen: typeof window !== "undefined" && window.innerWidth > 720,
@@ -127,7 +128,7 @@
     if (!subject || !Array.isArray(subject.sections)) return map;
     var isPreferred = function (f) {
       var ext = String((f && f.ext) || "").toLowerCase();
-      return ext === "pdf" || ext === "md";
+      return ext === "pdf" || ext === "md" || ext === "sql";
     };
     subject.sections.forEach(function (sec) {
       (sec.files || []).forEach(function (file) {
@@ -270,20 +271,32 @@
     return isEn() ? (unit.trackEn || unit.track || "") : (unit.track || unit.trackEn || "");
   }
 
+  function unitCategory(unit) {
+    return unit && unit.category === "section" ? "section" : "lecture";
+  }
+
+  function unitsForCategory(guide, category) {
+    var target = category === "section" ? "section" : "lecture";
+    return (guide.units || []).filter(function (u) {
+      return unitCategory(u) === target;
+    });
+  }
+
   function unitById(guide, id) {
     return (guide.units || []).find(function (u) {
       return u.id === id;
     });
   }
 
-  function activeUnitsForView(guide, tracks) {
+  function activeUnitsForView(guide, tracks, categoryPool) {
+    var basePool = Array.isArray(categoryPool) && categoryPool.length ? categoryPool : guide.units;
     var pool =
       tracks.length >= 2 && ui.track !== "all"
-        ? guide.units.filter(function (u) {
+        ? basePool.filter(function (u) {
             return u.track === ui.track;
           })
-        : guide.units;
-    if (!pool.length) pool = guide.units;
+        : basePool;
+    if (!pool.length) pool = basePool;
 
     if (ui.mode === "merge") {
       var selectedSet = {};
@@ -1342,22 +1355,35 @@
     var fileMap = collectSubjectFileMap(subject);
 
     var en = isEn();
-    var tracks = distinctTracks(guide.units);
+    var lectureUnits = unitsForCategory(guide, "lecture");
+    var sectionUnits = unitsForCategory(guide, "section");
+    var hasSections = sectionUnits.length > 0;
+    if (ui.category === "section" && !hasSections) {
+      ui.category = "lecture";
+    }
+    var categoryUnits =
+      ui.category === "section" && hasSections
+        ? sectionUnits
+        : lectureUnits.length
+          ? lectureUnits
+          : guide.units;
+
+    var tracks = distinctTracks(categoryUnits);
     var trackDisplayMap = {};
-    guide.units.forEach(function (u) {
+    categoryUnits.forEach(function (u) {
       if (u && u.track && !trackDisplayMap[u.track]) {
         trackDisplayMap[u.track] = unitTrackLabel(u);
       }
     });
     var visiblePool =
       tracks.length >= 2 && ui.track !== "all"
-        ? guide.units.filter(function (u) {
+        ? categoryUnits.filter(function (u) {
             return u.track === ui.track;
           })
-        : guide.units;
-    if (!visiblePool.length) visiblePool = guide.units;
+        : categoryUnits;
+    if (!visiblePool.length) visiblePool = categoryUnits;
 
-    var selectedUnits = activeUnitsForView(guide, tracks);
+    var selectedUnits = activeUnitsForView(guide, tracks, categoryUnits);
     var merged = collectMergedData(selectedUnits, allQuestions, fileMap);
 
     // 1. Compact Top Control Bar + Language Switch (English default | العربية toggle)
@@ -1399,12 +1425,44 @@
       '">العربية</button>' +
       "</div>";
 
+    var categorySwitchHtml = hasSections
+      ? '<div class="guide-category-row">' +
+        '<div class="guide-category-switch" role="tablist" aria-label="' +
+        (en ? "Summary type" : "نوع الملخص") +
+        '">' +
+        '<button type="button" class="guide-category-btn' +
+        (ui.category !== "section" ? " is-active" : "") +
+        '" role="tab" aria-selected="' +
+        (ui.category !== "section" ? "true" : "false") +
+        '" tabindex="' +
+        (ui.category !== "section" ? "0" : "-1") +
+        '" data-guide-action="set-category" data-value="lecture">' +
+        '<span>' +
+        (en ? "Lectures" : "ملخص المحاضرات") +
+        '</span><span class="guide-category-count">' +
+        lectureUnits.length +
+        "</span></button>" +
+        '<button type="button" class="guide-category-btn' +
+        (ui.category === "section" ? " is-active" : "") +
+        '" role="tab" aria-selected="' +
+        (ui.category === "section" ? "true" : "false") +
+        '" tabindex="' +
+        (ui.category === "section" ? "0" : "-1") +
+        '" data-guide-action="set-category" data-value="section">' +
+        '<span>' +
+        (en ? "Sections & Labs" : "ملخص السكاشن") +
+        '</span><span class="guide-category-count">' +
+        sectionUnits.length +
+        "</span></button>" +
+        "</div></div>"
+      : "";
+
     var currentSingleId = selectedUnits[0] ? selectedUnits[0].id : null;
-    var currentIndex = guide.units.findIndex(function (u) {
+    var currentIndex = categoryUnits.findIndex(function (u) {
       return u.id === currentSingleId;
     });
     var canPrev = ui.mode === "single" && currentIndex > 0;
-    var canNext = ui.mode === "single" && currentIndex >= 0 && currentIndex < guide.units.length - 1;
+    var canNext = ui.mode === "single" && currentIndex >= 0 && currentIndex < categoryUnits.length - 1;
 
     var formatUnitOption = function (u) {
       var shortLbl = shortUnitLabel(u);
@@ -1426,7 +1484,7 @@
     if (tracks.length >= 2) {
       unitOptionsHtml = tracks
         .map(function (tr) {
-          var groupUnits = guide.units.filter(function (u) {
+          var groupUnits = categoryUnits.filter(function (u) {
             return u.track === tr;
           });
           return (
@@ -1438,14 +1496,14 @@
           );
         })
         .join("");
-      var untracked = guide.units.filter(function (u) {
+      var untracked = categoryUnits.filter(function (u) {
         return !u.track || !String(u.track).trim();
       });
       if (untracked.length) {
         unitOptionsHtml += untracked.map(formatUnitOption).join("");
       }
     } else {
-      unitOptionsHtml = guide.units.map(formatUnitOption).join("");
+      unitOptionsHtml = categoryUnits.map(formatUnitOption).join("");
     }
 
     var prevArrowPath = en ? "m15 6-6 6 6 6" : "m9 6 6 6-6 6";
@@ -1510,7 +1568,19 @@
       ui.selectedUnitIds.forEach(function (id) {
         selectedSet[id] = true;
       });
+      var categoryIdSet = {};
+      categoryUnits.forEach(function (u) {
+        categoryIdSet[u.id] = true;
+      });
       var presetChips = (guide.presets || [])
+        .filter(function (p) {
+          if (p.category) {
+            return p.category === "all" || p.category === ui.category;
+          }
+          return (p.unitIds || []).some(function (uid) {
+            return Boolean(categoryIdSet[uid]);
+          });
+        })
         .map(function (p) {
           return (
             '<button type="button" class="qchip" data-guide-action="apply-preset" data-value="' +
@@ -1523,11 +1593,17 @@
         .join("");
       var allUnitsPreset =
         '<button type="button" class="qchip" data-guide-action="apply-preset" data-value="__all__">' +
-        (en ? "All Units (" : "كل الوحدات (") +
-        guide.units.length +
+        (ui.category === "section"
+          ? en
+            ? "All Sections ("
+            : "كل السكاشن ("
+          : en
+            ? "All Lectures ("
+            : "كل الوحدات (") +
+        categoryUnits.length +
         ")</button>";
 
-      var checkboxes = guide.units
+      var checkboxes = categoryUnits
         .map(function (u) {
           var checked = Boolean(selectedSet[u.id]);
           var trLabel = unitTrackLabel(u);
@@ -1696,6 +1772,7 @@
       subjectPills +
       "</div>" +
       "</div>" +
+      categorySwitchHtml +
       unitNavRowHtml +
       mergeDrawerHtml +
       "</div>" +
@@ -1724,8 +1801,14 @@
     if (!activeCtx) return;
     var subject = activeCtx.subject;
     var guide = activeCtx.guide;
-    var tracks = distinctTracks(guide.units);
-    var selectedUnits = activeUnitsForView(guide, tracks);
+    var categoryUnits =
+      ui.category === "section" && unitsForCategory(guide, "section").length
+        ? unitsForCategory(guide, "section")
+        : unitsForCategory(guide, "lecture").length
+          ? unitsForCategory(guide, "lecture")
+          : guide.units;
+    var tracks = distinctTracks(categoryUnits);
+    var selectedUnits = activeUnitsForView(guide, tracks, categoryUnits);
     var last = activeCtx.lastRendered || {
       selectedUnits: selectedUnits,
       merged: collectMergedData(selectedUnits, activeCtx.questions || [], collectSubjectFileMap(subject)),
@@ -1769,6 +1852,30 @@
       if (value && value !== subject.id && activeCtx.onSelectSubject) {
         ui.statusMessage = "";
         activeCtx.onSelectSubject(value);
+      }
+      return;
+    }
+
+    if (action === "set-category") {
+      var nextCat = value === "section" ? "section" : "lecture";
+      var nextPool = unitsForCategory(guide, nextCat);
+      if (nextPool.length && ui.category !== nextCat) {
+        ui.category = nextCat;
+        ui.mode = "single";
+        ui.mergeDrawerOpen = false;
+        ui.track = "all";
+        ui.tocExpanded = false;
+        ui.qaSectionId = null;
+        ui.statusMessage = "";
+        ui.unitId = nextPool[0].id;
+        ui.selectedUnitIds = [nextPool[0].id];
+        window.HubAnalytics?.trackEvent?.("guide_category_switch", {
+          subject_id: subject.id,
+          category: nextCat,
+          unit_id: ui.unitId,
+        });
+        if (activeCtx.onUnitChange) activeCtx.onUnitChange(ui.unitId);
+        renderView();
       }
       return;
     }
@@ -1822,11 +1929,11 @@
 
     if (action === "prev-unit" || action === "next-unit") {
       if (ui.mode !== "single") return;
-      var curIdx = guide.units.findIndex(function (u) {
+      var curIdx = categoryUnits.findIndex(function (u) {
         return u.id === ui.unitId;
       });
       var delta = action === "next-unit" ? 1 : -1;
-      var targetUnit = curIdx >= 0 ? guide.units[curIdx + delta] : null;
+      var targetUnit = curIdx >= 0 ? categoryUnits[curIdx + delta] : null;
       if (targetUnit) {
         ui.unitId = targetUnit.id;
         ui.tocExpanded = false;
@@ -1894,7 +2001,7 @@
       ui.qaSectionId = null;
       ui.track = "all";
       if (value === "__all__") {
-        ui.selectedUnitIds = guide.units.map(function (u) {
+        ui.selectedUnitIds = categoryUnits.map(function (u) {
           return u.id;
         });
       } else {
@@ -2269,6 +2376,8 @@
     var subjectChanged = ui.subjectId !== subject.id;
 
     ui.subjectId = subject.id;
+    var lectureUnits = unitsForCategory(guide, "lecture");
+    var sectionUnits = unitsForCategory(guide, "section");
     if (subjectChanged) {
       ui.track = "all";
       ui.mode = "single";
@@ -2282,7 +2391,16 @@
       ui.qaRevealAll = false;
       ui.qaRevealedIds = {};
       ui.statusMessage = "";
-      ui.selectedUnitIds = guide.units.length ? [guide.units[0].id] : [];
+      if (ui.category === "section" && !sectionUnits.length) {
+        ui.category = "lecture";
+      }
+      var initPool =
+        ui.category === "section" && sectionUnits.length
+          ? sectionUnits
+          : lectureUnits.length
+            ? lectureUnits
+            : guide.units;
+      ui.selectedUnitIds = initPool.length ? [initPool[0].id] : [];
       if (guide.isVirtual && ui.tab !== "qa") {
         ui.tab = "qa";
       } else if (!guide.isVirtual && ui.tab === "qa" && !options.keepTab) {
@@ -2290,15 +2408,30 @@
       }
     }
 
-    if (options.unitId && unitById(guide, options.unitId)) {
+    if (options.unitId === "sections" && sectionUnits.length) {
+      ui.category = "section";
+      ui.unitId = sectionUnits[0].id;
+      ui.selectedUnitIds = [sectionUnits[0].id];
+      ui.mode = "single";
+      if (typeof options.onUnitChange === "function") {
+        options.onUnitChange(ui.unitId);
+      }
+    } else if (options.unitId && unitById(guide, options.unitId)) {
+      var matchedUnit = unitById(guide, options.unitId);
+      ui.category = unitCategory(matchedUnit);
       ui.unitId = options.unitId;
       ui.mode = "single";
-      var matchedUnit = unitById(guide, options.unitId);
       if (matchedUnit && matchedUnit.track && ui.track !== "all" && ui.track !== matchedUnit.track) {
         ui.track = matchedUnit.track;
       }
     } else if (subjectChanged || !unitById(guide, ui.unitId)) {
-      ui.unitId = guide.units[0] ? guide.units[0].id : null;
+      var defaultPool =
+        ui.category === "section" && sectionUnits.length
+          ? sectionUnits
+          : lectureUnits.length
+            ? lectureUnits
+            : guide.units;
+      ui.unitId = defaultPool[0] ? defaultPool[0].id : null;
     }
     if (!options.unitId && ui.unitId && !guide.isVirtual && typeof options.onUnitChange === "function") {
       options.onUnitChange(ui.unitId);
