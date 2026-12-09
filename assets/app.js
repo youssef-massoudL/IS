@@ -115,7 +115,7 @@ const mobileToolsToggleEl = $("#mobile-tools-toggle");
 const mobileToolsSecondaryEl = $("#mobile-tools-secondary");
 const mobileToolsBackdropEl = $("#mobile-tools-backdrop");
 const SECTION_PICKED_KEY = "hub:sectionPicked";
-let pendingCalendarScroll = false;
+let pendingScheduleSection = null;
 let lastCountdownSignature = "";
 
 const AR_DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
@@ -1164,6 +1164,10 @@ function renderExamCountdown() {
   const indicatorHtml = phase.tone.includes("live")
     ? '<span class="ec-pulse" aria-hidden="true"></span>'
     : ICONS.hourglass;
+  const isFinalsPhase = phase.key === "finals-upcoming" || phase.key === "finals-active";
+  const hasFinalExams = Array.isArray(state.schedule?.finalExams) && state.schedule.finalExams.length > 0;
+  const ecTarget = isFinalsPhase && hasFinalExams ? "sec-final-exams" : "sec-calendar";
+  const ecLinkLabel = isFinalsPhase && hasFinalExams ? "جدول الفاينل" : "الخريطة الزمنية";
 
   examCountdownEl.innerHTML = `<div class="ec-inner">
     <div class="ec-main">
@@ -1180,7 +1184,7 @@ function renderExamCountdown() {
     </div>
     <div class="ec-end">
       <span class="ec-pill">${esc(phase.pill)}</span>
-      <button class="ec-link" type="button" data-ec-calendar="1">${ICONS.calendar}<span>الخريطة الزمنية</span></button>
+      <button class="ec-link" type="button" data-ec-calendar="1" data-ec-target="${esc(ecTarget)}">${ICONS.calendar}<span>${ecLinkLabel}</span></button>
       <button class="ec-close" type="button" data-ec-toggle="1" aria-expanded="true" aria-label="إغلاق الشريط" title="تصغير">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m18 15-6-6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
@@ -1202,9 +1206,10 @@ examCountdownEl?.addEventListener("click", (event) => {
     return;
   }
 
-  if (event.target.closest("[data-ec-calendar]")) {
+  const calBtn = event.target.closest("[data-ec-calendar]");
+  if (calBtn) {
     state.countdownExpanded = false;
-    pendingCalendarScroll = true;
+    pendingScheduleSection = calBtn.dataset.ecTarget || "sec-calendar";
     navigate("schedule");
   }
 });
@@ -2427,14 +2432,86 @@ function renderSubjectLinksBox(subject) {
   });
 }
 
+function getFinalExamRows(schedule = state.schedule, now = getCountdownNow()) {
+  const exams = Array.isArray(schedule?.finalExams) ? schedule.finalExams : [];
+  if (!exams.length) return [];
+  const meta = schedule?.finalExamsMeta || {};
+  const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const sorted = [...exams].sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+
+  let foundNext = false;
+  return sorted.map((exam) => {
+    const subject = subjectById(exam.subjectId);
+    const courseMeta = schedule?.coursesMeta?.[exam.subjectId] || null;
+    const examDate = parseDateParts(exam.date);
+    const validDate = !Number.isNaN(examDate.getTime());
+    const days = validDate ? daysBetweenDates(todayMid, examDate) : null;
+    const isPast = days !== null && days < 0;
+    const isToday = days === 0;
+    let isNext = false;
+    if (!isPast && !foundNext) {
+      isNext = true;
+      foundNext = true;
+    }
+
+    let statusClass = "is-upcoming";
+    let statusLabel = "قادم";
+    if (isPast) {
+      statusClass = "is-past";
+      statusLabel = "انتهى";
+    } else if (isToday) {
+      statusClass = "is-today";
+      statusLabel = "اليوم";
+    } else if (days !== null) {
+      statusClass = isNext ? "is-next" : "is-upcoming";
+      statusLabel = formatCountdownDaysAr(days);
+    }
+
+    return {
+      ...exam,
+      subject,
+      accent: subject?.accent || "#4e8d9c",
+      code: courseMeta?.code || "",
+      title: exam.subjectName || subject?.nameAr || exam.subjectId,
+      dateLabel: validDate ? formatDateShort(exam.date) : String(exam.date || ""),
+      timeLabel: exam.timeLabel || meta.timeLabel || "2:30 – 4:30 م",
+      locationLabel: exam.location || meta.location || "مراكز الاختبارات الإلكترونية",
+      days,
+      isPast,
+      isToday,
+      isNext,
+      statusClass,
+      statusLabel,
+    };
+  });
+}
+
 function renderCourseInfo(subject) {
   const meta = state.schedule?.coursesMeta?.[subject.id];
   if (!meta) return "";
   const instructors = sectionInstructors(subject.id);
+  const examRow = getFinalExamRows().find((row) => row.subjectId === subject.id) || null;
+  const examSummaryBadge = examRow
+    ? `<span class="ci-summary-exam">${esc(examRow.day ? `${examRow.day} · ` : "")}${esc(examRow.dateLabel)}</span>`
+    : "";
+  const examInfoItem = examRow
+    ? `<div class="ci-item ci-item-exam">
+        <span class="ci-label">امتحان الفاينل</span>
+        <strong>${esc(examRow.day ? `${examRow.day} ` : "")}${esc(examRow.dateLabel)} · <bdi dir="ltr">${esc(examRow.timeLabel)}</bdi></strong>
+        <span class="ci-exam-sub">${esc(examRow.locationLabel)} · <span class="ci-exam-status ${esc(examRow.statusClass)}">${esc(examRow.statusLabel)}</span></span>
+      </div>`
+    : meta.examDate
+      ? `<div class="ci-item ci-item-exam">
+          <span class="ci-label">امتحان الفاينل</span>
+          <strong>${esc(meta.examDay ? `${meta.examDay} ` : "")}${esc(formatDateShort(meta.examDate))}${meta.examTime ? ` · <bdi dir="ltr">${esc(meta.examTime)}</bdi>` : ""}</strong>
+          ${meta.examLocation ? `<span class="ci-exam-sub">${esc(meta.examLocation)}</span>` : ""}
+        </div>`
+      : "";
   return `<details class="course-info-card" id="sec-course-info" data-spy-section="course-info" data-spy-label="معلومات المادة" style="--accent:${subject.accent}">
     <summary class="course-info-summary">
       <span class="ci-summary-title">معلومات المادة — ${esc(subject.nameAr)}</span>
       <span class="ci-summary-en" dir="ltr">${esc(subject.name)}</span>
+      ${examSummaryBadge}
       <span class="ci-summary-chevron" aria-hidden="true">▾</span>
     </summary>
     <div class="course-info">
@@ -2444,6 +2521,7 @@ function renderCourseInfo(subject) {
         <span class="ci-label">الدرجات المتبقية</span>
         <strong>${esc(meta.remainingMarksText || (meta.remainingMarks != null ? `${meta.remainingMarks} درجة من ${meta.totalMarks || 100}` : "غير محدد"))}</strong>
       </div>
+      ${examInfoItem}
       ${renderSubjectLinksBox(subject)}
     </div>
   </details>`;
@@ -3273,6 +3351,79 @@ function isPracticalWeekActive(now = getCountdownNow()) {
   return todayMid >= start && todayMid <= end;
 }
 
+function renderFinalExamsSection(schedule, now = getCountdownNow()) {
+  const rows = getFinalExamRows(schedule, now);
+  if (!rows.length) return "";
+  const meta = schedule?.finalExamsMeta || {};
+  const firstDate = rows[0]?.date;
+  const lastDate = rows[rows.length - 1]?.date;
+  const rangeLabel = firstDate ? formatRange(firstDate, lastDate) : "";
+
+  const rowsHtml = rows
+    .map((exam) => {
+      const subjectHref = exam.subject ? `#${esc(exam.subject.id)}` : "";
+      const titleHtml = subjectHref
+        ? `<a class="exam-tt-subject-link" href="${subjectHref}">
+            <span class="exam-tt-dot" style="background:${esc(exam.accent)}"></span>
+            <span class="exam-tt-subject-name">${esc(exam.title)}</span>
+          </a>`
+        : `<span class="exam-tt-subject-link">
+            <span class="exam-tt-dot" style="background:${esc(exam.accent)}"></span>
+            <span class="exam-tt-subject-name">${esc(exam.title)}</span>
+          </span>`;
+      return `<div class="exam-tt-row ${esc(exam.statusClass)}" role="row" style="--accent:${esc(exam.accent)}">
+        <div class="exam-tt-cell exam-tt-date" role="cell">
+          <strong>${esc(exam.day)}</strong>
+          <span>${esc(exam.dateLabel)}</span>
+        </div>
+        <div class="exam-tt-cell exam-tt-subject" role="cell">
+          ${titleHtml}
+          ${exam.code ? `<span class="exam-tt-code" dir="ltr">${esc(exam.code)}</span>` : ""}
+        </div>
+        <div class="exam-tt-cell exam-tt-time" role="cell">
+          <span class="exam-tt-mobile-label">الوقت:</span>
+          <span dir="ltr">${esc(exam.timeLabel)}</span>
+        </div>
+        <div class="exam-tt-cell exam-tt-loc" role="cell">
+          <span class="exam-tt-mobile-label">المكان:</span>
+          <span>${esc(exam.locationLabel)}</span>
+        </div>
+        <div class="exam-tt-cell exam-tt-count" role="cell">
+          ${exam.studentsCount ? `<span class="exam-tt-count-pill">${esc(exam.studentsCount)} طالب</span>` : "—"}
+        </div>
+        <div class="exam-tt-cell exam-tt-status" role="cell">
+          <span class="exam-tt-status-pill ${esc(exam.statusClass)}">${esc(exam.statusLabel)}</span>
+        </div>
+      </div>`;
+    })
+    .join("");
+
+  return `<section class="schedule-block schedule-block-exams" id="sec-final-exams" data-spy-section="final-exams" data-spy-label="جدول الفاينل">
+    <div class="exam-tt-head">
+      <div class="exam-tt-head-copy">
+        <span class="smart-kicker">${esc(meta.regulation || "نظام عام — لائحة 2007")} · ${esc(meta.department || "الفرقة الثالثة — قسم نظم المعلومات")}</span>
+        <h2>${esc(meta.title || "جدول امتحانات نهاية الفصل الدراسي الأول (نظري)")}</h2>
+        ${meta.location ? `<p class="exam-tt-sub">${esc(meta.location)}</p>` : ""}
+      </div>
+      <div class="exam-tt-pills">
+        ${meta.timeLabel ? `<span class="exam-tt-chip" dir="ltr">${ICONS.clock}<span>${esc(meta.timeLabel)}</span></span>` : ""}
+        ${rangeLabel ? `<span class="exam-tt-chip">${ICONS.calendar}<span>${esc(rangeLabel)}</span></span>` : ""}
+      </div>
+    </div>
+    <div class="exam-tt-table" role="table" aria-label="جدول امتحانات الفاينل">
+      <div class="exam-tt-row exam-tt-header" role="row">
+        <div class="exam-tt-cell" role="columnheader">اليوم والتاريخ</div>
+        <div class="exam-tt-cell" role="columnheader">المادة</div>
+        <div class="exam-tt-cell" role="columnheader">وقت الامتحان</div>
+        <div class="exam-tt-cell" role="columnheader">مكان الامتحان</div>
+        <div class="exam-tt-cell" role="columnheader">العدد</div>
+        <div class="exam-tt-cell" role="columnheader">الحالة</div>
+      </div>
+      ${rowsHtml}
+    </div>
+  </section>`;
+}
+
 function renderSchedule() {
   const schedule = state.schedule;
   if (!schedule) {
@@ -3284,6 +3435,7 @@ function renderSchedule() {
   const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const practicalWeek = isPracticalWeekActive(now);
   const weekHeading = practicalWeek ? "أسبوع العملي" : "جدول الأسبوع";
+  const finalExamsHtml = renderFinalExamsSection(schedule, now);
   const entriesByDay = new Map(WEEK_DAYS.map((day) => [day, []]));
   const addEntry = (entry, sectionBadge) => {
     if (!entriesByDay.has(entry.day)) return;
@@ -3369,6 +3521,7 @@ function renderSchedule() {
     .join("");
 
   viewEl.innerHTML = `<div class="feature-page schedule-page">
+    ${finalExamsHtml}
     <div class="schedule-toolbar">
       <div class="segment">
         <button class="btn btn-sm${!all ? " is-active" : ""}" type="button" data-schedule-all="0">سكشنك فقط</button>
@@ -4184,6 +4337,22 @@ function renderHomeDayGroup(label, date, entries, withStatus = false) {
 function renderHomeScheduleCard(sched) {
   const bothEmpty = !sched.today.entries.length && !sched.tomorrow.entries.length;
   const fallback = bothEmpty && sched.nextDay;
+  const examRows = getFinalExamRows();
+  const nextExam = examRows.find((row) => !row.isPast) || examRows[0] || null;
+  const examStripHtml = nextExam
+    ? `<a class="home-exam-strip" href="#schedule/final-exams" style="--accent:${esc(nextExam.accent)}">
+        <div class="home-exam-strip-main">
+          <span class="home-exam-kicker">${nextExam.isPast ? "امتحانات الفاينل" : "الفاينل القادم"}</span>
+          <span class="home-exam-dot" aria-hidden="true"></span>
+          <strong class="home-exam-title">${esc(nextExam.title)}</strong>
+          <span class="home-exam-meta">${esc(nextExam.day)} ${esc(nextExam.dateLabel)} · <bdi dir="ltr">${esc(nextExam.timeLabel)}</bdi></span>
+        </div>
+        <div class="home-exam-strip-end">
+          <span class="home-exam-pill ${esc(nextExam.statusClass)}">${esc(nextExam.statusLabel)}</span>
+          <span class="home-exam-cta">جدول الفاينل</span>
+        </div>
+      </a>`
+    : "";
   return `<section class="home-card home-schedule-card${isPracticalWeekActive() ? " is-practical-week" : ""}" id="sec-home-schedule" data-spy-section="home-schedule" data-spy-label="جدول اليوم وغدًا">
     <div class="home-card-head">
       <div>
@@ -4199,6 +4368,7 @@ function renderHomeScheduleCard(sched) {
         : `<div class="home-days-grid">${renderHomeDayGroup(`اليوم · ${sched.today.dayName}`, sched.today.date, sched.today.entries, true)}
            ${renderHomeDayGroup(`غدًا · ${sched.tomorrow.dayName}`, sched.tomorrow.date, sched.tomorrow.entries)}</div>`
     }
+    ${examStripHtml}
   </section>`;
 }
 
@@ -4731,9 +4901,10 @@ function render() {
     renderTabs();
     renderSchedule();
     document.title = `الجدول الدراسي — ${state.data.title}`;
-    if (pendingCalendarScroll) {
-      pendingCalendarScroll = false;
-      document.getElementById("sec-calendar")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (pendingScheduleSection) {
+      const targetId = pendingScheduleSection;
+      pendingScheduleSection = null;
+      document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     trackCurrentRouteView();
     return;
@@ -4919,9 +5090,14 @@ function route() {
     state.feature = "schedule";
     clearSearch();
     if (!modalEl.hidden) closePreview(false);
-    const scrollToCalendar = pendingCalendarScroll;
+    if (!pendingScheduleSection && parsed.sectionId) {
+      pendingScheduleSection = parsed.sectionId.startsWith("sec-")
+        ? parsed.sectionId
+        : `sec-${parsed.sectionId}`;
+    }
+    const scrollToSection = Boolean(pendingScheduleSection);
     render();
-    if (!scrollToCalendar) window.scrollTo({ top: 0, behavior: "smooth" });
+    if (!scrollToSection) window.scrollTo({ top: 0, behavior: "smooth" });
     lastConfirmedHash = location.hash || "";
     return;
   }

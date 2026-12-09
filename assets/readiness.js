@@ -142,13 +142,16 @@
 
   function daysRemaining(subject, schedule, now) {
     var meta = (schedule && schedule.coursesMeta && schedule.coursesMeta[subject.id]) || null;
+    var hasSubjectExam = Boolean(meta && meta.examDate);
     var candidates = [];
-    if (meta && meta.examDate) {
+    if (hasSubjectExam) {
       var metaDate = parseDate(meta.examDate);
       if (metaDate) candidates.push(metaDate);
     }
     asArray(schedule && schedule.calendar).forEach(function (event) {
-      if (!event || (event.id !== "practical-oral" && event.id !== "final-exams")) return;
+      if (!event) return;
+      if (event.id !== "practical-oral" && event.id !== "final-exams") return;
+      if (event.id === "final-exams" && hasSubjectExam) return;
       var date = parseDate(event.startDate);
       if (date) candidates.push(date);
     });

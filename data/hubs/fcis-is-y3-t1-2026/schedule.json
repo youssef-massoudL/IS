@@ -29,9 +29,9 @@
     {
       "id": "final-exams",
       "title": "امتحانات نهاية الفصل الدراسي الأول (النظري)",
-      "startDate": "2027-01-02",
-      "endDate": "2027-01-21",
-      "note": "حسب الجدول المعلن"
+      "startDate": "2027-01-05",
+      "endDate": "2027-01-17",
+      "note": "مراكز الاختبارات الإلكترونية · 2:30 – 4:30 م"
     },
     {
       "id": "midyear-break",
@@ -126,12 +126,83 @@
       "end": "19:30"
     }
   ],
+  "finalExamsMeta": {
+    "title": "جدول امتحانات نهاية الفصل الدراسي الأول (نظري)",
+    "regulation": "نظام عام — لائحة 2007",
+    "academicYear": "2026-2027",
+    "department": "الفرقة الثالثة — قسم نظم المعلومات",
+    "location": "مراكز الاختبارات الإلكترونية طبقًا للكشوف المعلنة",
+    "startTime": "14:30",
+    "endTime": "16:30",
+    "timeLabel": "2:30 – 4:30 م"
+  },
+  "finalExams": [
+    {
+      "subjectId": "information-theory",
+      "subjectName": "نظرية المعلومات",
+      "day": "الثلاثاء",
+      "date": "2027-01-05",
+      "startTime": "14:30",
+      "endTime": "16:30",
+      "timeLabel": "2:30 – 4:30 م",
+      "studentsCount": 427,
+      "location": "مراكز الاختبارات الإلكترونية طبقًا للكشوف المعلنة"
+    },
+    {
+      "subjectId": "computer-networks",
+      "subjectName": "شبكات الحاسب",
+      "day": "الأحد",
+      "date": "2027-01-10",
+      "startTime": "14:30",
+      "endTime": "16:30",
+      "timeLabel": "2:30 – 4:30 م",
+      "studentsCount": 428,
+      "location": "مراكز الاختبارات الإلكترونية طبقًا للكشوف المعلنة"
+    },
+    {
+      "subjectId": "system-analysis",
+      "subjectName": "تحليل النظم والتصميم المنطقي",
+      "day": "الثلاثاء",
+      "date": "2027-01-12",
+      "startTime": "14:30",
+      "endTime": "16:30",
+      "timeLabel": "2:30 – 4:30 م",
+      "studentsCount": 403,
+      "location": "مراكز الاختبارات الإلكترونية طبقًا للكشوف المعلنة"
+    },
+    {
+      "subjectId": "research-methods",
+      "subjectName": "أساليب البحث العلمي",
+      "day": "الخميس",
+      "date": "2027-01-14",
+      "startTime": "14:30",
+      "endTime": "16:30",
+      "timeLabel": "2:30 – 4:30 م",
+      "studentsCount": 410,
+      "location": "مراكز الاختبارات الإلكترونية طبقًا للكشوف المعلنة"
+    },
+    {
+      "subjectId": "database-2",
+      "subjectName": "قواعد بيانات 2",
+      "day": "الأحد",
+      "date": "2027-01-17",
+      "startTime": "14:30",
+      "endTime": "16:30",
+      "timeLabel": "2:30 – 4:30 م",
+      "studentsCount": 433,
+      "location": "مراكز الاختبارات الإلكترونية طبقًا للكشوف المعلنة"
+    }
+  ],
   "coursesMeta": {
     "system-analysis": {
       "code": "IS312P",
       "doctors": [
         "أ.د/ سمير عبدالرازق"
       ],
+      "examDate": "2027-01-12",
+      "examDay": "الثلاثاء",
+      "examTime": "2:30 – 4:30 م",
+      "examLocation": "مراكز الاختبارات الإلكترونية طبقًا للكشوف المعلنة",
       "totalMarks": 100,
       "remainingMarks": 90,
       "remainingMarksText": "90 درجة متبقية من 100"
@@ -141,6 +212,10 @@
       "doctors": [
         "أ.د/ أميرة رزق"
       ],
+      "examDate": "2027-01-17",
+      "examDay": "الأحد",
+      "examTime": "2:30 – 4:30 م",
+      "examLocation": "مراكز الاختبارات الإلكترونية طبقًا للكشوف المعلنة",
       "youtubeLinks": [
         {
           "url": "https://youtu.be/c-uDHzjmqyQ?si=qAu_olRr8GkKlrM1",
@@ -172,6 +247,10 @@
       "doctors": [
         "د/ إسراء جمال"
       ],
+      "examDate": "2027-01-05",
+      "examDay": "الثلاثاء",
+      "examTime": "2:30 – 4:30 م",
+      "examLocation": "مراكز الاختبارات الإلكترونية طبقًا للكشوف المعلنة",
       "totalMarks": 100,
       "remainingMarks": 75,
       "remainingMarksText": "75 درجة متبقية من 100",
@@ -277,6 +356,10 @@
       "doctors": [
         "د/ هالة عكاشة"
       ],
+      "examDate": "2027-01-14",
+      "examDay": "الخميس",
+      "examTime": "2:30 – 4:30 م",
+      "examLocation": "مراكز الاختبارات الإلكترونية طبقًا للكشوف المعلنة",
       "totalMarks": 100,
       "remainingMarks": 85,
       "remainingMarksText": "85 درجة متبقية من 100 (شاملة 10 درجات عرض البحث)"
@@ -287,6 +370,10 @@
         "أ.د/ أحمد عطوان",
         "أ.د/ محمد محفوظ"
       ],
+      "examDate": "2027-01-10",
+      "examDay": "الأحد",
+      "examTime": "2:30 – 4:30 م",
+      "examLocation": "مراكز الاختبارات الإلكترونية طبقًا للكشوف المعلنة",
       "youtubeLinks": [
         {
           "url": "https://youtube.com/playlist?list=PLYljoJMAPFLHrCVfzuMLkJOZHhCgfSXG-",
@@ -1157,6 +1244,18 @@
     "11"
   ],
   "announcements": [
+    {
+      "id": "announcement-final-exam-timetable-20261209",
+      "title": "تم إضافة جدول امتحانات الفاينل (5 – 17 يناير)",
+      "meta": "نظم المعلومات الفرقة الثالثة · 2:30 – 4:30 م",
+      "href": "#schedule/final-exams",
+      "ctaLabel": "عرض الجدول",
+      "tag": "جديد",
+      "accent": "#c85f6b",
+      "topBarOnce": true,
+      "push": true,
+      "createdAt": "2026-12-09T14:15:00+02:00"
+    },
     {
       "id": "announcement-section-guides-20261209",
       "title": "تم اضافة ملخص السكاشن في الملخصات",
