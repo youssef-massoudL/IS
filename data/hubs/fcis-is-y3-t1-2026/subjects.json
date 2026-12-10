@@ -1,7 +1,7 @@
 {
   "title": "سنة تالتة — الترم الأول",
   "subtitle": "نظم المعلومات · ملازم ومحاضرات ومراجعات",
-  "updated": "2026-12-05",
+  "updated": "2026-12-10",
   "subjects": [
     {
       "id": "computer-networks",
@@ -6464,7 +6464,7 @@
               "id": "research-methods-lec-08-summary",
               "title": "ملخص المحاضرة 08",
               "path": "files/research-methods/summaries/research-methods-lec-08-summary.pdf",
-              "size": 243931,
+              "size": 370638,
               "ext": "pdf",
               "lecture": 8,
               "kind": "summary",
@@ -6485,12 +6485,19 @@
                 "pdf",
                 "المحاضرة",
                 "08",
-                "research",
-                "methods",
-                "lec"
+                "IT324P",
+                "Research",
+                "Methodology",
+                "Lec",
+                "Study",
+                "Yousef",
+                "Nageh",
+                "methods"
               ],
               "kindLocked": true,
-              "lectureLocked": true
+              "lectureLocked": true,
+              "original": "IT324P_Research_Methodology_Lec_8_â_Study_Summary_â_Yousef_Nageh.pdf",
+              "addedAt": "2026-12-10T22:34:30.172Z"
             }
           ]
         },
