@@ -64,6 +64,8 @@ const state = {
   guidesSubject: null,
   guidesUnit: null,
   reviewSubject: null,
+  examsSubject: "all",
+  examsCategory: "all",
   facets: { subject: "all", lecture: "all", kind: "all" },
   searchIndex: null,
   questionIndex: null,
@@ -869,6 +871,74 @@ const sectionIconKey = (section) =>
   SECTION_ICONS[section?.id] ||
   "folder";
 const subjectById = (id) => state.data?.subjects?.find((subject) => subject.id === id) || null;
+
+const EXAM_CATEGORIES = [
+  { id: "finals", label: "امتحانات الفاينل", en: "Final Exams" },
+  { id: "quizzes", label: "الكويزات والنماذج", en: "Quizzes & Models" },
+  { id: "midterms", label: "الميدترم والشفوي", en: "Midterms & Oral" },
+  { id: "collections", label: "تجميعات امتحانات سابقة", en: "Past Exam Compilations" },
+];
+const EXAM_CATEGORY_IDS = new Set(EXAM_CATEGORIES.map((c) => c.id));
+
+function isExamRevisionFile(file) {
+  return Boolean(file && (file.isPastExam === true || file.examCategory));
+}
+
+function resolveExamCategory(file) {
+  if (file?.examCategory && EXAM_CATEGORY_IDS.has(file.examCategory)) {
+    return file.examCategory;
+  }
+  const text = `${file?.id || ""} ${file?.title || ""} ${file?.path || ""}`.toLowerCase();
+  if (/final|فاينل/.test(text)) return "finals";
+  if (/quiz|كويز|نموذج/.test(text)) return "quizzes";
+  if (/mid|ميد|oral|شفوي/.test(text)) return "midterms";
+  return "collections";
+}
+
+function getSubjectExamFiles(subject) {
+  const list = [];
+  const seen = new Set();
+  for (const section of subject?.sections || []) {
+    for (const file of section.files || []) {
+      if (!isExamRevisionFile(file) || !file?.path || seen.has(file.path)) continue;
+      seen.add(file.path);
+      list.push(file);
+    }
+  }
+  return list;
+}
+
+function getSubjectReviewFiles(subject) {
+  const reviewSec = subject?.sections?.find(isReviewSection);
+  return dedupeFilesByPath(reviewSec?.files).filter((file) => !isExamRevisionFile(file));
+}
+
+function getAllExamRevisionCount() {
+  let total = 0;
+  for (const subject of state.data?.subjects || []) {
+    total += getSubjectExamFiles(subject).length;
+  }
+  return total;
+}
+
+function docTagClass(tag) {
+  const value = String(tag || "").trim();
+  if (value === "مهم" || value.startsWith("مهم ") || value.startsWith("مهم-") || value.startsWith("مهم—")) {
+    return "is-important";
+  }
+  if (value === "ملخص") return "is-summary";
+  if (value === "نسخة عربية" || value === "عربي" || value === "مقرر") return "is-arabic";
+  return "is-questions";
+}
+
+function formatDocTagLabel(tag) {
+  const value = String(tag || "").trim();
+  if (!value) return "";
+  if (docTagClass(value) === "is-important" && !value.startsWith("★")) {
+    return `★ ${value}`;
+  }
+  return value;
+}
 
 function themeInit() {
   const forced = new URLSearchParams(location.search).get("theme");
@@ -1902,6 +1972,12 @@ function renderTabs() {
   const regularSubjects = state.data.subjects;
 
   if (!tabsEl.dataset.mounted) {
+    const examsCount = getAllExamRevisionCount();
+    const examsTab = `<button class="tab tab-exams" type="button" data-route="exams" style="--tab-accent:var(--palette-flower, #c85f6b)">
+      <span class="tab-exams-icon" aria-hidden="true">${ICONS.revision}</span>
+      <span>مراجعة الامتحانات</span>
+      <span class="tab-progress" data-tab-exams-count>${examsCount}</span>
+    </button>`;
     const subjectTabs = regularSubjects
       .map((subject) => {
         const { studied, total } = getSubjectStudyRatio(subject);
@@ -1916,11 +1992,21 @@ function renderTabs() {
         </button>`;
       })
       .join("");
-    tabsEl.innerHTML = subjectTabs;
+    tabsEl.innerHTML = examsTab + subjectTabs;
     tabsEl.dataset.mounted = "1";
   }
 
   if (midtermPinEl) midtermPinEl.innerHTML = "";
+
+  const examsBtn = tabsEl.querySelector('.tab[data-route="exams"]');
+  if (examsBtn) {
+    const examsActive = !searching && state.feature === "exams";
+    examsBtn.classList.toggle("is-active", examsActive);
+    if (examsActive) examsBtn.setAttribute("aria-current", "page");
+    else examsBtn.removeAttribute("aria-current");
+    const countEl = examsBtn.querySelector("[data-tab-exams-count]");
+    if (countEl) countEl.textContent = String(getAllExamRevisionCount());
+  }
 
   tabsEl.querySelectorAll(".tab[data-subject]").forEach((btn) => {
     const active = !featureActive && !searching && btn.dataset.subject === state.subjectId;
@@ -1966,7 +2052,7 @@ function fileRow(file, subject, sectionId, variant = "", options = {}) {
         <span class="file-badge ${badge}">${badge}</span>
         <span class="file-main">
           <span class="file-title" title="${esc(file.original || file.title)}">${highlightText(file.title, tokens)}</span>
-          ${file.docTag ? `<span class="doc-tag ${file.docTag === "ملخص" ? "is-summary" : (file.docTag === "نسخة عربية" || file.docTag === "عربي") ? "is-arabic" : "is-questions"}">${esc(file.docTag)}</span>` : ""}
+          ${file.docTag ? `<span class="doc-tag ${docTagClass(file.docTag)}">${esc(formatDocTagLabel(file.docTag))}</span>` : ""}
           ${options.showOriginal && file.original ? `<span class="file-original" dir="ltr">${highlightText(file.original, tokens)}</span>` : ""}
           <span class="file-sub">
             ${meta ? `<span class="file-meta">${esc(meta)}</span><span class="sep">·</span>` : ""}
@@ -2598,6 +2684,13 @@ function renderReviewBlock(subject, files, { forceOpen = false } = {}) {
   const practiceHref = `#practice/${esc(subject.id)}`;
   const reviewSection = subject.sections?.find(isReviewSection);
   const open = forceOpen || store.get("section:review") !== "closed";
+  const examCount = getSubjectExamFiles(subject).length;
+  const examsBannerHtml = examCount
+    ? `<div class="review-exams-banner">
+        <span class="review-exams-banner-copy">${ICONS.revision}<span>امتحانات ${esc(subject.nameAr)} السابقة (${examCount} ملف) في تبويب مراجعة الامتحانات بدون تكرار</span></span>
+        <a class="btn btn-sm btn-primary" href="#exams/${esc(subject.id)}">فتح امتحانات المادة</a>
+      </div>`
+    : "";
   return `<section class="section review-block" id="sec-review" data-section="review" data-open="${open}" data-spy-section="review" data-spy-label="المراجعات والملفات الشاملة">
     <div class="section-head review-head">
       <button class="review-head-toggle" type="button" aria-expanded="${open}">
@@ -2611,6 +2704,7 @@ function renderReviewBlock(subject, files, { forceOpen = false } = {}) {
       <a class="btn btn-sm" href="${practiceHref}">${ICONS.question}<span>اختبر نفسك</span></a>
     </div>
     <div class="section-body review-body">
+      ${examsBannerHtml}
       ${
         files.length
           ? `<div class="review-grid">${files
@@ -2827,14 +2921,9 @@ function renderMatrix(subject, activeTab = "lectures") {
   const files = subjectFiles(subject);
   const lectureCount = lectureTotal(subject);
   const reviewSection = subject.sections.find(isReviewSection);
-  const reviewFiles = [];
-  const seenReview = new Set();
-  for (const file of reviewSection?.files || []) {
-    if (seenReview.has(file.path)) continue;
-    seenReview.add(file.path);
-    reviewFiles.push(file);
-  }
-  const reviewSet = new Set(reviewFiles.map((file) => file.path));
+  const allReviewPaths = (reviewSection?.files || []).map((file) => file.path);
+  const reviewFiles = getSubjectReviewFiles(subject);
+  const reviewSet = new Set(allReviewPaths);
   const sectionsSection = subject.sections.find(isSectionsSection);
   const sectionsFiles = [];
   const seenSections = new Set();
@@ -2854,6 +2943,7 @@ function renderMatrix(subject, activeTab = "lectures") {
     (file) =>
       !reviewSet.has(file.path) &&
       !sectionsSet.has(file.path) &&
+      !isExamRevisionFile(file) &&
       !Number.isInteger(file.lecture) &&
       !(Array.isArray(file.lectureSpan) && file.lectureSpan.length),
   );
@@ -2921,8 +3011,8 @@ function renderMatrix(subject, activeTab = "lectures") {
     ${extraSection}`;
 }
 
-function sectionMarkup(section, rows, open) {
-  const badgeCount = (section.files?.length || 0) + countSectionLinks(section);
+function sectionMarkup(section, rows, open, countOverride = null) {
+  const badgeCount = (countOverride !== null ? countOverride : (section.files?.length || 0)) + countSectionLinks(section);
   return `<section class="section" data-section="${section.id}" data-open="${open}">
         <button class="section-head" type="button" aria-expanded="${open}">
           <span class="section-icon">${ICONS[sectionIconKey(section)]}</span>
@@ -2943,12 +3033,29 @@ function renderClassicSections(subject) {
   const studiedMap = getStudied();
   const seenLectures = new Set();
   let studiedCount = 0;
+  const examCount = getSubjectExamFiles(subject).length;
   const sections = subject.sections
-    .filter((section) => section.files?.length || countSectionLinks(section) > 0)
+    .filter((section) => {
+      if (isReviewSection(section)) {
+        const nonExam = (section.files || []).filter((file) => !isExamRevisionFile(file));
+        return nonExam.length > 0 || examCount > 0 || countSectionLinks(section) > 0;
+      }
+      return section.files?.length || countSectionLinks(section) > 0;
+    })
     .map((section) => {
       const open = store.get(`section:${section.id}`) !== "closed";
       const linksHtml = renderSectionLinksMarkup(section.links, subject);
-      const rows = (section.files || [])
+      const sectionFilesList = isReviewSection(section)
+        ? (section.files || []).filter((file) => !isExamRevisionFile(file))
+        : (section.files || []);
+      const examsBannerHtml =
+        isReviewSection(section) && examCount > 0
+          ? `<div class="review-exams-banner">
+              <span class="review-exams-banner-copy">${ICONS.revision}<span>امتحانات ${esc(subject.nameAr)} السابقة (${examCount} ملف) في تبويب مراجعة الامتحانات بدون تكرار</span></span>
+              <a class="btn btn-sm btn-primary" href="#exams/${esc(subject.id)}">فتح امتحانات المادة</a>
+            </div>`
+          : "";
+      const rows = sectionFilesList
         .map((file) => {
           const options = {};
           if (Number.isInteger(file.lecture) && !seenLectures.has(file.lecture)) {
@@ -2962,7 +3069,7 @@ function renderClassicSections(subject) {
           return fileRow(file, subject, section.id, "", options);
         })
         .join("");
-      return sectionMarkup(section, `${linksHtml}${rows}`, open);
+      return sectionMarkup(section, `${examsBannerHtml}${linksHtml}${rows}`, open, sectionFilesList.length);
     })
     .join("");
   return `${studyProgressMarkup(subject, studiedCount)}${sections}`;
@@ -3015,8 +3122,7 @@ function renderNetworksUnitTable(subject, section, units, colLabels, studiedMap,
 function renderUnitsHub(subject, activeTab = "lectures") {
   const byId = new Map((subject.sections || []).map((sec) => [sec.id, sec]));
   const tracks = Array.isArray(subject.tracks) ? subject.tracks : [];
-  const reviewSec = subject.sections?.find(isReviewSection);
-  const reviewFiles = reviewSec?.files || [];
+  const reviewFiles = getSubjectReviewFiles(subject);
   const sectionsSec = subject.sections?.find(isSectionsSection);
   const sectionsFiles = sectionsSec?.files || [];
   if (activeTab === "sections") {
@@ -3110,7 +3216,7 @@ function renderSubject(subject) {
   const lecturesCount = isUnitsSubject(subject) ? trackedUnits(subject).length : lectureTotal(subject);
   const sectionsSec = subject.sections?.find(isSectionsSection);
   const sectionsCount = dedupeFilesByPath(sectionsSec?.files).length + countSectionLinks(sectionsSec);
-  const reviewCount = dedupeFilesByPath(subject.sections?.find(isReviewSection)?.files).length;
+  const reviewCount = getSubjectReviewFiles(subject).length;
   const subtabs = [
     { id: "lectures", label: "المحاضرات", icon: ICONS.lecture, count: lecturesCount },
     { id: "sections", label: "السكاشن", icon: ICONS.science, count: sectionsCount },
@@ -3867,6 +3973,162 @@ function renderGuides() {
       },
     });
   }
+}
+
+function renderExamRevision() {
+  const subjects = (state.data?.subjects || []).filter((subject) => getSubjectExamFiles(subject).length > 0);
+  const activeSubject = subjects.some((s) => s.id === state.examsSubject) ? state.examsSubject : "all";
+  const activeCategory = EXAM_CATEGORY_IDS.has(state.examsCategory) ? state.examsCategory : "all";
+  state.examsSubject = activeSubject;
+  state.examsCategory = activeCategory;
+
+  const subjectExamData = subjects.map((subject) => {
+    const files = getSubjectExamFiles(subject);
+    return { subject, files };
+  });
+
+  const totalAllExams = subjectExamData.reduce((sum, entry) => sum + entry.files.length, 0);
+
+  // Category chip counts scoped to activeSubject
+  const catScopeFiles = subjectExamData
+    .filter((entry) => activeSubject === "all" || entry.subject.id === activeSubject)
+    .flatMap((entry) => entry.files);
+  const catCounts = new Map(EXAM_CATEGORIES.map((c) => [c.id, 0]));
+  for (const file of catScopeFiles) {
+    const catId = resolveExamCategory(file);
+    catCounts.set(catId, (catCounts.get(catId) || 0) + 1);
+  }
+
+  // Subject chip counts scoped to activeCategory
+  const subjectCounts = new Map();
+  let allForCategoryCount = 0;
+  for (const { subject, files } of subjectExamData) {
+    const matching = activeCategory === "all"
+      ? files
+      : files.filter((file) => resolveExamCategory(file) === activeCategory);
+    subjectCounts.set(subject.id, matching.length);
+    allForCategoryCount += matching.length;
+  }
+
+  const categoryChipsHtml = [
+    `<button class="exam-rev-chip${activeCategory === "all" ? " is-active" : ""}" type="button" data-exams-category="all" aria-pressed="${activeCategory === "all"}">
+      <span>الكل</span>
+      <span class="exam-rev-chip-count">${catScopeFiles.length}</span>
+    </button>`,
+    ...EXAM_CATEGORIES.map((cat) => {
+      const count = catCounts.get(cat.id) || 0;
+      const active = activeCategory === cat.id;
+      return `<button class="exam-rev-chip${active ? " is-active" : ""}" type="button" data-exams-category="${cat.id}" aria-pressed="${active}">
+        <span>${esc(cat.label)}</span>
+        <span class="exam-rev-chip-count">${count}</span>
+      </button>`;
+    }),
+  ].join("");
+
+  const subjectChipsHtml = [
+    `<button class="exam-rev-chip${activeSubject === "all" ? " is-active" : ""}" type="button" data-exams-subject="all" aria-pressed="${activeSubject === "all"}">
+      <span>كل المواد</span>
+      <span class="exam-rev-chip-count">${allForCategoryCount}</span>
+    </button>`,
+    ...subjectExamData.map(({ subject }) => {
+      const count = subjectCounts.get(subject.id) || 0;
+      const active = activeSubject === subject.id;
+      return `<button class="exam-rev-chip${active ? " is-active" : ""}" type="button" data-exams-subject="${esc(subject.id)}" aria-pressed="${active}" style="--accent:${esc(subject.accent)}">
+        <span class="dot" aria-hidden="true"></span>
+        <span>${esc(subject.nameAr)}</span>
+        <span class="exam-rev-chip-count">${count}</span>
+      </button>`;
+    }),
+  ].join("");
+
+  const groups = [];
+  for (const { subject, files } of subjectExamData) {
+    if (activeSubject !== "all" && subject.id !== activeSubject) continue;
+    const filtered = activeCategory === "all"
+      ? files
+      : files.filter((file) => resolveExamCategory(file) === activeCategory);
+    if (!filtered.length) continue;
+
+    let bodyHtml = "";
+    if (activeCategory === "all") {
+      bodyHtml = EXAM_CATEGORIES.map((cat) => {
+        const catFiles = filtered.filter((file) => resolveExamCategory(file) === cat.id);
+        if (!catFiles.length) return "";
+        return `<div class="exam-rev-cat">
+          <h4 class="exam-rev-cat-head">
+            <span>${esc(cat.label)}</span>
+            <span class="exam-rev-cat-en" dir="ltr">${esc(cat.en)}</span>
+            <span class="exam-rev-cat-count">${catFiles.length}</span>
+          </h4>
+          <div class="review-grid">
+            ${catFiles.map((file) => fileRow(file, subject, sectionIdOf(subject, file))).join("")}
+          </div>
+        </div>`;
+      })
+        .filter(Boolean)
+        .join("");
+    } else {
+      bodyHtml = `<div class="review-grid">
+        ${filtered.map((file) => fileRow(file, subject, sectionIdOf(subject, file))).join("")}
+      </div>`;
+    }
+
+    groups.push(`<section class="section exam-rev-subject" data-section="exams-${esc(subject.id)}" data-open="true" style="--accent:${esc(subject.accent)}">
+      <div class="section-head exam-rev-subject-head">
+        <span class="exam-rev-subject-dot" aria-hidden="true"></span>
+        <span class="section-titles">
+          <h3>${esc(subject.nameAr)}</h3>
+          <span class="en">${esc(subject.name)} · ${filtered.length} ملف</span>
+        </span>
+        <div class="exam-rev-subject-actions">
+          <a class="btn btn-sm" href="#${esc(subject.id)}">ملفات المادة</a>
+          <a class="btn btn-sm" href="#practice/${esc(subject.id)}">${ICONS.question}<span>امتحن</span></a>
+        </div>
+      </div>
+      <div class="section-body exam-rev-subject-body">
+        ${bodyHtml}
+      </div>
+    </section>`);
+  }
+
+  const practiceTarget = activeSubject !== "all" ? `practice/${esc(activeSubject)}` : "practice";
+  const bodyContent = groups.length
+    ? `<div class="exam-rev-groups">${groups.join("")}</div>`
+    : `<div class="empty">
+        ${ICONS.revision}
+        <strong>لا توجد امتحانات مطابقة لهذا التصنيف</strong>
+        <span>جرّب اختيار «الكل» لعرض جميع الامتحانات والنماذج.</span>
+        <button class="btn btn-sm" type="button" data-exams-reset="1" style="margin-top:12px">عرض كل الامتحانات</button>
+      </div>`;
+
+  viewEl.innerHTML = `<div class="exam-rev-page" style="--accent:var(--palette-flower, #c85f6b)">
+    <div class="subject-head exam-rev-head">
+      <div class="subject-titles">
+        <span class="eyebrow"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:var(--palette-flower, #c85f6b);display:inline-block"></span>EXAM REVISION · ${totalAllExams} ملف</span>
+        <h2>مراجعة الامتحانات السابقة</h2>
+        <p class="exam-rev-sub">كل امتحانات الفاينل والميدترم والكويزات وتجميعات الامتحانات لجميع المواد مصنفة في مكان واحد بدون تكرار.</p>
+      </div>
+      <div class="subject-actions">
+        <a class="btn btn-primary" href="#${practiceTarget}">
+          ${ICONS.question}
+          <span>بنك الأسئلة التفاعلي</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="exam-rev-filters" aria-label="تصفية الامتحانات">
+      <div class="exam-rev-filter-row" role="group" aria-label="التصنيف">
+        <span class="exam-rev-filter-label">التصنيف</span>
+        <div class="exam-rev-chips">${categoryChipsHtml}</div>
+      </div>
+      <div class="exam-rev-filter-row" role="group" aria-label="المادة">
+        <span class="exam-rev-filter-label">المادة</span>
+        <div class="exam-rev-chips">${subjectChipsHtml}</div>
+      </div>
+    </div>
+
+    ${bodyContent}
+  </div>`;
 }
 
 function renderReview() {
@@ -4812,6 +5074,16 @@ function trackCurrentRouteView() {
     });
     return;
   }
+  if (state.feature === "exams") {
+    const sid = state.examsSubject && state.examsSubject !== "all" ? state.examsSubject : null;
+    window.HubAnalytics.trackPageView({
+      page_path: sid ? `/exams/${sid}` : "/exams",
+      hub_section: "materials",
+      feature: "exams",
+      subject_id: sid || "all",
+    });
+    return;
+  }
   if (state.feature === "review") {
     const sid = state.reviewSubject || null;
     window.HubAnalytics.trackPageView({
@@ -4916,6 +5188,13 @@ function render() {
     trackCurrentRouteView();
     return;
   }
+  if (state.feature === "exams") {
+    renderTabs();
+    renderExamRevision();
+    document.title = `مراجعة الامتحانات — ${state.data.title}`;
+    trackCurrentRouteView();
+    return;
+  }
   if (state.feature === "review") {
     renderTabs();
     renderReview();
@@ -4988,6 +5267,10 @@ function routeTargetIdentity(parsed) {
   if (!parsed) return { feature: "home", subjectId: null };
   if (parsed.subjectId === "home") return { feature: "home", subjectId: null };
   if (parsed.subjectId === "schedule") return { feature: "schedule", subjectId: null };
+  if (parsed.subjectId === "exams" || parsed.subjectId === "exam-revision") {
+    const valid = (state.data?.subjects || []).some((s) => s.id === parsed.sectionId);
+    return { feature: "exams", subjectId: valid ? parsed.sectionId : null };
+  }
   if (parsed.subjectId === "review") {
     const valid = (state.data?.subjects || []).some((s) => s.id === parsed.sectionId);
     return { feature: "review", subjectId: valid ? parsed.sectionId : null };
@@ -5115,6 +5398,28 @@ function route() {
   }
 
   pendingQuickPracticeSubject = null;
+
+  if (parsed.subjectId === "exams" || parsed.subjectId === "exam-revision") {
+    state.feature = "exams";
+    const reqSubject = parsed.sectionId;
+    const reqCat = parsed.fileId;
+    const validSubject =
+      reqSubject && (state.data?.subjects || []).some((subject) => subject.id === reqSubject);
+    state.examsSubject = validSubject ? reqSubject : "all";
+    if (reqCat && EXAM_CATEGORY_IDS.has(reqCat)) {
+      state.examsCategory = reqCat;
+    } else if (!validSubject && reqSubject && EXAM_CATEGORY_IDS.has(reqSubject)) {
+      state.examsCategory = reqSubject;
+    } else {
+      state.examsCategory = "all";
+    }
+    clearSearch();
+    if (!modalEl.hidden) closePreview(false);
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    lastConfirmedHash = location.hash || "";
+    return;
+  }
 
   if (parsed.subjectId === "review") {
     state.feature = "review";
@@ -5377,6 +5682,57 @@ function toggleFileInfoPanel(infoBtn) {
 viewEl.addEventListener("click", (event) => {
   if (event.target.closest("[data-open-summarizer]")) {
     navigate("review");
+    return;
+  }
+
+  const examsCatBtn = event.target.closest("[data-exams-category]");
+  if (examsCatBtn) {
+    const nextCat = examsCatBtn.dataset.examsCategory;
+    if (nextCat === "all" || EXAM_CATEGORY_IDS.has(nextCat)) {
+      state.examsCategory = nextCat;
+      const parts = ["exams"];
+      if (state.examsSubject !== "all") parts.push(state.examsSubject);
+      else if (nextCat !== "all") parts.push("all");
+      if (nextCat !== "all") parts.push(nextCat);
+      const nextHash = `#${parts.join("/")}`;
+      if (location.hash !== nextHash) {
+        history.replaceState(null, "", location.pathname + location.search + nextHash);
+        lastConfirmedHash = nextHash;
+      }
+      renderExamRevision();
+    }
+    return;
+  }
+
+  const examsSubBtn = event.target.closest("[data-exams-subject]");
+  if (examsSubBtn) {
+    const nextSub = examsSubBtn.dataset.examsSubject;
+    const valid = nextSub === "all" || (state.data?.subjects || []).some((s) => s.id === nextSub);
+    if (valid) {
+      state.examsSubject = nextSub;
+      const parts = ["exams"];
+      if (nextSub !== "all") parts.push(nextSub);
+      else if (state.examsCategory !== "all") parts.push("all");
+      if (state.examsCategory !== "all") parts.push(state.examsCategory);
+      const nextHash = `#${parts.join("/")}`;
+      if (location.hash !== nextHash) {
+        history.replaceState(null, "", location.pathname + location.search + nextHash);
+        lastConfirmedHash = nextHash;
+      }
+      renderExamRevision();
+    }
+    return;
+  }
+
+  if (event.target.closest("[data-exams-reset]")) {
+    state.examsSubject = "all";
+    state.examsCategory = "all";
+    const nextHash = "#exams";
+    if (location.hash !== nextHash) {
+      history.replaceState(null, "", location.pathname + location.search + nextHash);
+      lastConfirmedHash = nextHash;
+    }
+    renderExamRevision();
     return;
   }
 

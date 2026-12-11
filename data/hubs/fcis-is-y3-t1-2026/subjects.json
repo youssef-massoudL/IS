@@ -2240,6 +2240,47 @@
               ]
             },
             {
+              "id": "cn-quiz-1-models-1-to-4-2026-2027",
+              "title": "كويز 1 — نماذج 1 إلى 4 (2026–2027)",
+              "original": "Quiz_1_Models_1_to_4_2026_2027.pdf",
+              "path": "files/computer-networks/midterm-revision/quiz-1-models-1-to-4-2026-2027.pdf",
+              "ext": "pdf",
+              "size": 18550,
+              "youtube": "",
+              "addedAt": "2026-12-11T22:00:00.000Z",
+              "docTag": "مهم",
+              "info": "نماذج امتحانات دكتور محفوظ",
+              "isPastExam": true,
+              "examCategory": "quizzes",
+              "examLabel": "Quiz 1 Models 1–4 (2026–2027)",
+              "lecture": null,
+              "kind": "review",
+              "keywords": [
+                "مراجعة",
+                "مراجعات",
+                "ميدترم",
+                "midterm",
+                "revision",
+                "شامل",
+                "شبكات الحاسب",
+                "Computer Networks",
+                "computer-networks",
+                "المراجعات والملفات الشاملة",
+                "Comprehensive Reviews",
+                "midterm-revision",
+                "pdf",
+                "كويز",
+                "نماذج",
+                "إلى",
+                "2026",
+                "2027",
+                "Quiz",
+                "Models",
+                "to",
+                "cn"
+              ]
+            },
+            {
               "id": "cn-quiz-1-to-4-2025-2026-answers",
               "title": "كويزات 1 إلى 4 (2025–2026) بالإجابات",
               "path": "files/computer-networks/midterm-revision/quiz-1-to-4-2025-2026-answers.pdf",
@@ -2272,7 +2313,8 @@
                 "answers"
               ],
               "isPastExam": true,
-              "examLabel": "Quizzes 1–4 (2025–2026)"
+              "examLabel": "Quizzes 1–4 (2025–2026)",
+              "examCategory": "quizzes"
             },
             {
               "id": "cn-final-2026-is-it-cs",
@@ -2306,7 +2348,8 @@
                 "final"
               ],
               "isPastExam": true,
-              "examLabel": "Final 2026 (IS/IT/CS)"
+              "examLabel": "Final 2026 (IS/IT/CS)",
+              "examCategory": "finals"
             },
             {
               "id": "cn-final-2025-it-solved",
@@ -2340,7 +2383,8 @@
                 "solved"
               ],
               "isPastExam": true,
-              "examLabel": "Final 2025 (IT Solved)"
+              "examLabel": "Final 2025 (IT Solved)",
+              "examCategory": "finals"
             },
             {
               "id": "cn-mid-2025",
@@ -2372,7 +2416,8 @@
                 "mid"
               ],
               "isPastExam": true,
-              "examLabel": "Midterm 2025"
+              "examLabel": "Midterm 2025",
+              "examCategory": "midterms"
             },
             {
               "id": "cn-final-2023-solved",
@@ -2405,7 +2450,8 @@
                 "solved"
               ],
               "isPastExam": true,
-              "examLabel": "Final 2023 (Solved)"
+              "examLabel": "Final 2023 (Solved)",
+              "examCategory": "finals"
             },
             {
               "id": "cn-all-abbreviations",
@@ -4182,7 +4228,8 @@
                 "Youssef"
               ],
               "isPastExam": true,
-              "examLabel": "Database II — Previous Exams (Midterm)"
+              "examLabel": "Database II — Previous Exams (Midterm)",
+              "examCategory": "collections"
             },
             {
               "id": "مراجعة-الأسئلة-المتكررة-is313p-database-system-ii-3",
@@ -4219,7 +4266,8 @@
                 "II"
               ],
               "isPastExam": true,
-              "examLabel": "Database II — Frequent Questions IS313P"
+              "examLabel": "Database II — Frequent Questions IS313P",
+              "examCategory": "collections"
             },
             {
               "id": "db2-final-2022-solved",
@@ -4252,7 +4300,8 @@
                 "solved"
               ],
               "isPastExam": true,
-              "examLabel": "Final 2022 (Solved)"
+              "examLabel": "Final 2022 (Solved)",
+              "examCategory": "finals"
             },
             {
               "id": "db2-final-2023-solved",
@@ -4285,7 +4334,8 @@
                 "solved"
               ],
               "isPastExam": true,
-              "examLabel": "Final 2023 (Solved)"
+              "examLabel": "Final 2023 (Solved)",
+              "examCategory": "finals"
             },
             {
               "id": "db2-mid-2025",
@@ -4316,7 +4366,8 @@
                 "Mid"
               ],
               "isPastExam": true,
-              "examLabel": "Midterm 2025"
+              "examLabel": "Midterm 2025",
+              "examCategory": "midterms"
             },
             {
               "id": "db2-final-2026",
@@ -4347,7 +4398,8 @@
                 "Final"
               ],
               "isPastExam": true,
-              "examLabel": "Final 2026"
+              "examLabel": "Final 2026",
+              "examCategory": "finals"
             },
             {
               "id": "db2-precedence-graph-essay-guide",
@@ -4416,7 +4468,10 @@
                 "Questions",
                 "Youssef",
                 "Nageh"
-              ]
+              ],
+              "isPastExam": true,
+              "examLabel": "Database II — Exam Questions (Youssef Nageh)",
+              "examCategory": "collections"
             },
             {
               "id": "الاسئلة-اللي-جات-ف-امتحانات-السنين-اللي-فاتت-على-الجزء-المقرر-علينا",
@@ -4462,7 +4517,8 @@
                 "علينا"
               ],
               "isPastExam": true,
-              "examLabel": "Database II — Past Years Exams (Assigned Part)"
+              "examLabel": "Database II — Past Years Exams (Assigned Part)",
+              "examCategory": "collections"
             }
           ],
           "isReview": true,
@@ -5556,7 +5612,8 @@
                 "solved"
               ],
               "isPastExam": true,
-              "examLabel": "Final 2022 (Solved)"
+              "examLabel": "Final 2022 (Solved)",
+              "examCategory": "finals"
             },
             {
               "id": "it-final-2023-solved",
@@ -5589,7 +5646,8 @@
                 "solved"
               ],
               "isPastExam": true,
-              "examLabel": "Final 2023 (Solved)"
+              "examLabel": "Final 2023 (Solved)",
+              "examCategory": "finals"
             },
             {
               "id": "it-final-2024-solved",
@@ -5622,7 +5680,8 @@
                 "solved"
               ],
               "isPastExam": true,
-              "examLabel": "Final 2024 (Solved)"
+              "examLabel": "Final 2024 (Solved)",
+              "examCategory": "finals"
             },
             {
               "id": "it-final-2025",
@@ -5653,7 +5712,8 @@
                 "final"
               ],
               "isPastExam": true,
-              "examLabel": "Final 2025"
+              "examLabel": "Final 2025",
+              "examCategory": "finals"
             },
             {
               "id": "it-mid-and-quizzes-solved",
@@ -5686,7 +5746,8 @@
                 "solved"
               ],
               "isPastExam": true,
-              "examLabel": "Midterm & Quizzes (Solved)"
+              "examLabel": "Midterm & Quizzes (Solved)",
+              "examCategory": "midterms"
             },
             {
               "id": "it-laws-reference",
@@ -6791,7 +6852,8 @@
               ],
               "docTag": "أسئلة",
               "isPastExam": true,
-              "examLabel": "Research Methods — Previous Exams (Midterm)"
+              "examLabel": "Research Methods — Previous Exams (Midterm)",
+              "examCategory": "collections"
             },
             {
               "id": "research-1-to-4-exam-questions-byamr-hesmam",
@@ -6828,7 +6890,8 @@
               ],
               "docTag": "أسئلة",
               "isPastExam": true,
-              "examLabel": "Research Methods — Exam Questions 1–4"
+              "examLabel": "Research Methods — Exam Questions 1–4",
+              "examCategory": "collections"
             },
             {
               "id": "research-methods-question-bank-translated-explained-1-to-4",
@@ -6966,7 +7029,8 @@
                 "rm"
               ],
               "isPastExam": true,
-              "examLabel": "Final 2026"
+              "examLabel": "Final 2026",
+              "examCategory": "finals"
             },
             {
               "id": "rm-final-2025-solved",
@@ -6999,7 +7063,8 @@
                 "solved"
               ],
               "isPastExam": true,
-              "examLabel": "Final 2025 (Solved)"
+              "examLabel": "Final 2025 (Solved)",
+              "examCategory": "finals"
             },
             {
               "id": "rm-final-2023-mid-quizzes",
@@ -7032,7 +7097,8 @@
                 "quizzes"
               ],
               "isPastExam": true,
-              "examLabel": "Final 2023 & Mid & Quizzes"
+              "examLabel": "Final 2023 & Mid & Quizzes",
+              "examCategory": "finals"
             }
           ],
           "isReview": true,
@@ -8853,7 +8919,8 @@
               ],
               "midtermReview": true,
               "isPastExam": true,
-              "examLabel": "System Analysis — Solved Exams IS312P"
+              "examLabel": "System Analysis — Solved Exams IS312P",
+              "examCategory": "collections"
             },
             {
               "id": "midterm-summary-5-lectures-youssef-nageh",
@@ -8920,7 +8987,8 @@
               ],
               "midtermReview": true,
               "isPastExam": true,
-              "examLabel": "System Analysis — Previous Exams (Midterm)"
+              "examLabel": "System Analysis — Previous Exams (Midterm)",
+              "examCategory": "collections"
             },
             {
               "id": "mid-and-oral-solved-system-analysis",
@@ -8955,7 +9023,8 @@
               ],
               "midtermReview": true,
               "isPastExam": true,
-              "examLabel": "System Analysis — Mid & Oral Solved"
+              "examLabel": "System Analysis — Mid & Oral Solved",
+              "examCategory": "midterms"
             },
             {
               "id": "mid-and-oral-unsolved-system-analysis",
@@ -8988,7 +9057,10 @@
                 "System",
                 "Analysis"
               ],
-              "midtermReview": true
+              "midtermReview": true,
+              "isPastExam": true,
+              "examLabel": "System Analysis — Mid & Oral Unsolved",
+              "examCategory": "midterms"
             },
             {
               "id": "sa-final-2024-solved",
@@ -9021,7 +9093,8 @@
                 "solved"
               ],
               "isPastExam": true,
-              "examLabel": "Final 2024 (Solved)"
+              "examLabel": "Final 2024 (Solved)",
+              "examCategory": "finals"
             },
             {
               "id": "sa-final-2025-solved",
@@ -9054,7 +9127,8 @@
                 "solved"
               ],
               "isPastExam": true,
-              "examLabel": "Final 2025 (Solved)"
+              "examLabel": "Final 2025 (Solved)",
+              "examCategory": "finals"
             },
             {
               "id": "sa-final-2022-2023-solved",
@@ -9088,7 +9162,8 @@
                 "solved"
               ],
               "isPastExam": true,
-              "examLabel": "Final 2022–2023 (Solved)"
+              "examLabel": "Final 2022–2023 (Solved)",
+              "examCategory": "finals"
             },
             {
               "id": "sa-important-comparisons",

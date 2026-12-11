@@ -16914,5 +16914,965 @@
     ],
     "answer": 2,
     "explanation": "تُستخدم الـ Cookies في التفويض وعربات التسوق والتوصيات وجلسات المستخدم، وليس لضمان سلامة المحتوى (content integrity)."
+  },
+  {
+    "id": "cn-l7-1059",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which of the following services is NOT provided by vanilla TCP? [Source: Exam Quiz 1 2026 Model 1 Q1]",
+    "options": [
+      "Connection-oriented setup",
+      "Congestion control",
+      "Reliable in-order byte stream delivery",
+      "Timing and minimum throughput guarantees"
+    ],
+    "answer": 3,
+    "explanation": "بروتوكول TCP القياسي يوفر اتصالاً موثوقاً والتحكم في الازدحام وتسليماً مرتباً للبايتات، لكنه لا يقدم ضمانات للزمن (timing) أو الحد الأدنى لمعدل النقل (minimum throughput)."
+  },
+  {
+    "id": "cn-l7-1060",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In BitTorrent's 'tit-for-tat' mechanism, how frequently does a peer re-evaluate its top four uploaders and optimistically unchoke a random peer? [Source: Exam Quiz 1 2026 Model 1 Q2]",
+    "options": [
+      "Re-evaluates every 5 seconds; optimistically unchokes every 15 seconds",
+      "Re-evaluates every 10 seconds; optimistically unchokes every 30 seconds",
+      "Re-evaluates every 30 seconds; optimistically unchokes every 10 seconds",
+      "Re-evaluates every 60 seconds; optimistically unchokes every 5 minutes"
+    ],
+    "answer": 1,
+    "explanation": "في آلية tit-for-tat في BitTorrent يعيد النظير تقييم أعلى 4 مرسلين كل 10 ثوانٍ، ويفتح الاختناق عشوائياً لنظير جديد (optimistic unchoking) كل 30 ثانية."
+  },
+  {
+    "id": "cn-l7-1061",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What property of P2P architectures allows service capacity to grow alongside service demand? [Source: Exam Quiz 1 2026 Model 1 Q3]",
+    "options": [
+      "Centralized load balancing",
+      "Self-scalability",
+      "Persistent TCP handshaking",
+      "Static IP allocation"
+    ],
+    "answer": 1,
+    "explanation": "خاصية التوسع الذاتي (Self-scalability) في معمارية P2P تعني أن كل نظير جديد يطلب خدمة يضيف أيضاً قدرة رفع (upload capacity) للشبكة."
+  },
+  {
+    "id": "cn-l7-1062",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which type of application is classified as 'loss-tolerant' regarding transport data integrity? [Source: Exam Quiz 1 2026 Model 1 Q4]",
+    "options": [
+      "File transfer/download",
+      "Web document retrieval",
+      "Real-time audio/video",
+      "Electronic mail"
+    ],
+    "answer": 2,
+    "explanation": "تطبيقات الصوت والفيديو المباشر (Real-time audio/video) تتحمل فقدان بعض الحزم (loss-tolerant)، بينما نقل الملفات والويب والبريد تحتاج سلامة كاملة للبيانات."
+  },
+  {
+    "id": "cn-l7-1063",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "How does SMTP mark the end of an email message body during transfer? [Source: Exam Quiz 1 2026 Model 1 Q5]",
+    "options": [
+      "By closing the TCP connection immediately",
+      "By sending the HTTP status code 200 OK",
+      "By sending a period '.' on a line by itself (CRLF.CRLF)",
+      "By transmitting a Content-Length header in bytes"
+    ],
+    "answer": 2,
+    "explanation": "يحدد بروتوكول SMTP نهاية جسم رسالة البريد بإرسال نقطة '.' في سطر مستقل (CRLF.CRLF)."
+  },
+  {
+    "id": "cn-l7-1064",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is the standard well-known port number associated with an SMTP mail server? [Source: Exam Quiz 1 2026 Model 1 Q6]",
+    "options": [
+      "23",
+      "25",
+      "53",
+      "80"
+    ],
+    "answer": 1,
+    "explanation": "رقم المنفذ القياسي لبروتوكول SMTP هو 25 (بينما 23 لـ Telnet و53 لـ DNS و80 لـ HTTP)."
+  },
+  {
+    "id": "cn-l7-1065",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Assuming zero parallel connections, what is the non-persistent HTTP response time to fetch a single object? [Source: Exam Quiz 1 2026 Model 1 Q7]",
+    "options": [
+      "1 RTT + file transmission time",
+      "1 RTT + 2 * file transmission time",
+      "2 RTT + file transmission time",
+      "3 RTT + file transmission time"
+    ],
+    "answer": 2,
+    "explanation": "في HTTP غير المستمر يلزم 1 RTT لبدء اتصال TCP و1 RTT لطلب واستلام الملف، أي 2 RTT + زمن إرسال الملف."
+  },
+  {
+    "id": "cn-l7-1066",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which statement accurately contrasts HTTP and SMTP? [Source: Exam Quiz 1 2026 Model 1 Q8]",
+    "options": [
+      "HTTP is a push protocol, whereas SMTP is a pull protocol",
+      "HTTP is primarily a pull protocol, whereas SMTP is primarily a push protocol",
+      "Both HTTP and SMTP require all binary attachments to be 7-bit ASCII without encoding",
+      "HTTP uses persistent TCP connections, whereas SMTP strictly uses UDP"
+    ],
+    "answer": 1,
+    "explanation": "بروتوكول HTTP هو بروتوكول سحب (pull) يطلب فيه العميل الملفات من الخادم، بينما SMTP بروتوكول دفع (push) يدفع فيه المرسل الرسائل إلى خادم البريد."
+  },
+  {
+    "id": "cn-l7-1067",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which HTTP request method uploads a new object to a server and replaces any existing file at that URL? [Source: Exam Quiz 1 2026 Model 1 Q9]",
+    "options": [
+      "HEAD",
+      "GET",
+      "PUT",
+      "POST"
+    ],
+    "answer": 2,
+    "explanation": "أمر PUT في HTTP يرفع كائناً جديداً إلى عنوان URL محدد ويستبدل أي ملف موجود في ذلك المسار."
+  },
+  {
+    "id": "cn-l7-1068",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In an iterative DNS query, how does a contacted DNS server respond if it does not know the requested IP address? [Source: Exam Quiz 1 2026 Model 1 Q10]",
+    "options": [
+      "It queries the next DNS server on behalf of the requester",
+      "It broadcasts the query to all 13 logical root servers",
+      "It replies with the name/address of the next server for the requester to contact",
+      "It returns an HTTP 404 Not Found error message"
+    ],
+    "answer": 2,
+    "explanation": "في الاستعلام التكراري (Iterative DNS query)، يرد الخادم بعنوان أو اسم الخادم التالي ليقوم الطالب بالتواصل معه بنفسه."
+  },
+  {
+    "id": "cn-l7-1069",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which of the following is NOT a service provided by DNS? [Source: Exam Quiz 1 2026 Model 1 Q11]",
+    "options": [
+      "Host aliasing (canonical and alias names)",
+      "Mail server aliasing",
+      "Load distribution among replicated Web servers",
+      "Reliable end-to-end byte stream congestion control"
+    ],
+    "answer": 3,
+    "explanation": "يوفر DNS ترجمة الأسماء، وhost/mail server aliasing، وتوزيع الأحمال، بينما التحكم في الازدحام والتسليم الموثوق للبايتات هو وظيفة TCP."
+  },
+  {
+    "id": "cn-l7-1070",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How do third-party tracking cookies monitor a user's browsing across multiple websites? [Source: Exam Quiz 1 2026 Model 1 Q12]",
+    "options": [
+      "By reading the user's local hard drive directly",
+      "By associating a common cookie ID with HTTP requests sent to an embedded tracker domain across sites",
+      "By hijacking the user's local DNS resolver cache",
+      "By modifying the TCP sequence numbers of all packets"
+    ],
+    "answer": 1,
+    "explanation": "تعمل ملفات تتبع الطرف الثالث بربط معرف cookie مشترك بطلبات HTTP المرسلة إلى نطاق متتبع مضمّن في عدة مواقع."
+  },
+  {
+    "id": "cn-l7-1071",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a DNS Resource Record (Name, Value, Type, TTL), what does a Type='MX' record map? [Source: Exam Quiz 1 2026 Model 1 Q13]",
+    "options": [
+      "A domain name to the hostname of its SMTP mail server",
+      "An alias hostname to its canonical hostname",
+      "A hostname directly to its 32-bit IPv4 address",
+      "A domain to the authoritative DNS name server for that domain"
+    ],
+    "answer": 0,
+    "explanation": "سجل DNS من نوع MX يربط اسم النطاق (domain) باسم المضيف لخادم البريد SMTP الخاص به."
+  },
+  {
+    "id": "cn-l7-1072",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What problem in HTTP/1.1 pipelining does HTTP/2 solve by dividing objects into interleaved frames? [Source: Exam Quiz 1 2026 Model 1 Q14]",
+    "options": [
+      "Head-of-Line (HOL) blocking behind large objects",
+      "Lack of TCP port numbers for virtual hosting",
+      "Inability to use DNS caching for web servers",
+      "Excessive UDP packet fragmentation"
+    ],
+    "answer": 0,
+    "explanation": "يحل HTTP/2 مشكلة تعطل مقدمة الطابور (Head-of-Line blocking) بتقسيم الكائنات إلى إطارات متداخلة (interleaved frames) حتى لا تنتظر الملفات الصغيرة خلف ملف كبير."
+  },
+  {
+    "id": "cn-l7-1073",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Where is Transport Layer Security (TLS) implemented in the Internet protocol stack? [Source: Exam Quiz 1 2026 Model 1 Q15]",
+    "options": [
+      "Inside the network layer alongside IP",
+      "In the application layer using TLS libraries on top of TCP",
+      "Inside the data link layer switch firmware",
+      "As a replacement for UDP at the physical layer"
+    ],
+    "answer": 1,
+    "explanation": "يُنفَّذ بروتوكول TLS في طبقة التطبيقات باستخدام مكتبات TLS التي تعمل فوق بروتوكول TCP."
+  },
+  {
+    "id": "cn-l7-1074",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which HTTP method sends form input in the request entity body? [Source: Exam Quiz 1 2026 Model 2 Q1]",
+    "options": [
+      "DNS",
+      "POST",
+      "GET",
+      "HEAD"
+    ],
+    "answer": 1,
+    "explanation": "طريقة POST ترسل بيانات النماذج (form input) داخل جسم رسالة الطلب (entity body)، بينما GET يمررها في عنوان URL."
+  },
+  {
+    "id": "cn-l7-1075",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What does TLS provide for TCP connections? [Source: Exam Quiz 1 2026 Model 2 Q2]",
+    "options": [
+      "Permanent IP addresses",
+      "Guaranteed zero delay",
+      "Encryption and endpoint authentication",
+      "Guaranteed minimum throughput"
+    ],
+    "answer": 2,
+    "explanation": "يوفر TLS التشفير وتكامل البيانات ومصادقة الأطراف (endpoint authentication) فوق اتصالات TCP."
+  },
+  {
+    "id": "cn-l7-1076",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which HTTP method requests only the headers that a GET would return? [Source: Exam Quiz 1 2026 Model 2 Q3]",
+    "options": [
+      "POST",
+      "GET",
+      "PUT",
+      "HEAD"
+    ],
+    "answer": 3,
+    "explanation": "أمر HEAD يطلب من الخادم إعادة ترويسات الاستجابة (headers) فقط دون جسم الكائن نفسه."
+  },
+  {
+    "id": "cn-l7-1077",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "When communicating with an origin server, a Web cache acts as what? [Source: Exam Quiz 1 2026 Model 2 Q4]",
+    "options": [
+      "A transport-layer router",
+      "An SMTP receiver",
+      "A DNS root server",
+      "A client"
+    ],
+    "answer": 3,
+    "explanation": "يعمل Web cache كخادم بالنسبة للمتصفح وكعميل (client) عند تواصله مع الخادم الأصلي (origin server)."
+  },
+  {
+    "id": "cn-l7-1078",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which DNS resource record maps a hostname to an IP address? [Source: Exam Quiz 1 2026 Model 2 Q5]",
+    "options": [
+      "MX",
+      "NS",
+      "CNAME",
+      "A"
+    ],
+    "answer": 3,
+    "explanation": "السجل من نوع A في DNS يحول اسم المضيف (hostname) إلى عنوان IPv4 الخاص به."
+  },
+  {
+    "id": "cn-l7-1079",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In P2P distribution, what is the aggregate upload capacity of a server and its peers? [Source: Exam Quiz 1 2026 Model 2 Q6]",
+    "options": [
+      "Sum of peer download rates only",
+      "Server upload rate only",
+      "Minimum peer download rate",
+      "Server upload rate plus all peer upload rates"
+    ],
+    "answer": 3,
+    "explanation": "القدرة الإجمالية للرفع في نظام P2P تساوي معدل رفع الخادم مضافاً إليه مجموع معدلات الرفع لجميع الأقران (u_s + sum(u_i))."
+  },
+  {
+    "id": "cn-l7-1080",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is the main idea of a CDN? [Source: Exam Quiz 1 2026 Model 2 Q7]",
+    "options": [
+      "Serve all content from one mega-server",
+      "Disable client-side buffering",
+      "Store and serve content copies at geographically distributed sites",
+      "Store content only on client devices"
+    ],
+    "answer": 2,
+    "explanation": "الفكرة الأساسية لشبكة توصيل المحتوى (CDN) هي تخزين وتقديم نسخ من المحتوى في مواقع موزعة جغرافياً بالقرب من المستخدمين."
+  },
+  {
+    "id": "cn-l7-1081",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which application is particularly sensitive to low delay? [Source: Exam Quiz 1 2026 Model 2 Q8]",
+    "options": [
+      "Email delivery",
+      "File downloads",
+      "Interactive online games",
+      "Web document retrieval"
+    ],
+    "answer": 2,
+    "explanation": "الألعاب التفاعلية عبر الإنترنت (Interactive online games) حساسة جداً للتأخير الزمني المنخفض مقارنة بالبريد أو تنزيل الملفات."
+  },
+  {
+    "id": "cn-l7-1082",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which missing chunks does a BitTorrent peer request first? [Source: Exam Quiz 1 2026 Model 2 Q9]",
+    "options": [
+      "Most recently created chunks",
+      "Largest chunks",
+      "Rarest chunks",
+      "Chunks from the slowest peer only"
+    ],
+    "answer": 2,
+    "explanation": "يستخدم BitTorrent استراتيجية الأندر أولاً (Rarest first) لطلب الأجزاء المفقودة الأقل توفراً بين الأقران."
+  },
+  {
+    "id": "cn-l7-1083",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which DNS servers are responsible for domains such as .com and .edu? [Source: Exam Quiz 1 2026 Model 2 Q10]",
+    "options": [
+      "Top-level domain servers",
+      "Client sockets",
+      "SMTP servers",
+      "Web caches"
+    ],
+    "answer": 0,
+    "explanation": "خوادم نطاق المستوى الأعلى (Top-Level Domain / TLD servers) هي المسؤولة عن نطاقات مثل .com و.org و.net و.edu ونطاقات الدول."
+  },
+  {
+    "id": "cn-l7-1084",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "For non-persistent HTTP, what is the response time if RTT is 40 ms and file transmission takes 20 ms? [Source: Exam Quiz 1 2026 Model 2 Q11]",
+    "options": [
+      "80 ms",
+      "120 ms",
+      "60 ms",
+      "100 ms"
+    ],
+    "answer": 3,
+    "explanation": "زمن الاستجابة في HTTP غير المستمر = 2 × RTT + زمن إرسال الملف = 2 × 40 + 20 = 100 ms."
+  },
+  {
+    "id": "cn-l7-1085",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What makes P2P architecture self-scalable? [Source: Exam Quiz 1 2026 Model 2 Q12]",
+    "options": [
+      "All traffic passes through one server",
+      "Every peer has a permanent IP address",
+      "Peers cannot upload data",
+      "New peers contribute service capacity"
+    ],
+    "answer": 3,
+    "explanation": "الأقران الجدد لا يستهلكون الخدمة فقط بل يساهمون أيضاً بقدرة رفع (service capacity) تخدم أقراناً آخرين."
+  },
+  {
+    "id": "cn-l7-1086",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What identifies a receiving process on a network host? [Source: Exam Quiz 1 2026 Model 2 Q13]",
+    "options": [
+      "IP address alone",
+      "Port number alone",
+      "Hostname length",
+      "IP address and port number"
+    ],
+    "answer": 3,
+    "explanation": "يتحدد موقع العملية المستقبلة على الشبكة بواسطة عنوان IP للجهاز المضيف ورقم المنفذ (Port number) الخاص بالعملية."
+  },
+  {
+    "id": "cn-l7-1087",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In DASH, what information does the manifest file provide? [Source: Exam Quiz 1 2026 Model 2 Q14]",
+    "options": [
+      "TCP congestion window sizes",
+      "URLs for different video chunks",
+      "DNS root server addresses only",
+      "SMTP server passwords"
+    ],
+    "answer": 1,
+    "explanation": "ملف الـ manifest في DASH يزود المشغّل بعناوين URL لمقاطع الفيديو المختلفة ومعدلات الترميز المتاحة لها."
+  },
+  {
+    "id": "cn-l7-1088",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which HTTP response indicates that a browser's cached object is still up to date? [Source: Exam Quiz 1 2026 Model 2 Q15]",
+    "options": [
+      "304",
+      "404",
+      "400",
+      "200"
+    ],
+    "answer": 0,
+    "explanation": "رمز الحالة 304 Not Modified يعني أن النسخة المخزنة مؤقتاً (cached) لدى المتصفح ما زالت صالحة ومحدّثة."
+  },
+  {
+    "id": "cn-l7-1089",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which port is associated with a conventional HTTP server in the slides? [Source: Exam Quiz 1 2026 Model 3 Q1]",
+    "options": [
+      "80",
+      "12000",
+      "25",
+      "110"
+    ],
+    "answer": 0,
+    "explanation": "المنفذ الافتراضي لخادم HTTP التقليدي هو 80 (بينما 25 لـ SMTP و110 لـ POP3)."
+  },
+  {
+    "id": "cn-l7-1090",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What causes head-of-line blocking in the HTTP/1.1 FCFS example? [Source: Exam Quiz 1 2026 Model 3 Q2]",
+    "options": [
+      "Cookies are stored locally",
+      "Clients use different IP addresses",
+      "DNS records expire simultaneously",
+      "Small objects wait behind a large object"
+    ],
+    "answer": 3,
+    "explanation": "في HTTP/1.1 بنظام FCFS تضطر الكائنات الصغيرة للانتظار في الطابور خلف كائن كبير حتى يكتمل إرساله (Head-of-Line blocking)."
+  },
+  {
+    "id": "cn-l7-1091",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What does TCP congestion control do when the network is overloaded? [Source: Exam Quiz 1 2026 Model 3 Q3]",
+    "options": [
+      "Throttles the sender",
+      "Increases the sending rate without limit",
+      "Disables all acknowledgments",
+      "Changes the application port"
+    ],
+    "answer": 0,
+    "explanation": "يقوم التحكم في الازدحام في TCP بكبح وتقليل معدل إرسال المرسل (throttles the sender) عند ازدحام الشبكة."
+  },
+  {
+    "id": "cn-l7-1092",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which HTTP method is used to upload or replace an object at a specified URL? [Source: Exam Quiz 1 2026 Model 3 Q4]",
+    "options": [
+      "HEAD",
+      "GET",
+      "CONNECT",
+      "PUT"
+    ],
+    "answer": 3,
+    "explanation": "أمر PUT في HTTP يُستخدم لرفع ملف أو استبدال ملف موجود في عنوان URL محدد."
+  },
+  {
+    "id": "cn-l7-1093",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which part of an HTTP request contains the method, URL and version? [Source: Exam Quiz 1 2026 Model 3 Q5]",
+    "options": [
+      "Status line",
+      "Entity body",
+      "Request line",
+      "Response trailer"
+    ],
+    "answer": 2,
+    "explanation": "السطر الأول في رسالة طلب HTTP يُسمى سطر الطلب (Request line) ويحتوي على الطريقة (method) والمسار (URL) وإصدار HTTP."
+  },
+  {
+    "id": "cn-l7-1094",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What separates the email header from the body in the illustrated format? [Source: Exam Quiz 1 2026 Model 3 Q6]",
+    "options": [
+      "A DNS record",
+      "An HTTP status line",
+      "A TCP port number",
+      "A blank line"
+    ],
+    "answer": 3,
+    "explanation": "يفصل سطر فارغ (blank line / CRLF) بين ترويسات رسالة البريد الإلكتروني وجسم الرسالة."
+  },
+  {
+    "id": "cn-l7-1095",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What mechanism allows two processes on the same host to communicate? [Source: Exam Quiz 1 2026 Model 3 Q7]",
+    "options": [
+      "HTTP caching",
+      "Interdomain routing",
+      "Operating-system inter-process communication",
+      "DNS delegation"
+    ],
+    "answer": 2,
+    "explanation": "تتواصل العمليات على نفس الجهاز عبر آلية التواصل بين العمليات التي يوفرها نظام التشغيل (IPC)، بينما على أجهزة مختلفة عبر تبادل الرسائل في الشبكة."
+  },
+  {
+    "id": "cn-l7-1096",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which organization manages the root DNS domain in the slides? [Source: Exam Quiz 1 2026 Model 3 Q8]",
+    "options": [
+      "IEEE",
+      "ICANN",
+      "ISO alone",
+      "IETF alone"
+    ],
+    "answer": 1,
+    "explanation": "تدير منظمة ICANN نطاق الجذر (root DNS domain) وتخصص عناوين IP وأسماء النطاقات."
+  },
+  {
+    "id": "cn-l7-1097",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "How can a website associate subsequent requests with a returning browser? [Source: Exam Quiz 1 2026 Model 3 Q9]",
+    "options": [
+      "Read the cookie ID in requests",
+      "Read the physical cable identifier",
+      "Inspect the DNS root server name",
+      "Require a different URL for every packet"
+    ],
+    "answer": 0,
+    "explanation": "يتعرف الموقع على المتصفح العائد بقراءة معرف الـ cookie المرسل في ترويسات طلبات HTTP اللاحقة."
+  },
+  {
+    "id": "cn-l7-1098",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is the relationship between TLS libraries and TCP in the slides? [Source: Exam Quiz 1 2026 Model 3 Q10]",
+    "options": [
+      "TLS requires no transport protocol",
+      "TLS is a physical-layer protocol",
+      "TCP replaces TLS libraries",
+      "Applications use TLS libraries that use TCP"
+    ],
+    "answer": 3,
+    "explanation": "تستخدم التطبيقات مكتبات TLS في طبقة التطبيقات، وهذه المكتبات تعتمد بدورها على مقابس TCP في طبقة النقل."
+  },
+  {
+    "id": "cn-l7-1099",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What does a web cache do on a cache miss? [Source: Exam Quiz 1 2026 Model 3 Q11]",
+    "options": [
+      "Requests the object from an SMTP mailbox",
+      "Returns an empty response in every case",
+      "Deletes the browser's cookie file",
+      "Fetches the object from the origin and stores it"
+    ],
+    "answer": 3,
+    "explanation": "عند عدم وجود الكائن في الذاكرة المؤقتة (cache miss)، يطلبه الـ Web cache من الخادم الأصلي ثم يخزنه محلياً ويرسله للعميل."
+  },
+  {
+    "id": "cn-l7-1100",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which email component lets a user compose and edit messages? [Source: Exam Quiz 1 2026 Model 3 Q12]",
+    "options": [
+      "Web cache",
+      "User agent",
+      "DNS registrar",
+      "BitTorrent tracker"
+    ],
+    "answer": 1,
+    "explanation": "وكيل المستخدم (User agent) مثل Outlook أو Gmail هو التطبيق الذي يتيح للمستخدم كتابة الرسائل وقراءتها وتحريرها."
+  },
+  {
+    "id": "cn-l7-1101",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If RTT is 75 ms and object transmission takes 50 ms, what is non-persistent HTTP response time? [Source: Exam Quiz 1 2026 Model 3 Q13]",
+    "options": [
+      "275 ms",
+      "150 ms",
+      "125 ms",
+      "200 ms"
+    ],
+    "answer": 3,
+    "explanation": "زمن الاستجابة في HTTP غير المستمر = 2 × RTT + زمن إرسال الكائن = 2 × 75 + 50 = 200 ms."
+  },
+  {
+    "id": "cn-l7-1102",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "How can GET carry user input in the URL? [Source: Exam Quiz 1 2026 Model 3 Q14]",
+    "options": [
+      "Before the protocol name",
+      "Inside the status code",
+      "Only in a cookie file",
+      "After a question mark"
+    ],
+    "answer": 3,
+    "explanation": "تُمرر مدخلات المستخدم في طلب GET داخل عنوان URL في حقل الـ query string بعد علامة الاستفهام (?)."
+  },
+  {
+    "id": "cn-l7-1103",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which response code indicates a request the server could not understand? [Source: Exam Quiz 1 2026 Model 3 Q15]",
+    "options": [
+      "400",
+      "301",
+      "200",
+      "404"
+    ],
+    "answer": 0,
+    "explanation": "رمز 400 Bad Request يشير إلى طلب غير مفهوم أو غير صالح نحوياً لدى الخادم (بينما 404 غير موجود و301 نُقل دائماً و200 نجاح)."
+  },
+  {
+    "id": "cn-l7-1104",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which HTTP/2 feature allows delivery of objects not explicitly requested? [Source: Exam Quiz 1 2026 Model 4 Q1]",
+    "options": [
+      "Cookie expiration",
+      "Server push",
+      "SMTP closure",
+      "DNS recursion"
+    ],
+    "answer": 1,
+    "explanation": "ميزة Server push في HTTP/2 تسمح للخادم بإرسال كائنات إضافية يتوقع احتياج العميل لها دون طلب صريح."
+  },
+  {
+    "id": "cn-l7-1105",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A 300 Mbit file is distributed to 8 peers. If aggregate upload capacity is 60 Mbps, what is the aggregate-upload time lower bound? [Source: Exam Quiz 1 2026 Model 4 Q2]",
+    "options": [
+      "20 s",
+      "5 s",
+      "40 s",
+      "80 s"
+    ],
+    "answer": 2,
+    "explanation": "الحد الأدنى لزمن الرفع الإجمالي في P2P هو NF / (u_s + sum(u_i)) = (8 × 300) / 60 = 2400 / 60 = 40 ثانية."
+  },
+  {
+    "id": "cn-l7-1106",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What management issue is associated with P2P systems? [Source: Exam Quiz 1 2026 Model 4 Q3]",
+    "options": [
+      "All peers have fixed addresses",
+      "Peers may disconnect and change addresses",
+      "Only one peer can upload",
+      "Peers never communicate directly"
+    ],
+    "answer": 1,
+    "explanation": "في أنظمة P2P قد ينقطع اتصال الأقران وتتغير عناوين IP الخاصة بهم (intermittent connection & changing IP addresses)."
+  },
+  {
+    "id": "cn-l7-1107",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which is a typical use of HTTP cookies? [Source: Exam Quiz 1 2026 Model 4 Q4]",
+    "options": [
+      "Encoding video frames",
+      "Increasing physical link capacity",
+      "Assigning router interfaces",
+      "Maintaining a shopping cart"
+    ],
+    "answer": 3,
+    "explanation": "من أشهر استخدامات HTTP cookies الحفاظ على سلة التسوق (shopping cart)، والتفويض، وجلسات المستخدم، والتوصيات."
+  },
+  {
+    "id": "cn-l7-1108",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What does a website create on the first visit in the cookie example? [Source: Exam Quiz 1 2026 Model 4 Q5]",
+    "options": [
+      "A DNS root zone",
+      "A unique ID and a backend database entry",
+      "A permanent TCP circuit",
+      "A new IP address for every router"
+    ],
+    "answer": 1,
+    "explanation": "في أول زيارة ينشئ الخادم معرفاً فريداً (unique ID) وسجلاً له في قاعدة البيانات الخلفية ويرسله عبر ترويسة Set-cookie."
+  },
+  {
+    "id": "cn-l7-1109",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Why is DNS implemented as a distributed database? [Source: Exam Quiz 1 2026 Model 4 Q6]",
+    "options": [
+      "Every organization must use one server",
+      "Centralization would create scaling and reliability problems",
+      "All hostnames have identical IP addresses",
+      "DNS queries never cross networks"
+    ],
+    "answer": 1,
+    "explanation": "المركزية في DNS تسبب نقطة فشل واحدة وازدحاماً ومشاكل في التوسع والصيانة، لذلك نُفِّذ كقاعدة بيانات هرمية موزعة."
+  },
+  {
+    "id": "cn-l7-1110",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In the HTTP client-server model, which component displays received web objects? [Source: Exam Quiz 1 2026 Model 4 Q7]",
+    "options": [
+      "Mail relay",
+      "DNS root server",
+      "Browser",
+      "Origin server"
+    ],
+    "answer": 2,
+    "explanation": "المتصفح (Browser) هو العميل في نموذج HTTP ويقوم بطلب وعرض كائنات الويب المستلمة."
+  },
+  {
+    "id": "cn-l7-1111",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which elements form the HTTP response status line? [Source: Exam Quiz 1 2026 Model 4 Q8]",
+    "options": [
+      "Host, port and cookie ID",
+      "IP address, MAC address and TTL",
+      "Method, URL and request body",
+      "Protocol version, status code and status phrase"
+    ],
+    "answer": 3,
+    "explanation": "يتكون سطر الحالة (Status line) في استجابة HTTP من إصدار البروتوكول، ورمز الحالة، وعبارة الحالة (مثل HTTP/1.1 200 OK)."
+  },
+  {
+    "id": "cn-l7-1112",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What does HTTP status 301 indicate? [Source: Exam Quiz 1 2026 Model 4 Q9]",
+    "options": [
+      "Request succeeded without relocation",
+      "HTTP version unsupported",
+      "Requested document missing",
+      "Requested object moved permanently"
+    ],
+    "answer": 3,
+    "explanation": "رمز 301 Moved Permanently يدل على أن الكائن المطلوب نُقل بشكل دائم إلى عنوان جديد مذكور في الاستجابة."
+  },
+  {
+    "id": "cn-l7-1113",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which DASH decision helps prevent buffer starvation or overflow? [Source: Exam Quiz 1 2026 Model 4 Q10]",
+    "options": [
+      "When to request the next chunk",
+      "Which SMTP command to send",
+      "Which DNS root domain to register",
+      "Which HTTP cookie to delete"
+    ],
+    "answer": 0,
+    "explanation": "يقرر العميل الذكي في DASH متى يطلب المقطع التالي (when to request the next chunk) لتفادي نفاد المخزن المؤقت (starvation) أو امتلائه الزائد (overflow)."
+  },
+  {
+    "id": "cn-l7-1114",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Why is a host IP address alone insufficient to identify a process? [Source: Exam Quiz 1 2026 Model 4 Q11]",
+    "options": [
+      "IP addresses identify only cables",
+      "Multiple processes can run on one host",
+      "Every host runs exactly one process",
+      "Each process requires a separate router"
+    ],
+    "answer": 1,
+    "explanation": "لأن عدة عمليات وتطبيقات يمكن أن تعمل في وقت واحد على نفس الجهاز (نفس عنوان IP)، لذا نحتاج أيضاً إلى رقم المنفذ (Port number)."
+  },
+  {
+    "id": "cn-l7-1115",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "At 20 requests/s and 80 kbits per object, what is the average requested data rate? [Source: Exam Quiz 1 2026 Model 4 Q12]",
+    "options": [
+      "16 Mbps",
+      "80 Mbps",
+      "1.6 Mbps",
+      "0.4 Mbps"
+    ],
+    "answer": 2,
+    "explanation": "متوسط معدل البيانات المطلوب = 20 × 80 kbits/s = 1600 kbps = 1.6 Mbps."
+  },
+  {
+    "id": "cn-l7-1116",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What does a local DNS server do if it cannot answer from cache? [Source: Exam Quiz 1 2026 Model 4 Q13]",
+    "options": [
+      "Returns an HTTP 301 response",
+      "Creates a new hostname automatically",
+      "Forwards the request into the DNS hierarchy",
+      "Sends an SMTP DATA command"
+    ],
+    "answer": 2,
+    "explanation": "إذا لم يجد خادم DNS المحلي السجل في ذاكرته المؤقتة، يمرر الطلب إلى التسلسل الهرمي لـ DNS بدءاً من خادم الجذر (root server)."
+  },
+  {
+    "id": "cn-l7-1117",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What does churn describe in BitTorrent? [Source: Exam Quiz 1 2026 Model 4 Q14]",
+    "options": [
+      "DNS message authentication",
+      "Fixed-rate video encoding",
+      "Peers joining and leaving the torrent",
+      "HTTP status code changes"
+    ],
+    "answer": 2,
+    "explanation": "مصطلح Churn في BitTorrent يصف انضمام الأقران ومغادرتهم المستمرة للـ torrent."
+  },
+  {
+    "id": "cn-l7-1118",
+    "subjectId": "computer-networks",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What does an elastic application do when bandwidth varies? [Source: Exam Quiz 1 2026 Model 4 Q15]",
+    "options": [
+      "Reserves a physical circuit",
+      "Always requires a fixed minimum rate",
+      "Uses whatever throughput is available",
+      "Stops whenever throughput changes"
+    ],
+    "answer": 2,
+    "explanation": "التطبيق المرن (Elastic application) مثل نقل الملفات والبريد والويب يستخدم أي معدل نقل (throughput) متاح دون أن يتوقف."
   }
 ]
