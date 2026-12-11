@@ -1966,13 +1966,20 @@ function syncTabSubjectProgress(subjectId) {
   pill.classList.toggle("is-done", total > 0 && studied === total);
 }
 
+function setMobileTabsOpen(open) {
+  state.tabsExpanded = Boolean(open);
+  tabsBarEl?.classList.toggle("is-picker-open", state.tabsExpanded);
+  const toggleBtn = midtermPinEl?.querySelector("[data-mobile-subjects-toggle]");
+  if (toggleBtn) toggleBtn.setAttribute("aria-expanded", String(state.tabsExpanded));
+}
+
 function renderTabs() {
   const searching = searchActive();
   const featureActive = Boolean(state.feature) && !searching;
   const regularSubjects = state.data.subjects;
+  const examsCount = getAllExamRevisionCount();
 
   if (!tabsEl.dataset.mounted) {
-    const examsCount = getAllExamRevisionCount();
     const examsTab = `<button class="tab tab-exams" type="button" data-route="exams" style="--tab-accent:var(--palette-flower, #c85f6b)">
       <span class="tab-exams-icon" aria-hidden="true">${ICONS.revision}</span>
       <span>مراجعة الامتحانات</span>
@@ -1996,7 +2003,54 @@ function renderTabs() {
     tabsEl.dataset.mounted = "1";
   }
 
-  if (midtermPinEl) midtermPinEl.innerHTML = "";
+  if (midtermPinEl) {
+    const isExams = !searching && state.feature === "exams";
+    const activeSubject =
+      subjectById(state.subjectId) ||
+      subjectById(state.lastSubject) ||
+      subjectById(defaultSubjectId());
+    const activeAccent = isExams
+      ? "var(--palette-flower, #c85f6b)"
+      : activeSubject?.accent || "#4e8d9c";
+    const activeKicker = isExams ? "القسم الحالي" : "المادة الحالية";
+    const activeLabel = isExams
+      ? "مراجعة الامتحانات"
+      : activeSubject?.nameAr || "اختر المادة";
+    let triggerCountHtml = "";
+    if (isExams) {
+      triggerCountHtml = `<span class="tab-progress">${examsCount}</span>`;
+    } else if (activeSubject) {
+      const { studied, total } = getSubjectStudyRatio(activeSubject);
+      if (total) {
+        triggerCountHtml = `<span class="tab-progress${studied === total ? " is-done" : ""}">${studied === total ? "✓" : `${studied}/${total}`}</span>`;
+      }
+    }
+    const triggerLeadHtml = isExams
+      ? `<span class="tab-exams-icon" aria-hidden="true">${ICONS.revision}</span>`
+      : `<span class="dot" aria-hidden="true"></span>`;
+
+    midtermPinEl.innerHTML = `<div class="mobile-subject-bar">
+      <button class="mobile-subject-trigger" type="button" data-mobile-subjects-toggle aria-expanded="${Boolean(state.tabsExpanded)}" aria-controls="tabs" style="--tab-accent:${esc(activeAccent)}">
+        ${triggerLeadHtml}
+        <span class="mobile-subject-text">
+          <span class="mobile-subject-kicker">${activeKicker}</span>
+          <strong class="mobile-subject-name">${esc(activeLabel)}</strong>
+        </span>
+        ${triggerCountHtml}
+        <span class="mobile-subject-cue">
+          <span>تغيير</span>
+          <svg class="mobile-subject-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </button>
+      <button class="mobile-exams-quick${isExams ? " is-active" : ""}" type="button" data-route="exams" aria-current="${isExams ? "page" : "false"}">
+        <span class="tab-exams-icon" aria-hidden="true">${ICONS.revision}</span>
+        <span>الامتحانات</span>
+        <span class="tab-progress">${examsCount}</span>
+      </button>
+    </div>`;
+  }
+
+  tabsBarEl?.classList.toggle("is-picker-open", Boolean(state.tabsExpanded));
 
   const examsBtn = tabsEl.querySelector('.tab[data-route="exams"]');
   if (examsBtn) {
@@ -2005,7 +2059,7 @@ function renderTabs() {
     if (examsActive) examsBtn.setAttribute("aria-current", "page");
     else examsBtn.removeAttribute("aria-current");
     const countEl = examsBtn.querySelector("[data-tab-exams-count]");
-    if (countEl) countEl.textContent = String(getAllExamRevisionCount());
+    if (countEl) countEl.textContent = String(examsCount);
   }
 
   tabsEl.querySelectorAll(".tab[data-subject]").forEach((btn) => {
@@ -4106,7 +4160,6 @@ function renderExamRevision() {
       <div class="subject-titles">
         <span class="eyebrow"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:var(--palette-flower, #c85f6b);display:inline-block"></span>EXAM REVISION · ${totalAllExams} ملف</span>
         <h2>مراجعة الامتحانات السابقة</h2>
-        <p class="exam-rev-sub">كل امتحانات الفاينل والميدترم والكويزات وتجميعات الامتحانات لجميع المواد مصنفة في مكان واحد بدون تكرار.</p>
       </div>
       <div class="subject-actions">
         <a class="btn btn-primary" href="#${practiceTarget}">
@@ -5401,6 +5454,7 @@ function route() {
 
   if (parsed.subjectId === "exams" || parsed.subjectId === "exam-revision") {
     state.feature = "exams";
+    state.tabsExpanded = false;
     const reqSubject = parsed.sectionId;
     const reqCat = parsed.fileId;
     const validSubject =
@@ -5586,8 +5640,23 @@ function navigate(hash) {
 }
 
 tabsBarEl.addEventListener("click", (event) => {
+  const toggleBtn = event.target.closest("[data-mobile-subjects-toggle]");
+  if (toggleBtn) {
+    setMobileTabsOpen(!state.tabsExpanded);
+    return;
+  }
+  const quickRoute = event.target.closest(".mobile-exams-quick[data-route]");
+  if (quickRoute) {
+    setMobileTabsOpen(false);
+    state.filtersOpen = false;
+    clearSearch();
+    navigate(quickRoute.dataset.route);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
   const tab = event.target.closest(".tab");
   if (!tab) return;
+  setMobileTabsOpen(false);
   state.filtersOpen = false;
   clearSearch();
   if (tab.dataset.route) navigate(tab.dataset.route);
@@ -6176,6 +6245,9 @@ document.addEventListener("keydown", (event) => {
     event.preventDefault();
     openSearch();
   }
+  if (event.key === "Escape" && state.tabsExpanded) {
+    setMobileTabsOpen(false);
+  }
   if (event.key === "Escape" && !modalEl.hidden) closePreview();
   if (event.key === "Escape" && !uploadEl.hidden) closeUpload();
   if (
@@ -6185,6 +6257,12 @@ document.addEventListener("keydown", (event) => {
     (state.searchOpen || searchActive() || state.filtersOpen)
   ) {
     closeSearch();
+  }
+});
+
+document.addEventListener("click", (event) => {
+  if (state.tabsExpanded && !event.target.closest("#tabs-bar")) {
+    setMobileTabsOpen(false);
   }
 });
 
