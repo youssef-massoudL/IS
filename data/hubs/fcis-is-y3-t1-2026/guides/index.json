@@ -1,7 +1,7 @@
 {
   "version": 1,
   "hubId": "fcis-is-y3-t1-2026",
-  "generatedAt": "2026-12-09",
+  "generatedAt": "2026-12-15",
   "subjects": {
     "computer-networks": {
       "unitCount": 16,
@@ -14,11 +14,11 @@
       "updatedAt": "2026-12-09"
     },
     "database-2": {
-      "unitCount": 16,
+      "unitCount": 18,
       "lectureUnitCount": 10,
-      "sectionUnitCount": 6,
+      "sectionUnitCount": 8,
       "tracks": [],
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-15"
     },
     "information-theory": {
       "unitCount": 10,
