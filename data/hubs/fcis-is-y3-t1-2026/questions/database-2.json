@@ -9476,5 +9476,1625 @@
     ],
     "answer": 3,
     "explanation": "كل من الوصول للقرص ووقت المعالج وتكلفة الاتصال عوامل تدخل في تكلفة الاستعلام."
+  },
+  {
+    "id": "db-lab1-001",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 1,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which SQL Server system stored procedure renames an existing table or column?",
+    "options": [
+      "sp_rename",
+      "sp_alter_name",
+      "sp_helptext",
+      "sp_who"
+    ],
+    "answer": 0,
+    "explanation": "SQL Server uses sp_rename to rename tables or columns (e.g. EXEC sp_rename 'Old', 'New'). — تُستخدم sp_rename في SQL Server لإعادة تسمية الجداول أو الأعمدة."
+  },
+  {
+    "id": "db-lab1-002",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 1,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which SQL constraint combines NOT NULL and UNIQUE, and is limited to at most one per table?",
+    "options": [
+      "FOREIGN KEY",
+      "PRIMARY KEY",
+      "CHECK",
+      "DEFAULT"
+    ],
+    "answer": 1,
+    "explanation": "PRIMARY KEY enforces both NOT NULL and UNIQUE, and a table can have only one primary key. — يجمع المفتاح الأساسي بين NOT NULL و UNIQUE ولا يتكرر في الجدول."
+  },
+  {
+    "id": "db-lab1-003",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 1,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the key difference between WHERE and HAVING in a SELECT query?",
+    "options": [
+      "WHERE filters groups after GROUP BY; HAVING filters rows before GROUP BY",
+      "WHERE filters individual rows before GROUP BY; HAVING filters groups after GROUP BY",
+      "HAVING can only be used without aggregate functions",
+      "WHERE and HAVING execute at the exact same stage"
+    ],
+    "answer": 1,
+    "explanation": "WHERE filters rows prior to grouping, whereas HAVING filters grouped aggregate results after GROUP BY. — تصفّي WHERE الصفوف قبل التجميع، بينما تصفّي HAVING المجموعات بعد GROUP BY."
+  },
+  {
+    "id": "db-lab1-004",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 1,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which join pattern returns only rows in table A that have NO matching row in table B?",
+    "options": [
+      "FROM A INNER JOIN B ON A.k = B.k WHERE B.k IS NULL",
+      "FROM A LEFT JOIN B ON A.k = B.k WHERE B.k IS NULL",
+      "FROM A RIGHT JOIN B ON A.k = B.k WHERE A.k IS NOT NULL",
+      "FROM A FULL OUTER JOIN B ON A.k = B.k"
+    ],
+    "answer": 1,
+    "explanation": "A LEFT JOIN preserves unmatched rows from A with NULLs for B, and WHERE B.k IS NULL isolates A-only rows. — يعزل LEFT JOIN مع شرط B.k IS NULL الصفوف الموجودة في A فقط."
+  },
+  {
+    "id": "db-lab1-005",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 1,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What happens if you execute UPDATE Employees SET Salary = 5000; without a WHERE clause?",
+    "options": [
+      "SQL Server rejects the statement with a syntax error",
+      "Only the first row in Employees is updated",
+      "Every row in Employees has its Salary updated to 5000",
+      "No rows are modified"
+    ],
+    "answer": 2,
+    "explanation": "Omitting the WHERE clause in UPDATE or DELETE applies the operation to every row in the table. — نسيان جملة WHERE في UPDATE أو DELETE يطبق التعديل على جميع صفوف الجدول."
+  },
+  {
+    "id": "db-lab1-006",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 1,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which command category modifies a table's structure (such as adding a column or constraint) rather than row data?",
+    "options": [
+      "DML (INSERT, UPDATE, DELETE)",
+      "DDL (CREATE, ALTER, DROP)",
+      "DCL (GRANT, REVOKE)",
+      "TCL (COMMIT, ROLLBACK)"
+    ],
+    "answer": 1,
+    "explanation": "DDL statements like CREATE, ALTER, and DROP define and modify schema structures. — أوامر DDL هي المسؤولة عن إنشاء وتعديل بنية الجداول والقيود."
+  },
+  {
+    "id": "db-lab2-001",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 2,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which keyword declares a local variable in T-SQL (for example, @Count INT)?",
+    "options": [
+      "VAR @Count INT;",
+      "DIM @Count AS INT;",
+      "DECLARE @Count INT;",
+      "DEFINE @Count INT;"
+    ],
+    "answer": 2,
+    "explanation": "Local T-SQL variables always start with @ and are declared with DECLARE. — تُعرَّف المتغيرات المحلية في T-SQL باستخدام DECLARE."
+  },
+  {
+    "id": "db-lab2-002",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 2,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How do SET and SELECT differ when assigning values to T-SQL local variables?",
+    "options": [
+      "SET can assign multiple variables in one statement; SELECT can assign only one",
+      "SELECT can assign multiple variables from columns in one query; SET assigns one variable per statement",
+      "SET can read table columns without parentheses; SELECT cannot",
+      "There is no difference between SET and SELECT"
+    ],
+    "answer": 1,
+    "explanation": "SET follows the ANSI standard for a single variable assignment, while SELECT can assign multiple variables from a query. — يُستخدم SELECT لتعيين عدة متغيرات معًا من استعلام بينما SET لمتغير واحد."
+  },
+  {
+    "id": "db-lab2-003",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 2,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In T-SQL, what is required when an IF or ELSE branch needs to execute more than one SQL statement?",
+    "options": [
+      "Wrapping the statements inside BEGIN ... END",
+      "Separating statements with commas",
+      "Using THEN ... ENDIF",
+      "Using { ... } curly braces"
+    ],
+    "answer": 0,
+    "explanation": "Without BEGIN ... END, only the single statement immediately following IF or ELSE belongs to that branch. — يجب حصر الجمل المتعددة داخل BEGIN ... END."
+  },
+  {
+    "id": "db-lab2-004",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 2,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Inside a T-SQL WHILE loop, what is the difference between BREAK and CONTINUE?",
+    "options": [
+      "BREAK skips to the next iteration; CONTINUE exits the loop",
+      "BREAK exits the WHILE loop immediately; CONTINUE jumps back to re-evaluate the loop condition",
+      "Both exit the loop immediately",
+      "CONTINUE pauses execution until COMMIT"
+    ],
+    "answer": 1,
+    "explanation": "BREAK terminates the enclosing WHILE loop, whereas CONTINUE restarts at the loop condition check. — يخرج BREAK من الحلقة نهائيًا بينما يتخطى CONTINUE باقي الدورة الحالية."
+  },
+  {
+    "id": "db-lab2-005",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 2,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which Searched CASE syntax is valid in T-SQL?",
+    "options": [
+      "CASE GPA WHEN >= 3.5 THEN 'Excellent' END",
+      "CASE WHEN GPA >= 3.5 THEN 'Excellent' ELSE 'Good' END",
+      "CASE (GPA >= 3.5) THEN 'Excellent' END",
+      "SWITCH GPA WHEN >= 3.5 THEN 'Excellent' END"
+    ],
+    "answer": 1,
+    "explanation": "In Searched CASE, no expression follows CASE directly; each WHEN carries a full Boolean condition. — في Searched CASE لا نكتب اسم العمود بعد CASE بل نكتب الشرط كاملًا بعد WHEN."
+  },
+  {
+    "id": "db-lab2-006",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 2,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which built-in T-SQL system function returns the name of the current database?",
+    "options": [
+      "CURRENT_SCHEMA()",
+      "DB_NAME()",
+      "SERVER_NAME()",
+      "GET_DB()"
+    ],
+    "answer": 1,
+    "explanation": "DB_NAME() returns the active database name (used in Lab 2 scripts like PRINT DB_NAME()). — تُرجع الدالة DB_NAME() اسم قاعدة البيانات الحالية."
+  },
+  {
+    "id": "db-lab2-007",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 2,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which built-in scalar function converts a student's FirstName to uppercase letters in T-SQL?",
+    "options": [
+      "TOUPPER(FirstName)",
+      "UCASE_STR(FirstName)",
+      "UPPER(FirstName)",
+      "CAPS(FirstName)"
+    ],
+    "answer": 2,
+    "explanation": "UPPER() converts string characters to uppercase, alongside LEN() for length and ROUND() for rounding. — تحوّل الدالة UPPER() النصوص إلى أحرف كبيرة."
+  },
+  {
+    "id": "db-lab3-001",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What are the three types of User-Defined Functions (UDFs) in SQL Server?",
+    "options": [
+      "Scalar, Aggregate, and Window functions",
+      "Scalar, Inline Table-Valued (ITVF), and Multi-Statement Table-Valued (MSTVF)",
+      "Local, Global, and Temporary functions",
+      "Static, Dynamic, and Recursive functions"
+    ],
+    "answer": 1,
+    "explanation": "SQL Server supports Scalar UDFs, Inline TVFs, and Multi-Statement TVFs. — أنواع الدوال الثلاثة هي: Scalar و Inline TVF و Multi-Statement TVF."
+  },
+  {
+    "id": "db-lab3-002",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When calling a Scalar UDF named fn_GetNetProfit in a SELECT query, which invocation is required in SQL Server?",
+    "options": [
+      "SELECT fn_GetNetProfit(1);",
+      "EXEC dbo.fn_GetNetProfit 1;",
+      "SELECT dbo.fn_GetNetProfit(1);",
+      "SELECT * FROM dbo.fn_GetNetProfit(1);"
+    ],
+    "answer": 2,
+    "explanation": "SQL Server requires the two-part schema prefix (such as dbo.) when invoking a Scalar UDF. — يجب كتابة اسم المخطط مثل dbo. عند استدعاء Scalar UDF."
+  },
+  {
+    "id": "db-lab3-003",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which structure defines an Inline Table-Valued Function (ITVF) in SQL Server?",
+    "options": [
+      "RETURNS TABLE AS RETURN (SELECT ...);",
+      "RETURNS @tbl TABLE (...) AS BEGIN ... RETURN; END",
+      "RETURNS TABLE AS BEGIN SELECT ...; END",
+      "RETURNS INT AS BEGIN RETURN 1; END"
+    ],
+    "answer": 0,
+    "explanation": "An Inline TVF has no BEGIN...END block and returns a single SELECT inside RETURN (...). — الدالة Inline TVF لا تحتوي على BEGIN...END وتعيد جملة SELECT واحدة داخل RETURN."
+  },
+  {
+    "id": "db-lab3-004",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How does a Multi-Statement Table-Valued Function (MSTVF) end its BEGIN...END body?",
+    "options": [
+      "RETURN @Result;",
+      "SELECT * FROM @Result;",
+      "Bare RETURN; (without an expression)",
+      "COMMIT TRANSACTION;"
+    ],
+    "answer": 2,
+    "explanation": "An MSTVF populates its declared @table_variable and ends with a bare RETURN; statement. — تنتهي دالة MSTVF بكلمة RETURN; مجردة بعد تعبئة متغير الجدول."
+  },
+  {
+    "id": "db-lab3-005",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which operation is NOT allowed inside a SQL Server User-Defined Function?",
+    "options": [
+      "Using IF...ELSE or WHILE control flow",
+      "Joining multiple tables in a SELECT statement",
+      "Executing INSERT, UPDATE, or DELETE on a permanent database table",
+      "Calling another scalar function"
+    ],
+    "answer": 2,
+    "explanation": "UDFs are read-only with respect to permanent database tables and cannot modify DB state. — الدوال لا يمكنها تعديل بيانات الجداول الدائمة في قاعدة البيانات."
+  },
+  {
+    "id": "db-lab3-006",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "How do you retrieve rows from a Table-Valued Function named dbo.fn_ActiveStudents?",
+    "options": [
+      "EXEC dbo.fn_ActiveStudents;",
+      "SELECT * FROM dbo.fn_ActiveStudents();",
+      "PRINT dbo.fn_ActiveStudents();",
+      "CALL dbo.fn_ActiveStudents();"
+    ],
+    "answer": 1,
+    "explanation": "Table-valued functions are queried in the FROM clause just like a table or view. — تُستدعى دوال الجداول داخل جملة FROM مثل الجداول."
+  },
+  {
+    "id": "db-lab3-007",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which permissions are needed for a non-owner user to create vs. run a UDF in SQL Server?",
+    "options": [
+      "CREATE FUNCTION to create/alter/drop; EXECUTE to run",
+      "CREATE TABLE to create; SELECT only to run scalar functions",
+      "Sysadmin role only",
+      "ALTER DATABASE only"
+    ],
+    "answer": 0,
+    "explanation": "Lab 3 specifies CREATE FUNCTION to create/alter/drop UDFs and EXECUTE permission for other users to run them. — يلزم إذن CREATE FUNCTION للإنشاء والتعديل وإذن EXECUTE للتشغيل."
+  },
+  {
+    "id": "db-lab3-008",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which command updates an existing function definition without dropping its granted permissions?",
+    "options": [
+      "UPDATE FUNCTION dbo.fn_Name",
+      "ALTER FUNCTION dbo.fn_Name",
+      "MODIFY FUNCTION dbo.fn_Name",
+      "RENAME FUNCTION dbo.fn_Name"
+    ],
+    "answer": 1,
+    "explanation": "ALTER FUNCTION (or CREATE OR ALTER FUNCTION) modifies an existing function in place. — يُستخدم ALTER FUNCTION لتعديل الدالة مع الحفاظ على صلاحياتها."
+  },
+  {
+    "id": "db-lab3-009",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "You need a function that receives @MovieID INT and returns a single decimal value (Revenue - Budget). Which UDF type should you create?",
+    "options": [
+      "Inline Table-Valued Function",
+      "Multi-Statement Table-Valued Function",
+      "Scalar User-Defined Function",
+      "DDL Trigger"
+    ],
+    "answer": 2,
+    "explanation": "A function returning a single scalar value like net profit uses a Scalar UDF with RETURNS DECIMAL(...). — إرجاع قيمة واحدة مثل صافي الربح يتطلب Scalar UDF."
+  },
+  {
+    "id": "db-lab3-010",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "Why does SQL Server reject a Scalar UDF body that includes BEGIN TRANSACTION and COMMIT?",
+    "options": [
+      "Transactions are only allowed in Inline TVFs",
+      "UDFs cannot perform transaction management or side-effecting state changes",
+      "Scalar UDFs cannot contain BEGIN",
+      "COMMIT requires an OUTPUT parameter"
+    ],
+    "answer": 1,
+    "explanation": "UDFs cannot contain transaction statements (BEGIN TRAN, COMMIT, ROLLBACK) or modify permanent state. — لا يُسمح بإدارة المعاملات أو تعديل الحالة داخل الدوال."
+  },
+  {
+    "id": "db-lab4-001",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which key capability distinguishes a Stored Procedure from a User-Defined Function?",
+    "options": [
+      "Stored Procedures can modify persistent table state via INSERT/UPDATE/DELETE",
+      "Stored Procedures can be placed directly inside a SELECT column list",
+      "Functions can execute BEGIN TRANSACTION and ROLLBACK",
+      "Functions are invoked with EXEC"
+    ],
+    "answer": 0,
+    "explanation": "Stored Procedures can modify database state and manage transactions, whereas Functions are read-only. — الإجراءات المخزنة تعدّل حالة قاعدة البيانات وتدعم المعاملات عكس الدوال."
+  },
+  {
+    "id": "db-lab4-002",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What performance benefit occurs the first time a Stored Procedure is executed in SQL Server?",
+    "options": [
+      "Its output is permanently saved to disk",
+      "SQL Server compiles it and caches its execution plan for reuse",
+      "All triggers on the table are disabled",
+      "Indexes are automatically rebuilt"
+    ],
+    "answer": 1,
+    "explanation": "SQL Server compiles the procedure on first run and caches the execution plan in memory. — يحفظ SQL Server خطة التنفيذ (Execution Plan) عند أول تشغيل لتسريع الاستدعاءات التالية."
+  },
+  {
+    "id": "db-lab4-003",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A procedure defines @Total INT OUTPUT. Which EXEC statement correctly receives the output value into @Ans?",
+    "options": [
+      "EXEC dbo.usp_CountStudents @Ans;",
+      "EXEC dbo.usp_CountStudents @Total = @Ans OUTPUT;",
+      "SELECT dbo.usp_CountStudents(@Ans);",
+      "EXEC dbo.usp_CountStudents RETURN @Ans;"
+    ],
+    "answer": 1,
+    "explanation": "The OUTPUT keyword must appear in BOTH the procedure parameter definition and the EXEC call, or @Ans stays NULL. — يجب كتابة OUTPUT في التعريف وعند الاستدعاء بـ EXEC معًا."
+  },
+  {
+    "id": "db-lab4-004",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "How do you make a Stored Procedure input parameter optional so callers can omit it?",
+    "options": [
+      "Prefix the parameter with OPTIONAL",
+      "Assign a default value in the header, e.g. @Exchange VARCHAR(20) = 'NASDAQ'",
+      "Declare it inside BEGIN...END instead of the header",
+      "Wrap the parameter name in curly braces"
+    ],
+    "answer": 1,
+    "explanation": "Providing a default value with = lets callers omit that argument during EXEC. — تعيين قيمة افتراضية للمعامل يجعله اختياريًا عند الاستدعاء."
+  },
+  {
+    "id": "db-lab4-005",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What does SET NOCOUNT ON; inside a Stored Procedure or Trigger do?",
+    "options": [
+      "Disables COUNT(*) aggregate queries",
+      "Suppresses the '(N rows affected)' messages to reduce network traffic",
+      "Prevents any rows from being updated",
+      "Makes all parameters read-only"
+    ],
+    "answer": 1,
+    "explanation": "SET NOCOUNT ON suppresses row-count feedback messages, improving performance and cleaner client output. — يوقف رسائل عدد الصفوف المتأثرة لتحسين الأداء."
+  },
+  {
+    "id": "db-lab4-006",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Can a Stored Procedure be joined with a table in a FROM clause like SELECT * FROM table JOIN EXEC usp_MyProc?",
+    "options": [
+      "Yes, if it returns a single result set",
+      "Yes, if it uses SET NOCOUNT ON",
+      "No, Stored Procedures cannot be used in SELECT or FROM/JOIN",
+      "Only when it has no parameters"
+    ],
+    "answer": 2,
+    "explanation": "Unlike Table-Valued Functions, Stored Procedures cannot be invoked inside SELECT, FROM, or JOIN clauses. — لا يمكن استدعاء الإجراءات المخزنة داخل SELECT أو ربطها بـ JOIN."
+  },
+  {
+    "id": "db-lab4-007",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which command permanently deletes a Stored Procedure named uspProductList?",
+    "options": [
+      "DELETE PROCEDURE uspProductList;",
+      "REMOVE PROCEDURE uspProductList;",
+      "DROP PROCEDURE uspProductList;",
+      "TRUNCATE PROCEDURE uspProductList;"
+    ],
+    "answer": 2,
+    "explanation": "DROP PROCEDURE (or DROP PROC) permanently removes a stored procedure. — يُحذف الإجراء المخزن نهائيًا بأمر DROP PROCEDURE."
+  },
+  {
+    "id": "db-lab4-008",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In Lab 4, which statement modifies an existing Stored Procedure's code without dropping permissions?",
+    "options": [
+      "UPDATE PROCEDURE uspProductList AS ...",
+      "ALTER PROCEDURE uspProductList AS ...",
+      "CHANGE PROCEDURE uspProductList AS ...",
+      "REPLACE PROCEDURE uspProductList AS ..."
+    ],
+    "answer": 1,
+    "explanation": "ALTER PROCEDURE (or CREATE OR ALTER PROCEDURE) updates an existing stored procedure in place. — يُستخدم ALTER PROCEDURE لتعديل جسم الإجراء المخزن."
+  },
+  {
+    "id": "db-lab5-001",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "How does a SQL Server Trigger execute?",
+    "options": [
+      "Manually via EXEC trigger_name",
+      "Automatically in response to a DML, DDL, or Logon event",
+      "Inside a SELECT column expression",
+      "Only when invoked with input parameters"
+    ],
+    "answer": 1,
+    "explanation": "Triggers are special stored procedures that fire automatically on events; they cannot be called with EXEC or take parameters. — يعمل الـ Trigger تلقائيًا عند وقوع الحدث ولا يُستدعى بـ EXEC ولا يقبل معاملات."
+  },
+  {
+    "id": "db-lab5-002",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What are the three categories of triggers in SQL Server?",
+    "options": [
+      "Scalar, Inline, Multi-Statement",
+      "DML, DDL, Logon",
+      "Before, During, After",
+      "Local, Global, Clustered"
+    ],
+    "answer": 1,
+    "explanation": "SQL Server provides DML triggers, DDL triggers, and Logon triggers. — تصنيفات المشغلات الثلاثة هي: DML و DDL و Logon."
+  },
+  {
+    "id": "db-lab5-003",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which trigger timing works on BOTH tables and Views (whereas AFTER/FOR works on tables only)?",
+    "options": [
+      "AFTER trigger",
+      "FOR trigger",
+      "INSTEAD OF trigger",
+      "LOGON trigger"
+    ],
+    "answer": 2,
+    "explanation": "AFTER (equivalent to FOR) is allowed only on tables; Views require INSTEAD OF triggers. — مشغلات AFTER/FOR للجداول فقط، بينما INSTEAD OF يعمل على الجداول والـ Views."
+  },
+  {
+    "id": "db-lab5-004",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When an UPDATE statement runs on a table with a DML trigger, what is inside the inserted and deleted magic tables?",
+    "options": [
+      "Only inserted is populated; deleted is empty",
+      "Only deleted is populated; inserted is empty",
+      "deleted holds the old row values and inserted holds the new row values",
+      "Both tables hold identical copies of the new values"
+    ],
+    "answer": 2,
+    "explanation": "During UPDATE, SQL Server populates BOTH magic tables: deleted has old values and inserted has new values. — أثناء التعديل (UPDATE) يمتلئ الجدولان معًا: القديم في deleted والجديد في inserted."
+  },
+  {
+    "id": "db-lab5-005",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which condition inside a DML trigger checks whether the Salary column was modified by an INSERT or UPDATE?",
+    "options": [
+      "IF (CHANGED(Salary))",
+      "IF (UPDATE(Salary))",
+      "IF (MODIFIED('Salary'))",
+      "IF (DIRTY(Salary))"
+    ],
+    "answer": 1,
+    "explanation": "IF (UPDATE(column_name)) returns true when that column was targeted by INSERT or UPDATE. — تفحص الدالة IF UPDATE(col) ما إذا كان العمود مستهدفًا بالتعديل."
+  },
+  {
+    "id": "db-lab5-006",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In Lab 5, how does an AFTER DELETE trigger block deleting more than 5 books at once?",
+    "options": [
+      "Check COUNT(*) FROM deleted > 5, then call RAISERROR and ROLLBACK TRANSACTION",
+      "Check COUNT(*) FROM inserted > 5, then call COMMIT",
+      "Use DISABLE TRIGGER inside the trigger",
+      "Return 0 from the trigger"
+    ],
+    "answer": 0,
+    "explanation": "Counting rows in deleted detects bulk deletes, and RAISERROR(..., 16, 1) + ROLLBACK TRANSACTION aborts them. — نفحص COUNT(*) FROM deleted ونلغي العملية بـ RAISERROR ثم ROLLBACK TRANSACTION."
+  },
+  {
+    "id": "db-lab5-007",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the correct ON clause for a DDL Trigger that prevents ALTER_TABLE in the current database?",
+    "options": [
+      "ON ALL TABLES FOR ALTER_TABLE",
+      "ON DATABASE FOR ALTER_TABLE",
+      "ON TABLE FOR ALTER",
+      "ON SCHEMA FOR ALTER_TABLE"
+    ],
+    "answer": 1,
+    "explanation": "DDL triggers are scoped ON DATABASE or ON SERVER rather than on a specific table. — مشغلات DDL تُكتب على نطاق ON DATABASE أو ON SERVER."
+  },
+  {
+    "id": "db-lab5-008",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which command temporarily disables trigger trig_emp_update on table Employee without deleting it?",
+    "options": [
+      "DROP TRIGGER trig_emp_update;",
+      "DISABLE TRIGGER trig_emp_update;",
+      "ALTER TABLE Employee DISABLE TRIGGER trig_emp_update;",
+      "SET TRIGGER trig_emp_update = OFF;"
+    ],
+    "answer": 2,
+    "explanation": "DML triggers are disabled and re-enabled via ALTER TABLE table_name {DISABLE | ENABLE} TRIGGER trigger_name. — لتعطيل مشغل جدول نستخدم ALTER TABLE ... DISABLE TRIGGER."
+  },
+  {
+    "id": "db-lab5-009",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What happens to DML triggers attached to a table if that table is dropped with DROP TABLE?",
+    "options": [
+      "They remain active in the database",
+      "They are dropped automatically along with the table",
+      "They are moved to sys.triggers as DDL triggers",
+      "DROP TABLE always fails until triggers are manually dropped"
+    ],
+    "answer": 1,
+    "explanation": "Triggers are automatically dropped whenever their associated parent table is dropped. — يُحذف المشغل تلقائيًا عند حذف الجدول المرتبط به."
+  },
+  {
+    "id": "db-lab5-010",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which statement accurately describes calling Stored Procedures from Triggers?",
+    "options": [
+      "A Trigger can call a Stored Procedure using EXEC, but a Stored Procedure cannot directly call a Trigger",
+      "Both can directly call each other with EXEC",
+      "Triggers can only call Scalar UDFs, never Stored Procedures",
+      "Only DDL triggers can call Stored Procedures"
+    ],
+    "answer": 0,
+    "explanation": "A trigger can delegate modular work (e.g. auditing) to a stored procedure via EXEC, not vice versa. — يمكن للـ Trigger استدعاء Stored Procedure عبر EXEC، وليس العكس."
+  },
+  {
+    "id": "db-lab5-011",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "Why must Logon Triggers (ON ALL SERVER FOR LOGON) be tested with extreme caution?",
+    "options": [
+      "They automatically delete rows from deleted",
+      "A buggy or unconditional ROLLBACK in a Logon Trigger can lock every user out of SQL Server",
+      "They disable all database indexes",
+      "They convert Auto-commit into Implicit mode"
+    ],
+    "answer": 1,
+    "explanation": "Because Logon triggers fire on every server login, an unconditional error or ROLLBACK locks out all logins. — أي خطأ أو ROLLBACK غير مشروط في Logon Trigger قد يمنع الجميع من تسجيل الدخول."
+  },
+  {
+    "id": "db-lab6-001",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 6,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What are the three securable scopes in SQL Server security?",
+    "options": [
+      "Table, Row, Column",
+      "Server, Database, Schema",
+      "Login, Password, Token",
+      "Local, Domain, Cloud"
+    ],
+    "answer": 1,
+    "explanation": "SQL Server security operates across Server (logins), Database (users/schemas), and Schema (tables/views/functions). — تنقسم مستويات الأمان الثلاثة إلى: Server و Database و Schema."
+  },
+  {
+    "id": "db-lab6-002",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 6,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which Fixed Server Role can perform ANY administrative task on the entire SQL Server instance?",
+    "options": [
+      "db_owner",
+      "securityadmin",
+      "Sysadmin",
+      "Dbcreator"
+    ],
+    "answer": 2,
+    "explanation": "Sysadmin has full administrative rights across the server; db_owner is scoped only to a single database. — دور Sysadmin يمنح صلاحية أي مهمة إدارية على مستوى الخادم بالكامل."
+  },
+  {
+    "id": "db-lab6-003",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 6,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which Fixed Server Role sets server/database permissions and passwords, as opposed to shutting down the server?",
+    "options": [
+      "securityadmin sets permissions/passwords; Serveradmin shuts down the server and edits server config",
+      "Serveradmin sets passwords; securityadmin shuts down the server",
+      "Setupadmin sets passwords; Diskadmin shuts down the server",
+      "Processadmin sets permissions; Bulkadmin edits server config"
+    ],
+    "answer": 0,
+    "explanation": "Manual Lab 6 p. 26: securityadmin manages permissions/passwords; Serveradmin shuts down the server and modifies server config. — دور securityadmin للصلاحيات وكلمات المرور، بينما Serveradmin لإيقاف الخادم وإعداداته."
+  },
+  {
+    "id": "db-lab6-004",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 6,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which Fixed Database Role is the default role that EVERY database user automatically belongs to?",
+    "options": [
+      "db_datareader",
+      "Public",
+      "db_accessadmin",
+      "db_owner"
+    ],
+    "answer": 1,
+    "explanation": "Public is the default role for all database users; granting TO public reaches every user in the database. — Public هو الدور الافتراضي لجميع مستخدمي قاعدة البيانات."
+  },
+  {
+    "id": "db-lab6-005",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 6,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which Fixed Database Role explicitly PREVENTS a user from making any modifications to user table data?",
+    "options": [
+      "db_datawriter",
+      "db_denydatareader",
+      "db_denydatawriter",
+      "db_ddladmin"
+    ],
+    "answer": 2,
+    "explanation": "db_denydatawriter blocks data modifications, whereas db_denydatareader blocks reading data. — يمنع db_denydatawriter أي تعديلات على البيانات."
+  },
+  {
+    "id": "db-lab6-006",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 6,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Between Windows Authentication (FROM WINDOWS) and SQL Server Authentication (WITH PASSWORD), which is the more secure option?",
+    "options": [
+      "SQL Server Authentication without password policy",
+      "Windows Authentication",
+      "Guest Authentication",
+      "Both are identical in all respects"
+    ],
+    "answer": 1,
+    "explanation": "Lab 6 p. 28 states Windows Authentication is the more secure option (and enforcing password policy is recommended for SQL Auth). — مصادقة Windows Authentication هي الخيار الأكثر أمانًا."
+  },
+  {
+    "id": "db-lab6-007",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 6,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the difference between a Server Login and a Database User in SQL Server?",
+    "options": [
+      "A Login authenticates connection to the server; a Database User maps to that Login for permissions inside a specific database",
+      "A Database User connects to the server; a Login controls column permissions",
+      "They are synonyms for the exact same object",
+      "A User does not require a Login to read tables in standard SQL Server databases"
+    ],
+    "answer": 0,
+    "explanation": "Without a mapped Login, a traditional Database User cannot access tables inside the database. — الـ Login للمصادقة على الخادم بينما الـ User لتحديد الصلاحيات داخل قاعدة البيانات."
+  },
+  {
+    "id": "db-lab6-008",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 6,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What happens if you run DROP SCHEMA Library_Resources; while the table Library_Resources.Books still exists?",
+    "options": [
+      "Both the schema and Books are deleted automatically",
+      "Books is moved to [dbo]",
+      "DROP SCHEMA fails because a non-empty schema cannot be dropped",
+      "Books becomes read-only"
+    ],
+    "answer": 2,
+    "explanation": "Lab 6 p. 29: if a schema contains objects, you cannot DROP it until its objects are dropped or transferred. — لا يمكن تنفيذ DROP SCHEMA ما دام المخطط يحتوي على أي كائن."
+  },
+  {
+    "id": "db-lab6-009",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 6,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which statement moves an existing table dbo.Books into the Library_Resources schema?",
+    "options": [
+      "MOVE TABLE dbo.Books TO Library_Resources;",
+      "ALTER SCHEMA Library_Resources TRANSFER dbo.Books;",
+      "CREATE SCHEMA Library_Resources MOVE dbo.Books;",
+      "UPDATE SCHEMA dbo.Books SET schema = 'Library_Resources';"
+    ],
+    "answer": 1,
+    "explanation": "ALTER SCHEMA <target> TRANSFER <source_schema>.<object>; moves objects between schemas. — يُنقل الجدول بين المخططات عبر ALTER SCHEMA ... TRANSFER."
+  },
+  {
+    "id": "db-lab6-010",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 6,
+    "lecture": null,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "Notice the parameter-order trap in Lab 6's legacy role procedures: which call correctly adds database user 'zewdu' to role 'db_accessadmin'?",
+    "options": [
+      "EXEC sp_addrolemember 'zewdu', 'db_accessadmin';",
+      "EXEC sp_addrolemember 'db_accessadmin', 'zewdu';",
+      "EXEC sp_addsrvrolemember 'db_accessadmin', 'zewdu';",
+      "EXEC sp_droprolemember 'zewdu', 'db_accessadmin';"
+    ],
+    "answer": 1,
+    "explanation": "sp_addrolemember takes (role, user), whereas sp_addsrvrolemember takes (login, server_role). Modern T-SQL uses ALTER ROLE [role] ADD MEMBER [user]. — يأخذ sp_addrolemember اسم الدور أولًا ثم المستخدم."
+  },
+  {
+    "id": "db-lab6-011",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 6,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which SQL statement allows user Ahmed to update ONLY the Salary column of the Employee table?",
+    "options": [
+      "GRANT UPDATE ON Employee.Salary TO Ahmed;",
+      "GRANT UPDATE (Salary) ON Employee TO Ahmed;",
+      "GRANT COLUMN Salary ON Employee TO Ahmed;",
+      "ALLOW UPDATE Salary ON Employee TO Ahmed;"
+    ],
+    "answer": 1,
+    "explanation": "Column-level privileges place the column list in parentheses immediately after the privilege name. — توضع الأعمدة بين قوسين بعد اسم الصلاحية مثل UPDATE (Salary)."
+  },
+  {
+    "id": "db-lab6-012",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 6,
+    "lecture": null,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "User u1 received DELETE permission WITH GRANT OPTION and passed it to u2. Which REVOKE syntax removes it from BOTH u1 and u2?",
+    "options": [
+      "REVOKE DELETE ON employee FROM u1 CASCADE;",
+      "REVOKE GRANT OPTION FOR DELETE ON employee FROM u1 CASCADE;",
+      "DENY DELETE ON employee TO u1 CASCADE;",
+      "REVOKE DELETE ON employee TO u1;"
+    ],
+    "answer": 1,
+    "explanation": "Manual Lab 6 p. 31: whenever CASCADE is used with REVOKE, you MUST include GRANT OPTION FOR. — يتطلب استخدام CASCADE مع REVOKE كتابة GRANT OPTION FOR معه."
+  },
+  {
+    "id": "db-lab6-013",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 6,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "User Ali is a member of Role Librarian (which has SELECT and DELETE on Books). The DBA executes DENY DELETE ON Books TO Ali;. What happens when Ali tries to delete from Books?",
+    "options": [
+      "The delete succeeds because of the Role",
+      "The delete is blocked because DENY overrides any GRANT inherited from a Role",
+      "The delete succeeds unless REVOKE is run on Librarian",
+      "SQL Server throws a compile error during DENY"
+    ],
+    "answer": 1,
+    "explanation": "DENY explicitly blocks a permission and overrides any direct GRANT or inherited Role membership, unlike REVOKE. — يتغلب DENY على أي صلاحية موروثة من Role بعكس REVOKE."
+  },
+  {
+    "id": "db-lab6-014",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 6,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which two system catalog views list server-level logins and database-level users/roles respectively?",
+    "options": [
+      "sys.server_principals and sys.database_principals",
+      "sys.logins_all and sys.users_all",
+      "INFORMATION_SCHEMA.LOGINS and INFORMATION_SCHEMA.ROLES",
+      "dbo.sysaccounts and dbo.sysusers"
+    ],
+    "answer": 0,
+    "explanation": "Query sys.server_principals for server accounts and sys.database_principals for database users/roles. — تُستعلم الحسابات من sys.server_principals و sys.database_principals."
+  },
+  {
+    "id": "db-lab7-001",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 7,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In SQL Server transaction processing, what are the ONLY two outcomes of a transaction?",
+    "options": [
+      "Commit or Pause",
+      "Success (Commit) or Failure (Rollback)",
+      "Implicit or Auto-commit",
+      "Read Committed or Snapshot"
+    ],
+    "answer": 1,
+    "explanation": "A transaction is an atomic unit of work: either all tasks complete (Commit) or any failure rolls back the entire unit. — للمعاملة نتيجتان فقط: النجاح الكامل (Commit) أو الفشل الكامل (Rollback)."
+  },
+  {
+    "id": "db-lab7-002",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 7,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is the difference between COMMIT and ROLLBACK in an explicit transaction?",
+    "options": [
+      "COMMIT starts a transaction; ROLLBACK ends it successfully",
+      "COMMIT saves all changes permanently; ROLLBACK undoes all uncommitted changes",
+      "ROLLBACK saves changes to the log permanently; COMMIT deletes them",
+      "Both undo all changes"
+    ],
+    "answer": 1,
+    "explanation": "COMMIT permanently persists the transaction's modifications, whereas ROLLBACK aborts and undoes them. — يحفظ COMMIT التغييرات نهائيًا، بينما يلغيها ROLLBACK."
+  },
+  {
+    "id": "db-lab7-003",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 7,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which transaction management mode is SQL Server's default behavior?",
+    "options": [
+      "Explicit mode",
+      "Implicit mode",
+      "Auto-commit mode",
+      "Serializable mode"
+    ],
+    "answer": 2,
+    "explanation": "In Auto-commit mode (the default), every standalone T-SQL statement commits or rolls back upon completion. — الوضع الافتراضي في SQL Server هو Auto-commit."
+  },
+  {
+    "id": "db-lab7-004",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 7,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "After running SET IMPLICIT_TRANSACTIONS ON;, how does a transaction start and end?",
+    "options": [
+      "The programmer writes BEGIN TRAN and SQL Server auto-commits",
+      "SQL Server auto-starts a transaction on DML (INSERT/UPDATE/DELETE), and the programmer must manually run COMMIT or ROLLBACK",
+      "Both BEGIN and COMMIT are completely automatic",
+      "Only SELECT statements start a transaction"
+    ],
+    "answer": 1,
+    "explanation": "In Implicit mode, SQL Server marks the begin automatically on DML, while the programmer marks COMMIT/ROLLBACK. — في النمط الضمني يبدأ النظام المعاملة تلقائيًا وعلى المبرمج إغلاقها بـ COMMIT أو ROLLBACK."
+  },
+  {
+    "id": "db-lab7-005",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 7,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which command restores a connection from Implicit transaction mode back to Auto-commit mode?",
+    "options": [
+      "SET IMPLICIT_TRANSACTIONS OFF;",
+      "SET AUTO_COMMIT ON;",
+      "RESET TRANSACTION MODE;",
+      "END IMPLICIT;"
+    ],
+    "answer": 0,
+    "explanation": "Lab 7 p. 35: when set OFF, SET IMPLICIT_TRANSACTIONS returns the connection to auto-commit mode. — يعيد أمر SET IMPLICIT_TRANSACTIONS OFF الاتصال إلى الوضع الافتراضي."
+  },
+  {
+    "id": "db-lab7-006",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 7,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When passing a @tran_name_variable to BEGIN TRANSACTION @tran_name_variable, which data types are allowed?",
+    "options": [
+      "INT or SMALLINT",
+      "char, varchar, nchar, or nvarchar",
+      "DECIMAL or FLOAT",
+      "UNIQUEIDENTIFIER only"
+    ],
+    "answer": 1,
+    "explanation": "Lab 7 p. 36: @tran_name_variable must be declared with a char, varchar, nchar, or nvarchar data type. — يجب أن يكون متغير اسم المعاملة من نوع char أو varchar أو nchar أو nvarchar."
+  },
+  {
+    "id": "db-lab7-007",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 7,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In nested BEGIN...COMMIT or BEGIN...ROLLBACK blocks, which pair should receive a transaction name?",
+    "options": [
+      "Every nested pair must have a unique name",
+      "Only the outermost BEGIN...COMMIT / ROLLBACK pair",
+      "Only the innermost pair",
+      "Transaction names are forbidden whenever nesting occurs"
+    ],
+    "answer": 1,
+    "explanation": "Lab 7 p. 36: use transaction names only on the outermost pair of nested BEGIN...COMMIT or BEGIN...ROLLBACK statements. — تُسمى المعاملة في الزوج الخارجي فقط عند التداخل."
+  },
+  {
+    "id": "db-lab7-008",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 7,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What rule applies when you include WITH MARK ['description'] in a BEGIN TRANSACTION statement?",
+    "options": [
+      "A transaction_name must be specified, and it writes a recovery mark to the transaction log",
+      "The transaction cannot be rolled back",
+      "Implicit transactions must be ON",
+      "Only READ UNCOMMITTED isolation is allowed"
+    ],
+    "answer": 0,
+    "explanation": "WITH MARK places a named mark in the transaction log for log restore and requires a transaction_name. — يتطلب WITH MARK وجود اسم للمعاملة ويضع علامة استعادة في السجل."
+  },
+  {
+    "id": "db-lab7-009",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 7,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which concurrency anomaly occurs when Transaction A reads data modified by Transaction B before Transaction B commits (and B might later roll back)?",
+    "options": [
+      "Phantom Read",
+      "Non-repeatable Read",
+      "Dirty Read",
+      "Deadlock"
+    ],
+    "answer": 2,
+    "explanation": "Reading uncommitted changes written by another transaction is a Dirty Read. — قراءة بيانات لم تُعتمد بـ COMMIT بعد هي Dirty Read."
+  },
+  {
+    "id": "db-lab7-010",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 7,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How does a Non-repeatable Read differ from a Phantom Read?",
+    "options": [
+      "Non-repeatable Read occurs when an existing row's value changes between two reads; Phantom Read occurs when new/deleted rows appear or disappear in a queried range",
+      "Phantom Read only happens on single-row primary key lookups",
+      "Non-repeatable Read happens only after ROLLBACK",
+      "There is no difference"
+    ],
+    "answer": 0,
+    "explanation": "Non-repeatable Read = existing row modified (UPDATE) between reads; Phantom Read = rows inserted/deleted in a queried range. — الأولى تعديل صف موجود بين قراءتين، والثانية إدراج أو حذف صفوف ضمن نطاق."
+  },
+  {
+    "id": "db-lab7-011",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 7,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is SQL Server's default transaction isolation level?",
+    "options": [
+      "READ UNCOMMITTED",
+      "READ COMMITTED",
+      "REPEATABLE READ",
+      "SERIALIZABLE"
+    ],
+    "answer": 1,
+    "explanation": "Lab 7 p. 37: The Read Committed Isolation Model is SQL Server's default behavior (prevents Dirty Reads only). — المستوى الافتراضي في SQL Server هو READ COMMITTED."
+  },
+  {
+    "id": "db-lab7-012",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 7,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which isolation level stops Dirty Reads AND Non-repeatable Reads, yet still permits Phantom Reads?",
+    "options": [
+      "READ UNCOMMITTED",
+      "READ COMMITTED",
+      "REPEATABLE READ",
+      "SERIALIZABLE"
+    ],
+    "answer": 2,
+    "explanation": "REPEATABLE READ blocks writes to read rows until completion (preventing Dirty and Non-repeatable Reads) but not new range inserts. — يمنع REPEATABLE READ القراءة القذرة وغير القابلة للتكرار ولا يمنع Phantom Reads."
+  },
+  {
+    "id": "db-lab7-013",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 7,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How do SERIALIZABLE and SNAPSHOT isolation levels both prevent all three concurrency problems?",
+    "options": [
+      "SERIALIZABLE uses range locks; SNAPSHOT gives each transaction a consistent point-in-time snapshot of data",
+      "Both disable all locks completely",
+      "SERIALIZABLE uses snapshots; SNAPSHOT disables transactions",
+      "Both allow Dirty Reads under high load"
+    ],
+    "answer": 0,
+    "explanation": "SERIALIZABLE uses range locks to block range inserts/deletes; SNAPSHOT provides each transaction a consistent snapshot. — يستخدم SERIALIZABLE أقفال النطاق بينما يعتمد SNAPSHOT على لقطة متسقة للبيانات."
+  },
+  {
+    "id": "db-lab7-014",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 7,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the Lab 7 changeval procedure, what does @@ERROR evaluate to if the previous UPDATE statement succeeded without error?",
+    "options": [
+      "-1",
+      "0",
+      "1",
+      "NULL"
+    ],
+    "answer": 1,
+    "explanation": "@@ERROR is 0 when the preceding T-SQL statement succeeds and non-zero when an error occurs (and resets after each statement). — تساوي قيمة @@ERROR صفرًا عند نجاح الجملة السابقة وتخالف الصفر عند الخطأ."
+  },
+  {
+    "id": "db-lab3-011",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why must you place a GO batch separator between CREATE OR ALTER FUNCTION and SELECT dbo.fn_GetMovieNetProfit(1); in SSMS?",
+    "options": [
+      "CREATE FUNCTION must be the first/only statement in its batch before calling it",
+      "GO converts the scalar function into a stored procedure",
+      "Without GO, SELECT automatically deletes the function",
+      "GO is required to commit transactions inside functions"
+    ],
+    "answer": 0,
+    "explanation": "SQL Server requires CREATE/ALTER FUNCTION to be the only statement in its batch, so put GO before your test SELECT. — يجب وضع GO لفصل إنشاء الدالة عن استدعائها."
+  },
+  {
+    "id": "db-lab3-012",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What happens if you run CREATE FUNCTION dbo.fn_NetProfit ... a second time in SSMS without OR ALTER or DROP first?",
+    "options": [
+      "SQL Server silently overwrites the old function",
+      "SQL Server fails with 'There is already an object named ... in the database'",
+      "It creates a second overloaded copy of the function",
+      "It converts the function into an Inline TVF"
+    ],
+    "answer": 1,
+    "explanation": "Use CREATE OR ALTER FUNCTION (or DROP first) during the exam so edits and re-runs never fail on existing names. — استخدم CREATE OR ALTER FUNCTION لتجنب خطأ وجود الكائن مسبقًا."
+  },
+  {
+    "id": "db-lab3-013",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a Movie Net Profit scalar UDF, why is ISNULL(Revenue, 0) - ISNULL(Budget, 0) safer than Revenue - Budget?",
+    "options": [
+      "Because arithmetic with NULL in SQL Server evaluates to NULL",
+      "Because ISNULL converts decimals into integers",
+      "Because minus (-) requires three arguments",
+      "Because Revenue - Budget is illegal inside scalar UDFs"
+    ],
+    "answer": 0,
+    "explanation": "If either Revenue or Budget is NULL, plain subtraction returns NULL unless wrapped in ISNULL(..., 0). — أي عملية حسابية مع NULL تعطي NULL ولذلك نستخدم ISNULL."
+  },
+  {
+    "id": "db-lab3-014",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What error occurs in SSMS if you run SELECT fn_GetMovieNetProfit(1); without the dbo. schema prefix?",
+    "options": [
+      "'fn_GetMovieNetProfit' is not a recognized built-in function name",
+      "Divide by zero error",
+      "Cannot insert NULL into column",
+      "Implicit conversion from int to table is not allowed"
+    ],
+    "answer": 0,
+    "explanation": "SQL Server treats an unprefixed scalar call as a built-in function and rejects it; always write dbo.fn_Name(...). — استدعاء Scalar UDF بدون dbo. يعطي خطأ أنه ليس دالة مدمجة معروفة."
+  },
+  {
+    "id": "db-lab4-009",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A Stored Procedure defines @Profit DECIMAL(12,2) OUTPUT, and you call EXEC dbo.usp_MovieProfit 1, @OutVal; (forgetting OUTPUT on EXEC). What happens?",
+    "options": [
+      "@OutVal receives the profit normally",
+      "@OutVal remains NULL (its value before EXEC)",
+      "SQL Server throws a compile-time syntax error",
+      "The procedure executes twice"
+    ],
+    "answer": 1,
+    "explanation": "Omitting OUTPUT on the EXEC call silently passes @OutVal by value only, leaving it unchanged (NULL). — نسيان OUTPUT عند الاستدعاء يترك المتغير NULL."
+  },
+  {
+    "id": "db-lab4-010",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why must the Lab 4 task 'increment Pocket_Money by 50% for students with GPA > 3.75' be implemented as a Stored Procedure instead of a UDF?",
+    "options": [
+      "UDFs cannot use decimal numbers like 1.50",
+      "UDFs cannot execute UPDATE statements against permanent database tables",
+      "Stored Procedures cannot accept @StudentID parameters",
+      "UDFs cannot filter with WHERE GPA > 3.75"
+    ],
+    "answer": 1,
+    "explanation": "Modifying table rows with UPDATE is forbidden inside UDFs and requires a Stored Procedure. — تعديل الجداول بـ UPDATE غير مسموح في الدوال ويتطلب Stored Procedure."
+  },
+  {
+    "id": "db-lab4-011",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In a live SSMS practical exam, what two parts must you run so the TA sees your Stored Procedure works?",
+    "options": [
+      "CREATE OR ALTER PROCEDURE ... followed by GO and EXEC dbo.usp_Name ...",
+      "Only CREATE PROCEDURE ... without running EXEC",
+      "Only EXEC dbo.usp_Name ... without creating it",
+      "CREATE TRIGGER ... instead of EXEC"
+    ],
+    "answer": 0,
+    "explanation": "Student feedback emphasizes that you must both create the procedure AND invoke it via EXEC after GO so it runs cleanly. — يجب إنشاء الإجراء ثم استدعاؤه بـ EXEC بعد GO ليعرض الناتج."
+  },
+  {
+    "id": "db-lab5-012",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why does CREATE TRIGGER trg_Test ON dbo.vw_Active_Assets AFTER DELETE AS ... fail in SQL Server?",
+    "options": [
+      "Views only support INSTEAD OF triggers, never AFTER/FOR triggers",
+      "Triggers cannot use the DELETE event",
+      "Views require ON DATABASE instead of ON view_name",
+      "AFTER triggers require at least two parameters"
+    ],
+    "answer": 0,
+    "explanation": "SQL Server prohibits AFTER/FOR triggers on views; only INSTEAD OF triggers are valid on views. — الـ Views لا تقبل إلا مشغلات INSTEAD OF فقط."
+  },
+  {
+    "id": "db-lab5-013",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Inside an INSTEAD OF DELETE trigger that archives deleted rows into an Archive table, which magic table contains the rows targeted by the DELETE statement?",
+    "options": [
+      "inserted",
+      "deleted",
+      "archived",
+      "updated"
+    ],
+    "answer": 1,
+    "explanation": "Both AFTER DELETE and INSTEAD OF DELETE expose the targeted rows in the deleted magic table. — في الحذف يوضع الصف المستهدف داخل جدول deleted المؤقت."
+  },
+  {
+    "id": "db-lab5-014",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "How do you disable a DML table trigger vs. a DDL database trigger in SQL Server?",
+    "options": [
+      "ALTER TABLE T DISABLE TRIGGER trg_DML; vs. DISABLE TRIGGER trg_DDL ON DATABASE;",
+      "DISABLE TRIGGER trg_DML ON DATABASE; vs. ALTER TABLE T DISABLE TRIGGER trg_DDL;",
+      "DROP TRIGGER for DML; DISABLE TRIGGER for DDL",
+      "Both use SET TRIGGER OFF;"
+    ],
+    "answer": 0,
+    "explanation": "DML triggers use ALTER TABLE <table> DISABLE TRIGGER <name>, whereas DDL triggers use DISABLE TRIGGER <name> ON DATABASE. — مشغل الجدول يُعطل عبر ALTER TABLE، ومشغل القاعدة عبر ON DATABASE."
+  },
+  {
+    "id": "db-lab6-015",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 6,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "When a user runs SELECT * FROM Books; without specifying a schema prefix, which schema does SQL Server search?",
+    "options": [
+      "Always [sys]",
+      "The user's DEFAULT_SCHEMA (which defaults to [dbo])",
+      "[master]",
+      "Every schema in alphabetical order"
+    ],
+    "answer": 1,
+    "explanation": "SQL Server resolves unqualified object names inside the user's DEFAULT_SCHEMA ([dbo] by default). — يبحث SQL Server في DEFAULT_SCHEMA للمستخدم (وافتراضيًا dbo)."
+  },
+  {
+    "id": "db-lab6-016",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 6,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the Lab 6 Library exercise, how do you grant read access on Title and Year of Books to EVERY user (thousands of users) in one statement?",
+    "options": [
+      "Loop over sys.database_principals with WHILE",
+      "GRANT SELECT (Title, Year) ON Library_Resources.Book TO public;",
+      "GRANT CONTROL ON SERVER TO public;",
+      "CREATE USER public FOR ALL LOGINS;"
+    ],
+    "answer": 1,
+    "explanation": "Every database user belongs to the fixed database role public, so granting TO public covers all users at once. — منح الصلاحية لدور public يطبقها على جميع مستخدمي قاعدة البيانات دفعة واحدة."
+  },
+  {
+    "id": "db-lab6-017",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 6,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why is the double-colon :: scope qualifier required in GRANT CONTROL ON SCHEMA::Author TO Librarian;?",
+    "options": [
+      "SQL Server requires :: whenever a securable class (such as SCHEMA::) precedes the securable name",
+      "It indicates a cross-server query",
+      "It grants permission WITH GRANT OPTION automatically",
+      "It creates the schema if missing"
+    ],
+    "answer": 0,
+    "explanation": "Lab 6 p. 31 notes that when specifying class::securable (like SCHEMA::Author), the :: qualifier is required. — عند تحديد نوع الكائن مثل SCHEMA نستخدم :: قبل اسمه."
+  },
+  {
+    "id": "db-lab6-018",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 6,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which Fixed Database Role allows a user to execute DDL commands (CREATE, ALTER, DROP) inside a database, vs. archiving/backing up the database?",
+    "options": [
+      "db_ddladmin executes DDL; db_backupoperator archives/backs up the database",
+      "db_owner executes DDL; db_datareader backs up the database",
+      "Dbcreator executes DDL; Bulkadmin backs up the database",
+      "db_securityadmin executes DDL; db_accessadmin backs up the database"
+    ],
+    "answer": 0,
+    "explanation": "Lab 6 p. 26: db_ddladmin runs DDL commands in the database; db_backupoperator archives/backs up the database. — دور db_ddladmin لأوامر DDL و db_backupoperator للنسخ الاحتياطي."
+  },
+  {
+    "id": "db-lab6-019",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 6,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In Manual Session 6 (Oracle Database Security), which statements create a user and allow them to connect?",
+    "options": [
+      "CREATE USER student IDENTIFIED BY abc; and GRANT CREATE SESSION TO student;",
+      "CREATE LOGIN student WITH PASSWORD = 'abc'; and CREATE USER student;",
+      "ADD USER student PASSWORD 'abc'; and GRANT LOGIN TO student;",
+      "CREATE SCHEMA student IDENTIFIED BY abc;"
+    ],
+    "answer": 0,
+    "explanation": "Manual Session 6 p. 34 uses CREATE USER <name> IDENTIFIED BY <pass> and GRANT CREATE SESSION TO <name>. — في Oracle نستخدم IDENTIFIED BY و GRANT CREATE SESSION."
+  },
+  {
+    "id": "db-lab7-015",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 7,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which SQL Server isolation level offers essentially no isolation and leaves transactions vulnerable to ALL THREE concurrency anomalies (Dirty, Non-repeatable, and Phantom Reads)?",
+    "options": [
+      "READ COMMITTED",
+      "REPEATABLE READ",
+      "READ UNCOMMITTED",
+      "SNAPSHOT"
+    ],
+    "answer": 2,
+    "explanation": "Lab 7 p. 37: READ UNCOMMITTED permits Dirty Reads, Non-repeatable Reads, and Phantom Reads. — مستوى READ UNCOMMITTED لا يحمي من أي من مشاكل التزامن الثلاث."
+  },
+  {
+    "id": "db-lab7-016",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 7,
+    "lecture": null,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "Why is it risky to put two UPDATE statements in a row and check IF (@@ERROR <> 0) only once at the end?",
+    "options": [
+      "@@ERROR resets to 0 after every subsequent statement, so a failure in the first UPDATE can be masked if the second UPDATE succeeds",
+      "@@ERROR only works for INSERT statements",
+      "@@ERROR causes an automatic deadlock",
+      "@@ERROR locks the table in SERIALIZABLE mode"
+    ],
+    "answer": 0,
+    "explanation": "Because @@ERROR is overwritten after each statement, check or save @@ERROR immediately after each DML statement (or use TRY...CATCH). — قيمة @@ERROR تتجدد بعد كل جملة لذا يجب فحصها بعد كل أمر."
+  },
+  {
+    "id": "db-lab7-017",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 7,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a procedure with BEGIN TRANSACTION T1, why must COMMIT TRANSACTION T1 be placed inside an ELSE branch after IF (@@ERROR <> 0) ROLLBACK TRANSACTION T1?",
+    "options": [
+      "If COMMIT ran unconditionally after ROLLBACK without ELSE, SQL Server would throw an error because T1 was already rolled back",
+      "ELSE is required to start implicit transactions",
+      "COMMIT cannot run inside stored procedures without ELSE",
+      "Without ELSE, @@ERROR becomes NULL"
+    ],
+    "answer": 0,
+    "explanation": "Once ROLLBACK TRANSACTION T1 runs, there is no open transaction to COMMIT, so COMMIT must only run in the ELSE branch. — وضع COMMIT في ELSE يمنع تنفيذه بعد التراجع عن المعاملة."
+  },
+  {
+    "id": "db-lab7-018",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 7,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the purpose of SAVE TRANSACTION SavePointName inside an explicit T-SQL transaction?",
+    "options": [
+      "To permanently commit changes mid-transaction",
+      "To set a savepoint so part of the transaction can be rolled back without aborting earlier steps",
+      "To switch to Auto-commit mode",
+      "To lock all rows in the database"
+    ],
+    "answer": 1,
+    "explanation": "SAVE TRANSACTION creates a named savepoint inside a transaction for partial rollback via ROLLBACK TRANSACTION SavePointName. — يحدد SAVE TRANSACTION نقطة رجوع جزئية داخل المعاملة."
+  },
+  {
+    "id": "db-lab7-019",
+    "subjectId": "database-2",
+    "category": "lab",
+    "lab": 7,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Inside a BEGIN CATCH block, why should you check IF @@TRANCOUNT > 0 before executing ROLLBACK TRANSACTION?",
+    "options": [
+      "To avoid raising an error if no active transaction is open when CATCH is entered",
+      "Because @@TRANCOUNT returns the number of tables updated",
+      "Because ROLLBACK resets isolation level to READ UNCOMMITTED",
+      "To automatically commit open transactions"
+    ],
+    "answer": 0,
+    "explanation": "Calling ROLLBACK TRANSACTION when @@TRANCOUNT is 0 fails with an error, so always guard with IF @@TRANCOUNT > 0. — فحص @@TRANCOUNT > 0 يضمن وجود معاملة مفتوحة قبل التراجع."
   }
 ]

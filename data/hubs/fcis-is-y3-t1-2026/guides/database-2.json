@@ -4094,7 +4094,9 @@
       "shortLabel": "سكشن 1",
       "shortLabelEn": "Lab 01",
       "lectureNumbers": [],
-      "questionIdPrefixes": [],
+      "questionIdPrefixes": [
+        "db-lab1-"
+      ],
       "label": "Lab 01 — SQL Revision",
       "labelAr": "السكشن الأول: مراجعة SQL الشاملة (DDL و DML والقيود والاستعلامات)",
       "sources": [
@@ -4426,7 +4428,9 @@
       "shortLabel": "سكشن 2",
       "shortLabelEn": "Lab 02",
       "lectureNumbers": [],
-      "questionIdPrefixes": [],
+      "questionIdPrefixes": [
+        "db-lab2-"
+      ],
       "label": "Lab 02 — T-SQL Control Flow & Session Script",
       "labelAr": "السكشن الثاني: برمجة T-SQL (المتغيرات والشروط والحلقات و CASE) وتطبيق العملي",
       "sources": [
@@ -4746,7 +4750,9 @@
       "shortLabel": "سكشن 3",
       "shortLabelEn": "Lab 03",
       "lectureNumbers": [],
-      "questionIdPrefixes": [],
+      "questionIdPrefixes": [
+        "db-lab3-"
+      ],
       "label": "Lab 03 — User-Defined Functions (UDFs)",
       "labelAr": "السكشن الثالث: الدوال المعرّفة من المستخدم (User-Defined Functions)",
       "sources": [
@@ -5078,7 +5084,9 @@
       "shortLabel": "سكشن 4",
       "shortLabelEn": "Lab 04",
       "lectureNumbers": [],
-      "questionIdPrefixes": [],
+      "questionIdPrefixes": [
+        "db-lab4-"
+      ],
       "label": "Lab 04 — Stored Procedures",
       "labelAr": "السكشن الرابع: الإجراءات المخزنة (Stored Procedures)",
       "sources": [
@@ -5351,7 +5359,9 @@
       "shortLabel": "سكشن 5",
       "shortLabelEn": "Lab 05",
       "lectureNumbers": [],
-      "questionIdPrefixes": [],
+      "questionIdPrefixes": [
+        "db-lab5-"
+      ],
       "label": "Lab 05 — Triggers",
       "labelAr": "السكشن الخامس: المشغلات (Triggers — DML و DDL و Logon)",
       "sources": [
@@ -5676,7 +5686,9 @@
       "shortLabel": "سكشن 6",
       "shortLabelEn": "Lab 06",
       "lectureNumbers": [],
-      "questionIdPrefixes": [],
+      "questionIdPrefixes": [
+        "db-lab6-"
+      ],
       "label": "Lab 06 — Configuring Server & Database Security",
       "labelAr": "السكشن السادس: إعداد أمان الخادم وقاعدة البيانات (Logins و Users و Schemas و Roles والصلاحيات)",
       "sources": [
@@ -6226,7 +6238,9 @@
       "shortLabel": "سكشن 7",
       "shortLabelEn": "Lab 07",
       "lectureNumbers": [],
-      "questionIdPrefixes": [],
+      "questionIdPrefixes": [
+        "db-lab7-"
+      ],
       "label": "Lab 07 — Managing Transactions & Isolation Levels",
       "labelAr": "السكشن السابع: إدارة المعاملات ومستويات العزل (Transactions & Isolation Levels)",
       "sources": [

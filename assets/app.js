@@ -54,6 +54,7 @@ const state = {
   subjectTab: "lectures",
   feature: null,
   practiceSubject: null,
+  practiceScope: "lectures",
   scheduleAll: false,
   schedule: null,
   questions: null,
@@ -539,6 +540,7 @@ function buildQuestionIndex() {
         subjectId,
         subject,
         lecture: Number.isInteger(question.lecture) ? question.lecture : null,
+        lab: Number.isInteger(question.lab) && question.lab > 0 ? question.lab : null,
         hay: normalizeAr(
           [
             question.qAr,
@@ -632,16 +634,18 @@ function searchFileCard(entry, tokens) {
 }
 
 function searchQuestionCard(entry, tokens) {
-  const { question, subjectId, subject, lecture } = entry;
+  const { question, subjectId, subject, lecture, lab } = entry;
   const accent = subject?.accent || "#64748b";
   const subjectName = subject?.nameAr || subjectId;
   const primary = question.qAr || question.q || "";
   const secondary = question.qAr && question.q ? question.q : "";
   const badges = [];
-  if (lecture !== null) badges.push(`<span class="q-chip">محاضرة ${lecture}</span>`);
+  if (lab !== null) badges.push(`<span class="q-chip">سكشن ${lab}</span>`);
+  else if (lecture !== null) badges.push(`<span class="q-chip">محاضرة ${lecture}</span>`);
   if (question.difficulty) {
     badges.push(`<span class="q-chip">${esc(question.difficulty)}</span>`);
   }
+  const practiceHref = lab !== null ? `#practice/${esc(subjectId)}/labs` : `#practice/${esc(subjectId)}`;
   return `<article class="question-hit" style="--accent:${esc(accent)}">
     <div class="qh-head">
       <span class="qh-subject"><span class="dot" style="background:${esc(accent)}"></span>${esc(subjectName)}</span>
@@ -651,7 +655,7 @@ function searchQuestionCard(entry, tokens) {
     ${primary ? `<p class="qh-text">${highlightText(primary, tokens)}</p>` : ""}
     ${secondary ? `<p class="qh-text qh-secondary" dir="ltr">${highlightText(secondary, tokens)}</p>` : ""}
     <div class="qh-actions">
-      <a class="btn btn-sm btn-primary" href="#practice/${esc(subjectId)}">${ICONS.question}<span>افتح في الاختبار</span></a>
+      <a class="btn btn-sm btn-primary" href="${practiceHref}">${ICONS.question}<span>افتح في الاختبار</span></a>
     </div>
   </article>`;
 }
@@ -3793,6 +3797,7 @@ function renderPractice() {
     viewEl.innerHTML = examSubtabsHtml("practice");
     window.HubQuiz.renderPractice($("#quiz-mount", viewEl), {
       subjectId: state.practiceSubject || "all",
+      scope: state.practiceScope || "lectures",
     });
     if (pendingQuickPracticeSubject && window.HubQuiz.startQuickPractice) {
       const quickSubjectId = pendingQuickPracticeSubject;
@@ -5441,6 +5446,7 @@ function route() {
   if (parsed.subjectId === "practice") {
     state.feature = "practice";
     state.practiceSubject = parsed.sectionId || null;
+    state.practiceScope = parsed.fileId === "labs" ? "labs" : "lectures";
     window.HubQuiz?.reset();
     clearSearch();
     if (!modalEl.hidden) closePreview(false);

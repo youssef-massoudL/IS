@@ -118,6 +118,7 @@
     container: null,
     kind: null,
     subjectId: null,
+    scope: "lectures",
     screen: "builder",
     config: null,
     session: null,
@@ -150,13 +151,24 @@
   var DIFFICULTY_LABELS = { all: "كل المستويات", easy: "سهل", medium: "متوسط", hard: "صعب" };
   var MODE_LABELS = {
     practice: "تدريب حر (بدون وقت)",
-    timed: "محاكاة ميدترم (30 دقيقة)",
+    timed: "محاكاة امتحان (مؤقّت)",
   };
   var REVEAL_LABELS = {
     after: "بعد انتهاء الامتحان",
     instant: "فوراً بعد كل سؤال",
   };
   var COUNT_LABELS = { 10: "10", 20: "20", 30: "30", 50: "50", all: "الكل" };
+  var LAB_SHORT_LABELS = {
+    "database-2": {
+      1: "سكشن 1 · SQL",
+      2: "سكشن 2 · T-SQL",
+      3: "سكشن 3 · UDFs",
+      4: "سكشن 4 · Procedures",
+      5: "سكشن 5 · Triggers",
+      6: "سكشن 6 · Security",
+      7: "سكشن 7 · Transactions",
+    },
+  };
 
   function defaultConfig() {
     return {
@@ -166,6 +178,7 @@
       count: 20,
       shuffle: true,
       lectures: [],
+      labs: [],
       examsOnly: false,
     };
   }
@@ -245,11 +258,71 @@
     return list;
   }
 
+  function isLabQuestion(question) {
+    return Boolean(
+      question &&
+        (question.category === "lab" ||
+          (question.lab != null && Number.isInteger(Number(question.lab)) && Number(question.lab) > 0)),
+    );
+  }
+
+  function hasLabQuestions(subjectId) {
+    return Boolean(subjectId && subjectId !== "all" && bankFor(subjectId).some(isLabQuestion));
+  }
+
+  function unitBadgeLabel(item) {
+    var q = item && item.question ? item.question : item;
+    var lab = item && item.lab != null ? item.lab : q && q.lab;
+    if (lab != null && lab !== "" && Number.isInteger(Number(lab)) && Number(lab) > 0) {
+      return "سكشن " + Number(lab);
+    }
+    var lec = item && item.lecture != null ? item.lecture : q && q.lecture;
+    if (lec != null && lec !== "" && Number(lec) > 0) {
+      return "محاضرة " + Number(lec);
+    }
+    return "عام";
+  }
+
+  function unitKeyFor(item) {
+    var q = item && item.question ? item.question : item;
+    var lab = item && item.lab != null ? item.lab : q && q.lab;
+    if (lab != null && lab !== "" && Number.isInteger(Number(lab)) && Number(lab) > 0) {
+      return "lab-" + Number(lab);
+    }
+    var lec = item && item.lecture != null ? item.lecture : q && q.lecture;
+    if (lec != null && lec !== "" && Number(lec) > 0) {
+      return "lec-" + Number(lec);
+    }
+    return "general";
+  }
+
+  function unitHeadingFromKey(key) {
+    var s = String(key || "");
+    if (s.indexOf("lab-") === 0) return "سكشن " + s.slice(4);
+    if (s.indexOf("lec-") === 0) return "محاضرة " + s.slice(4);
+    if (s && s !== "null" && s !== "undefined" && s !== "general") return "محاضرة " + s;
+    return "عام";
+  }
+
   function lecturesFor(subjectId) {
     var source = subjectId === "all" ? allQuestions() : bankFor(subjectId);
     var values = {};
     source.forEach(function (question) {
-      if (question && question.lecture) values[question.lecture] = true;
+      if (!question || isLabQuestion(question)) return;
+      if (question.lecture) values[question.lecture] = true;
+    });
+    return Object.keys(values)
+      .map(Number)
+      .sort(function (a, b) {
+        return a - b;
+      });
+  }
+
+  function labsFor(subjectId) {
+    if (!subjectId || subjectId === "all") return [];
+    var values = {};
+    bankFor(subjectId).forEach(function (question) {
+      if (isLabQuestion(question)) values[Number(question.lab)] = true;
     });
     return Object.keys(values)
       .map(Number)
@@ -268,18 +341,29 @@
 
   function poolFor(subjectId, config) {
     var source = subjectId === "all" ? allQuestions() : bankFor(subjectId);
-    var lectures = Array.isArray(config.lectures) ? config.lectures : [];
+    var scope = (config && config.scope) || ui.scope || "lectures";
+    if (subjectId === "all" || !hasLabQuestions(subjectId)) scope = "lectures";
+    if (scope === "labs") {
+      var labs = Array.isArray(config && config.labs) ? config.labs : [];
+      return source.filter(function (question) {
+        if (!question || !question.id || !isLabQuestion(question)) return false;
+        if (labs.length && labs.indexOf(Number(question.lab)) === -1) return false;
+        if (config && config.difficulty !== "all" && question.difficulty !== config.difficulty) return false;
+        return true;
+      });
+    }
+    var lectures = Array.isArray(config && config.lectures) ? config.lectures : [];
     var matches = source.filter(function (question) {
-      if (!question || !question.id) return false;
+      if (!question || !question.id || isLabQuestion(question)) return false;
       if (lectures.length && lectures.indexOf(Number(question.lecture)) === -1) return false;
-      if (config.difficulty !== "all" && question.difficulty !== config.difficulty) return false;
-      if (config.examsOnly) {
+      if (config && config.difficulty !== "all" && question.difficulty !== config.difficulty) return false;
+      if (config && config.examsOnly) {
         var stat = questionExamStat(question.id);
         if (!stat || !(stat.examCount > 0)) return false;
       }
       return true;
     });
-    if (!config.examsOnly) return matches;
+    if (!config || !config.examsOnly) return matches;
     return matches.sort(function (a, b) {
       var aStat = questionExamStat(a.id) || {};
       var bStat = questionExamStat(b.id) || {};
@@ -302,8 +386,8 @@
     return result;
   }
 
-  function examKey(subjectId) {
-    return "hub:examState:" + subjectId;
+  function examKey(subjectId, scope) {
+    return scope === "labs" ? "hub:examState:" + subjectId + ":labs" : "hub:examState:" + subjectId;
   }
 
   function historySubjectName(subjectId) {
@@ -661,7 +745,9 @@
           lastAt: entry.lastAt || "",
           question: question,
           subjectId: entry.subjectId || question.subjectId,
-          lecture: entry.lecture || question.lecture,
+          lecture: entry.lecture != null ? entry.lecture : question.lecture,
+          lab: entry.lab != null ? entry.lab : question.lab || null,
+          unitKey: unitKeyFor({ question: question, lecture: entry.lecture, lab: entry.lab }),
         };
       })
       .filter(Boolean)
@@ -690,7 +776,9 @@
               : Number(entry.correctAnswer),
           examType: entry.examType || "اختبار",
           subjectId: entry.subjectId || question.subjectId,
-          lecture: entry.lecture || question.lecture,
+          lecture: entry.lecture != null ? entry.lecture : question.lecture,
+          lab: entry.lab != null ? entry.lab : question.lab || null,
+          unitKey: unitKeyFor({ question: question, lecture: entry.lecture, lab: entry.lab }),
           correctedAt: entry.correctedAt || "",
           lastWrongAt: entry.lastWrongAt || "",
           question: question,
@@ -722,6 +810,7 @@
       examType: examType,
       subjectId: question.subjectId,
       lecture: question.lecture,
+      lab: question.lab || null,
       firstAt: existing.firstAt || previousCorrected.lastWrongAt || now,
       lastAt: now,
     };
@@ -750,7 +839,8 @@
       correctAnswer: question.answer,
       examType: existing.examType || "اختبار",
       subjectId: existing.subjectId || question.subjectId,
-      lecture: existing.lecture || question.lecture,
+      lecture: existing.lecture != null ? existing.lecture : question.lecture,
+      lab: existing.lab != null ? existing.lab : question.lab || null,
       lastWrongAt: existing.lastAt || now,
       correctedAt: now,
     };
@@ -842,7 +932,7 @@
   function rerender() {
     if (!ui.container || !ui.container.isConnected) return;
     if (ui.kind === "mistakes") renderMistakes(ui.container, {});
-    else renderPractice(ui.container, { subjectId: ui.subjectId });
+    else renderPractice(ui.container, { subjectId: ui.subjectId, scope: ui.scope });
   }
 
   function setConfig(patch) {
@@ -915,15 +1005,137 @@
     );
   }
 
+  function labChips() {
+    var labs = labsFor(ui.subjectId);
+    if (!labs.length) return '<span class="muted">لا توجد سكاشن في هذا النطاق.</span>';
+    var selected = ui.config.labs || [];
+    var allOn = selected.length === 0;
+    var labels = LAB_SHORT_LABELS[ui.subjectId] || {};
+    return (
+      '<button type="button" class="qchip' +
+      (allOn ? " is-active" : "") +
+      '" data-quiz-action="labs-all">كل السكاشن</button>' +
+      labs
+        .map(function (lab) {
+          var on = selected.indexOf(Number(lab)) !== -1;
+          var text = labels[lab] || "سكشن " + lab;
+          return (
+            '<button type="button" class="qchip' +
+            (on ? " is-active" : "") +
+            '" data-quiz-action="lab" data-value="' +
+            lab +
+            '">' +
+            esc(text) +
+            "</button>"
+          );
+        })
+        .join("")
+    );
+  }
+
+  function practicalExamGuideHtml() {
+    return (
+      '<details class="quiz-custom-details quiz-practical-guide">' +
+      '<summary class="quiz-custom-summary">' +
+      '<span class="quiz-custom-title">دليل امتحان العملي + قوالب SSMS الجاهزة (12 درجة)</span>' +
+      '<span class="quiz-custom-meta">6 قوالب + جداول مقارنة</span>' +
+      '<span class="ci-summary-chevron" aria-hidden="true">▾</span>' +
+      "</summary>" +
+      '<div class="quiz-custom-body quiz-practical-body">' +
+      '<section class="quiz-panel">' +
+      "<h3>خطة الدرجات وقواعد النجاح في SSMS (من تجارب الطلاب)</h3>" +
+      '<ul class="quiz-practical-checklist">' +
+      "<li><strong>التقسيم (20 درجة):</strong> 4 أسئلة MCQ (بـ 8 درجات — تركّز على سكشن 6 و 7 + الدوال والـ Triggers) + سؤال عملي واحد على SSMS (بـ 12 درجة).</li>" +
+      "<li><strong>أهم شرط للـ 12 درجة:</strong> أنشئ الـ Function أو Stored Procedure أو Trigger <strong>واستدعه بعد <code>GO</code></strong> عشان يرن ويظهر ناتج قدام المعيد!</li>" +
+      "<li><strong>تجهيز الداتابيز:</strong> افتح Object Explorer وتأكد من اسم قاعدة البيانات المحملة على السيرفر، واكتب <code>USE [DBName]; GO</code> ثم <code>SELECT TOP (5) * FROM TableName;</code> لمعرفة أسماء الأعمدة بالضبط.</li>" +
+      "<li><strong>استخدم <code>CREATE OR ALTER</code>:</strong> حتى تقدر تعدل وتعيد التشغيل بلا خطأ وجود الكائن مسبقًا، ولا تنسَ بادئة <code>dbo.</code> عند استدعاء أي Scalar Function.</li>" +
+      "</ul>" +
+      "</section>" +
+      '<section class="quiz-panel">' +
+      "<h3>القوالب الـ 6 الجاهزة للتطبيق المباشر في SSMS</h3>" +
+      '<div class="quiz-code-grid">' +
+      '<div class="quiz-code-card"><strong>1. Scalar Function — صافي ربح الفيلم بـ ID (نموذج الامتحان الفعلي)</strong><pre class="quiz-code-block" dir="ltr"><code>CREATE OR ALTER FUNCTION dbo.fn_GetMovieNetProfit (@MovieID INT)\nRETURNS DECIMAL(14,2)\nAS\nBEGIN\n    DECLARE @NetProfit DECIMAL(14,2);\n    SELECT @NetProfit = ISNULL(Revenue, 0) - ISNULL(Budget, 0)\n    FROM dbo.Movies WHERE MovieID = @MovieID;\n    RETURN ISNULL(@NetProfit, 0);\nEND;\nGO\nSELECT dbo.fn_GetMovieNetProfit(1) AS MovieNetProfit;</code></pre></div>' +
+      '<div class="quiz-code-card"><strong>2. دوال الجداول (Inline TVF مقابل Multi-Statement TVF)</strong><pre class="quiz-code-block" dir="ltr"><code>-- Inline TVF (جملة SELECT واحدة بلا BEGIN/END)\nCREATE OR ALTER FUNCTION dbo.fn_AssetsByExchange (@Exch VARCHAR(20))\nRETURNS TABLE AS RETURN (\n    SELECT ticker_symbol, asset_name, current_market_price\n    FROM dbo.Asset WHERE exchange_code = @Exch\n);\nGO\nSELECT * FROM dbo.fn_AssetsByExchange(\'NASDAQ\');\n\n-- MSTVF (تعريف @Result TABLE وتنتهي بـ RETURN مجردة)\nCREATE OR ALTER FUNCTION dbo.fn_Students (@Type VARCHAR(10))\nRETURNS @Result TABLE (ID INT, FullName NVARCHAR(80))\nAS BEGIN\n    INSERT INTO @Result SELECT StudentID, FirstName + \' \' + LastName FROM Students;\n    RETURN;\nEND;\nGO\nSELECT * FROM dbo.fn_Students(\'Full\');</code></pre></div>' +
+      '<div class="quiz-code-card"><strong>3. Stored Procedure (OUTPUT + تحديث البيانات)</strong><pre class="quiz-code-block" dir="ltr"><code>CREATE OR ALTER PROCEDURE dbo.usp_GetBalanceOut\n    @ClientId INT, @Balance DECIMAL(12,2) OUTPUT\nAS BEGIN\n    SET NOCOUNT ON;\n    SELECT @Balance = total_balance FROM dbo.Client WHERE client_id = @ClientId;\nEND;\nGO\nDECLARE @Out DECIMAL(12,2);\nEXEC dbo.usp_GetBalanceOut @ClientId = 1, @Balance = @Out OUTPUT;\nSELECT @Out AS Result;\n\n-- تعديل بيانات (مثال زيادة 50% لـ GPA &gt; 3.75):\nUPDATE Students SET Pocket_Money = Pocket_Money * 1.50\nWHERE StudentID = @StudentID AND GPA &gt; 3.75;</code></pre></div>' +
+      '<div class="quiz-code-card"><strong>4. Transaction + @@ERROR داخل Procedure (التحويل البنكي)</strong><pre class="quiz-code-block" dir="ltr"><code>CREATE OR ALTER PROCEDURE dbo.usp_Transfer (@FromAcc INT, @ToAcc INT, @Amt DECIMAL(12,2))\nAS BEGIN\n    BEGIN TRANSACTION T1;\n    IF NOT EXISTS (SELECT 1 FROM Customers WHERE Accno = @FromAcc AND Balance &gt;= @Amt)\n    BEGIN RAISERROR(\'Insufficient funds\', 16, 1); ROLLBACK TRANSACTION T1; RETURN; END\n    UPDATE Customers SET Balance = Balance - @Amt WHERE Accno = @FromAcc;\n    IF (@@ERROR &lt;&gt; 0) BEGIN ROLLBACK TRANSACTION T1; RETURN; END\n    UPDATE Customers SET Balance = Balance + @Amt WHERE Accno = @ToAcc;\n    IF (@@ERROR &lt;&gt; 0) ROLLBACK TRANSACTION T1;\n    ELSE COMMIT TRANSACTION T1;\nEND;\nGO\nEXEC dbo.usp_Transfer 1, 2, 500;</code></pre></div>' +
+      '<div class="quiz-code-card"><strong>5. Triggers (AFTER UPDATE بجدولي inserted/deleted + INSTEAD OF على View)</strong><pre class="quiz-code-block" dir="ltr"><code>CREATE OR ALTER TRIGGER dbo.trg_GuardSalary ON dbo.Employee\nAFTER UPDATE AS BEGIN\n    IF UPDATE(Salary) AND EXISTS (SELECT 1 FROM inserted WHERE Salary &lt;= 0)\n    BEGIN RAISERROR(\'Invalid salary\', 16, 1); ROLLBACK TRANSACTION; END\nEND;\nGO\n-- على View نستخدم INSTEAD OF فقط (مثل الأرشفة بدل الحذف):\nCREATE OR ALTER TRIGGER dbo.trg_ArchiveDel ON dbo.vw_Active_Assets\nINSTEAD OF DELETE AS BEGIN\n    INSERT INTO dbo.Asset_Archive SELECT ticker_symbol, asset_name FROM deleted;\nEND;</code></pre></div>' +
+      '<div class="quiz-code-card"><strong>6. SQL Server Security (Logins, Users, Schemas, GRANT/REVOKE CASCADE/DENY)</strong><pre class="quiz-code-block" dir="ltr"><code>CREATE LOGIN [U1] WITH PASSWORD = \'Pass@123\', DEFAULT_DATABASE = [alpha];\nCREATE USER [U1] FOR LOGIN [U1] WITH DEFAULT_SCHEMA = [dbo];\nCREATE ROLE [Librarian];\nALTER ROLE [Librarian] ADD MEMBER [U1];\nALTER SCHEMA [Lib] TRANSFER [dbo].[Books];\nGRANT SELECT, UPDATE (Salary) ON dbo.Employee TO [Librarian] WITH GRANT OPTION;\nREVOKE GRANT OPTION FOR SELECT ON dbo.Employee FROM [Librarian] CASCADE;\nDENY DELETE ON dbo.Books TO [U1]; -- يتغلب على أي Role\nGRANT SELECT (Title, Year) ON dbo.Books TO public; -- لكل المستخدمين\nSELECT * FROM sys.server_principals; SELECT * FROM sys.database_principals;</code></pre></div>' +
+      "</div>" +
+      "</section>" +
+      '<section class="quiz-panel">' +
+      "<h3>مقارنة سريعة: Functions vs. Procedures vs. Triggers</h3>" +
+      '<div class="quiz-table-wrap"><table class="quiz-cheat-table">' +
+      "<thead><tr><th>الميزة</th><th>Function (UDF)</th><th>Stored Procedure</th><th>Trigger</th></tr></thead>" +
+      "<tbody>" +
+      "<tr><td>الاستدعاء</td><td>داخل <code>SELECT</code> / <code>FROM</code></td><td><code>EXEC proc_name</code></td><td>تلقائي عند الحدث (بلا <code>EXEC</code>)</td></tr>" +
+      "<tr><td>المعاملات</td><td>Input فقط</td><td>Input و <code>OUTPUT</code></td><td>لا يقبل معاملات</td></tr>" +
+      "<tr><td>تعديل الجداول / Transactions</td><td>ممنوع (Read-only)</td><td>مسموح</td><td>مسموح (و<code>ROLLBACK</code> يلغي الحدث)</td></tr>" +
+      "</tbody></table></div>" +
+      "</section>" +
+      '<section class="quiz-panel">' +
+      "<h3>مستويات العزل الـ 5 في SQL Server</h3>" +
+      '<div class="quiz-table-wrap"><table class="quiz-cheat-table">' +
+      "<thead><tr><th>المستوى</th><th>Dirty</th><th>Non-repeatable</th><th>Phantom</th><th>ملاحظة</th></tr></thead>" +
+      "<tbody>" +
+      "<tr><td><code>READ UNCOMMITTED</code></td><td>ممكن</td><td>ممكن</td><td>ممكن</td><td>أقل حماية</td></tr>" +
+      "<tr><td><code>READ COMMITTED</code> (الافتراضي)</td><td>ممنوع</td><td>ممكن</td><td>ممكن</td><td>السلوك الافتراضي</td></tr>" +
+      "<tr><td><code>REPEATABLE READ</code></td><td>ممنوع</td><td>ممنوع</td><td>ممكن</td><td>يحمي الصفوف المقروءة</td></tr>" +
+      "<tr><td><code>SERIALIZABLE</code></td><td>ممنوع</td><td>ممنوع</td><td>ممنوع</td><td>يستخدم Range Locks</td></tr>" +
+      "<tr><td><code>SNAPSHOT</code></td><td>ممنوع</td><td>ممنوع</td><td>ممنوع</td><td>نسخة لحظية للبيانات</td></tr>" +
+      "</tbody></table></div>" +
+      "</section>" +
+      "</div></details>"
+    );
+  }
+
   function builderCard() {
-    var pool = poolFor(ui.subjectId, ui.config);
-    var session = store.getJson(examKey(ui.subjectId), null);
+    if (ui.scope === "labs" && !hasLabQuestions(ui.subjectId)) ui.scope = "lectures";
+    var hasLabs = hasLabQuestions(ui.subjectId);
+    var isLabs = ui.scope === "labs";
+    var activeConfig = Object.assign({}, ui.config, { scope: ui.scope });
+    var pool = poolFor(ui.subjectId, activeConfig);
+    var session = store.getJson(examKey(ui.subjectId, ui.scope), null);
     var canResume = session && !session.finished && Array.isArray(session.ids) && session.ids.length;
-    var subjectName = ui.subjectId === "all" ? "كل المواد" : (subjectById(ui.subjectId) || {}).nameAr || "";
-    var totalForSubject = (ui.subjectId === "all" ? allQuestions() : bankFor(ui.subjectId)).length;
+    var subjectObj = subjectById(ui.subjectId);
+    var subjectName = ui.subjectId === "all" ? "كل المواد" : (subjectObj || {}).nameAr || "";
+    var subjectAccentColor = (subjectObj && subjectObj.accent) || "var(--palette-teal)";
+    var lecCount = poolFor(ui.subjectId, { difficulty: "all", lectures: [], examsOnly: false, scope: "lectures" }).length;
+    var labCount = hasLabs
+      ? poolFor(ui.subjectId, { difficulty: "all", labs: [], scope: "labs" }).length
+      : 0;
+    var totalForSubject = isLabs ? labCount : lecCount;
     var matchingMistakes = mistakeEntries().filter(function (entry) {
-      return ui.subjectId === "all" || entry.subjectId === ui.subjectId;
+      if (ui.subjectId !== "all" && entry.subjectId !== ui.subjectId) return false;
+      if (hasLabs) {
+        return isLabs ? isLabQuestion(entry.question) : !isLabQuestion(entry.question);
+      }
+      return true;
     }).length;
+    var scopeSwitcherHtml = hasLabs
+      ? '<section class="quiz-panel quiz-scope-panel" style="--accent:' +
+        esc(subjectAccentColor) +
+        '">' +
+        "<h3>نوع الاختبار</h3>" +
+        '<div class="guide-category-switch quiz-scope-switch" role="tablist" aria-label="اختر نوع الاختبار">' +
+        '<button type="button" role="tab" aria-selected="' +
+        (!isLabs ? "true" : "false") +
+        '" class="guide-category-btn' +
+        (!isLabs ? " is-active" : "") +
+        '" data-quiz-action="scope" data-value="lectures">' +
+        '<span>المحاضرات</span><span class="guide-category-count">' +
+        lecCount +
+        "</span></button>" +
+        '<button type="button" role="tab" aria-selected="' +
+        (isLabs ? "true" : "false") +
+        '" class="guide-category-btn' +
+        (isLabs ? " is-active" : "") +
+        '" data-quiz-action="scope" data-value="labs">' +
+        '<span>السكاشن والعملي (Labs)</span><span class="guide-category-count">' +
+        labCount +
+        "</span></button>" +
+        "</div>" +
+        "</section>"
+      : "";
     var presetsHtml =
       '<section class="quiz-panel quiz-presets-panel">' +
       "<h3>ابدأ بسرعة</h3>" +
@@ -932,14 +1144,28 @@
       (totalForSubject ? "" : " disabled") +
       ">" +
       '<span class="quiz-preset-icon" aria-hidden="true">' + ICONS.play + "</span>" +
-      '<span class="quiz-preset-text"><strong>تدريب سريع</strong><span>10 أسئلة · تصحيح فوري</span></span>' +
+      '<span class="quiz-preset-text"><strong>' +
+      (isLabs ? "تدريب عملي سريع" : "تدريب سريع") +
+      "</strong><span>10 أسئلة · تصحيح فوري</span></span>" +
       "</button>" +
       '<button type="button" class="quiz-preset-btn" data-quiz-action="preset-midterm"' +
       (totalForSubject ? "" : " disabled") +
       ">" +
       '<span class="quiz-preset-icon" aria-hidden="true">' + ICONS.clock + "</span>" +
-      '<span class="quiz-preset-text"><strong>محاكاة امتحان</strong><span>30 سؤال · 30 دقيقة</span></span>' +
+      '<span class="quiz-preset-text"><strong>' +
+      (isLabs ? "محاكاة امتحان العملي" : "محاكاة امتحان") +
+      "</strong><span>" +
+      (isLabs ? "20 سؤال · 20 دقيقة" : "30 سؤال · 30 دقيقة") +
+      "</span></span>" +
       "</button>" +
+      (isLabs && ui.subjectId === "database-2"
+        ? '<button type="button" class="quiz-preset-btn" data-quiz-action="preset-labs-hot"' +
+          (totalForSubject ? "" : " disabled") +
+          ">" +
+          '<span class="quiz-preset-icon" aria-hidden="true">' + ICONS.bolt + "</span>" +
+          '<span class="quiz-preset-text"><strong>تركيز امتحان العملي (سكشن 6 و 7 + الدوال والـ Triggers)</strong><span>15 سؤال · تصحيح فوري</span></span>' +
+          "</button>"
+        : "") +
       (matchingMistakes > 0
         ? '<button type="button" class="quiz-preset-btn is-mistakes" data-quiz-action="preset-mistakes">' +
           '<span class="quiz-preset-icon" aria-hidden="true">' + ICONS.bolt + "</span>" +
@@ -959,9 +1185,34 @@
       subjectChips() +
       "</div>" +
       "</section>";
+    var scopeFilterSection = isLabs
+      ? '<section class="quiz-panel">' +
+        "<h3>1. نطاق السكاشن (Labs)</h3>" +
+        '<div class="qchips">' +
+        labChips() +
+        "</div>" +
+        "</section>"
+      : '<section class="quiz-panel">' +
+        "<h3>1. نطاق المحاضرات</h3>" +
+        '<div class="qchips">' +
+        lectureChips() +
+        "</div>" +
+        "</section>" +
+        '<section class="quiz-panel">' +
+        "<h3>نطاق المصادر</h3>" +
+        '<div class="qchips">' +
+        '<button type="button" class="qchip' +
+        (!ui.config.examsOnly ? " is-active" : "") +
+        '" data-quiz-action="exams-only" data-value="all">كل الأسئلة</button>' +
+        '<button type="button" class="qchip is-exam-filter' +
+        (ui.config.examsOnly ? " is-active" : "") +
+        '" data-quiz-action="exams-only" data-value="exams">' +
+        "أسئلة الامتحانات السابقة فقط</button>" +
+        "</div></section>";
     return (
       '<div class="quiz-builder">' +
       subjectRail +
+      scopeSwitcherHtml +
       presetsHtml +
       '<details class="quiz-custom-details" data-quiz-custom-details' +
       (ui.customOpen ? " open" : "") +
@@ -974,23 +1225,7 @@
       '<span class="ci-summary-chevron" aria-hidden="true">▾</span>' +
       "</summary>" +
       '<div class="quiz-custom-body">' +
-      '<section class="quiz-panel">' +
-      "<h3>1. نطاق المحاضرات</h3>" +
-      '<div class="qchips">' +
-      lectureChips() +
-      "</div>" +
-      "</section>" +
-      '<section class="quiz-panel">' +
-      "<h3>نطاق المصادر</h3>" +
-      '<div class="qchips">' +
-      '<button type="button" class="qchip' +
-      (!ui.config.examsOnly ? " is-active" : "") +
-      '" data-quiz-action="exams-only" data-value="all">كل الأسئلة</button>' +
-      '<button type="button" class="qchip is-exam-filter' +
-      (ui.config.examsOnly ? " is-active" : "") +
-      '" data-quiz-action="exams-only" data-value="exams">' +
-      "أسئلة الامتحانات السابقة فقط</button>" +
-      "</div></section>" +
+      scopeFilterSection +
       '<section class="quiz-panel quiz-two-col">' +
       "<div><h3>2. مستوى الصعوبة</h3><div class=\"qchips\">" +
       configChips(
@@ -1015,7 +1250,13 @@
       "<div><h3>4. نمط الاختبار</h3><div class=\"qchips\">" +
       configChips(
         Object.keys(MODE_LABELS).map(function (value) {
-          return { value: value, label: MODE_LABELS[value] };
+          var label =
+            value === "timed"
+              ? isLabs
+                ? "محاكاة العملي (20 دقيقة)"
+                : "محاكاة ميدترم (30 دقيقة)"
+              : MODE_LABELS[value];
+          return { value: value, label: label };
         }),
         ui.config.mode,
         "mode",
@@ -1040,10 +1281,12 @@
       "><span>خلط الأسئلة عشوائيًا</span></label>" +
       "</div>" +
       "</div></details>" +
+      (isLabs && ui.subjectId === "database-2" ? practicalExamGuideHtml() : "") +
       '<div class="quiz-summary">' +
       "<div><strong>" +
       pool.length +
-      "</strong><span>سؤال متاح في " +
+      "</strong><span>" +
+      (isLabs ? "سؤال متاح في سكاشن " : "سؤال متاح في ") +
       esc(subjectName) +
       "</span></div>" +
       "<div>" +
@@ -1054,7 +1297,7 @@
       "<span>ابدأ الآن</span></button>" +
       "</div>" +
       "</div>" +
-      (ui.config.examsOnly && !pool.length
+      (!isLabs && ui.config.examsOnly && !pool.length
         ? '<div class="quiz-note">لا توجد أسئلة امتحانات سابقة مسجلة لهذه المادة حالياً</div>'
         : "") +
       (ui.message ? '<div class="quiz-note">' + ui.message + "</div>" : "") +
@@ -1128,13 +1371,18 @@
     bind(container);
     ui.container = container;
     var subjectId = (options && options.subjectId) || "all";
-    if (ui.kind !== "practice" || ui.subjectId !== subjectId) {
+    var requestedScope =
+      options && options.scope === "labs" && hasLabQuestions(subjectId) ? "labs" : options && options.scope === "lectures" ? "lectures" : null;
+    if (ui.kind !== "practice" || ui.subjectId !== subjectId || (requestedScope && requestedScope !== ui.scope)) {
       ui.kind = "practice";
       ui.subjectId = subjectId;
+      ui.scope = requestedScope || (hasLabQuestions(subjectId) && ui.scope === "labs" ? "labs" : "lectures");
       ui.screen = "builder";
       ui.session = null;
       ui.message = "";
       ui.mastered = 0;
+    } else if (ui.scope === "labs" && !hasLabQuestions(subjectId)) {
+      ui.scope = "lectures";
     }
     if (ui.screen === "exam" && ui.session) {
       renderExam(container);
@@ -1177,7 +1425,7 @@
     var entries = rawMistakeEntries().filter(function (entry) {
       if (ui.mistakesSubject !== "all" && entry.subjectId !== ui.mistakesSubject) return false;
       if (ui.mistakesExamType !== "all" && entry.examType !== ui.mistakesExamType) return false;
-      if (ui.mistakesLecture !== "all" && String(entry.lecture) !== String(ui.mistakesLecture)) {
+      if (ui.mistakesLecture !== "all" && String(entry.unitKey) !== String(ui.mistakesLecture)) {
         return false;
       }
       return true;
@@ -1204,6 +1452,14 @@
       if (values.indexOf(value) === -1) values.push(value);
     });
     values.sort(function (a, b) {
+      if (key === "unitKey") {
+        var al = a.indexOf("lab-") === 0 ? 1 : 0;
+        var bl = b.indexOf("lab-") === 0 ? 1 : 0;
+        if (al !== bl) return al - bl;
+        var anum = Number(a.replace(/^[a-z]+-/, ""));
+        var bnum = Number(b.replace(/^[a-z]+-/, ""));
+        if (!Number.isNaN(anum) && !Number.isNaN(bnum)) return anum - bnum;
+      }
       var an = Number(a);
       var bn = Number(b);
       if (!Number.isNaN(an) && !Number.isNaN(bn)) return an - bn;
@@ -1212,7 +1468,15 @@
     return values
       .map(function (value) {
         var selected =
-          key === "lecture" ? ui.mistakesLecture === value : ui.mistakesExamType === value;
+          key === "unitKey" || key === "lecture"
+            ? ui.mistakesLecture === value
+            : ui.mistakesExamType === value;
+        var label =
+          key === "unitKey"
+            ? unitHeadingFromKey(value)
+            : labelPrefix
+              ? labelPrefix + " " + value
+              : value;
         return (
           '<button type="button" class="qchip' +
           (selected ? " is-active" : "") +
@@ -1221,7 +1485,7 @@
           '" data-value="' +
           esc(value) +
           '">' +
-          esc(labelPrefix ? labelPrefix + " " + value : value) +
+          esc(label) +
           "</button>"
         );
       })
@@ -1302,8 +1566,8 @@
       '<span class="chip">' +
       esc(subjectName(entry.subjectId)) +
       "</span>" +
-      '<span class="chip">محاضرة ' +
-      esc(entry.lecture) +
+      '<span class="chip">' +
+      esc(unitBadgeLabel(entry)) +
       "</span>" +
       '<span class="chip is-secondary-badge">' +
       esc(entry.examType) +
@@ -1367,8 +1631,8 @@
       '<span class="chip">' +
       esc(subjectName(entry.subjectId)) +
       "</span>" +
-      '<span class="chip">محاضرة ' +
-      esc(entry.lecture) +
+      '<span class="chip">' +
+      esc(unitBadgeLabel(entry)) +
       "</span>" +
       '<span class="chip">' +
       esc(entry.examType) +
@@ -1408,10 +1672,10 @@
     entries.forEach(function (entry) {
       tree[entry.subjectId] = tree[entry.subjectId] || {};
       tree[entry.subjectId][entry.examType] = tree[entry.subjectId][entry.examType] || {};
-      var lectureKey = String(entry.lecture);
-      tree[entry.subjectId][entry.examType][lectureKey] =
-        tree[entry.subjectId][entry.examType][lectureKey] || [];
-      tree[entry.subjectId][entry.examType][lectureKey].push(entry);
+      var unitKey = entry.unitKey || unitKeyFor(entry);
+      tree[entry.subjectId][entry.examType][unitKey] =
+        tree[entry.subjectId][entry.examType][unitKey] || [];
+      tree[entry.subjectId][entry.examType][unitKey].push(entry);
     });
     return Object.keys(tree)
       .map(function (subjectId) {
@@ -1433,14 +1697,20 @@
                 "</h4>" +
                 Object.keys(lectures)
                   .sort(function (a, b) {
-                    return Number(a) - Number(b);
+                    var al = a.indexOf("lab-") === 0 ? 1 : 0;
+                    var bl = b.indexOf("lab-") === 0 ? 1 : 0;
+                    if (al !== bl) return al - bl;
+                    var an = Number(a.replace(/^[a-z]+-/, ""));
+                    var bn = Number(b.replace(/^[a-z]+-/, ""));
+                    if (!Number.isNaN(an) && !Number.isNaN(bn)) return an - bn;
+                    return String(a).localeCompare(String(b));
                   })
-                  .map(function (lecture) {
-                    var items = lectures[lecture];
+                  .map(function (unitKey) {
+                    var items = lectures[unitKey];
                     return (
                       '<div class="corrected-lecture">' +
-                      '<h5 class="corrected-lecture-head">محاضرة ' +
-                      esc(lecture) +
+                      '<h5 class="corrected-lecture-head">' +
+                      esc(unitHeadingFromKey(unitKey)) +
                       '<span class="count">' +
                       items.length +
                       "</span></h5>" +
@@ -1519,7 +1789,7 @@
     var lectureSource = subjectFiltered.filter(function (entry) {
       return ui.mistakesExamType === "all" || entry.examType === ui.mistakesExamType;
     });
-    var lectureChips = filterChips(lectureSource, "lecture", "mistakes-lecture", "محاضرة");
+    var lectureChips = filterChips(lectureSource, "unitKey", "mistakes-lecture", "");
     var filters =
       ui.mistakesView === "corrected"
         ? '<div class="mistakes-filters">' +
@@ -1529,7 +1799,7 @@
           '" data-quiz-action="mistakes-exam-type" data-value="all">الكل</button>' +
           examTypeChips +
           "</div></div>" +
-          '<div class="filter-row"><span>المحاضرة</span><div class="qchips">' +
+          '<div class="filter-row"><span>الوحدة</span><div class="qchips">' +
           '<button type="button" class="qchip' +
           (ui.mistakesLecture === "all" ? " is-active" : "") +
           '" data-quiz-action="mistakes-lecture" data-value="all">الكل</button>' +
@@ -1678,6 +1948,8 @@
       return;
     }
     if (config.shuffle) pool = shuffle(pool);
+    var scope = (config && config.scope) || (hasExplicit ? "lectures" : ui.scope) || "lectures";
+    if (subjectId === "all" || (scope === "labs" && !hasLabQuestions(subjectId))) scope = "lectures";
     var limit = config.count === "all" ? pool.length : Math.min(Number(config.count) || 20, pool.length);
     var chosen = pool.slice(0, limit);
     var revealMode = config.revealMode || "after";
@@ -1685,7 +1957,14 @@
     if (config.examTypeLabel) {
       examTypeLabel = String(config.examTypeLabel);
     } else if (kind === "mistakes") {
-      examTypeLabel = "اختبار أخطائي";
+      examTypeLabel = scope === "labs" ? "اختبار أخطاء السكاشن" : "اختبار أخطائي";
+    } else if (scope === "labs") {
+      examTypeLabel =
+        config.mode === "timed"
+          ? "محاكاة العملي (السكاشن)" + (revealMode === "instant" ? " (تصحيح فوري)" : " (بعد الانتهاء)")
+          : revealMode === "instant"
+            ? "تدريب عملي فوري (السكاشن)"
+            : "تدريب السكاشن والعملي";
     } else if (config.mode === "timed") {
       examTypeLabel =
         "محاكاة ميدترم" + (revealMode === "instant" ? " (تصحيح فوري)" : " (بعد الانتهاء)");
@@ -1693,10 +1972,12 @@
       examTypeLabel =
         revealMode === "instant" ? "تدريب فوري" : "تدريب حر (بعد الانتهاء)";
     }
+    var timerMinutes = scope === "labs" ? 20 : 30;
     var session = {
       version: 1,
       kind: kind,
       subjectId: subjectId,
+      scope: scope,
       mode: config.mode,
       revealMode: revealMode,
       examTypeLabel: examTypeLabel,
@@ -1713,7 +1994,7 @@
       answers: {},
       revealed: {},
       startedAt: new Date().toISOString(),
-      deadline: config.mode === "timed" ? Date.now() + 30 * 60 * 1000 : null,
+      deadline: config.mode === "timed" ? Date.now() + timerMinutes * 60 * 1000 : null,
       finished: false,
       mastered: 0,
       score: null,
@@ -1723,7 +2004,7 @@
     ui.mastered = 0;
     ui.message = "";
     ui.finishConfirm = false;
-    store.setJson(examKey(subjectId), session);
+    store.setJson(examKey(subjectId, scope), session);
     window.HubAnalytics?.trackEvent?.("quiz_start", {
       subject_id: subjectId,
       quiz_kind: kind,
@@ -1800,9 +2081,14 @@
     );
   }
 
-  function startMistakesForSubject(subjectId) {
+  function startMistakesForSubject(subjectId, scope) {
+    var hasLabs = hasLabQuestions(subjectId);
     var entries = mistakeEntries().filter(function (entry) {
-      return !subjectId || subjectId === "all" || entry.subjectId === subjectId;
+      if (subjectId && subjectId !== "all" && entry.subjectId !== subjectId) return false;
+      if (hasLabs && (scope === "labs" || scope === "lectures")) {
+        return scope === "labs" ? isLabQuestion(entry.question) : !isLabQuestion(entry.question);
+      }
+      return true;
     });
     if (!entries.length) return;
     startSession(
@@ -1811,6 +2097,7 @@
       {
         count: "all",
         mode: "practice",
+        scope: scope || "lectures",
         shuffle: true,
         revealMode: "instant",
       },
@@ -1912,7 +2199,9 @@
         (session.returnTo.sectionId ? "العودة للبطاقة" : "العودة للملخص") +
         "</span></button>"
       : '<a class="btn btn-sm" href="#' +
-        (session.kind === "mistakes" ? "mistakes" : "practice/" + esc(session.subjectId)) +
+        (session.kind === "mistakes"
+          ? "mistakes"
+          : "practice/" + esc(session.subjectId) + (session.scope === "labs" ? "/labs" : "")) +
         '" data-quiz-action="exit">' +
         ICONS.close +
         "<span>خروج</span></a>";
@@ -1922,8 +2211,8 @@
       exitControl +
       "<div><strong>" +
       esc(subject ? subject.nameAr : "") +
-      "</strong><span>محاضرة " +
-      esc(question.lecture) +
+      "</strong><span>" +
+      esc(unitBadgeLabel(question)) +
       " · " +
       esc(DIFFICULTY_LABELS[question.difficulty] || question.difficulty) +
       "</span></div>" +
@@ -2024,8 +2313,8 @@
       '<div class="quiz-card">' +
       '<div class="quiz-card-meta"><span class="chip">' +
       esc(subject ? subject.nameAr : "") +
-      "</span><span class=\"chip\">محاضرة " +
-      esc(question.lecture) +
+      "</span><span class=\"chip\">" +
+      esc(unitBadgeLabel(question)) +
       "</span><span class=\"chip\">" +
       esc(DIFFICULTY_LABELS[question.difficulty] || question.difficulty) +
       "</span></div>" +
@@ -2123,7 +2412,7 @@
         }
       });
     }
-    store.setJson(examKey(session.subjectId), session);
+    store.setJson(examKey(session.subjectId, session.scope), session);
     recordHistoryFromSession(session);
     var durationSec = session.startedAt
       ? Math.max(0, Math.round((Date.now() - Date.parse(session.startedAt)) / 1000))
@@ -2177,8 +2466,8 @@
           '<div class="quiz-review-item' +
           (item.isCorrect ? " is-correct" : "") +
           '">' +
-          '<div class="quiz-review-q"><span class="chip">محاضرة ' +
-          esc(question.lecture) +
+          '<div class="quiz-review-q"><span class="chip">' +
+          esc(unitBadgeLabel(question)) +
           "</span><p dir=\"auto\">" +
           esc(question.q) +
           "</p></div>" +
@@ -2337,7 +2626,7 @@
         });
       }
     }
-    store.setJson(examKey(session.subjectId), session);
+    store.setJson(examKey(session.subjectId, session.scope), session);
     rerender();
   }
 
@@ -2347,7 +2636,7 @@
     ui.finishConfirm = false;
     if (session.index < session.ids.length - 1) {
       session.index += 1;
-      store.setJson(examKey(session.subjectId), session);
+      store.setJson(examKey(session.subjectId, session.scope), session);
       rerender();
     } else if (session.mode === "timed" || session.revealMode !== "instant") {
       finishSession();
@@ -2359,7 +2648,7 @@
     if (!session || session.index === 0) return;
     ui.finishConfirm = false;
     session.index -= 1;
-    store.setJson(examKey(session.subjectId), session);
+    store.setJson(examKey(session.subjectId, session.scope), session);
     rerender();
   }
 
@@ -2370,7 +2659,7 @@
     if (!Number.isInteger(value) || value < 0 || value >= session.ids.length) return;
     ui.finishConfirm = false;
     session.index = value;
-    store.setJson(examKey(session.subjectId), session);
+    store.setJson(examKey(session.subjectId, session.scope), session);
     rerender();
   }
 
@@ -2394,8 +2683,9 @@
     var session = ui.session;
     if (!session) return;
     var subjectId = session.kind === "mistakes" ? "mistakes" : session.subjectId;
+    var scope = session.scope || "lectures";
     ui.screen = "builder";
-    store.remove(examKey(session.subjectId));
+    store.remove(examKey(session.subjectId, scope));
     rerender();
     if (session.kind === "mistakes") {
       startFromMistakes("all");
@@ -2410,7 +2700,7 @@
         returnTo: session.returnTo || null,
       });
     } else {
-      startSession("practice", subjectId, ui.config);
+      startSession("practice", subjectId, Object.assign({}, ui.config, { scope: scope }));
     }
   }
 
@@ -3411,6 +3701,20 @@
     rerender();
   }
 
+  function toggleLab(value) {
+    var lab = Number(value);
+    var selected = Array.isArray(ui.config.labs) ? ui.config.labs.slice() : [];
+    var index = selected.indexOf(lab);
+    if (index === -1) selected.push(lab);
+    else selected.splice(index, 1);
+    selected.sort(function (a, b) {
+      return a - b;
+    });
+    setConfig({ labs: selected });
+    ui.message = "";
+    rerender();
+  }
+
   function onClick(event) {
     var trigger = event.target.closest("[data-quiz-action]");
     if (!trigger || trigger.closest("[data-quiz-import]")) return;
@@ -3418,7 +3722,8 @@
     var value = trigger.dataset.value;
     if (action === "subject") {
       ui.subjectId = value;
-      setConfig({ lectures: [] });
+      if (!hasLabQuestions(value)) ui.scope = "lectures";
+      setConfig({ lectures: [], labs: [] });
       ui.message = "";
       rerender();
       if (ensureBankHook && ((value === "all") || !banks[value])) {
@@ -3428,12 +3733,27 @@
       }
       return;
     }
+    if (action === "scope") {
+      ui.scope = value === "labs" && hasLabQuestions(ui.subjectId) ? "labs" : "lectures";
+      ui.message = "";
+      rerender();
+      return;
+    }
     if (action === "lecture") {
       toggleLecture(value);
       return;
     }
     if (action === "lectures-all") {
       setConfig({ lectures: [] });
+      rerender();
+      return;
+    }
+    if (action === "lab") {
+      toggleLab(value);
+      return;
+    }
+    if (action === "labs-all") {
+      setConfig({ labs: [] });
       rerender();
       return;
     }
@@ -3464,7 +3784,11 @@
       return;
     }
     if (action === "start") {
-      startSession(ui.kind === "mistakes" ? "mistakes" : "practice", ui.subjectId, ui.config);
+      startSession(
+        ui.kind === "mistakes" ? "mistakes" : "practice",
+        ui.subjectId,
+        Object.assign({}, ui.config, { scope: ui.scope }),
+      );
       return;
     }
     if (action === "preset-quick") {
@@ -3475,6 +3799,8 @@
         count: 10,
         shuffle: true,
         lectures: [],
+        labs: [],
+        scope: ui.scope,
       });
       return;
     }
@@ -3483,23 +3809,46 @@
         difficulty: "all",
         mode: "timed",
         revealMode: "after",
-        count: 30,
+        count: ui.scope === "labs" ? 20 : 30,
         shuffle: true,
         lectures: [],
+        labs: [],
+        scope: ui.scope,
+      });
+      return;
+    }
+    if (action === "preset-labs-hot") {
+      startSession("practice", ui.subjectId, {
+        difficulty: "all",
+        mode: "practice",
+        revealMode: "instant",
+        count: 15,
+        shuffle: true,
+        lectures: [],
+        labs: [3, 5, 6, 7],
+        scope: "labs",
+        examTypeLabel: "تركيز امتحان العملي (سكشن 3، 5، 6، 7)",
       });
       return;
     }
     if (action === "preset-mistakes") {
-      startMistakesForSubject(ui.subjectId);
+      startMistakesForSubject(ui.subjectId, ui.scope);
       return;
     }
     if (action === "resume") {
-      var session = store.getJson(examKey(ui.subjectId), null);
+      var session = store.getJson(examKey(ui.subjectId, ui.scope), null);
       if (!session || !Array.isArray(session.ids)) return;
       session.revealMode = session.revealMode || "after";
+      session.scope = session.scope || ui.scope || "lectures";
       if (!session.examTypeLabel) {
         session.examTypeLabel =
-          session.mode === "timed" ? "محاكاة ميدترم" : "تدريب حر (بعد الانتهاء)";
+          session.scope === "labs"
+            ? session.mode === "timed"
+              ? "محاكاة العملي (السكاشن)"
+              : "تدريب السكاشن والعملي"
+            : session.mode === "timed"
+              ? "محاكاة ميدترم"
+              : "تدريب حر (بعد الانتهاء)";
       }
       ui.session = session;
       ui.screen = session.finished ? "result" : "exam";
@@ -3697,6 +4046,7 @@
     var target = subjectId || ui.subjectId || "all";
     ui.kind = "practice";
     ui.subjectId = target;
+    ui.scope = "lectures";
     startSession("practice", target, {
       difficulty: "all",
       mode: "practice",
@@ -3704,6 +4054,8 @@
       count: 10,
       shuffle: true,
       lectures: [],
+      labs: [],
+      scope: "lectures",
     });
     startTimer();
   }

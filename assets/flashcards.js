@@ -200,7 +200,14 @@
           id: question.id,
           kind: "bank",
           subjectId: question.subjectId || subjectId,
-          lecture: Number.isFinite(Number(question.lecture)) ? Number(question.lecture) : null,
+          lecture:
+            question.lecture != null && question.lecture !== "" && Number.isFinite(Number(question.lecture))
+              ? Number(question.lecture)
+              : null,
+          lab:
+            question.lab != null && question.lab !== "" && Number.isInteger(Number(question.lab)) && Number(question.lab) > 0
+              ? Number(question.lab)
+              : null,
           front: question.q,
           back: answerText,
           explanation: question.explanation || "",
@@ -213,7 +220,14 @@
         id: card.id,
         kind: "custom",
         subjectId: card.subjectId || "",
-        lecture: Number.isFinite(Number(card.lecture)) ? Number(card.lecture) : null,
+        lecture:
+          card.lecture != null && card.lecture !== "" && Number.isFinite(Number(card.lecture))
+            ? Number(card.lecture)
+            : null,
+        lab:
+          card.lab != null && card.lab !== "" && Number.isInteger(Number(card.lab)) && Number(card.lab) > 0
+            ? Number(card.lab)
+            : null,
         front: card.front,
         back: card.back || "",
         explanation: card.sourceTitle ? "المصدر: " + card.sourceTitle : "",
@@ -599,7 +613,8 @@
     } else if (isReviewDue(card, reviews, now)) {
       parts.push('<span class="fc-badge fc-badge-due">مراجعة مستحقة</span>');
     }
-    if (card.lecture != null) parts.push('<span class="fc-badge">محاضرة ' + card.lecture + "</span>");
+    if (card.lab != null) parts.push('<span class="fc-badge">سكشن ' + card.lab + "</span>");
+    else if (card.lecture != null) parts.push('<span class="fc-badge">محاضرة ' + card.lecture + "</span>");
     if (card.kind === "custom") parts.push('<span class="fc-badge fc-badge-custom">بطاقة مخصصة</span>');
     if (isExamCard(card) && card.stat) {
       var pct = Math.round(Number(card.stat.questionExamPct) || Number(card.stat.topicExamPct) || 0);
