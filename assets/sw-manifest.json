@@ -1,5 +1,5 @@
 {
-  "buildVersion": "49ceb4647c",
+  "buildVersion": "eb874345af",
   "hubId": "fcis-is-y3-t1-2026",
   "shell": [
     "assets/analytics.js?v=20261206b",
@@ -32,9 +32,9 @@
     "assets/pdfjs/pdf.worker.min.js",
     "assets/pomodoro.js?v=20261209h",
     "assets/qr.js?v=20261115h",
-    "assets/quiz.js?v=20261215b",
+    "assets/quiz.js?v=20261215c",
     "assets/readiness.js?v=20261209i",
-    "assets/styles.css?v=20261215b",
+    "assets/styles.css?v=20261215c",
     "assets/summarizer.js?v=20261205a",
     "assets/wrapped.js?v=20261205t",
     "index.html",

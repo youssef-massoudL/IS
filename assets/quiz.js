@@ -1033,61 +1033,6 @@
     );
   }
 
-  function practicalExamGuideHtml() {
-    return (
-      '<details class="quiz-custom-details quiz-practical-guide">' +
-      '<summary class="quiz-custom-summary">' +
-      '<span class="quiz-custom-title">دليل امتحان العملي + قوالب SSMS الجاهزة (12 درجة)</span>' +
-      '<span class="quiz-custom-meta">6 قوالب + جداول مقارنة</span>' +
-      '<span class="ci-summary-chevron" aria-hidden="true">▾</span>' +
-      "</summary>" +
-      '<div class="quiz-custom-body quiz-practical-body">' +
-      '<section class="quiz-panel">' +
-      "<h3>خطة الدرجات وقواعد النجاح في SSMS (من تجارب الطلاب)</h3>" +
-      '<ul class="quiz-practical-checklist">' +
-      "<li><strong>التقسيم (20 درجة):</strong> 4 أسئلة MCQ (بـ 8 درجات — تركّز على سكشن 6 و 7 + الدوال والـ Triggers) + سؤال عملي واحد على SSMS (بـ 12 درجة).</li>" +
-      "<li><strong>أهم شرط للـ 12 درجة:</strong> أنشئ الـ Function أو Stored Procedure أو Trigger <strong>واستدعه بعد <code>GO</code></strong> عشان يرن ويظهر ناتج قدام المعيد!</li>" +
-      "<li><strong>تجهيز الداتابيز:</strong> افتح Object Explorer وتأكد من اسم قاعدة البيانات المحملة على السيرفر، واكتب <code>USE [DBName]; GO</code> ثم <code>SELECT TOP (5) * FROM TableName;</code> لمعرفة أسماء الأعمدة بالضبط.</li>" +
-      "<li><strong>استخدم <code>CREATE OR ALTER</code>:</strong> حتى تقدر تعدل وتعيد التشغيل بلا خطأ وجود الكائن مسبقًا، ولا تنسَ بادئة <code>dbo.</code> عند استدعاء أي Scalar Function.</li>" +
-      "</ul>" +
-      "</section>" +
-      '<section class="quiz-panel">' +
-      "<h3>القوالب الـ 6 الجاهزة للتطبيق المباشر في SSMS</h3>" +
-      '<div class="quiz-code-grid">' +
-      '<div class="quiz-code-card"><strong>1. Scalar Function — صافي ربح الفيلم بـ ID (نموذج الامتحان الفعلي)</strong><pre class="quiz-code-block" dir="ltr"><code>CREATE OR ALTER FUNCTION dbo.fn_GetMovieNetProfit (@MovieID INT)\nRETURNS DECIMAL(14,2)\nAS\nBEGIN\n    DECLARE @NetProfit DECIMAL(14,2);\n    SELECT @NetProfit = ISNULL(Revenue, 0) - ISNULL(Budget, 0)\n    FROM dbo.Movies WHERE MovieID = @MovieID;\n    RETURN ISNULL(@NetProfit, 0);\nEND;\nGO\nSELECT dbo.fn_GetMovieNetProfit(1) AS MovieNetProfit;</code></pre></div>' +
-      '<div class="quiz-code-card"><strong>2. دوال الجداول (Inline TVF مقابل Multi-Statement TVF)</strong><pre class="quiz-code-block" dir="ltr"><code>-- Inline TVF (جملة SELECT واحدة بلا BEGIN/END)\nCREATE OR ALTER FUNCTION dbo.fn_AssetsByExchange (@Exch VARCHAR(20))\nRETURNS TABLE AS RETURN (\n    SELECT ticker_symbol, asset_name, current_market_price\n    FROM dbo.Asset WHERE exchange_code = @Exch\n);\nGO\nSELECT * FROM dbo.fn_AssetsByExchange(\'NASDAQ\');\n\n-- MSTVF (تعريف @Result TABLE وتنتهي بـ RETURN مجردة)\nCREATE OR ALTER FUNCTION dbo.fn_Students (@Type VARCHAR(10))\nRETURNS @Result TABLE (ID INT, FullName NVARCHAR(80))\nAS BEGIN\n    INSERT INTO @Result SELECT StudentID, FirstName + \' \' + LastName FROM Students;\n    RETURN;\nEND;\nGO\nSELECT * FROM dbo.fn_Students(\'Full\');</code></pre></div>' +
-      '<div class="quiz-code-card"><strong>3. Stored Procedure (OUTPUT + تحديث البيانات)</strong><pre class="quiz-code-block" dir="ltr"><code>CREATE OR ALTER PROCEDURE dbo.usp_GetBalanceOut\n    @ClientId INT, @Balance DECIMAL(12,2) OUTPUT\nAS BEGIN\n    SET NOCOUNT ON;\n    SELECT @Balance = total_balance FROM dbo.Client WHERE client_id = @ClientId;\nEND;\nGO\nDECLARE @Out DECIMAL(12,2);\nEXEC dbo.usp_GetBalanceOut @ClientId = 1, @Balance = @Out OUTPUT;\nSELECT @Out AS Result;\n\n-- تعديل بيانات (مثال زيادة 50% لـ GPA &gt; 3.75):\nUPDATE Students SET Pocket_Money = Pocket_Money * 1.50\nWHERE StudentID = @StudentID AND GPA &gt; 3.75;</code></pre></div>' +
-      '<div class="quiz-code-card"><strong>4. Transaction + @@ERROR داخل Procedure (التحويل البنكي)</strong><pre class="quiz-code-block" dir="ltr"><code>CREATE OR ALTER PROCEDURE dbo.usp_Transfer (@FromAcc INT, @ToAcc INT, @Amt DECIMAL(12,2))\nAS BEGIN\n    BEGIN TRANSACTION T1;\n    IF NOT EXISTS (SELECT 1 FROM Customers WHERE Accno = @FromAcc AND Balance &gt;= @Amt)\n    BEGIN RAISERROR(\'Insufficient funds\', 16, 1); ROLLBACK TRANSACTION T1; RETURN; END\n    UPDATE Customers SET Balance = Balance - @Amt WHERE Accno = @FromAcc;\n    IF (@@ERROR &lt;&gt; 0) BEGIN ROLLBACK TRANSACTION T1; RETURN; END\n    UPDATE Customers SET Balance = Balance + @Amt WHERE Accno = @ToAcc;\n    IF (@@ERROR &lt;&gt; 0) ROLLBACK TRANSACTION T1;\n    ELSE COMMIT TRANSACTION T1;\nEND;\nGO\nEXEC dbo.usp_Transfer 1, 2, 500;</code></pre></div>' +
-      '<div class="quiz-code-card"><strong>5. Triggers (AFTER UPDATE بجدولي inserted/deleted + INSTEAD OF على View)</strong><pre class="quiz-code-block" dir="ltr"><code>CREATE OR ALTER TRIGGER dbo.trg_GuardSalary ON dbo.Employee\nAFTER UPDATE AS BEGIN\n    IF UPDATE(Salary) AND EXISTS (SELECT 1 FROM inserted WHERE Salary &lt;= 0)\n    BEGIN RAISERROR(\'Invalid salary\', 16, 1); ROLLBACK TRANSACTION; END\nEND;\nGO\n-- على View نستخدم INSTEAD OF فقط (مثل الأرشفة بدل الحذف):\nCREATE OR ALTER TRIGGER dbo.trg_ArchiveDel ON dbo.vw_Active_Assets\nINSTEAD OF DELETE AS BEGIN\n    INSERT INTO dbo.Asset_Archive SELECT ticker_symbol, asset_name FROM deleted;\nEND;</code></pre></div>' +
-      '<div class="quiz-code-card"><strong>6. SQL Server Security (Logins, Users, Schemas, GRANT/REVOKE CASCADE/DENY)</strong><pre class="quiz-code-block" dir="ltr"><code>CREATE LOGIN [U1] WITH PASSWORD = \'Pass@123\', DEFAULT_DATABASE = [alpha];\nCREATE USER [U1] FOR LOGIN [U1] WITH DEFAULT_SCHEMA = [dbo];\nCREATE ROLE [Librarian];\nALTER ROLE [Librarian] ADD MEMBER [U1];\nALTER SCHEMA [Lib] TRANSFER [dbo].[Books];\nGRANT SELECT, UPDATE (Salary) ON dbo.Employee TO [Librarian] WITH GRANT OPTION;\nREVOKE GRANT OPTION FOR SELECT ON dbo.Employee FROM [Librarian] CASCADE;\nDENY DELETE ON dbo.Books TO [U1]; -- يتغلب على أي Role\nGRANT SELECT (Title, Year) ON dbo.Books TO public; -- لكل المستخدمين\nSELECT * FROM sys.server_principals; SELECT * FROM sys.database_principals;</code></pre></div>' +
-      "</div>" +
-      "</section>" +
-      '<section class="quiz-panel">' +
-      "<h3>مقارنة سريعة: Functions vs. Procedures vs. Triggers</h3>" +
-      '<div class="quiz-table-wrap"><table class="quiz-cheat-table">' +
-      "<thead><tr><th>الميزة</th><th>Function (UDF)</th><th>Stored Procedure</th><th>Trigger</th></tr></thead>" +
-      "<tbody>" +
-      "<tr><td>الاستدعاء</td><td>داخل <code>SELECT</code> / <code>FROM</code></td><td><code>EXEC proc_name</code></td><td>تلقائي عند الحدث (بلا <code>EXEC</code>)</td></tr>" +
-      "<tr><td>المعاملات</td><td>Input فقط</td><td>Input و <code>OUTPUT</code></td><td>لا يقبل معاملات</td></tr>" +
-      "<tr><td>تعديل الجداول / Transactions</td><td>ممنوع (Read-only)</td><td>مسموح</td><td>مسموح (و<code>ROLLBACK</code> يلغي الحدث)</td></tr>" +
-      "</tbody></table></div>" +
-      "</section>" +
-      '<section class="quiz-panel">' +
-      "<h3>مستويات العزل الـ 5 في SQL Server</h3>" +
-      '<div class="quiz-table-wrap"><table class="quiz-cheat-table">' +
-      "<thead><tr><th>المستوى</th><th>Dirty</th><th>Non-repeatable</th><th>Phantom</th><th>ملاحظة</th></tr></thead>" +
-      "<tbody>" +
-      "<tr><td><code>READ UNCOMMITTED</code></td><td>ممكن</td><td>ممكن</td><td>ممكن</td><td>أقل حماية</td></tr>" +
-      "<tr><td><code>READ COMMITTED</code> (الافتراضي)</td><td>ممنوع</td><td>ممكن</td><td>ممكن</td><td>السلوك الافتراضي</td></tr>" +
-      "<tr><td><code>REPEATABLE READ</code></td><td>ممنوع</td><td>ممنوع</td><td>ممكن</td><td>يحمي الصفوف المقروءة</td></tr>" +
-      "<tr><td><code>SERIALIZABLE</code></td><td>ممنوع</td><td>ممنوع</td><td>ممنوع</td><td>يستخدم Range Locks</td></tr>" +
-      "<tr><td><code>SNAPSHOT</code></td><td>ممنوع</td><td>ممنوع</td><td>ممنوع</td><td>نسخة لحظية للبيانات</td></tr>" +
-      "</tbody></table></div>" +
-      "</section>" +
-      "</div></details>"
-    );
-  }
-
   function builderCard() {
     if (ui.scope === "labs" && !hasLabQuestions(ui.subjectId)) ui.scope = "lectures";
     var hasLabs = hasLabQuestions(ui.subjectId);
@@ -1281,7 +1226,6 @@
       "><span>خلط الأسئلة عشوائيًا</span></label>" +
       "</div>" +
       "</div></details>" +
-      (isLabs && ui.subjectId === "database-2" ? practicalExamGuideHtml() : "") +
       '<div class="quiz-summary">' +
       "<div><strong>" +
       pool.length +
