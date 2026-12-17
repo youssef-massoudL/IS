@@ -168,6 +168,25 @@
       6: "سكشن 6 · Security",
       7: "سكشن 7 · Transactions",
     },
+    "computer-networks": {
+      1: "سكشن 1 · Basics & OSI",
+      2: "سكشن 2 · IPv4 & CIDR",
+      3: "سكشن 3 · Cisco IOS CLI",
+      4: "سكشن 4 · Subnetting & VLSM",
+      5: "سكشن 5 · App Protocols",
+    },
+  };
+  var LAB_HOT_PRESETS = {
+    "database-2": {
+      buttonTitle: "تركيز امتحان العملي (سكشن 6 و 7 + الدوال والـ Triggers)",
+      examTypeLabel: "تركيز امتحان العملي (سكشن 3، 5، 6، 7)",
+      labs: [3, 5, 6, 7],
+    },
+    "computer-networks": {
+      buttonTitle: "تركيز امتحان العملي (Cisco IOS و Subnetting والبروتوكولات)",
+      examTypeLabel: "تركيز امتحان العملي (سكشن 3، 4، 5)",
+      labs: [3, 4, 5],
+    },
   };
 
   function defaultConfig() {
@@ -1103,12 +1122,14 @@
       (isLabs ? "20 سؤال · 20 دقيقة" : "30 سؤال · 30 دقيقة") +
       "</span></span>" +
       "</button>" +
-      (isLabs && ui.subjectId === "database-2"
+      (isLabs && LAB_HOT_PRESETS[ui.subjectId]
         ? '<button type="button" class="quiz-preset-btn" data-quiz-action="preset-labs-hot"' +
           (totalForSubject ? "" : " disabled") +
           ">" +
           '<span class="quiz-preset-icon" aria-hidden="true">' + ICONS.bolt + "</span>" +
-          '<span class="quiz-preset-text"><strong>تركيز امتحان العملي (سكشن 6 و 7 + الدوال والـ Triggers)</strong><span>15 سؤال · تصحيح فوري</span></span>' +
+          '<span class="quiz-preset-text"><strong>' +
+          esc(LAB_HOT_PRESETS[ui.subjectId].buttonTitle) +
+          "</strong><span>15 سؤال · تصحيح فوري</span></span>" +
           "</button>"
         : "") +
       (matchingMistakes > 0
@@ -3762,6 +3783,8 @@
       return;
     }
     if (action === "preset-labs-hot") {
+      var hotPreset = LAB_HOT_PRESETS[ui.subjectId];
+      if (!hotPreset) return;
       startSession("practice", ui.subjectId, {
         difficulty: "all",
         mode: "practice",
@@ -3769,9 +3792,9 @@
         count: 15,
         shuffle: true,
         lectures: [],
-        labs: [3, 5, 6, 7],
+        labs: hotPreset.labs.slice(),
         scope: "labs",
-        examTypeLabel: "تركيز امتحان العملي (سكشن 3، 5، 6، 7)",
+        examTypeLabel: hotPreset.examTypeLabel,
       });
       return;
     }

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "hubId": "fcis-is-y3-t1-2026",
-  "generatedAt": "2026-12-15",
+  "generatedAt": "2026-12-16",
   "subjects": {
     "computer-networks": {
       "unitCount": 16,
@@ -11,7 +11,7 @@
         "د. أحمد عطوان",
         "د. محمد محفوظ"
       ],
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-16"
     },
     "database-2": {
       "unitCount": 18,

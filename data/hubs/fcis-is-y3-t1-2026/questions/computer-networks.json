@@ -17874,5 +17874,1355 @@
     ],
     "answer": 2,
     "explanation": "التطبيق المرن (Elastic application) مثل نقل الملفات والبريد والويب يستخدم أي معدل نقل (throughput) متاح دون أن يتوقف."
+  },
+  {
+    "id": "cn-lab1-001",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 1,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which network type covers a city-wide span (~10 km), sitting directly between a LAN and a WAN in geographical size?",
+    "options": [
+      "PAN (Personal Area Network)",
+      "MAN (Metropolitan Area Network)",
+      "LAN (Local Area Network)",
+      "SAN (Storage Area Network)"
+    ],
+    "answer": 1,
+    "explanation": "In Section 1's scale hierarchy, PAN covers ~1 square meter, LAN covers 10m–1km (room/building/campus), MAN covers ~10km (city), and WAN spans 100–1,000km+ (country/continent). — تقع شبكة MAN (~10 كم على مستوى المدينة) بين LAN و WAN في التصنيف الجغرافي."
+  },
+  {
+    "id": "cn-lab1-002",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 1,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which pair consists strictly of Intermediary (Networking) Devices rather than End (Edge) Devices?",
+    "options": [
+      "Multilayer Switch and Access Point",
+      "Smart TV and Tablet",
+      "Server and Desktop PC",
+      "Mobile Phone and Laptop"
+    ],
+    "answer": 0,
+    "explanation": "Switches, Multilayer Switches, Routers, and Access Points are Intermediary Networking Devices, whereas PCs, Tablets, Mobile Phones, Smart TVs, and Servers are End (Edge) Devices. — الـ Multilayer Switch و Access Point أجهزة ربط وسيطة، بينما الخادم والحاسوب والتلفاز الذكي أجهزة طرفية."
+  },
+  {
+    "id": "cn-lab1-003",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 1,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "According to Section 1, why is a Home Router fundamentally different from enterprise ISR Routers?",
+    "options": [
+      "A Home Router operates only at the Physical Layer with no IP routing",
+      "A Home Router cannot connect to wireless end devices",
+      "An ISR Router cannot forward packets between different subnets",
+      "A Home Router combines Router, Switch, and Access Point functions in one device, unlike dedicated enterprise ISR Routers"
+    ],
+    "answer": 3,
+    "explanation": "Enterprise ISR Routers are dedicated Layer 3 routers, whereas a Home Router integrates routing, switching, and wireless Access Point functionality in a single consumer box. — راوتر المنزل يدمج وظائف Router و Switch و Access Point معًا بخلاف راوتر ISR المؤسسي."
+  },
+  {
+    "id": "cn-lab1-004",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 1,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the 7-layer OSI Reference Model, which layer defines services to segment, transfer, and reassemble data for individual communications?",
+    "options": [
+      "Layer 5 — Session Layer",
+      "Layer 3 — Network Layer",
+      "Layer 4 — Transport Layer",
+      "Layer 2 — Data Link Layer"
+    ],
+    "answer": 2,
+    "explanation": "Layer 4 (Transport) segments, transfers, and reassembles data for individual communications. Network (Layer 3) exchanges data over the network, and Data Link (Layer 2) exchanges frames over media. — الطبقة الرابعة (Transport) مسؤولة عن تجزئة البيانات ونقلها وإعادة تجميعها."
+  },
+  {
+    "id": "cn-lab1-005",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 1,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which OSI layer describes the means to activate, maintain, and de-activate physical connections, and which TCP/IP layer encompasses it?",
+    "options": [
+      "Layer 2 (Data Link) — Internet Layer",
+      "Layer 1 (Physical) — Network Access Layer",
+      "Layer 3 (Network) — Transport Layer",
+      "Layer 5 (Session) — Application Layer"
+    ],
+    "answer": 1,
+    "explanation": "OSI Layer 1 (Physical) handles activating, maintaining, and de-activating physical connections, and maps (alongside Layer 2 Data Link) to the TCP/IP Network Access layer. — الطبقة الأولى (Physical) تنشط وتدير وتغلق الوصلات المادية وتقابل طبقة Network Access في TCP/IP."
+  },
+  {
+    "id": "cn-lab1-006",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 1,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In the TCP/IP Protocol Suite mapping, which group of protocols belongs to the Internet layer (corresponding to OSI Layer 3)?",
+    "options": [
+      "IPv4, IPv6, ICMPv4, ICMPv6",
+      "TCP, UDP",
+      "Ethernet, WLAN, SONET, SDH",
+      "HTTP, DNS, DHCP, FTP"
+    ],
+    "answer": 0,
+    "explanation": "The TCP/IP Internet layer includes IPv4, IPv6, ICMPv4, and ICMPv6. HTTP/DNS/DHCP/FTP are Application, TCP/UDP are Transport, and Ethernet/WLAN/SONET/SDH are Network Access. — طبقة Internet تضم IPv4 و IPv6 و ICMPv4 و ICMPv6."
+  },
+  {
+    "id": "cn-lab1-007",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 1,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is the exact sequence of Protocol Data Units (PDUs) during top-down data encapsulation as data moves down the TCP/IP stack?",
+    "options": [
+      "Data → Packet → Segment → Frame → Bits",
+      "Segment → Data → Frame → Packet → Bits",
+      "Bits → Frame → Packet → Segment → Data",
+      "Data → Segment → Packet → Frame → Bits"
+    ],
+    "answer": 3,
+    "explanation": "Top-down encapsulation transforms Data (Application) → Segment (Transport) → Packet (Internet/Network) → Frame (Data Link, adding header and trailer) → Bits (Physical). — ترتيب التغليف من الأعلى للأسفل: Data ← Segment ← Packet ← Frame ← Bits."
+  },
+  {
+    "id": "cn-lab1-008",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 1,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What happens during de-encapsulation as received data moves up the protocol stack on the destination host?",
+    "options": [
+      "The Network Access layer strips all headers at once before the Transport layer reads them",
+      "Each layer adds an additional header until the message reaches the Application layer",
+      "Each layer strips off its own protocol header and passes the payload upward from Bits to Data",
+      "De-encapsulation only removes the Transport header and leaves Frame trailers intact"
+    ],
+    "answer": 2,
+    "explanation": "De-encapsulation works bottom-up (Bits → Frame → Packet → Segment → Data), with each layer stripping off its corresponding header and passing the remaining data up. — في فك التغليف تنزع كل طبقة ترويستها وتمرّر الباقي للأعلى حتى يصبح Data."
+  },
+  {
+    "id": "cn-lab1-009",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 1,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When a Layer 2 Switch receives a frame on port Fa0/1, which MAC address does it record in its MAC Table, and which address does it check to forward the frame?",
+    "options": [
+      "It learns the DST MAC into the MAC Table and forwards based on the SRC MAC",
+      "It learns the SRC MAC with port Fa0/1 into the MAC Table and looks up the DST MAC to forward",
+      "It ignores both MAC addresses and checks the Layer 3 DST IP instead",
+      "It records the IP address of Fa0/1 and drops frames from unknown sources"
+    ],
+    "answer": 1,
+    "explanation": "A Switch always learns from the Source (SRC) MAC address (recording SRC MAC + incoming interface in its MAC Table) and forwards by looking up the Destination (DST) MAC address. — يتعلم الـ Switch من SRC MAC ويسجله مع المنفذ، ثم يوجّه الإطار حسب DST MAC."
+  },
+  {
+    "id": "cn-lab1-010",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 1,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How do a Switch and a Router behave differently when the destination address is NOT found in their respective lookup tables?",
+    "options": [
+      "The Switch floods the frame out all interfaces except the incoming port, whereas the Router drops the packet",
+      "The Switch drops the frame, whereas the Router floods the packet out all ports",
+      "Both the Switch and the Router drop the traffic immediately",
+      "Both devices send the frame or packet back out the incoming interface only"
+    ],
+    "answer": 0,
+    "explanation": "If DST MAC is absent from the MAC Table, a Switch floods the frame to all ports excluding the incoming interface. If DST IP is absent from the Routing Table, a Router drops the packet. — عند غياب الوجهة يقوم Switch بالـ Flooding (ما عدا منفذ الدخول)، بينما الـ Router يسقط الحزمة (Drop)."
+  },
+  {
+    "id": "cn-lab1-011",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 1,
+    "lecture": null,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "When a Layer 3 Router finds multiple matching routes to a DST IP in its Routing Table, on what two criteria does it select the best path—and what was practiced in Packet Tracer Lab 1?",
+    "options": [
+      "MAC Table age and Port speed; Lab 1 configured OSPF and Telnet",
+      "Hostname length and Banner MOTD; Lab 1 tested DNS resolution",
+      "SRC MAC and VLAN ID; Lab 1 assigned static IPv4 subnets",
+      "Routing table Priority and Metric; Lab 1 focused solely on cabling and connecting devices with no IP or CLI config"
+    ],
+    "answer": 3,
+    "explanation": "Routers choose the best path in the Routing Table based on Priority and Metric; Section 1's Lab 1 built a simple Packet Tracer topology using cabling and device connections only without IP or CLI setup. — يختار الراوتر المسار وفق Priority و Metric، واقتصر Lab 1 على التوصيل بالكابلات فقط دون إعداد IP."
+  },
+  {
+    "id": "cn-lab2-001",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 2,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is the bit length and standard representation of IPv4 versus IPv6 addresses?",
+    "options": [
+      "IPv4 is 64-bit dotted-decimal; IPv6 is 256-bit octal",
+      "IPv4 is 16-bit hexadecimal; IPv6 is 64-bit dotted-decimal",
+      "IPv4 is 48-bit hexadecimal; IPv6 is 128-bit binary",
+      "IPv4 is 32-bit dotted-decimal; IPv6 is 128-bit hexadecimal"
+    ],
+    "answer": 3,
+    "explanation": "IPv4 uses a 32-bit binary address written as 4 dotted-decimal octets (e.g., 192.168.1.1), while IPv6 uses 128-bit hexadecimal notation to overcome IPv4 exhaustion. — عنوان IPv4 طوله 32 بت بالصيغة العشرية المنقوطة، و IPv6 طوله 128 بت بالنظام الست عشري."
+  },
+  {
+    "id": "cn-lab2-002",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 2,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Convert the 32-bit binary IPv4 address 00001010.11111111.00010000.11111100 to dotted-decimal notation:",
+    "options": [
+      "10.254.16.250",
+      "12.255.8.252",
+      "10.255.16.252",
+      "10.255.32.248"
+    ],
+    "answer": 2,
+    "explanation": "00001010 = 8+2 = 10; 11111111 = 255; 00010000 = 16; 11111100 = 255 - 3 = 252 → 10.255.16.252. — بتحويل كل Octet باستخدام أوزان 128..1 يكون الناتج 10.255.16.252."
+  },
+  {
+    "id": "cn-lab2-003",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 2,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which two components make up every IPv4 address, and what are their alternative names?",
+    "options": [
+      "MAC Portion (Physical) and Port Portion (Logical)",
+      "Network Portion (Prefix) and Host Portion (Suffix)",
+      "Gateway Portion (Header) and Subnet Portion (Trailer)",
+      "Public Portion (DMZ) and Local Portion (APIPA)"
+    ],
+    "answer": 1,
+    "explanation": "Every IPv4 address is divided into a Network Portion (Prefix), identifying the network, and a Host Portion (Suffix), identifying the specific device. — يتكون عنوان IPv4 من Network Portion (Prefix) و Host Portion (Suffix)."
+  },
+  {
+    "id": "cn-lab2-004",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 2,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "To which IPv4 class does 198.168.45.12 belong, what are its leading bits in the 1st octet, and how many usable hosts does a default network in this class support?",
+    "options": [
+      "Class C, leading bits 110, 254 usable hosts",
+      "Class A, leading bit 0, 16,777,214 usable hosts",
+      "Class B, leading bits 10, 65,534 usable hosts",
+      "Class D, leading bits 1110, multicast only"
+    ],
+    "answer": 0,
+    "explanation": "198 falls within 192–223 (Class C, leading bits 110, N.N.N.H), leaving 8 host bits: 2^8 - 2 = 254 usable hosts per network. — الرقم 198 يقع بين 192 و 223 إذن الفئة Class C ببداية 110 و 254 جهازًا صالحًا."
+  },
+  {
+    "id": "cn-lab2-005",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 2,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "For a Class B IPv4 address (1st octet 128–191, N.N.H.H), how many bits determine the network number (after the fixed '10' prefix) and how many usable hosts exist per network?",
+    "options": [
+      "16 network bits and 14 host bits (16,382 hosts)",
+      "21 network bits and 8 host bits (254 hosts)",
+      "7 network bits and 24 host bits (16,777,214 hosts)",
+      "14 network bits (2^14 = 16,384 networks) and 16 host bits (65,534 usable hosts)"
+    ],
+    "answer": 3,
+    "explanation": "Class B fixes the first 2 bits as '10', leaving 14 assignable network bits (2^14 = 16,384 networks) and 16 host bits (2^16 - 2 = 65,534 usable hosts). — في Class B توجد 14 بت للشبكة (16,384 شبكة) و 16 بت للأجهزة (65,534 جهازًا)."
+  },
+  {
+    "id": "cn-lab2-006",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 2,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Class A spans 0–127 (2^7 = 128 total networks), yet only 1.0.0.0 through 126.0.0.0 are usable. Why are 0 and 127 excluded?",
+    "options": [
+      "They are reserved for Class D multicast traffic",
+      "They belong to the APIPA automatic addressing block",
+      "0.0.0.0 is reserved for default/local routing and 127.x.x.x is reserved for Loopback testing",
+      "They cannot be represented in 8-bit binary"
+    ],
+    "answer": 2,
+    "explanation": "Network 0 (0.0.0.0) and network 127 (127.x.x.x Loopback) are reserved, leaving 126 assignable Class A networks (1–126). — يُستثنى 0 (العنوان الافتراضي) و 127 (عنوان Loopback) فتبقى الشبكات 1–126 صالحة."
+  },
+  {
+    "id": "cn-lab2-007",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 2,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which IPv4 address classes correspond to Multicasting (leading bits 1110) and Experimental/Future use (leading bits 1111)?",
+    "options": [
+      "Class C (192–223) and Class D (224–239)",
+      "Class D (224–239) and Class E (240–255)",
+      "Class B (128–191) and Class E (240–255)",
+      "Class A (0–127) and Class D (224–239)"
+    ],
+    "answer": 1,
+    "explanation": "Class D (224–239, starts with 1110) is reserved for Multicasting, while Class E (240–255, starts with 1111) is reserved for experimental and research use. — الفئة D (224–239) للبث المتعدد Multicast، والفئة E (240–255) للتجارب والأبحاث."
+  },
+  {
+    "id": "cn-lab2-008",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 2,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which statement accurately describes the three address types inside any IPv4 network?",
+    "options": [
+      "Network Address (all host bits 0) and Broadcast Address (all host bits 1) are invalid for hosts; only addresses between them are valid Host Addresses",
+      "Network Address has all host bits set to 1; Broadcast Address has all host bits set to 0",
+      "Both Network and Broadcast addresses can be assigned to routers if no end hosts use them",
+      "Host Addresses have all host bits set to 1 except the least significant bit"
+    ],
+    "answer": 0,
+    "explanation": "All-0s in the host portion forms the Network Address and all-1s forms the Broadcast Address; neither may be assigned to a host interface. — عنوان الشبكة (كل بتات الـ Host أصفار) وعنوان البث (كلها وحايد) لا يُمنحان للأجهزة."
+  },
+  {
+    "id": "cn-lab2-009",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 2,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "A workstation displays the IPv4 address 169.254.42.19. What does this reserved APIPA (Link-Local) address indicate?",
+    "options": [
+      "The computer is running a local loopback NIC test",
+      "The computer is participating in a Class D multicast stream",
+      "The computer is configured as a public DMZ web server",
+      "The computer failed to receive an IP address from a DHCP server and self-assigned a temporary local address"
+    ],
+    "answer": 3,
+    "explanation": "APIPA (169.254.x.x) is automatically generated by a host when the DHCP server fails to respond, enabling temporary local communication. — ظهور 169.254.x.x (APIPA) يعني فشل الجهاز في الحصول على IP من خادم DHCP."
+  },
+  {
+    "id": "cn-lab2-010",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 2,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "For what diagnostic purpose is the reserved Loopback range 127.x.x.x (e.g., 127.0.0.1) used?",
+    "options": [
+      "To broadcast packets to every host on a remote WAN network",
+      "To assign temporary private addresses when DHCP is unreachable",
+      "To verify that the Network Interface Card (NIC) is working and TCP/IP is properly installed locally",
+      "To identify the default Cisco route in a routing table"
+    ],
+    "answer": 2,
+    "explanation": "Pinging 127.x.x.x tests the local TCP/IP stack installation and verifies that the host NIC is functioning properly. — يُستخدم عنوان 127.x.x.x لفحص سلامة كارت الشبكة NIC وتثبيت حزمة TCP/IP محليًا."
+  },
+  {
+    "id": "cn-lab2-011",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 2,
+    "lecture": null,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "According to the Special IP Addresses table in Section 2, what do 0.0.0.0 and 255.255.255.255 represent respectively?",
+    "options": [
+      "0.0.0.0 is Loopback Testing; 255.255.255.255 is Local Network Host",
+      "0.0.0.0 is Default Cisco Route; 255.255.255.255 is Broadcast to Local Network",
+      "0.0.0.0 is APIPA; 255.255.255.255 is Directed Broadcast to a specific Class C network",
+      "0.0.0.0 is Class A Network; 255.255.255.255 is Class E Research"
+    ],
+    "answer": 1,
+    "explanation": "All-0s (0.0.0.0) represents the Default Cisco Route; all-1s (255.255.255.255) is Broadcast to Local Network (while 192.21.12.255 is directed Broadcast to Network Address). — العنوان 0.0.0.0 للمسار الافتراضي في سيسكو، و 255.255.255.255 للبث على الشبكة المحلية."
+  },
+  {
+    "id": "cn-lab2-012",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 2,
+    "lecture": null,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "Perform a bitwise AND between IP address 172.16.37.211 and Subnet Mask 255.255.240.0 to identify the Network Address:",
+    "options": [
+      "172.16.32.0",
+      "172.16.0.0",
+      "172.16.37.0",
+      "172.16.40.0"
+    ],
+    "answer": 0,
+    "explanation": "In the 3rd octet: 37 = 00100101 and 240 = 11110000. Bitwise AND yields 00100000 = 32, and the 4th octet AND 0 = 0, giving 172.16.32.0. — تطبيق AND في الخانة الثالثة: 37 (00100101) AND 240 (11110000) = 32 (00100000)، فتكون الشبكة 172.16.32.0."
+  },
+  {
+    "id": "cn-lab2-013",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 2,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the CIDR /X prefix notation equivalent to the Subnet Mask 255.255.248.0?",
+    "options": [
+      "/20",
+      "/23",
+      "/22",
+      "/21"
+    ],
+    "answer": 3,
+    "explanation": "255.255.248.0 in binary is 11111111.11111111.11111000.00000000, which contains 8 + 8 + 5 = 21 consecutive 1s, written as /21. — يحتوي القناع 255.255.248.0 على 21 بت واحد متتالية (8 + 8 + 5) فيُكتب /21."
+  },
+  {
+    "id": "cn-lab2-014",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 2,
+    "lecture": null,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "A customer requires 55 host addresses. Why does Classless (CIDR) addressing assign a /26 prefix instead of a Classful Class C (/24) block?",
+    "options": [
+      "/26 provides 126 usable hosts without reserving network or broadcast addresses",
+      "Class C cannot support more than 30 hosts on a single LAN",
+      "Class C wastes 199 of 254 addresses, whereas /26 uses 6 host bits to provide 2^6 - 2 = 62 usable addresses",
+      "Classless addressing eliminates the need for a Subnet Mask on end devices"
+    ],
+    "answer": 2,
+    "explanation": "A Class C /24 yields 254 hosts (wasting 199 for a 55-host network); a /26 prefix leaves 6 suffix bits (64 - 2 = 62 usable hosts), cutting waste dramatically. — الفئة C تهدر 199 عنوانًا لـ 55 جهازًا، بينما /26 يوفّر 62 عنوانًا فقط (2^6 - 2)."
+  },
+  {
+    "id": "cn-lab2-015",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 2,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which three IP configuration addresses must an end device have to communicate on its LAN and reach external networks across a WAN?",
+    "options": [
+      "MAC Address, Hostname, and DNS Suffix",
+      "IP Address, Subnet Mask, and Default Gateway",
+      "Loopback Address, APIPA Address, and Broadcast Address",
+      "VTY Password, Console Password, and Enable Secret"
+    ],
+    "answer": 1,
+    "explanation": "Every end device needs (1) IP Address, (2) Subnet Mask, and (3) Default Gateway (the router interface serving as the exit point to external networks). — يحتاج أي جهاز طرفي إلى: IP Address و Subnet Mask و Default Gateway."
+  },
+  {
+    "id": "cn-lab3-001",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In Cisco IOS CLI, which prompt indicates Privileged EXEC mode, allowing access to all commands and features?",
+    "options": [
+      "Switch>",
+      "Switch#",
+      "Switch(config)#",
+      "Switch(config-if)#"
+    ],
+    "answer": 1,
+    "explanation": "User EXEC mode ends with > (limited monitoring), whereas Privileged EXEC mode ends with # (full command access such as show, copy, reload, erase). — المحث # يشير إلى Privileged EXEC Mode بصلاحيات كل الأوامر."
+  },
+  {
+    "id": "cn-lab3-002",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which Cisco IOS command transitions from User EXEC mode (Switch>) to Privileged EXEC mode (Switch#)?",
+    "options": [
+      "enable",
+      "login",
+      "configure terminal",
+      "interface vlan 1"
+    ],
+    "answer": 0,
+    "explanation": "Typing enable at the Switch> prompt elevates the session to Privileged EXEC mode (Switch#). — أمر enable ينقل المستخدم من وضع > إلى وضع #."
+  },
+  {
+    "id": "cn-lab3-003",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "From Privileged EXEC mode (Switch#), which command enters Global Configuration mode (Switch(config)#)?",
+    "options": [
+      "enable secret",
+      "global config",
+      "line console 0",
+      "configure terminal"
+    ],
+    "answer": 3,
+    "explanation": "From #, configure terminal enters Global Configuration mode (Switch(config)#) to modify device-wide settings. — أمر configure terminal يدخل من وضع # إلى وضع الإعداد العام (config)#."
+  },
+  {
+    "id": "cn-lab3-004",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which Cisco IOS prompt appears after entering line console 0 in Global Configuration mode, and what types of access are configured here?",
+    "options": [
+      "Switch(config-if)# — configures switch ports or router interfaces",
+      "Switch(line)# — configures hostnames and banners",
+      "Switch(config-line)# — configures console, SSH, Telnet, or AUX access",
+      "Switch# — configures running-config files"
+    ],
+    "answer": 2,
+    "explanation": "Line Configuration Mode displays the (config-line)# prompt and is used to configure console, SSH, Telnet (VTY), or AUX access. — وضع الخطوط يظهر بمحث (config-line)# ويُستخدم لإعداد Console و SSH و Telnet و AUX."
+  },
+  {
+    "id": "cn-lab3-005",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "You are at the prompt Switch(config-line)# and directly execute interface FastEthernet 0/1. What happens?",
+    "options": [
+      "IOS displays an invalid input error because you must type exit first",
+      "IOS switches directly from Line Configuration mode to Interface Configuration mode: Switch(config-if)#",
+      "IOS drops back to User EXEC mode Switch>",
+      "IOS saves running-config to NVRAM automatically"
+    ],
+    "answer": 1,
+    "explanation": "Cisco IOS lets you move directly from one subconfiguration mode to another—typing interface FastEthernet 0/1 switches (config-line)# directly to (config-if)#. — يسمح IOS بالانتقال مباشرة من وضع فرعي لآخر فيتغير المحث من (config-line)# إلى (config-if)#."
+  },
+  {
+    "id": "cn-lab3-006",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "While inside Switch(config-if)#, what is the difference between typing exit versus typing end (or pressing Ctrl+Z)?",
+    "options": [
+      "exit steps back one level to Switch(config)#, while end (or Ctrl+Z) returns directly to Switch#",
+      "exit returns to Switch#, while end steps back one level to Switch(config)#",
+      "Both exit and end return directly to Switch>",
+      "Ctrl+Z deletes the interface configuration"
+    ],
+    "answer": 0,
+    "explanation": "exit moves up one level (from subconfiguration to (config)#), whereas end or Ctrl+Z jumps straight out of any configuration mode to Privileged EXEC (#). — يرجع exit مستوى واحدًا إلى (config)#، بينما end أو Ctrl+Z يعود مباشرة إلى #."
+  },
+  {
+    "id": "cn-lab3-007",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In Cisco IOS command syntax traceroute 192.168.254.254, how are the two components classified?",
+    "options": [
+      "traceroute is the user-defined argument; 192.168.254.254 is the command keyword",
+      "traceroute is a subconfiguration mode prompt",
+      "Both tokens are optional flags valid only in (config)# mode",
+      "traceroute is the command keyword; 192.168.254.254 is the user-defined argument"
+    ],
+    "answer": 3,
+    "explanation": "In IOS syntax (such as ping ip-address and traceroute ip-address), ping/traceroute is the fixed command keyword and the destination IP is the user-defined argument. — كلمة traceroute هي Keyword للأمر، وعنوان IP هو Argument يحدده المستخدم."
+  },
+  {
+    "id": "cn-lab3-008",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which device hostname violates Cisco IOS naming guidelines?",
+    "options": [
+      "Sw-Floor-1",
+      "R1-Core",
+      "Sw Floor 1",
+      "Switch2"
+    ],
+    "answer": 2,
+    "explanation": "IOS hostnames must start with a letter, contain no spaces, end with a letter or digit, use only letters/digits/dashes, and be under 64 characters—so Sw Floor 1 is invalid due to spaces. — يجب أن يبدأ الاسم بحرف ويخلو من المسافات ويستخدم الحروف والأرقام والشرطة فقط وأقل من 64 حرفًا."
+  },
+  {
+    "id": "cn-lab3-009",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "You renamed a switch to Sw-Floor-1. Which Global Configuration command restores the factory default prompt Switch?",
+    "options": [
+      "default hostname",
+      "no hostname",
+      "delete hostname",
+      "reset name"
+    ],
+    "answer": 1,
+    "explanation": "Executing no hostname in Global Configuration mode (config)# removes the custom hostname and reverts the switch prompt to Switch. — أمر no hostname في (config)# يعيد اسم الجهاز للافتراضي Switch."
+  },
+  {
+    "id": "cn-lab3-010",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which exact sequence of commands secures Console (User EXEC) access on a switch with password cisco?",
+    "options": [
+      "line console 0 → password cisco → login",
+      "enable secret cisco → login",
+      "line vty 0 15 → enable password cisco",
+      "interface console 0 → secret cisco"
+    ],
+    "answer": 0,
+    "explanation": "Console access is secured from (config)# via line console 0, then password <pw>, then login (required to enforce authentication on entry). — لتأمين منفذ Console ننفذ line console 0 ثم password ثم login."
+  },
+  {
+    "id": "cn-lab3-011",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which Global Configuration command protects Privileged EXEC (#) access using an automatically encrypted password (class)?",
+    "options": [
+      "line console 0 secret class",
+      "service enable class",
+      "password secret class",
+      "enable secret class"
+    ],
+    "answer": 3,
+    "explanation": "Running enable secret <password> in (config)# mode secures transitions from > to # with an encrypted secret. — أمر enable secret من وضع (config)# يؤمّن الدخول إلى الوضع المميز #."
+  },
+  {
+    "id": "cn-lab3-012",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "On a Cisco switch supporting 16 virtual terminal lines, which command configures remote Telnet or SSH password authentication across all lines?",
+    "options": [
+      "line aux 0 15 → password cisco → login",
+      "line vty 1 16 → enable secret cisco",
+      "line vty 0 15 → password cisco → login",
+      "line console 0 15 → login local"
+    ],
+    "answer": 2,
+    "explanation": "Cisco switches number their 16 VTY lines from 0 to 15; entering line vty 0 15, password <pw>, and login secures remote Telnet/SSH access. — خطوط VTY الـ 16 تُرقّم من 0 إلى 15 وتُؤمَّن بأوامر line vty 0 15 ثم password ثم login."
+  },
+  {
+    "id": "cn-lab3-013",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "In show running-config, your Console and VTY passwords appear in plaintext. Which command encrypts all plaintext passwords (showing Type 7 strings like password 7 ...), and from which mode is it run?",
+    "options": [
+      "encrypt passwords in User EXEC (>)",
+      "service password-encryption in Global Configuration ((config)#)",
+      "enable secret all in Privileged EXEC (#)",
+      "copy running-config startup-config in Line mode ((config-line)#)"
+    ],
+    "answer": 1,
+    "explanation": "service password-encryption in (config)# mode encrypts all plaintext passwords in running-config and startup-config (displayed with type 7 in show running-config). — يُنفَّذ service password-encryption في (config)# لتشفير جميع كلمات المرور النصية."
+  },
+  {
+    "id": "cn-lab3-014",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In Sw-Floor-1(config)# banner motd #Authorized Access Only!#, what is the # character called and why is it used?",
+    "options": [
+      "Delimiting character; it marks the beginning and end of the banner message",
+      "Privileged EXEC symbol; it saves the banner directly to NVRAM",
+      "Comment character; it hides the banner from remote Telnet users",
+      "Encryption key; it scrambles the text in show startup-config"
+    ],
+    "answer": 0,
+    "explanation": "In banner motd # message #, # is the delimiting character placed before and after the message text (so it must not appear inside the message itself). — يُسمى الرمز # الحرف المحدِّد (Delimiting Character) لبداية ونهاية رسالة التحذير."
+  },
+  {
+    "id": "cn-lab3-015",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which comparison accurately describes running-config versus startup-config on a Cisco IOS device?",
+    "options": [
+      "running-config is stored in NVRAM and loads only after reboot; startup-config is in RAM",
+      "Modifying startup-config immediately alters live switch behavior without saving",
+      "Both files are stored in volatile RAM and erased by exit",
+      "running-config is stored in volatile RAM (takes effect immediately, lost on power off); startup-config is stored in non-volatile NVRAM (loaded on startup/reboot)"
+    ],
+    "answer": 3,
+    "explanation": "running-config lives in volatile RAM and takes effect immediately, whereas startup-config lives in non-volatile NVRAM and survives power cycles to load at boot. — ملف running-config في RAM المتطايرة ويؤثر فورًا، بينما startup-config في NVRAM غير المتطايرة."
+  },
+  {
+    "id": "cn-lab3-016",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which Privileged EXEC (#) command saves your active running-config changes so they are not lost if the switch restarts?",
+    "options": [
+      "save config",
+      "copy startup-config running-config",
+      "copy running-config startup-config",
+      "write erase"
+    ],
+    "answer": 2,
+    "explanation": "Always copy from RAM (running-config) to NVRAM (startup-config) using copy running-config startup-config from Privileged EXEC (#) mode. — للحفظ الدائم ننفذ copy running-config startup-config من وضع #."
+  },
+  {
+    "id": "cn-lab3-017",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "Undesired configurations were already saved to startup-config. What must you run in Privileged EXEC (#) mode to wipe BOTH NVRAM and active RAM cleanly?",
+    "options": [
+      "Run erase running-config only",
+      "Run erase startup-config, then run reload to clear running-config from RAM",
+      "Run no hostname followed by exit",
+      "Run reload only without erasing NVRAM"
+    ],
+    "answer": 1,
+    "explanation": "erase startup-config clears the saved NVRAM file only; you must then run reload so the device reboots with an empty config, clearing RAM. — يمسح erase startup-config ملف NVRAM فقط، ولذلك يلزم تنفيذ reload بعده لتنظيف RAM."
+  },
+  {
+    "id": "cn-lab3-018",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 3,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "You changed settings in running-config by mistake, have NOT saved them yet, and want to revert immediately by restarting the device (accepting brief downtime). Which command do you run in # mode?",
+    "options": [
+      "reload",
+      "erase startup-config",
+      "show startup-config",
+      "service password-encryption"
+    ],
+    "answer": 0,
+    "explanation": "When undesired edits are only in running-config (unsaved), running reload in # mode discards RAM changes and restores the saved startup-config (with brief downtime). — للتراجع عن تعديلات غير محفوظة في RAM ننفذ reload في وضع #."
+  },
+  {
+    "id": "cn-lab4-001",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which networking device is the ONLY device that stops broadcasts, making each of its interfaces define a separate Broadcast Domain?",
+    "options": [
+      "Router",
+      "Hub",
+      "Layer 2 Switch",
+      "Wireless Access Point"
+    ],
+    "answer": 0,
+    "explanation": "Switches propagate broadcasts out all interfaces except the incoming port; Routers do not propagate broadcasts, so each router interface defines its own Broadcast Domain. — الـ Router هو الجهاز الوحيد الذي يوقف البث، وكل منفذ فيه يمثّل Broadcast Domain مستقل."
+  },
+  {
+    "id": "cn-lab4-002",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which two network protocols are given in Section 4 as relying on broadcasts to locate devices or servers?",
+    "options": [
+      "HTTP and HTTPS",
+      "FTP and SFTP",
+      "SSH and Telnet",
+      "ARP and DHCP Discover"
+    ],
+    "answer": 3,
+    "explanation": "ARP uses broadcasts to locate other devices on a LAN, and hosts send DHCP Discover broadcasts to locate a DHCP server. — يعتمد كل من ARP و DHCP Discover على رسائل البث Broadcast."
+  },
+  {
+    "id": "cn-lab4-003",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "How does network segmentation (subnetting) improve an enterprise LAN, and by which criteria are subnets commonly organized?",
+    "options": [
+      "Increases broadcast domain size; organized by cable color only",
+      "Replaces all routers with Layer 2 switches; organized by MAC vendor",
+      "Reduces overall traffic, limits abnormal broadcasts, enables security policies; organized by Location, Group/Function, or Device Type",
+      "Removes the need for IP addressing; organized by Telnet port"
+    ],
+    "answer": 2,
+    "explanation": "Subnetting shrinks broadcast domains to reduce traffic, improve performance, isolate abnormal broadcasts, and enforce security—typically grouped by Location, Group/Function, or Device Type. — التقسيم يقلل الزحام ويطبق سياسات الأمان ويُنظَّم حسب الموقع أو القسم أو نوع الأجهزة."
+  },
+  {
+    "id": "cn-lab4-004",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If you subnet the 10.0.0.0/8 network on octet boundaries using /16 versus /24, how many subnets and usable hosts per subnet does each yield?",
+    "options": [
+      "/16 yields 128 subnets (32,766 hosts each); /24 yields 256 subnets (254 hosts each)",
+      "/16 yields 256 subnets (65,534 hosts each); /24 yields 65,536 subnets (254 hosts each)",
+      "/16 yields 65,536 subnets (254 hosts each); /24 yields 256 subnets (65,534 hosts each)",
+      "/16 yields 16 subnets (4,094 hosts each); /24 yields 1,024 subnets (62 hosts each)"
+    ],
+    "answer": 1,
+    "explanation": "From /8: /16 borrows 8 bits (2^8 = 256 subnets) leaving 16 host bits (65,534 hosts); /24 borrows 16 bits (2^16 = 65,536 subnets) leaving 8 host bits (254 hosts). — من /8: قناع /16 يعطي 256 شبكة (65,534 جهاز)، وقناع /24 يعطي 65,536 شبكة (254 جهاز)."
+  },
+  {
+    "id": "cn-lab4-005",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "When subnetting a /24 network using the /27 mask (255.255.255.224), how many subnets and usable hosts per subnet are produced?",
+    "options": [
+      "8 subnets, 30 usable hosts each",
+      "4 subnets, 62 usable hosts each",
+      "16 subnets, 14 usable hosts each",
+      "32 subnets, 6 usable hosts each"
+    ],
+    "answer": 0,
+    "explanation": "/27 borrows 3 bits beyond /24 (2^3 = 8 subnets) and leaves 5 host bits (2^5 - 2 = 30 usable hosts per subnet). — بادئة /27 تستعير 3 بتات من /24 فتنتج 8 شبكات فرعية × 30 جهازًا صالحًا."
+  },
+  {
+    "id": "cn-lab4-006",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What are the dotted-decimal Subnet Mask and usable host count per subnet for a /28 prefix?",
+    "options": [
+      "255.255.255.224 and 30 usable hosts",
+      "255.255.255.192 and 62 usable hosts",
+      "255.255.255.248 and 6 usable hosts",
+      "255.255.255.240 and 14 usable hosts"
+    ],
+    "answer": 3,
+    "explanation": "/28 sets 4 network bits in the 4th octet (11110000 = 240 → 255.255.255.240) and leaves 4 host bits: 2^4 - 2 = 14 usable hosts. — البادئة /28 تساوي 255.255.255.240 وتعطي 14 جهازًا صالحًا (2^4 - 2)."
+  },
+  {
+    "id": "cn-lab4-007",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "Given the host IP address 192.168.10.75/26, what are its Network Address, Usable Host Range, and Broadcast Address?",
+    "options": [
+      "Network: 192.168.10.0 | Hosts: .1–.62 | Broadcast: 192.168.10.63",
+      "Network: 192.168.10.64 | Hosts: .65–.94 | Broadcast: 192.168.10.95",
+      "Network: 192.168.10.64 | Hosts: .65–.126 | Broadcast: 192.168.10.127",
+      "Network: 192.168.10.128 | Hosts: .129–.190 | Broadcast: 192.168.10.191"
+    ],
+    "answer": 2,
+    "explanation": "/26 is 255.255.255.192, giving Block Size = 256 - 192 = 64. Subnets are .0, .64, .128, .192; 75 falls in .64–.127 (Network .64, Usable .65–.126, Broadcast .127). — قفزة /26 هي 64؛ الرقم 75 يقع بين 64 و 127 (الشبكة .64، الأجهزة .65–.126، البث .127)."
+  },
+  {
+    "id": "cn-lab4-008",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "Which Network Address and Broadcast Address belong to the subnet containing host 192.168.1.140/28?",
+    "options": [
+      "Network: 192.168.1.128 | Broadcast: 192.168.1.159",
+      "Network: 192.168.1.128 | Broadcast: 192.168.1.143",
+      "Network: 192.168.1.136 | Broadcast: 192.168.1.143",
+      "Network: 192.168.1.112 | Broadcast: 192.168.1.127"
+    ],
+    "answer": 1,
+    "explanation": "/28 is 255.255.255.240, so Block Size = 256 - 240 = 16. Multiples of 16 are 112, 128, 144... Thus 140 falls in 128–143 (Network .128, Usable .129–.142, Broadcast .143). — قفزة /28 هي 16؛ الرقم 140 يقع في نطاق 128–143."
+  },
+  {
+    "id": "cn-lab4-009",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why can't the last two host bits of an IPv4 address be borrowed for subnetting (e.g., max 14 borrowed bits on /16, max 22 on /8)?",
+    "options": [
+      "Because at least 2 host bits must remain to provide 2^2 - 2 = 2 usable host addresses (/30 is the smallest usable subnet)",
+      "Because routers cannot process subnet masks exceeding /24",
+      "Because the last two bits are reserved for Class D multicasting",
+      "Because Cisco Packet Tracer does not support Classless masks"
+    ],
+    "answer": 0,
+    "explanation": "Every subnet reserves 1 address for Network and 1 for Broadcast; leaving fewer than 2 host bits yields 0 usable host addresses, so /30 (2 host bits) is the minimum practical subnet. — يلزم بقاء بتّين على الأقل للأجهزة (2^2 - 2 = 2) عند قناع /30."
+  },
+  {
+    "id": "cn-lab4-010",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the maximum number of host bits that can be borrowed when subnetting a /16 network versus a /8 network?",
+    "options": [
+      "8 bits for /16 and 16 bits for /8",
+      "6 bits for /16 and 10 bits for /8",
+      "16 bits for /16 and 24 bits for /8",
+      "14 bits for /16 and 22 bits for /8"
+    ],
+    "answer": 3,
+    "explanation": "Leaving the last 2 host bits untouched means a /16 (16 host bits) can borrow up to 14 bits, and a /8 (24 host bits) can borrow up to 22 bits. — باستبعاد آخر بتين للأجهزة، أقصى استعارة هي 14 بت من /16 و 22 بت من /8."
+  },
+  {
+    "id": "cn-lab4-011",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "A large enterprise uses 172.16.0.0/16 and needs at least 100 subnets. How many bits must be borrowed, and what are the new prefix and subnet mask?",
+    "options": [
+      "Borrow 6 bits (64 subnets) → /22 (255.255.252.0)",
+      "Borrow 8 bits (256 subnets) → /24 (255.255.255.0)",
+      "Borrow 7 bits (128 subnets) → /23 (255.255.254.0)",
+      "Borrow 5 bits (32 subnets) → /21 (255.255.248.0)"
+    ],
+    "answer": 2,
+    "explanation": "Since 2^6 = 64 < 100 and 2^7 = 128 ≥ 100, borrow 7 bits from /16 → /23 (255.255.254.0), giving 128 subnets of 510 usable hosts each. — نحتاج 7 بتات لأن 2^7 = 128 ≥ 100، فيصبح القناع /23 (255.255.254.0)."
+  },
+  {
+    "id": "cn-lab4-012",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "An ISP is allocated 10.0.0.0/8 and needs at least 1,000 subnets for clients. How many bits must it borrow, and what is the resulting prefix and mask?",
+    "options": [
+      "Borrow 9 bits (512 subnets) → /17 (255.255.128.0)",
+      "Borrow 10 bits (1,024 subnets) → /18 (255.255.192.0)",
+      "Borrow 11 bits (2,048 subnets) → /19 (255.255.224.0)",
+      "Borrow 8 bits (256 subnets) → /16 (255.255.0.0)"
+    ],
+    "answer": 1,
+    "explanation": "2^9 = 512 is too small, while 2^10 = 1,024 ≥ 1,000. Borrowing 10 bits from /8 yields /18 (255.255.192.0). — نحتاج استعارة 10 بتات (2^10 = 1024 ≥ 1000) من /8 لنحصل على /18 (255.255.192.0)."
+  },
+  {
+    "id": "cn-lab4-013",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "How should IPv4 addresses be assigned between an enterprise's internal Intranet and its Internet-facing DMZ servers?",
+    "options": [
+      "Private IPv4 for the Intranet and Public IPv4 for the DMZ",
+      "Public IPv4 for the Intranet and Private IPv4 for the DMZ",
+      "APIPA 169.254.x.x for the DMZ and Loopback 127.x.x.x for the Intranet",
+      "Class D multicast addresses for both Intranet and DMZ hosts"
+    ],
+    "answer": 0,
+    "explanation": "Internal Intranet networks use Private IPv4 addresses (e.g., 10.0.0.0/8), whereas Internet-facing DMZ servers must be configured with Public IPv4 addresses. — تستخدم شبكة Intranet الداخلية عناوين خاصة، بينما تستخدم خوادم DMZ عناوين عامة."
+  },
+  {
+    "id": "cn-lab4-014",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "A company receives 172.16.0.0/22 (1,022 hosts) and needs 10 subnets where the largest subnet requires 40 host addresses. Which prefix satisfies both conditions most efficiently?",
+    "options": [
+      "/25 (255.255.255.128) — 8 subnets of 126 hosts",
+      "/24 (255.255.255.0) — 4 subnets of 254 hosts",
+      "/27 (255.255.255.224) — 32 subnets of 30 hosts",
+      "/26 (255.255.255.192) — 16 subnets of 62 hosts"
+    ],
+    "answer": 3,
+    "explanation": "/27 gives only 30 hosts (< 40), and /25 gives only 8 subnets (< 10). /26 provides 2^(26-22) = 16 subnets (≥ 10) with 2^6 - 2 = 62 usable hosts each (≥ 40). — القناع /26 يوفّر 16 شبكة فرعية (≥ 10) بكل منها 62 جهازًا (≥ 40)."
+  },
+  {
+    "id": "cn-lab4-015",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In Section 4's VLSM motivation scenario (4 LANs needing up to 28 hosts + 3 point-to-point WAN links needing 2 hosts each), how many addresses are wasted across the 3 WAN links under fixed /27 FLSM?",
+    "options": [
+      "30 addresses wasted total",
+      "60 addresses wasted total",
+      "84 addresses wasted total (28 per WAN link × 3 links)",
+      "6 addresses wasted total"
+    ],
+    "answer": 2,
+    "explanation": "A /27 provides 30 usable hosts; each point-to-point WAN link needs only 2, wasting 30 - 2 = 28 addresses per link, or 28 × 3 = 84 wasted addresses total. — يهدر قناع /27 عدد 28 عنوانًا في كل وصلة WAN، أي 28 × 3 = 84 عنوانًا مهدرًا."
+  },
+  {
+    "id": "cn-lab4-016",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the key mechanism of VLSM (Variable Length Subnet Mask) and its mandatory allocation rule?",
+    "options": [
+      "Assign the smallest /30 subnets first, then fit larger LANs in leftover gaps",
+      "Subnet an existing subnet into smaller masks (such as /30 for WANs), always satisfying the largest host requirement first",
+      "Use the exact same fixed mask across every LAN and WAN link",
+      "Assign broadcast addresses as router WAN IP addresses to save space"
+    ],
+    "answer": 1,
+    "explanation": "VLSM avoids waste by 'subnetting a subnet' to tailor mask lengths per segment, and you must always allocate from the largest host requirement down to the smallest. — تسمح VLSM بتقسيم شبكة فرعية بأقنعة مختلفة، ويجب دائمًا البدء بأكبر احتياج أجهزة أولًا."
+  },
+  {
+    "id": "cn-lab4-017",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "In Section 4's VLSM topology (192.168.20.0/24: Buildings A–D on .0/27, .32/27, .64/27, .96/27, and subnet .224/27 divided into /30 blocks), what are the three point-to-point WAN subnets?",
+    "options": [
+      "192.168.20.224/30, 192.168.20.228/30, 192.168.20.232/30",
+      "192.168.20.128/27, .160/27, .192/27",
+      "192.168.20.224/29, 192.168.20.232/29, 192.168.20.240/29",
+      "192.168.20.225/30, 192.168.20.229/30, 192.168.20.233/30"
+    ],
+    "answer": 0,
+    "explanation": "Dividing 192.168.20.224/27 into /30 blocks (block size 4) produces .224/30 (.225–.226), .228/30 (.229–.230), and .232/30 (.233–.234) for R1–R2, R2–R3, and R3–R4. — بتقسيم .224/27 بقفزة 4 (/30) تنتج الشبكات .224/30 و .228/30 و .232/30."
+  },
+  {
+    "id": "cn-lab4-018",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 4,
+    "lecture": null,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "Using VLSM on 192.168.50.0/24 (starting at .0), Subnet 1 needs 50 hosts and Subnet 2 needs 12 hosts. What are Subnet 1's prefix and Subnet 2's Network Address/prefix?",
+    "options": [
+      "Subnet 1: /27 | Subnet 2: 192.168.50.32/28",
+      "Subnet 1: /25 | Subnet 2: 192.168.50.128/28",
+      "Subnet 1: /26 | Subnet 2: 192.168.50.32/27",
+      "Subnet 1: /26 | Subnet 2: 192.168.50.64/28"
+    ],
+    "answer": 3,
+    "explanation": "Largest first: 50 hosts requires 6 host bits (2^6 - 2 = 62) → 192.168.50.0/26 (ends at broadcast .63). Next subnet starts at .64; 12 hosts requires 4 host bits (2^4 - 2 = 14) → 192.168.50.64/28. — الشبكة الأولى تحتاج 50 جهازًا فتأخذ .0/26 (تنتهي .63)، والثانية تبدأ من .64 وتأخذ /28 (14 جهازًا)."
+  },
+  {
+    "id": "cn-lab5-001",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In a Peer-to-Peer (P2P) network architecture with no dedicated server, how are client and server roles assigned?",
+    "options": [
+      "One peer is permanently fixed as the server and all others are permanently clients",
+      "P2P requires a centralized DNS server to assign server roles per session",
+      "Only printers act as servers while PCs act exclusively as clients",
+      "Every peer can function as both a server and a client, with roles set on a per-request basis"
+    ],
+    "answer": 3,
+    "explanation": "In P2P, one peer can serve a file transfer while simultaneously acting as a client for printing—roles are determined on a per-request basis. — في نموذج P2P يتبادل الأقران دوري العميل والخادم حسب كل طلب دون خادم مركزي."
+  },
+  {
+    "id": "cn-lab5-002",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "When a browser reads the URL http://www.cisco.com/index.html, what are the three parts it parses?",
+    "options": [
+      "Port number, MAC address, and file extension",
+      "Transport header, Network header, and Frame trailer",
+      "Protocol/scheme (http), server name (www.cisco.com), and specific filename (index.html)",
+      "Top-level domain, IPv4 class, and default gateway"
+    ],
+    "answer": 2,
+    "explanation": "The browser splits a URL into three parts: protocol/scheme (http), server name (www.cisco.com, resolved via DNS), and requested filename (index.html). — أجزاء URL الثلاثة: البروتوكول (http)، اسم الخادم (www.cisco.com)، واسم الملف (index.html)."
+  },
+  {
+    "id": "cn-lab5-003",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How do the three HTTP request message types—GET, POST, and PUT—differ?",
+    "options": [
+      "GET uploads images, POST deletes pages, and PUT queries DNS",
+      "GET requests HTML/data from the server; POST uploads data such as form input; PUT uploads resources/content such as an image",
+      "GET encrypts traffic, POST opens port 21, and PUT opens port 25",
+      "POST retrieves HTML pages while GET is used only for binary file uploads"
+    ],
+    "answer": 1,
+    "explanation": "GET retrieves data/HTML pages from the web server, POST submits data such as form inputs, and PUT uploads resources or content like images. — تُستخدم GET لطلب الصفحات، و POST لإرسال بيانات النماذج، و PUT لرفع الموارد كالصور."
+  },
+  {
+    "id": "cn-lab5-004",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which transport port does regular HTTP use by default, and what limitation requires HTTPS for sensitive traffic?",
+    "options": [
+      "TCP port 80; standard HTTP is unencrypted (not secure)",
+      "TCP port 25; standard HTTP deletes data after downloading",
+      "UDP port 110; standard HTTP works only on LANs",
+      "TCP port 21; standard HTTP cannot render HTML"
+    ],
+    "answer": 0,
+    "explanation": "Regular HTTP defaults to TCP port 80 and transmits data in plaintext (not secure), so HTTPS should be used for secure communications. — يعمل HTTP افتراضيًا على المنفذ TCP 80 وهو غير مشفر لذا يُستخدم HTTPS للأمان."
+  },
+  {
+    "id": "cn-lab5-005",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Using SMTP on well-known port 25, what happens if the destination email server is offline or busy when delivering a message?",
+    "options": [
+      "SMTP immediately discards the email permanently",
+      "SMTP converts the email into an HTTP PUT request",
+      "SMTP falls back to POP3 on port 110 to push the email",
+      "SMTP spools the message to be sent at a later time"
+    ],
+    "answer": 3,
+    "explanation": "Email uses a store-and-forward model: if the destination mail server is busy or offline, SMTP spools messages locally for later delivery. — عند انشغال أو تعطل الخادم المستقبِل يقوم SMTP بتخزين الرسائل مؤقتًا (Spooling) لإرسالها لاحقًا."
+  },
+  {
+    "id": "cn-lab5-006",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why is POP3 (TCP port 110) NOT recommended for small businesses needing centralized backup or multi-device email access, unlike IMAP?",
+    "options": [
+      "POP3 can only send outgoing mail and cannot retrieve messages",
+      "POP3 does not run over TCP connections",
+      "POP3 deletes messages from the mail server after downloading them, whereas IMAP downloads copies and keeps originals on the server synced across devices",
+      "IMAP deletes messages immediately before the client reads them"
+    ],
+    "answer": 2,
+    "explanation": "POP3 downloads mail and deletes it from the server (poor for centralized backup/multi-device use), whereas IMAP keeps originals on the server until manually deleted and syncs deletions. — يحذف POP3 الرسائل من الخادم بعد التنزيل، بينما يُبقي IMAP الأصل على الخادم ويزامن الحذف."
+  },
+  {
+    "id": "cn-lab5-007",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In DNS Resource Records, which record types store an end device IPv6 address and a domain's mail exchange server respectively?",
+    "options": [
+      "A and NS",
+      "AAAA (quad-A) and MX",
+      "MX and A",
+      "NS and AAAA"
+    ],
+    "answer": 1,
+    "explanation": "Section 5 lists four key DNS records: A (IPv4 address), NS (authoritative name server), AAAA ('quad-A', IPv6 address), and MX (mail exchange record). — سجل AAAA مخصص لعناوين IPv6 وسجل MX لخادم البريد الإلكتروني."
+  },
+  {
+    "id": "cn-lab5-008",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Among the four sections of a DNS message (Question, Answer, Authority, Additional), which section holds Resource Records pointing toward an authoritative name server (NS record)?",
+    "options": [
+      "Authority section",
+      "Answer section",
+      "Question section",
+      "Additional section"
+    ],
+    "answer": 0,
+    "explanation": "In DNS message format, Question carries the query, Answer carries answering RRs, Authority points toward an authority (NS record), and Additional holds extra RRs. — قسم Authority يحتوي على سجلات تشير إلى خادم الأسماء الموثوق (سجل NS)."
+  },
+  {
+    "id": "cn-lab5-009",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In the DNS hierarchy, what tier do .com, .org, and .eg belong to, and which OS utility manually queries DNS servers to troubleshoot name resolution?",
+    "options": [
+      "Root Level Domain; traceroute",
+      "Subdomain; ping",
+      "Second-Level Domain; banner motd",
+      "Top-Level Domain (TLD); nslookup"
+    ],
+    "answer": 3,
+    "explanation": ".com (business), .org (non-profit), and .eg (Egypt) are Top-Level Domains (TLDs) under Root; nslookup manually queries configured DNS servers for troubleshooting. — نطاقات .com و .org و .eg أمثلة على TLD، وتُستخدم أداة nslookup لفحص DNS يدويًا."
+  },
+  {
+    "id": "cn-lab5-010",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Which two TCP ports are used by FTP, and what is the specific purpose of each connection?",
+    "options": [
+      "Port 21 for Data Transfer Process (DTP) and Port 20 for Control commands",
+      "Port 25 for Control commands and Port 80 for Data transfer",
+      "Port 21 for the Control Connection (sending commands) and Port 20 for the Data Connection (DTP file transfer)",
+      "Port 110 for Control commands and Port 21 for Data transfer"
+    ],
+    "answer": 2,
+    "explanation": "FTP establishes a primary Control Connection on port 21 for user/server commands and a separate Data Connection on port 20 between the DTPs strictly for file transfer. — منفذ 21 لاتصال التحكم والأوامر، ومنفذ 20 لاتصال نقل البيانات فقط."
+  },
+  {
+    "id": "cn-lab5-011",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Why is Passive mode the default connection mode in FTP compared to Active mode?",
+    "options": [
+      "In Passive mode, the client opens a port and waits while the server actively initiates the data connection",
+      "In Passive mode, the server opens a port and listens while the client passively connects, bypassing client-side firewall blocks on incoming connections",
+      "Passive mode encrypts all binary packets using SSL/TLS certificates",
+      "Active mode can only transfer text files and fails on router IOS images"
+    ],
+    "answer": 1,
+    "explanation": "In Passive mode (default safety measure), the server opens a port and the client connects to it—critical when a client's firewall blocks incoming connections from the server. — في Passive Mode يفتح الخادم منفذًا ويتصل العميل به لتفادي حظر الجدار الناري للاتصالات الواردة."
+  },
+  {
+    "id": "cn-lab5-012",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "How does FTPS differ from SFTP?",
+    "options": [
+      "FTPS adds SSL/TLS encryption to standard FTP, whereas SFTP is an SSH subsystem sending commands and data over one encrypted SSH connection",
+      "SFTP uses SSL/TLS on port 21, whereas FTPS runs unencrypted inside Telnet",
+      "Both FTPS and SFTP are unencrypted legacy protocols for Packet Tracer only",
+      "FTPS is used only for email attachments while SFTP is used only for DNS zone transfers"
+    ],
+    "answer": 0,
+    "explanation": "FTPS secures FTP using an SSL/TLS layer, whereas SFTP is the secure file transfer subsystem of SSH using encrypted binary packets over a single SSH connection. — يضيف FTPS تشفير SSL/TLS على FTP، بينما يعمل SFTP كنظام فرعي مشفّر فوق SSH."
+  },
+  {
+    "id": "cn-lab5-013",
+    "subjectId": "computer-networks",
+    "category": "lab",
+    "lab": 5,
+    "lecture": null,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "In Packet Tracer's FTP Lab (PC> ftp 192.168.1.2), what permissions does RWDNL grant on the server, and which client commands list files, rename a file, and download it?",
+    "options": [
+      "Read, Write, Delete, Rename, List; client commands: ls, mv, pull",
+      "Read, Write, Deny, Notify, Login; client commands: ping, put, reload",
+      "Route, Wait, Drop, Network, Link; client commands: show, edit, copy",
+      "Read, Write, Delete, Rename, List; client commands: dir, rename <old> <new>, get <filename>"
+    ],
+    "answer": 3,
+    "explanation": "RWDNL stands for Read, Write, Delete, Rename, and List permissions in Packet Tracer's FTP Server; at the ftp> prompt, the client runs dir, rename, and get. — صلاحيات RWDNL تعني Read و Write و Delete و Rename و List، وأوامر العميل هي dir و rename و get."
   }
 ]
