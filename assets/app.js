@@ -30,6 +30,7 @@ const ICONS = {
   info: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 10.5v5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/></svg>',
   grid: '<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/></svg>',
   home: '<svg viewBox="0 0 24 24" fill="none"><path d="M3.5 10.8 12 4l8.5 6.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.8V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.8" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.8 20.5v-5.3a1.2 1.2 0 0 1 1.2-1.2h2a1.2 1.2 0 0 1 1.2 1.2v5.3" stroke="currentColor" stroke-width="1.6"/></svg>',
+  crescent: '<svg viewBox="0 0 24 24" fill="none"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/><path d="M16.5 4.5l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></svg>',
 };
 
 const SECTION_ICONS = {
@@ -80,6 +81,7 @@ const state = {
   homeLecturesExpanded: false,
   countdownExpanded: false,
   activeExamSubject: null,
+  azkarTab: null,
 };
 
 let pendingMistakesSort = null;
@@ -3924,6 +3926,14 @@ function renderSchedule() {
   </div>`;
 }
 
+function renderAzkar() {
+  if (window.HubAzkar?.render) {
+    window.HubAzkar.render(viewEl, state.azkarTab);
+    return;
+  }
+  viewEl.innerHTML = `<div class="empty">${ICONS.info}<strong>الأذكار غير متاحة</strong><span>تعذّر تحميل وحدة الأذكار والأدعية.</span></div>`;
+}
+
 function flashcardsDueCount() {
   return window.HubFlashcards?.getDueCount?.() || 0;
 }
@@ -4523,6 +4533,7 @@ function activeTopMode() {
   if (searching) return null;
   if (state.feature === "home") return "home";
   if (state.feature === "schedule") return "schedule";
+  if (state.feature === "azkar") return "azkar";
   if (
     state.feature === "review" ||
     state.feature === "practice" ||
@@ -5160,9 +5171,14 @@ function homeFocusCardMarkup() {
         </div>
         <span class="home-focus-goal-bar" aria-hidden="true"><span style="width:${pct}%"></span></span>
       </button>
-      <button class="btn btn-sm exam-focus-start" type="button" data-open-pomodoro-subject="${esc(activeSubj || "")}">
-        ${ICONS.clock}<span>ابدأ 25 د</span>
-      </button>
+      <div class="exam-focus-actions">
+        <button class="btn btn-sm exam-focus-start" type="button" data-open-pomodoro-subject="${esc(activeSubj || "")}">
+          ${ICONS.clock}<span>ابدأ 25 د</span>
+        </button>
+        <a class="btn btn-sm exam-focus-azkar" href="#azkar">
+          ${ICONS.crescent}<span>الأذكار</span>
+        </a>
+      </div>
     </section>`;
   }
 
@@ -5174,6 +5190,7 @@ function homeFocusCardMarkup() {
           <h3>وقت مذاكرتك حسب المادة</h3>
         </div>
         <div class="home-focus-head-actions">
+          <a class="home-card-link" href="#azkar">الأذكار</a>
           <button class="home-card-link home-link-btn" type="button" data-open-wrapped>ملخص إنجازي</button>
           <button class="home-card-link home-link-btn" type="button" data-open-pomodoro-tracker>السجل الكامل</button>
         </div>
@@ -5221,6 +5238,7 @@ function homeFocusCardMarkup() {
         <h3>وقت مذاكرتك حسب المادة</h3>
       </div>
       <div class="home-focus-head-actions">
+        <a class="home-card-link" href="#azkar">الأذكار</a>
         <button class="home-card-link home-link-btn" type="button" data-open-wrapped>ملخص إنجازي</button>
         <button class="home-card-link home-link-btn" type="button" data-open-pomodoro-tracker>السجل الكامل</button>
       </div>
@@ -5598,6 +5616,15 @@ function trackCurrentRouteView() {
     });
     return;
   }
+  if (state.feature === "azkar") {
+    const tab = state.azkarTab || "morning";
+    window.HubAnalytics.trackPageView({
+      page_path: `/azkar/${tab}`,
+      hub_section: "azkar",
+      feature: "azkar",
+    });
+    return;
+  }
   if (state.feature === "exams") {
     const sid = state.examsSubject && state.examsSubject !== "all" ? state.examsSubject : null;
     window.HubAnalytics.trackPageView({
@@ -5706,6 +5733,13 @@ function render() {
     trackCurrentRouteView();
     return;
   }
+  if (state.feature === "azkar") {
+    renderTabs();
+    renderAzkar();
+    document.title = `الأذكار والأدعية — ${state.data.title}`;
+    trackCurrentRouteView();
+    return;
+  }
   if (state.feature === "practice") {
     renderTabs();
     renderPractice();
@@ -5792,6 +5826,7 @@ function routeTargetIdentity(parsed) {
   if (!parsed) return { feature: "home", subjectId: null };
   if (parsed.subjectId === "home") return { feature: "home", subjectId: null };
   if (parsed.subjectId === "schedule") return { feature: "schedule", subjectId: null };
+  if (parsed.subjectId === "azkar") return { feature: "azkar", subjectId: null };
   if (parsed.subjectId === "exams" || parsed.subjectId === "exam-revision") {
     const valid = (state.data?.subjects || []).some((s) => s.id === parsed.sectionId);
     return { feature: "exams", subjectId: valid ? parsed.sectionId : null };
@@ -5910,6 +5945,19 @@ function route() {
     const scrollToSection = Boolean(pendingScheduleSection);
     render();
     if (!scrollToSection) window.scrollTo({ top: 0, behavior: "smooth" });
+    lastConfirmedHash = location.hash || "";
+    return;
+  }
+
+  if (parsed.subjectId === "azkar") {
+    state.feature = "azkar";
+    state.azkarTab = ["morning", "evening", "duas"].includes(parsed.sectionId)
+      ? parsed.sectionId
+      : null;
+    clearSearch();
+    if (!modalEl.hidden) closePreview(false);
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
     lastConfirmedHash = location.hash || "";
     return;
   }
@@ -6698,6 +6746,8 @@ modeSwitcherEl?.addEventListener("click", (event) => {
     navigate(targetSubj);
   } else if (mode === "schedule") {
     navigate("schedule");
+  } else if (mode === "azkar") {
+    navigate("azkar");
   } else if (mode === "exam") {
     const targetTool = getLastExamTool();
     const targetSubj = resolveActiveExamSubject();
@@ -7879,6 +7929,11 @@ async function ensureQuestionsLoaded(subjectId = null) {
     getCurrentSubjectId: () => (!state.feature && !searchActive() ? state.subjectId : null),
     getStudyItems: pomodoroStudyItems,
     onStudyChanged: handlePomodoroStudyChanged,
+  });
+  window.HubAzkar?.init({
+    isSuppressed: () =>
+      document.body.classList.contains("is-exam-active") || state.feature === "azkar",
+    onOpenTab: (tab) => navigate(tab ? `azkar/${tab}` : "azkar"),
   });
   buildSearchIndex();
   setFooter();

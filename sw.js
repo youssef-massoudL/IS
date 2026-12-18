@@ -17,6 +17,7 @@ const FALLBACK_SHELL = [
   "assets/wrapped.js",
   "assets/guides.js",
   "assets/summarizer.js",
+  "assets/azkar.js",
   "assets/app.js",
   "assets/logo.png",
   "assets/favicon.svg",

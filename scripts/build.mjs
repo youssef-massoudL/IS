@@ -548,7 +548,7 @@ for (const match of indexHtml.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
     SHELL_ASSETS.add(value);
   }
 }
-for (const dirName of ["fonts", "icons"]) {
+for (const dirName of ["fonts", "icons", "azkar"]) {
   const dir = path.join(SITE, "assets", dirName);
   if (!fs.existsSync(dir)) continue;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
