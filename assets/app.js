@@ -5167,7 +5167,7 @@ function homeFocusCardMarkup() {
       <button class="exam-focus-meta" type="button" data-open-pomodoro-tracker aria-label="عرض سجل التركيز وتعديل الهدف اليومي">
         <div class="exam-focus-copy">
           <span class="exam-focus-label">تركيز اليوم</span>
-          <strong dir="ltr">${esc(formatFocusDurationAr(today))} / ${esc(formatFocusDurationAr(goal))}</strong>
+          <strong>${esc(formatFocusDurationAr(today))} / ${esc(formatFocusDurationAr(goal))}</strong>
         </div>
         <span class="home-focus-goal-bar" aria-hidden="true"><span style="width:${pct}%"></span></span>
       </button>
@@ -5441,50 +5441,6 @@ function renderExamHome(now = getCountdownNow()) {
       </details>`
     : "";
 
-  const inProgress = getSubjectInProgressQuiz(selectedId);
-  const bankLoaded = Boolean(attemptedQuestionSubjects.has(selectedId) || state.questions?.[selectedId]);
-  const quizSummaryMistakes = bankLoaded
-    ? window.HubQuiz?.getSummary?.()?.bySubject?.[selectedId]?.activeMistakes
-    : null;
-  const mistakesCount =
-    typeof quizSummaryMistakes === "number" ? quizSummaryMistakes : getSubjectMistakesCount(selectedId);
-  const dueCount = bankLoaded ? window.HubFlashcards?.getDueCount?.(selectedId) || 0 : 0;
-
-  const pendingItems = [];
-  if (inProgress) {
-    pendingItems.push({
-      kind: "resume",
-      label: `استكمل الاختبار (${inProgress.answered} من ${inProgress.total})`,
-      whisper: `استكمل الاختبار (${inProgress.answered} من ${inProgress.total})`,
-      href: `#practice/${selectedId}${inProgress.scope === "labs" ? "/labs" : ""}`,
-    });
-  }
-  if (mistakesCount > 0) {
-    pendingItems.push({
-      kind: "mistakes",
-      label: `راجع أخطائك (${mistakesCount} سؤال)`,
-      whisper: `راجع ${mistakesCount} خطأ في المادة`,
-      href: `#mistakes/${selectedId}`,
-    });
-  }
-  if (dueCount > 0) {
-    pendingItems.push({
-      kind: "flashcards",
-      label: `راجع البطاقات المستحقة (${dueCount})`,
-      whisper: `${dueCount} بطاقة مستحقة اليوم`,
-      href: `#flashcards/${selectedId}`,
-    });
-  }
-
-  const primaryCtaHtml = pendingItems.length
-    ? `<a class="btn btn-primary exam-hero-primary" href="${esc(pendingItems[0].href)}">${ICONS.play}<span>${esc(pendingItems[0].label)}</span></a>`
-    : `<button class="btn btn-primary exam-hero-primary" type="button" data-review-quick="${esc(selectedId)}">${ICONS.play}<span>ابدأ تدريب سريع — 10 أسئلة</span></button>`;
-
-  const whisperHtml =
-    pendingItems.length > 1
-      ? `<a class="exam-next-whisper" href="${esc(pendingItems[1].href)}"><span>وبعدها: ${esc(pendingItems[1].whisper)}</span><span aria-hidden="true">←</span></a>`
-      : "";
-
   const blueprint = state.schedule?.coursesMeta?.[selectedId]?.finalBlueprint;
   const chapters = Array.isArray(blueprint?.chapters) ? blueprint.chapters : [];
   const blueprintHtml = chapters.length
@@ -5521,12 +5477,6 @@ function renderExamHome(now = getCountdownNow()) {
     : "";
 
   const guidesSub = "مراجعة للمادة كاملة";
-  const cardsSub = !bankLoaded
-    ? "مراجعة المفاهيم"
-    : dueCount > 0
-      ? `${dueCount} مستحقة اليوم`
-      : "لا بطاقات مستحقة";
-  const mistakesSub = mistakesCount > 0 ? `${mistakesCount} سؤال للمراجعة` : "لا أخطاء مسجلة";
   const examFilesCount = getSubjectExamFiles(activeSubject).length;
 
   viewEl.innerHTML = `<div class="home-page exam-home">
@@ -5540,8 +5490,6 @@ function renderExamHome(now = getCountdownNow()) {
         ${activeRow ? `<span class="exam-hero-badge ${esc(activeRow.statusClass)}">${esc(activeRow.isPast ? "✓ انتهى" : activeRow.statusLabel)}</span>` : ""}
       </div>
       ${blueprintHtml}
-      ${primaryCtaHtml}
-      ${whisperHtml}
       <div class="exam-launcher-grid" role="navigation" aria-label="أدوات المراجعة للمادة">
         <a class="exam-tile is-guides" href="#guides/${esc(selectedId)}">
           <span class="exam-tile-icon" aria-hidden="true">${ICONS.summary}</span>
@@ -5550,14 +5498,6 @@ function renderExamHome(now = getCountdownNow()) {
         <a class="exam-tile is-practice" href="#practice/${esc(selectedId)}">
           <span class="exam-tile-icon" aria-hidden="true">${ICONS.question}</span>
           <span class="exam-tile-copy"><strong>امتحني</strong><span>تدريب أو محاكاة مخصصة</span></span>
-        </a>
-        <a class="exam-tile is-flashcards" href="#flashcards/${esc(selectedId)}">
-          <span class="exam-tile-icon" aria-hidden="true">${ICONS.cards}</span>
-          <span class="exam-tile-copy"><strong>البطاقات</strong><span>${esc(cardsSub)}</span></span>
-        </a>
-        <a class="exam-tile is-mistakes" href="#mistakes/${esc(selectedId)}">
-          <span class="exam-tile-icon" aria-hidden="true">${ICONS.bolt}</span>
-          <span class="exam-tile-copy"><strong>أخطائي</strong><span>${esc(mistakesSub)}</span></span>
         </a>
       </div>
       <div class="exam-hero-links">

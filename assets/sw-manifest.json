@@ -1,9 +1,9 @@
 {
-  "buildVersion": "05de5403b8",
+  "buildVersion": "340576dfbb",
   "hubId": "fcis-is-y3-t1-2026",
   "shell": [
     "assets/analytics.js?v=20261206b",
-    "assets/app.js?v=20261218g",
+    "assets/app.js?v=20261218h",
     "assets/azkar.js?v=20261218e",
     "assets/azkar/ceiling-1.jpg",
     "assets/azkar/ceiling-2.jpg",
@@ -38,7 +38,7 @@
     "assets/pomodoro.js?v=20261209h",
     "assets/qr.js?v=20261115h",
     "assets/quiz.js?v=20261218a",
-    "assets/styles.css?v=20261218l",
+    "assets/styles.css?v=20261218m",
     "assets/summarizer.js?v=20261205a",
     "assets/wrapped.js?v=20261205t",
     "index.html",

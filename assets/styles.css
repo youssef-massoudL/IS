@@ -17448,9 +17448,11 @@ body.is-tools-sheet-open .mobile-tools-toggle {
 
 .exam-focus-bar {
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+  height: auto;
   padding: 12px 16px;
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -17571,6 +17573,10 @@ body.is-tools-sheet-open .mobile-tools-toggle {
 }
 
 @media (max-width: 520px) {
+  .exam-focus-meta {
+    flex: 1 1 100%;
+  }
+
   .exam-focus-actions {
     width: 100%;
   }
