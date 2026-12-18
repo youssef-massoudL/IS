@@ -13,7 +13,6 @@ const FALLBACK_SHELL = [
   "assets/qr.js",
   "assets/quiz.js",
   "assets/pomodoro.js",
-  "assets/readiness.js",
   "assets/flashcards.js",
   "assets/wrapped.js",
   "assets/guides.js",

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "hubId": "fcis-is-y3-t1-2026",
-  "generatedAt": "2026-12-16",
+  "generatedAt": "2026-12-18",
   "subjects": {
     "computer-networks": {
       "unitCount": 16,
@@ -39,7 +39,7 @@
       "lectureUnitCount": 12,
       "sectionUnitCount": 7,
       "tracks": [],
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-18"
     }
   }
 }

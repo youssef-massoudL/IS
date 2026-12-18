@@ -203,9 +203,13 @@
       "examDay": "الثلاثاء",
       "examTime": "2:30 – 4:30 م",
       "examLocation": "مراكز الاختبارات الإلكترونية طبقًا للكشوف المعلنة",
-      "totalMarks": 100,
-      "remainingMarks": 90,
-      "remainingMarksText": "90 درجة متبقية من 100"
+      "youtubeLinks": [
+        {
+          "url": "https://www.youtube.com/playlist?list=PL60rTvwmJG03kAvJ-bbXFF8UezdYtmdD0",
+          "title": "شرح المادة"
+        }
+      ],
+      "totalMarks": 100
     },
     "database-2": {
       "code": "IS313P",
@@ -238,9 +242,7 @@
           "url": "https://medmansedu-my.sharepoint.com/:f:/g/personal/amira_rezk_mans_edu_eg/EgR9-6dgmeNFkvujraO8kCUB9SggzQ4cVkbP28hl9K04oQ?e=LntrKR"
         }
       ],
-      "totalMarks": 100,
-      "remainingMarks": 90,
-      "remainingMarksText": "90 درجة متبقية من 100"
+      "totalMarks": 100
     },
     "information-theory": {
       "code": "IS311T",
@@ -252,8 +254,6 @@
       "examTime": "2:30 – 4:30 م",
       "examLocation": "مراكز الاختبارات الإلكترونية طبقًا للكشوف المعلنة",
       "totalMarks": 100,
-      "remainingMarks": 75,
-      "remainingMarksText": "75 درجة متبقية من 100",
       "finalBlueprint": {
         "title": "شكل وتوزيع امتحان الفاينل",
         "source": "تحديد د/ إسراء جمال — المنهج كامل (Ch 1–9)",
@@ -360,9 +360,7 @@
       "examDay": "الخميس",
       "examTime": "2:30 – 4:30 م",
       "examLocation": "مراكز الاختبارات الإلكترونية طبقًا للكشوف المعلنة",
-      "totalMarks": 100,
-      "remainingMarks": 85,
-      "remainingMarksText": "85 درجة متبقية من 100 (شاملة 10 درجات عرض البحث)"
+      "totalMarks": 100
     },
     "computer-networks": {
       "code": "IS314P",
@@ -401,9 +399,7 @@
           "group": "sections"
         }
       ],
-      "totalMarks": 100,
-      "remainingMarks": 90,
-      "remainingMarksText": "90 درجة متبقية من 100"
+      "totalMarks": 100
     }
   },
   "sharedLectures": [
@@ -1244,6 +1240,50 @@
     "11"
   ],
   "announcements": [
+    {
+      "id": "announcement-sa-oral-study-20261218",
+      "title": "راجع لشفوي تحليل النظم",
+      "meta": "تحليل النظم · ملخصات المادة",
+      "subjectId": "system-analysis",
+      "href": "#guides/system-analysis",
+      "ctaLabel": "الملخصات",
+      "hideTag": true,
+      "accent": "#a67c52",
+      "topBarOnce": true,
+      "push": true,
+      "expiresAt": "2026-12-19T08:00:00+02:00",
+      "createdAt": "2026-12-18T08:00:00+02:00"
+    },
+    {
+      "id": "announcement-db2-oral-study-20261221",
+      "title": "راجع لشفوي قواعد البيانات",
+      "meta": "قواعد بيانات 2 · ملخصات المادة",
+      "subjectId": "database-2",
+      "href": "#guides/database-2",
+      "ctaLabel": "الملخصات",
+      "hideTag": true,
+      "accent": "#5c4d9a",
+      "topBarOnce": true,
+      "push": true,
+      "startsAt": "2026-12-21T00:00:00+02:00",
+      "expiresAt": "2026-12-21T17:00:00+02:00",
+      "createdAt": "2026-12-21T00:00:00+02:00"
+    },
+    {
+      "id": "announcement-cn-oral-study-20261224",
+      "title": "راجع لشفوي شبكات الحاسب",
+      "meta": "شبكات الحاسب · ملخصات المادة",
+      "subjectId": "computer-networks",
+      "href": "#guides/computer-networks",
+      "ctaLabel": "الملخصات",
+      "hideTag": true,
+      "accent": "#4e8d9c",
+      "topBarOnce": true,
+      "push": true,
+      "startsAt": "2026-12-24T00:00:00+02:00",
+      "expiresAt": "2026-12-24T17:00:00+02:00",
+      "createdAt": "2026-12-24T00:00:00+02:00"
+    },
     {
       "id": "announcement-final-exam-timetable-20261209",
       "title": "تم إضافة جدول امتحانات الفاينل (5 – 17 يناير)",

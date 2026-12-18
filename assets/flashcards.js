@@ -27,10 +27,15 @@
     subjects: [],
     examStats: null,
     ensureBank: null,
+    onSubjectChange: null,
     isActive: function () {
       return false;
     },
   };
+
+  function isExamPeriodDom() {
+    return typeof document !== "undefined" && document.documentElement.dataset.examPeriod === "1";
+  }
 
   var ui = {
     subjectId: "all",
@@ -38,7 +43,8 @@
     scope: "due",
     index: 0,
     flipped: false,
-    filterOpen: typeof window !== "undefined" && window.innerWidth > 720,
+    filterOpen: typeof window !== "undefined" && !isExamPeriodDom() && window.innerWidth > 720,
+    filterTouched: false,
     message: "",
   };
 
@@ -833,6 +839,7 @@
     if (select.dataset.fcFilter === "subject") {
       ui.subjectId = select.value || "all";
       ui.lecture = "all";
+      if (config.onSubjectChange) config.onSubjectChange(ui.subjectId);
       if (
         config.ensureBank &&
         (ui.subjectId === "all" || !config.banks[ui.subjectId])
@@ -950,6 +957,7 @@
   }
 
   function updateData(options) {
+    if (options && Array.isArray(options.subjects)) config.subjects = asArray(options.subjects);
     if (options && options.banks) config.banks = options.banks;
     if (options && options.examStats !== undefined) config.examStats = options.examStats;
     cardsCache = null;
@@ -961,6 +969,7 @@
     config.subjects = asArray(options.subjects);
     config.examStats = options.examStats || null;
     if (typeof options.ensureBank === "function") config.ensureBank = options.ensureBank;
+    if (typeof options.onSubjectChange === "function") config.onSubjectChange = options.onSubjectChange;
     config.isActive = typeof options.isActive === "function" ? options.isActive : function () {
       return false;
     };
@@ -979,6 +988,7 @@
     if (!container) return;
     root = container;
     options = options || {};
+    if (!ui.filterTouched && isExamPeriodDom()) ui.filterOpen = false;
     if (options.subjectId) ui.subjectId = options.subjectId;
     if (options.lecture != null && options.lecture !== "") ui.lecture = options.lecture;
     if (options.scope && SCOPES.indexOf(options.scope) !== -1) ui.scope = options.scope;
@@ -991,6 +1001,7 @@
           var details = event.target;
           if (details && details.matches && details.matches("[data-fc-filter-details]")) {
             ui.filterOpen = details.open;
+            ui.filterTouched = true;
           }
         },
         true,

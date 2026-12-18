@@ -1,7 +1,7 @@
 {
   "version": 1,
   "subjectId": "system-analysis",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-18",
   "ignoredSourceIds": [
     "system-analysis-logical-design-is312p-solved-exams-1",
     "previous-exam-questions-first-5-lectures-midterm-youssef-nageh",
@@ -11,9 +11,25 @@
     "sa-final-2025-solved",
     "sa-final-2022-2023-solved",
     "sa-important-comparisons",
-    "sa-important-essay-questions"
+    "sa-important-essay-questions",
+    "final-question-bank-lectures-1-8-youssef-nageh"
   ],
   "presets": [
+    {
+      "id": "final-1-8",
+      "label": "مراجعة الفاينل (المحاضرات 1–8)",
+      "labelEn": "Final Exam Review (Lectures 1–8)",
+      "unitIds": [
+        "lec-01",
+        "lec-02",
+        "lec-03",
+        "lec-04",
+        "lec-05",
+        "lec-06",
+        "lec-07",
+        "lec-08"
+      ]
+    },
     {
       "id": "midterm-1-5",
       "label": "مراجعة الميدترم (المحاضرات 1–5)",
@@ -121,6 +137,13 @@
           "kind": "review",
           "lecture": null,
           "sha256": "eb7e9f506071f5c76af1a2ed562c9c01e3755f04c1acbbde4d81f175703cda1c"
+        },
+        {
+          "fileId": "final-term-summary-lectures-1-8-youssef-nageh",
+          "title": "ملخص الفاينل — المحاضرات 1–8 (Final Term Summary · Youssef Nageh)",
+          "kind": "review",
+          "lecture": null,
+          "sha256": "31d69b12e883193102c9cace52ead3e16b06a943ba477c37f9f71c62557fafce"
         }
       ],
       "overviewAr": "بداية المنهج اللي بترسم لك الصورة الكبيرة: إيه هو دور الـ Information Technology في عالم الأعمال الحديث، وإزاي نفرّق بين System Analysis (سؤال What?) و System Design (سؤال How?)، مع استعراض مكوّنات نظام المعلومات الخمسة، وأنواع نظم المعلومات الإدارية (TPS, MIS, DSS, ERP, CRM)، ومستويات الإدارة الأربعة، وأدوات التطوير الأساسية (Modeling و Prototyping و CASE tools).",
@@ -175,13 +198,17 @@
             "System Analysis = جمع وتفسير الحقائق + تحديد المشاكل + تفكيك النظام لمكوناته ← يسأل عن «What?».",
             "Systems Design = تخطيط نظام جديد أو استبدال نظام حالي بتعريف مكوناته و Modules لتحقيق المتطلبات ← يسأل عن «How?».",
             "محلل النظم (Systems Analyst) عضو أساسي في فريق الـ IT بيساعد في التخطيط والتطوير والصيانة، ولازم يتميز بمهارات التواصل (Communication) والتفكير التحليلي (Analytical) والنقدي (Critical thinking).",
-            "مهارة التواصل حيوية لمحلل النظم عشان يقدر يشتغل ويتفاهم بفعالية مع أعضاء الفريق وأصحاب المصلحة (Stakeholders)."
+            "مهارة التواصل حيوية لمحلل النظم عشان يقدر يشتغل ويتفاهم بفعالية مع أعضاء الفريق وأصحاب المصلحة (Stakeholders).",
+            "الكلمات المفتاحية الدقيقة لمرحلة التحليل (Analysis phase) في الامتحانات هي: Understanding and specifying (فهم المشكلة وتحديد المتطلبات)، ولتكوين Business Profile واضح نبدأ أولاً بعملية Fact-finding.",
+            "أصحاب المصلحة (Stakeholders) هم جميع الأشخاص الذين لهم مصلحة أو اهتمام في نظام المعلومات (وليس المستخدمين فقط)."
           ],
           "pointsEn": [
             "System Analysis = gathering and interpreting facts + diagnosing problems + decomposing the system into its components → asks \"What?\".",
             "Systems Design = planning a new system or replacing an existing one by defining its components and modules to satisfy requirements → asks \"How?\".",
             "The Systems Analyst is a key member of the IT team who helps plan, develop, and maintain information systems, and must possess strong communication, analytical, and critical thinking skills.",
-            "Communication skills are vital for a systems analyst to work and collaborate effectively with team members and stakeholders."
+            "Communication skills are vital for a systems analyst to work and collaborate effectively with team members and stakeholders.",
+            "Exact exam keywords for the Analysis phase are: \"Understanding and specifying\" (understanding the problem and specifying requirements); to obtain a clear Business Profile, the basic starting operation is Fact-finding.",
+            "Stakeholders are all people who have an interest in an information system (broader than just end users)."
           ],
           "examTrap": "سؤال مضمون في الامتحان: «System Analysis asks What? while Systems Design asks How?» (True). لو عكسهم وقال Analysis بتحدد How أو بتسأل How تبقى False فورًا.",
           "examTrapEn": "Guaranteed exam question: \"System Analysis asks What? while Systems Design asks How?\" (True). If they are reversed to claim that Analysis determines How or asks How, it is immediately False.",
@@ -197,7 +224,11 @@
             "sa-l1-358",
             "sa-l1-003",
             "sa-l1-004",
-            "sa-l1-005"
+            "sa-l1-005",
+            "sa-l1-645",
+            "sa-l1-646",
+            "sa-l1-647",
+            "sa-l1-648"
           ]
         },
         {
@@ -213,14 +244,16 @@
             "Software ينقسم لـ System software (نظم التشغيل زي Windows, Linux, macOS لإدارة الهاردوير) و Application software (برامج المهام المحددة زي Word, DBMS, Web browsers).",
             "Data هي الحقائق والأرقام الخام (Raw facts) اللي بتتعالج عشان تتحول إلى Information مفيدة لصناعة القرار.",
             "People يشملوا المستخدمين النهائيين (End users) ومتخصصي الـ IT، و Processes هي القواعد والإجراءات الحاكمة لتدفق البيانات.",
-            "الإنترنت زود المنافسة العالمية (Global competition) وسهّل للمستهلكين مقارنة الأسعار والوصول للمعلومات، وأكبر قطاعين فيه هما E-Commerce و Digital Advertising (مع اتجاهات مستقبلية زي إعلانات الـ AI، و Programmatic advertising، ونهاية Third-party cookies)."
+            "الإنترنت زود المنافسة العالمية (Global competition) وسهّل للمستهلكين مقارنة الأسعار والوصول للمعلومات، وأكبر قطاعين فيه هما E-Commerce و Digital Advertising (مع اتجاهات مستقبلية زي إعلانات الـ AI، و Programmatic advertising، ونهاية Third-party cookies).",
+            "الفرق الجوهري بين B2C و B2B: نموذج B2C يستهدف سوقًا واسعًا (Large-scale market) وقرار الشراء فيه عاطفي ويركز على الوعي بالعلامة التجارية (Brand awareness)؛ أما B2B فحجمه أكبر أضعافًا في المبيعات، ويستهدف سوقًا متخصصًا (Niche market) وقراراته عقلانية (Rationally driven) تركز على توليد العملاء المحتملين (Lead generation)."
           ],
           "pointsEn": [
             "Hardware represents the physical layer of an information system, such as servers, computers, and network equipment.",
             "Software is divided into System software (operating systems like Windows, Linux, and macOS that manage hardware) and Application software (task-specific programs like Word, DBMS, and Web browsers).",
             "Data consists of raw facts and figures processed into useful Information for decision-making.",
             "People include end users and IT professionals, while Processes are the rules and procedures governing data flow.",
-            "The Internet has increased global competition and made it easier for consumers to compare prices and access information; its two largest sectors are E-Commerce and Digital Advertising (with future trends including AI advertising, programmatic advertising, and the end of third-party cookies)."
+            "The Internet has increased global competition and made it easier for consumers to compare prices and access information; its two largest sectors are E-Commerce and Digital Advertising (with future trends including AI advertising, programmatic advertising, and the end of third-party cookies).",
+            "Core distinction between B2C and B2B: B2C targets a large-scale market with emotionally driven decisions and brand awareness; B2B has a sales volume many times greater, targets a niche market, and relies on rationally driven decisions and lead generation (lead gen)."
           ],
           "examTrap": "فرّق كويس بين System Software (زي Linux) و Application Software (زي Web Browser أو DBMS)، وانتبه إن الإنترنت زوّد المنافسة العالمية مش قلّلها!",
           "examTrapEn": "Carefully distinguish between System Software (such as Linux) and Application Software (such as a Web Browser or DBMS), and note that the Internet increased global competition rather than reducing it!",
@@ -235,7 +268,12 @@
             "sa-l1-286",
             "sa-l1-006",
             "sa-l1-007",
-            "sa-l1-008"
+            "sa-l1-008",
+            "sa-l1-649",
+            "sa-l1-650",
+            "sa-l1-651",
+            "sa-l1-652",
+            "sa-l1-653"
           ]
         },
         {
@@ -249,12 +287,14 @@
           "points": [
             "BPMN (Business Process Modeling Notation) بتوفر أشكال ورموز قياسية لتمثيل الأحداث والعمليات وسير العمل (Workflows).",
             "نظم معلومات الأعمال الخمسة: TPS للمعاملات اليومية، MIS لتقارير الكفاءة التشغيلية للمديرين، DSS لتحليل البيانات الكبيرة ودعم القرارات المعقدة، ERP لدمج المالية والموارد البشرية وسلسلة التوريد والإنتاج في نظام واحد، و CRM لإدارة علاقات العملاء والمبيعات والتسويق.",
-            "المستويات الإدارية الأربعة: Top Managers (يضعون الخطط الاستراتيجية طويلة المدى Strategic Plans)، Middle Managers (يوجهون ويوفرون الموارد والتغذية الراجعة للمشرفين)، Supervisors/Team Leaders (يشرفون على المهام اليومية)، Operational Employees (يستخدمون أنظمة TPS لإدخال واستقبال البيانات اليومية)."
+            "المستويات الإدارية الأربعة: Top Managers (يضعون الخطط الاستراتيجية طويلة المدى Strategic Plans)، Middle Managers (يوجهون ويوفرون الموارد والتغذية الراجعة للمشرفين)، Supervisors/Team Leaders (يشرفون على المهام اليومية)، Operational Employees (يستخدمون أنظمة TPS لإدخال واستقبال البيانات اليومية).",
+            "نظم معلومات الأعمال (BIS) هي مجموعات إجراءات مترابطة تستخدم بنية الـ IT لتوليد المعلومات ونشرها، بينما MIS يدعم اتخاذ القرار بتقارير للمديرين."
           ],
           "pointsEn": [
             "BPMN (Business Process Modeling Notation) provides standard shapes and symbols to represent events, processes, and workflows.",
             "Five business information systems: TPS for daily transactions, MIS for operational efficiency reports for managers, DSS for analyzing large datasets and supporting complex decisions, ERP for integrating finance, HR, supply chain, and production into one system, and CRM for managing customer relationships, sales, and marketing.",
-            "Four management levels: Top Managers (develop long-range Strategic Plans), Middle Managers (direct supervisors, provide resources, and give feedback), Supervisors/Team Leaders (oversee daily tasks), and Operational Employees (use TPS systems to enter and receive daily data)."
+            "Four management levels: Top Managers (develop long-range Strategic Plans), Middle Managers (direct supervisors, provide resources, and give feedback), Supervisors/Team Leaders (oversee daily tasks), and Operational Employees (use TPS systems to enter and receive daily data).",
+            "Business Information Systems (BIS) are sets of inter-related procedures using IT infrastructure to generate and disseminate desired information, while MIS supports decision-making through management reports."
           ],
           "examTrap": "متلخبطش بين المستويات: Top Managers هم فقط أصحاب الـ Strategic Plans طويلة المدى (مش Supervisors)، والـ Operational Employees بيعتمدوا على TPS مش DSS!",
           "examTrapEn": "Do not confuse management levels: only Top Managers develop long-range Strategic Plans (not Supervisors), and Operational Employees rely on TPS rather than DSS!",
@@ -271,7 +311,13 @@
             "sa-l1-119",
             "sa-l1-009",
             "sa-l1-010",
-            "sa-l1-011"
+            "sa-l1-011",
+            "sa-l1-654",
+            "sa-l1-655",
+            "sa-l1-656",
+            "sa-l1-657",
+            "sa-l1-658",
+            "sa-l1-662"
           ]
         },
         {
@@ -285,12 +331,14 @@
           "points": [
             "Modeling بينتج تمثيل رسومي قابل للتحليل والاختبار والتعديل؛ والـ Business Model بيوصف المعلومات والقيمة المقدمة للعملاء في 9 بلوكات (9 blocks).",
             "Prototype هو نسخة أولية شغالة من النظام (Early working version) بتسرّع التطوير وتختبر المفاهيم والـ Inputs/Outputs والـ User Interfaces، لكنها مش بتُستخدم لفحص ميزانية المشروع (Project budget).",
-            "CASE (Computer-Aided Systems Engineering / Software Engineering) بتوفر إطار عمل متكامل يدعم منهجيات التصميم المختلفة، ومن أشهر أدواتها التجارية Visual Paradigm و Microsoft Visio."
+            "CASE (Computer-Aided Systems Engineering / Software Engineering) بتوفر إطار عمل متكامل يدعم منهجيات التصميم المختلفة، ومن أشهر أدواتها التجارية Visual Paradigm و Microsoft Visio.",
+            "من أكبر الأدوات التجارية في CASE Tools: برنامج Visual Paradigm (إلى جانب Microsoft Visio)، وتوفر أدوات CASE إطار عمل شامل يدعم منهجيات تصميم متعددة."
           ],
           "pointsEn": [
             "Modeling produces a graphical representation that can be analyzed, tested, and modified; a Business Model describes information and value delivered to customers across 9 blocks.",
             "A Prototype is an early working version of the system that accelerates development and tests concepts, inputs/outputs, and user interfaces, but it is not used to verify the project budget.",
-            "CASE (Computer-Aided Systems Engineering / Software Engineering) provides an integrated framework supporting various design methodologies; well-known commercial tools include Visual Paradigm and Microsoft Visio."
+            "CASE (Computer-Aided Systems Engineering / Software Engineering) provides an integrated framework supporting various design methodologies; well-known commercial tools include Visual Paradigm and Microsoft Visio.",
+            "One of the biggest commercial CASE tools is Visual Paradigm (alongside Microsoft Visio); CASE tools provide an overall framework supporting a wide variety of design methodologies."
           ],
           "examTrap": "نقطتين بيتكرروا في الأسئلة: الـ Business model بيتكوّن من 9 blocks، والـ Prototyping مش بيختبر الـ Project budget وإنما بيختبر Inputs/Outputs و User Interfaces ومفاهيم النظام.",
           "examTrapEn": "Two frequently repeated exam points: a Business Model consists of 9 blocks, and Prototyping does not test the project budget—rather, it tests inputs/outputs, user interfaces, and system concepts.",
@@ -307,7 +355,10 @@
             "sa-l1-012",
             "sa-l1-013",
             "sa-l1-014",
-            "sa-l1-015"
+            "sa-l1-015",
+            "sa-l1-659",
+            "sa-l1-660",
+            "sa-l1-661"
           ]
         }
       ],
@@ -587,6 +638,43 @@
               "Transaction Processing Systems (TPS)"
             ]
           ]
+        },
+        {
+          "title": "B2C vs. B2B E-Commerce",
+          "columns": [
+            "وجه المقارنة",
+            "B2C (Business-to-Consumer)",
+            "B2B (Business-to-Business)"
+          ],
+          "columnsEn": [
+            "Dimension",
+            "B2C (Business-to-Consumer)",
+            "B2B (Business-to-Business)"
+          ],
+          "rows": [
+            [
+              "السوق وحجم المبيعات",
+              "سوق واسع (Large-scale market) للمستهلك الفردي",
+              "سوق متخصص (Niche market) وحجم مبيعات أكبر بكثير (Many times greater)"
+            ],
+            [
+              "طبيعة القرار والتركيز",
+              "قرار عاطفي (Emotionally driven) + وعي بالعلامة التجارية (Brand awareness)",
+              "قرار عقلاني (Rationally driven) + توليد عملاء محتملين (Lead gen)"
+            ]
+          ],
+          "rowsEn": [
+            [
+              "Market & Sales Volume",
+              "Large-scale market for individual online consumers",
+              "Niche market with sales volume many times greater than B2C"
+            ],
+            [
+              "Decision Driver & Focus",
+              "Emotionally driven decisions and brand awareness",
+              "Rationally driven decisions and lead generation (lead gen)"
+            ]
+          ]
         }
       ]
     },
@@ -623,6 +711,13 @@
           "kind": "review",
           "lecture": null,
           "sha256": "eb7e9f506071f5c76af1a2ed562c9c01e3755f04c1acbbde4d81f175703cda1c"
+        },
+        {
+          "fileId": "final-term-summary-lectures-1-8-youssef-nageh",
+          "title": "ملخص الفاينل — المحاضرات 1–8 (Final Term Summary · Youssef Nageh)",
+          "kind": "review",
+          "lecture": null,
+          "sha256": "31d69b12e883193102c9cace52ead3e16b06a943ba477c37f9f71c62557fafce"
         }
       ],
       "overviewAr": "تغطي المحاضرة الثانية مقارنة شاملة بين منهجيات بناء النظم: من النهج التنبؤي التقليدي (Structured Analysis / SDLC) عبر نموذجي Waterfall و Parallel بمراحلهم الخمس ومخرجات كل مرحلة، إلى Object-Oriented Analysis، ثم طرق التطوير المرحلي والسريع (Phased, RAD, JAD, Prototyping)، وصولًا إلى عصر Agile (Agile Manifesto, XP, Scrum) وتكامل DevOps ومعايير اختيار المنهجية المناسبة.",
@@ -641,14 +736,18 @@
             "2) System Analysis: تبني النموذج المنطقي (Logical Model) عبر Requirements Modeling وتنتج System Requirements Document.",
             "3) System Design: تبني النموذج المادي (Physical Model) وتصمم UI والمدخلات والمخرجات وهندسة التطبيق (Application Architecture) وتنتج System Design Specification.",
             "4) System Implementation: تسليم نظام يعمل وموثق مع تحويل البيانات (Data Conversion) وإجراء Systems Evaluation، وتنتج Functioning System.",
-            "5) System Support & Security: الصيانة والحماية والتطوير لتعظيم ROI (مش تقليله!) وضمان إن النظام Secure, Reliable, Maintainable, Scalable، وتنتج Fully Operational System."
+            "5) System Support & Security: الصيانة والحماية والتطوير لتعظيم ROI (مش تقليله!) وضمان إن النظام Secure, Reliable, Maintainable, Scalable، وتنتج Fully Operational System.",
+            "التحليل الهيكلي (Structured Analysis) يركز على العمليات التي تحول البيانات إلى معلومات مفيدة ولذلك يُسمى Process-centered technique (تقنية متمحورة حول العمليات)، بينما المنهجية (Methodology) هي مجموعة قواعد وأفكار أو إجراءات مهمة في علم أو فن.",
+            "في مرحلة System Design يتم تحديد Application Architecture التي يستخدمها المبرمجون لتحويل التصميم المنطقي إلى Program modules وكود، والنظام المصمم جيدًا يجب أن يكون: Secure و Reliable و Maintainable و Scalable (وليس Unreliable)."
           ],
           "pointsEn": [
             "1) System Planning: begins with a formal Systems Request to conduct a Feasibility Study and produces the Preliminary Investigation Report.",
             "2) System Analysis: builds the Logical Model via Requirements Modeling and produces the System Requirements Document.",
             "3) System Design: builds the Physical Model, designs the UI, inputs, outputs, and Application Architecture, and produces the System Design Specification.",
             "4) System Implementation: delivers a working, documented system along with Data Conversion and Systems Evaluation, producing a Functioning System.",
-            "5) System Support & Security: maintenance, security, and enhancement to maximize ROI (not minimize it!) and ensure the system is Secure, Reliable, Maintainable, and Scalable, producing a Fully Operational System."
+            "5) System Support & Security: maintenance, security, and enhancement to maximize ROI (not minimize it!) and ensure the system is Secure, Reliable, Maintainable, and Scalable, producing a Fully Operational System.",
+            "Structured analysis focuses on processes that transform data into useful information, so it is called a Process-centered technique; a Methodology is a set of rules, ideas, or procedures important in a science or art.",
+            "In System Design, Application Architecture is determined for programmers to transform the logical design into program modules and code; a well-designed system must be Secure, Reliable, Maintainable, and Scalable (not unreliable)."
           ],
           "examTrap": "أشهر 3 فخاخ في SDLC: عدد الخطوات 5 (مش 4)، دراسة اسمها Feasibility Study (مش Ability study)، وهدف Support & Security هو Maximize ROI (مش Minimize!).",
           "examTrapEn": "Top 3 SDLC exam traps: the number of phases is 5 (not 4), the study is called a Feasibility Study (not an \"Ability study\"), and the goal of Support & Security is to Maximize ROI (not Minimize!).",
@@ -671,7 +770,12 @@
             "sa-l2-138",
             "sa-l2-332",
             "sa-l2-336",
-            "sa-l2-337"
+            "sa-l2-337",
+            "sa-l2-663",
+            "sa-l2-665",
+            "sa-l2-666",
+            "sa-l2-667",
+            "sa-l2-668"
           ]
         },
         {
@@ -701,7 +805,10 @@
             "sa-l2-139",
             "sa-l2-140",
             "sa-l2-356",
-            "sa-l1-323"
+            "sa-l1-323",
+            "sa-l2-664",
+            "sa-l2-669",
+            "sa-l2-670"
           ]
         },
         {
@@ -715,22 +822,27 @@
           "points": [
             "Structured Analysis = فصل Data و Processes كمكونات منفصلة.",
             "Object-Oriented Analysis = دمج Data + Processes معًا في Objects (وليس Sprints!).",
-            "الـ Class هو الـ Blueprint للـ Objects، والـ Inheritance مثال على مفاهيم الـ O-O والـ Design Patterns."
+            "الـ Class هو الـ Blueprint للـ Objects، والـ Inheritance مثال على مفاهيم الـ O-O والـ Design Patterns.",
+            "في تصميم O-O تمتلك الكائنات (Objects) خصائص تُسمى Properties (Characteristics) وعمليات مدمجة تُسمى Methods (Built-in processes)، ويُعد O-O Analysis في المحاضرة المنهج «الأكثر معاصرة» (More contemporary / recent approach) الذي يفضله كثير من المحللين (بينما تُعرف Agile بأنها Adaptive methods)."
           ],
           "pointsEn": [
             "Structured Analysis = separating Data and Processes as distinct components.",
             "Object-Oriented Analysis = combining Data + Processes together into Objects (not Sprints!).",
-            "A Class is the Blueprint for Objects, and Inheritance is an example of O-O concepts and Design Patterns."
+            "A Class is the Blueprint for Objects, and Inheritance is an example of O-O concepts and Design Patterns.",
+            "In O-O design, objects possess characteristics called Properties and built-in processes called Methods; the lecture defines O-O Analysis as the \"more contemporary (recent) approach favored by many analysts\" (whereas Agile methods are known as Adaptive methods)."
           ],
-          "examTrap": "احذر التبديل في صح وغلط: لو قال إن O-O تفصل البيانات عن العمليات أو تجمعهم في «Sprints» تبقى الجملة False فورًا؛ الصح أنها تجمعهم في «Objects».",
-          "examTrapEn": "Beware of keyword swaps in True/False: if a statement claims O-O separates data from processes or combines them into \"Sprints\", it is immediately False; the correct term is \"Objects\".",
+          "examTrap": "فخ متكرر في امتحانات 2024 و2025: عند السؤال عن «more contemporary (recent) approach favored by many analysts» الإجابة الرسمية حسب السلايد هي Object-oriented (O-O) analysis (ورقة حل متداولة للطلبة في 2025 أخطأت باختيار Agile)! أما سؤال «known as adaptive methods» فإجابته Agile methods.",
+          "examTrapEn": "Frequent 2024/2025 exam trap: \"Which is a more contemporary (recent) approach favored by many analysts?\" has the official answer Object-oriented (O-O) analysis (a circulating 2025 student sheet mistakenly circled Agile), whereas \"known as adaptive methods\" refers to Agile methods.",
           "linkedQuestionIds": [
             "sa-l2-141",
             "sa-l2-142",
             "sa-l2-143",
             "sa-l2-144",
             "sa-l1-321",
-            "sa-l1-351"
+            "sa-l1-351",
+            "sa-l2-680",
+            "sa-l2-681",
+            "sa-l2-682"
           ]
         },
         {
@@ -764,7 +876,9 @@
             "sa-l2-150",
             "sa-l2-151",
             "sa-l2-152",
-            "sa-l2-153"
+            "sa-l2-153",
+            "sa-l2-671",
+            "sa-l2-672"
           ]
         },
         {
@@ -793,7 +907,13 @@
             "sa-l2-012",
             "sa-l2-013",
             "sa-l2-014",
-            "sa-l5-319"
+            "sa-l5-319",
+            "sa-l2-673",
+            "sa-l2-674",
+            "sa-l2-675",
+            "sa-l2-676",
+            "sa-l2-677",
+            "sa-l2-678"
           ]
         },
         {
@@ -824,7 +944,8 @@
             "sa-l2-015",
             "sa-l2-006",
             "sa-l2-007",
-            "sa-l2-009"
+            "sa-l2-009",
+            "sa-l2-679"
           ]
         }
       ],
@@ -1222,6 +1343,13 @@
           "kind": "review",
           "lecture": null,
           "sha256": "eb7e9f506071f5c76af1a2ed562c9c01e3755f04c1acbbde4d81f175703cda1c"
+        },
+        {
+          "fileId": "final-term-summary-lectures-1-8-youssef-nageh",
+          "title": "ملخص الفاينل — المحاضرات 1–8 (Final Term Summary · Youssef Nageh)",
+          "kind": "review",
+          "lecture": null,
+          "sha256": "31d69b12e883193102c9cace52ead3e16b06a943ba477c37f9f71c62557fafce"
         }
       ],
       "overviewAr": "تركّز المحاضرة الثالثة على التخطيط الاستراتيجي ومواءمة مشاريع الـ IT مع أهداف المنظمة: مفهوم Business Case و Strategic Planning و SWOT Analysis، مرورًا بدور Systems Review Committee ودوافع الـ Systems Request، ومقاييس Feasibility Study الأربعة وترتيب الأولويات عبر Importance و Health ومخطط PICK، وانتهاءً بخطوات التحقيق المبدئي الست (Preliminary Investigation).",
@@ -1261,7 +1389,10 @@
             "sa-l3-164",
             "sa-l3-165",
             "sa-l3-166",
-            "sa-l3-167"
+            "sa-l3-167",
+            "sa-l3-683",
+            "sa-l3-684",
+            "sa-l3-693"
           ]
         },
         {
@@ -1328,7 +1459,10 @@
             "sa-l3-182",
             "sa-l3-183",
             "sa-l3-196",
-            "sa-l3-197"
+            "sa-l3-197",
+            "sa-l3-685",
+            "sa-l3-686",
+            "sa-l3-691"
           ]
         },
         {
@@ -1343,16 +1477,18 @@
             "الخطوة 1: فهم المشكلة/الفرصة باستخدام Business Profile ومخطط عظمة السمكة (Fishbone Diagram) لتحليل السبب والنتيجة.",
             "الخطوة 2: تحديد Project Scope (النطاق/Bounded Context) لمنع Project Creep (تمدد النطاق تدريجيًا دون تصريح)، وتصنيف الـ Constraints إلى (Present vs Future، Internal vs External، Mandatory vs Desirable).",
             "الخطوة 3 (Fact-Finding): تحليل المخططات التنظيمية، المقابلات (Interviews)، الوثائق، الملاحظة، الاستبيانات، ومخطط Pareto Chart (أعمدة تنازلية للأخطاء + منحنى تراكمي).",
-            "الخطوات 4–6: إعداد التحليل المالي بـ Spreadsheets، تقييم الجدوى الأربعة، ثم تقديم التقرير النهائي للإدارة (يتكون عادة من 8 أقسام منها Introduction, Request Summary, Findings, Recommendations, Project Roles, Time/Cost Estimates, Expected Benefits, Appendix)."
+            "الخطوات 4–6: إعداد التحليل المالي بـ Spreadsheets، تقييم الجدوى الأربعة، ثم تقديم التقرير النهائي للإدارة (يتكون عادة من 8 أقسام منها Introduction, Request Summary, Findings, Recommendations, Project Roles, Time/Cost Estimates, Expected Benefits, Appendix).",
+            "أقسام تقرير التحقيق المبدئي (Preliminary Investigation Report) الثمانية بالترتيب: Introduction → System Request Summary → Findings → Recommendations → Project Roles → Time and Cost Estimates → Expected Benefits → Appendix."
           ],
           "pointsEn": [
             "Step 1: Understand the problem/opportunity using a Business Profile and a Fishbone Diagram for cause-and-effect analysis.",
             "Step 2: Define Project Scope (Bounded Context) to prevent Project Creep (gradual unauthorized expansion of scope), and classify Constraints as Present vs. Future, Internal vs. External, and Mandatory vs. Desirable.",
             "Step 3 (Fact-Finding): analyze organization charts, Interviews, documents, observation, surveys, and a Pareto Chart (descending bars for errors plus a cumulative curve).",
-            "Steps 4–6: prepare financial analysis with spreadsheets, evaluate the four feasibilities, and present the final report to management (typically 8 sections including Introduction, Request Summary, Findings, Recommendations, Project Roles, Time/Cost Estimates, Expected Benefits, and Appendix)."
+            "Steps 4–6: prepare financial analysis with spreadsheets, evaluate the four feasibilities, and present the final report to management (typically 8 sections including Introduction, Request Summary, Findings, Recommendations, Project Roles, Time/Cost Estimates, Expected Benefits, and Appendix).",
+            "The 8 sections of the Preliminary Investigation Report in order: Introduction → System Request Summary → Findings → Recommendations → Project Roles → Time and Cost Estimates → Expected Benefits → Appendix."
           ],
-          "examTrap": "تطوير نماذج برمجية (Developing software prototypes) ليس من أساليب Fact-Finding المذكورة في التحقيق المبدئي! وتذكر الفرق: Fishbone لتحليل الأسباب والنتائج، و Pareto لترتيب المشاكل تنازليًا مع منحنى تراكمي.",
-          "examTrapEn": "Developing software prototypes is NOT one of the Fact-Finding techniques listed in Preliminary Investigation! Remember the distinction: Fishbone analyzes causes and effects, while Pareto ranks problems in descending order with a cumulative curve.",
+          "examTrap": "أشهر فخ في امتحانات الفاينل والميدترم (تكرر 6 مرات): جملة «Preliminary investigation is an important fact-finding tool during the systems analysis phase. It is a planned meeting during which the analyst obtains information from another person» إجابتها False! لأن الاجتماع المخطط هو الـ Interview، والتحقيق المبدئي يتبع مرحلة Planning. وتذكر أن تطوير نماذج برمجية ليس من تقنيات Fact-Finding.",
+          "examTrapEn": "Top recurring exam trap (appeared 6 times): \"Preliminary investigation is an important fact-finding tool during systems analysis. It is a planned meeting...\" is False! The planned meeting is an INTERVIEW, and Preliminary Investigation belongs to the Planning phase.",
           "linkedQuestionIds": [
             "sa-l3-184",
             "sa-l3-185",
@@ -1366,7 +1502,12 @@
             "sa-l3-193",
             "sa-l3-194",
             "sa-l3-195",
-            "sa-l3-198"
+            "sa-l3-198",
+            "sa-l3-687",
+            "sa-l3-688",
+            "sa-l3-689",
+            "sa-l3-690",
+            "sa-l3-692"
           ]
         }
       ],
@@ -1641,6 +1782,13 @@
           "kind": "review",
           "lecture": null,
           "sha256": "eb7e9f506071f5c76af1a2ed562c9c01e3755f04c1acbbde4d81f175703cda1c"
+        },
+        {
+          "fileId": "final-term-summary-lectures-1-8-youssef-nageh",
+          "title": "ملخص الفاينل — المحاضرات 1–8 (Final Term Summary · Youssef Nageh)",
+          "kind": "review",
+          "lecture": null,
+          "sha256": "31d69b12e883193102c9cace52ead3e16b06a943ba477c37f9f71c62557fafce"
         }
       ],
       "overviewAr": "تشرح المحاضرة الرابعة أساسيات إدارة مشاريع تكنولوجيا المعلومات: وظائف مدير المشروع الأربع (Planning, Scheduling, Monitoring, Reporting)، وتوازن أضلاع مثلث المشروع (Cost, Scope, Time)، وبناء هيكل تجزئة العمل (WBS) ومخططات Gantt و PERT/CPM، ومعادلة PERT الموزونة لتقدير المدة، وأنماط المهام (Task Patterns)، وآليات المراقبة والـ Daily Stand-up، وإدارة المخاطر وقانون بروكس (Brooks' Law).",
@@ -1657,12 +1805,14 @@
           "points": [
             "أضلاع مثلث المشروع (Project Triangle): Cost (التكلفة)، Scope (النطاق)، Time (الوقت) — وأي كلمة زي «Challenge» مش من أضلاع المثلث.",
             "أولويات المثلث: لو الأولوية للـ Quality + Speed هيبقى المشروع Expensive؛ ولو الأولوية للـ Cost Efficiency + Speed هتتأثر الجودة (Not good).",
-            "الوظائف الأربع لمدير المشروع: 1) Planning (تحديد المهام وتقدير الوقت والتكلفة)، 2) Scheduling (عمل جدول زمني بـ Gantt و PERT/CPM)، 3) Monitoring (توجيه الفريق ومراقبة التقدم واتخاذ إجراءات تصحيحية)، 4) Reporting (تقارير دورية منتظمة للإدارة والمستخدمين والفريق)."
+            "الوظائف الأربع لمدير المشروع: 1) Planning (تحديد المهام وتقدير الوقت والتكلفة)، 2) Scheduling (عمل جدول زمني بـ Gantt و PERT/CPM)، 3) Monitoring (توجيه الفريق ومراقبة التقدم واتخاذ إجراءات تصحيحية)، 4) Reporting (تقارير دورية منتظمة للإدارة والمستخدمين والفريق).",
+            "قاعدة مثلث المشروع العملية (Good, Cheap, Fast): لو أردت المشروع Good + Cheap فلن يكون سريعًا (Not fast)؛ ولو Good + Fast فسيكون مكلفًا (Expensive)؛ ولو Cheap + Fast فلن يكون بجودة عالية (Not good). والقرارات لا يشترط أن تكون «الكل أو لا شيء» (All-or-nothing)."
           ],
           "pointsEn": [
             "Legs of the Project Triangle: Cost, Scope, and Time—any term like \"Challenge\" is not one of the triangle's legs.",
             "Triangle trade-offs: prioritizing Quality + Speed makes the project Expensive; prioritizing Cost Efficiency + Speed compromises quality (Not good).",
-            "Four Project Manager functions: 1) Planning (identifying tasks and estimating time and cost), 2) Scheduling (creating a timeline with Gantt and PERT/CPM), 3) Monitoring (guiding the team, tracking progress, and taking corrective action), 4) Reporting (regular status reports to management, users, and the team)."
+            "Four Project Manager functions: 1) Planning (identifying tasks and estimating time and cost), 2) Scheduling (creating a timeline with Gantt and PERT/CPM), 3) Monitoring (guiding the team, tracking progress, and taking corrective action), 4) Reporting (regular status reports to management, users, and the team).",
+            "Project Triangle trade-off rule (Good, Cheap, Fast): Good + Cheap = Not fast; Good + Fast = Expensive; Cheap + Fast = Not good. Decisions do NOT need to be all-or-nothing, even though changing one leg affects the other two."
           ],
           "examTrap": "الامتحان بيسأل كثير عن تعريف كل وظيفة من الأربعة وعن أضلاع المثلث (3 legs مش two legs!) وعن استبعاد Merging code من وظائف مدير المشروع.",
           "examTrapEn": "The exam frequently tests the definition of each of the four functions, the number of triangle legs (3 legs, not 2!), and excluding Merging code from Project Manager functions.",
@@ -1683,7 +1833,11 @@
             "sa-l4-214",
             "sa-l4-284",
             "sa-l4-288",
-            "sa-l4-291"
+            "sa-l4-291",
+            "sa-l4-694",
+            "sa-l4-695",
+            "sa-l4-696",
+            "sa-l4-702"
           ]
         },
         {
@@ -1698,13 +1852,15 @@
             "WBS لازم يحدد كل Task (أي عمل له بداية ونهاية ويستهلك موارد مثل الناس والوقت والمال) وكل Milestone (نقطة مرجعية لقياس التقدم).",
             "خطوات سرد المهام (Listing the Tasks): 1) جمع الخطوات بكلمات توقيت (First, Then, After, When, Finally)، 2) تمييز المهام التي تبدأ بفعل (Verb)، 3) تحويلها إلى Bullets (نقاط، وليس tasks)، 4) وضعها في جدول لتقدير الوقت.",
             "Gantt Chart و PERT/CPM في عرض المحاضرة يضعان المهام على المحور الرأسي (Vertical axis) والفترات الزمنية على الأفقي (Horizontal axis).",
-            "تلاشى الفارق العملي بين PERT (تطوير U.S. Navy) و CPM (تطوير Private industry) بمرور الوقت."
+            "تلاشى الفارق العملي بين PERT (تطوير U.S. Navy) و CPM (تطوير Private industry) بمرور الوقت.",
+            "تنبيه مفتاح إجابة الامتحان: في أسئلة الامتحانات، PERT/CPM هي الإجابة المعتمدة لعبارة «bottom-up technique because it analyzes a large, complex project as a series of individual tasks» (حتى وإن احتوى نص البنك على عبارة المحور الرأسي والأفقي المأخوذة من وصف Gantt)."
           ],
           "pointsEn": [
             "A WBS must clearly define every Task (any work with a start and end that consumes resources like people, time, and money) and every Milestone (a reference point for measuring progress).",
             "Steps for Listing the Tasks: 1) gather steps using time words (First, Then, After, When, Finally), 2) highlight tasks starting with a verb, 3) convert them into Bullets (bullet points, not \"tasks\"), 4) place them in a table to estimate time.",
             "In the lecture presentation, both Gantt Charts and PERT/CPM place tasks on the vertical axis and time periods on the horizontal axis.",
-            "The practical distinction between PERT (developed by the U.S. Navy) and CPM (developed by private industry) has largely disappeared over time."
+            "The practical distinction between PERT (developed by the U.S. Navy) and CPM (developed by private industry) has largely disappeared over time.",
+            "Exam-key alert: In exams, PERT/CPM is the official answer to \"is a bottom-up technique because it analyzes a large, complex project as a series of individual tasks\" (even when the bank item appends the vertical/horizontal axis sentence from Gantt's description)."
           ],
           "examTrap": "لاحظ الفخاخ الدقيقة: U.S. Navy طوّرت PERT (مش CPM)، و Microsoft تسمي PERT/CPM باسم Network Diagram، وفي خطوة Listing the Tasks الخطوة الثالثة هي تحويلهم إلى Bullets مش «tasks»!",
           "examTrapEn": "Note these subtle traps: the U.S. Navy developed PERT (not CPM), Microsoft calls PERT/CPM a Network Diagram, and in Listing the Tasks, Step 3 converts them into Bullets rather than \"tasks\"!",
@@ -1720,7 +1876,11 @@
             "sa-l4-223",
             "sa-l4-224",
             "sa-l4-225",
-            "sa-l4-226"
+            "sa-l4-226",
+            "sa-l4-697",
+            "sa-l4-698",
+            "sa-l4-699",
+            "sa-l4-703"
           ]
         },
         {
@@ -1757,7 +1917,8 @@
             "sa-l4-235",
             "sa-l4-333",
             "sa-l4-007",
-            "sa-l4-010"
+            "sa-l4-010",
+            "sa-l4-700"
           ]
         },
         {
@@ -1771,12 +1932,14 @@
           "points": [
             "تسمية Structured Walk-through حسب المرحلة: Design reviews (في System Design)، Code reviews (في Implementation)، و Testing reviews (في Support & Maintenance).",
             "دورة التقارير (Status Reporting Cycle): يرفع أعضاء الفريق التقدم لـ Project Manager الذي يجمع ويتحقق وينظم ويقيّم البيانات ثم يرفعها للإدارة والمستخدمين.",
-            "Daily Stand-up / Daily Scrum: مدته حوالي 15 دقيقة يوميًا ويجيب عن 3 أسئلة: 1) What did I do yesterday? 2) What will I do today? 3) Any impediment / blocked due to...?"
+            "Daily Stand-up / Daily Scrum: مدته حوالي 15 دقيقة يوميًا ويجيب عن 3 أسئلة: 1) What did I do yesterday? 2) What will I do today? 3) Any impediment / blocked due to...?",
+            "تسميات المراجعة الهيكلية (Structured walk-throughs) عبر مراحل SDLC: في Design تُسمى Design review، وفي Implementation تُسمى Code review، وفي Maintenance / Support تُسمى Test review."
           ],
           "pointsEn": [
             "Structured Walk-through names by phase: Design reviews (in System Design), Code reviews (in Implementation), and Testing reviews (in Support & Maintenance).",
             "Status Reporting Cycle: team members report progress to the Project Manager, who collects, verifies, organizes, and evaluates the data before reporting to management and users.",
-            "Daily Stand-up / Daily Scrum: lasts roughly 15 minutes daily and answers 3 questions: 1) What did I do yesterday? 2) What will I do today? 3) Any impediment / blocked due to...?"
+            "Daily Stand-up / Daily Scrum: lasts roughly 15 minutes daily and answers 3 questions: 1) What did I do yesterday? 2) What will I do today? 3) Any impediment / blocked due to...?",
+            "Structured walk-through names across SDLC phases: Design review in Design, Code review in Implementation, and Test review in Support & Maintenance."
           ],
           "examTrap": "سؤال مستمر في الامتحانات: «في Daily Stand-up كل عضو يجيب على هذه الأسئلة ما عدا...» — السؤال الدخيل هو «What I'll do tomorrow?» لأن السؤال الصحيح عن اليوم (Today) مش بكرة!",
           "examTrapEn": "A recurring exam question: \"In Daily Stand-up each member answers all of these EXCEPT...\" — the intruder question is \"What I'll do tomorrow?\" because the real question asks about Today, not tomorrow!",
@@ -1822,7 +1985,8 @@
             "sa-l4-248",
             "sa-l4-249",
             "sa-l4-250",
-            "sa-l4-251"
+            "sa-l4-251",
+            "sa-l4-701"
           ]
         }
       ],
@@ -2049,6 +2213,13 @@
           "kind": "review",
           "lecture": null,
           "sha256": "eb7e9f506071f5c76af1a2ed562c9c01e3755f04c1acbbde4d81f175703cda1c"
+        },
+        {
+          "fileId": "final-term-summary-lectures-1-8-youssef-nageh",
+          "title": "ملخص الفاينل — المحاضرات 1–8 (Final Term Summary · Youssef Nageh)",
+          "kind": "review",
+          "lecture": null,
+          "sha256": "31d69b12e883193102c9cace52ead3e16b06a943ba477c37f9f71c62557fafce"
         }
       ],
       "overviewAr": "تنتقل المحاضرة الخامسة إلى قلب مرحلة System Analysis: تحديات جمع المتطلبات من العملاء، والأنشطة الأربعة للمرحلة، وثلاث طرق لتمثيل المتطلبات (SRS، و Use Case، و Personas/User Stories)، ومقارنة نمذجة البيانات والعمليات (DFD) بنمذجة الكائنات (Class Diagram/UML)، واستراتيجية التطوير (Make or Buy، و Microservices/SOA/Monolithic)، وأسلوبي JAD و RAD.",
@@ -2084,7 +2255,10 @@
             "sa-l5-258",
             "sa-l5-259",
             "sa-l5-260",
-            "sa-l5-261"
+            "sa-l5-261",
+            "sa-l5-704",
+            "sa-l5-705",
+            "sa-l5-706"
           ]
         },
         {
@@ -2137,12 +2311,14 @@
           "points": [
             "أدوار JAD الستة: JAD Project Leader (يضع الأجندة ويدير الجلسة)، Top Management (التفويض والدعم على مستوى المؤسسة)، Managers (الدعم على مستوى القسم)، Users (مدخلات التشغيل اليومي والواجهات)، System Analyst & IT Staff (الدعم التقني والأمان والنسخ الاحتياطي والشبكات)، و Recorder (توثيق النتائج وبناء نماذج CASE).",
             "مزايا JAD: مشاركة فعالة للمستخدمين الرئيسيين، صياغة أدق للمتطلبات، فهم أفضل للأهداف المشتركة، والتزام أقوى بنجاح النظام.",
-            "عيوب JAD: أعلى تكلفةً وقد تصبح مرهقة (Cumbersome) إذا كان حجم المجموعة كبيرًا مقارنة بحجم المشروع."
+            "عيوب JAD: أعلى تكلفةً وقد تصبح مرهقة (Cumbersome) إذا كان حجم المجموعة كبيرًا مقارنة بحجم المشروع.",
+            "المستخدمون لهم مصلحة حيوية (Vital stake) في نظام المعلومات ويجب إشراكهم رسميًا أو غير رسمي في كل مرحلة؛ وفوائد دقة المتطلبات وفهم الأهداف المشتركة والالتزام القوي تعود لـ JAD وليس RAD."
           ],
           "pointsEn": [
             "Six JAD roles: JAD Project Leader (sets the agenda and facilitates the session), Top Management (provides enterprise-level authorization and support), Managers (departmental support), Users (daily operational input and interfaces), System Analyst & IT Staff (technical support in security, backup, hardware, software, and networks), and Recorder (documents results and builds CASE models).",
             "JAD advantages: active involvement of key users, more accurate requirements definition, better understanding of common goals, and stronger commitment to system success.",
-            "JAD disadvantages: higher cost, and can become cumbersome if the group is too large relative to project size."
+            "JAD disadvantages: higher cost, and can become cumbersome if the group is too large relative to project size.",
+            "Users have a \"vital stake\" in an information system and must be involved formally or informally at every stage; benefits like more accurate requirements, shared goals, and stronger commitment belong to JAD, not RAD."
           ],
           "examTrap": "فرّق بين أدوار JAD: التفويض على مستوى المؤسسة (Enterprise-level) يأتي من Top Management مش Managers (اللي دورهم على مستوى Department-level)! والـ Recorder هو من يوثّق الجلسة.",
           "examTrapEn": "Distinguish JAD roles carefully: enterprise-level authorization comes from Top Management, not Managers (whose role is department-level)! And the Recorder documents the session.",
@@ -2154,7 +2330,12 @@
             "sa-l5-276",
             "sa-l5-277",
             "sa-l5-013",
-            "sa-l5-014"
+            "sa-l5-014",
+            "sa-l5-707",
+            "sa-l5-708",
+            "sa-l5-709",
+            "sa-l5-710",
+            "sa-l5-711"
           ]
         },
         {
@@ -2168,12 +2349,14 @@
           "points": [
             "مراحل RAD الأربع بالترتيب: Requirement Planning → User Design → Construction → Cutover.",
             "أهداف RAD: تقليص وقت وتكلفة التطوير بإشراك المستخدم في كل مرحلة، الحد من تكلفة التغييرات المتأخرة، والمساعدة في تصميم أنظمة ذات واجهات مستخدم تفاعلية أو معقدة.",
-            "ميزة RAD: تطوير أسرع مع توفير كبير في التكلفة؛ وعيبها: تركز على آليات النظام (Mechanics) وليس الاحتياجات الاستراتيجية بعيدة المدى للشركة (فقد يعمل النظام جيدًا على المدى القصير فقط)."
+            "ميزة RAD: تطوير أسرع مع توفير كبير في التكلفة؛ وعيبها: تركز على آليات النظام (Mechanics) وليس الاحتياجات الاستراتيجية بعيدة المدى للشركة (فقد يعمل النظام جيدًا على المدى القصير فقط).",
+            "تنبيه الفخ اللغوي الحرج في RAD: العبارة الصحيحة هي «A system might work well in the SHORT term» (إجابتها True؛ وورقة طلبة 2025 أخطأت وعلّمتها False)، بينما لو استُبدلت بـ «LONG term» تصبح False!"
           ],
           "pointsEn": [
             "Four RAD phases in order: Requirement Planning → User Design → Construction → Cutover.",
             "RAD objectives: shorten development time and cost by involving users in every phase, limit the cost of late changes, and assist in designing systems with interactive or complex user interfaces.",
-            "RAD advantage: faster development with significant cost savings; disadvantage: focuses on system mechanics rather than the company's long-term strategic needs (so the system may work well only in the short term)."
+            "RAD advantage: faster development with significant cost savings; disadvantage: focuses on system mechanics rather than the company's long-term strategic needs (so the system may work well only in the short term).",
+            "Critical wording trap for RAD: \"RAD stresses the mechanics of the system... a system might work well in the SHORT term\" is TRUE (a circulating 2025 student sheet mistakenly marked False), whereas replacing \"short term\" with \"long term\" makes the statement FALSE!"
           ],
           "examTrap": "تأكد من عيب RAD الشهير في الامتحان: «It emphasizes the mechanics of the system rather than the company's strategic business needs» — لو قال العكس تبقى False!",
           "examTrapEn": "Verify the famous RAD disadvantage on the exam: \"It emphasizes the mechanics of the system rather than the company's strategic business needs\" — if reversed, it is False!",
@@ -2184,7 +2367,9 @@
             "sa-l5-281",
             "sa-l5-282",
             "sa-l5-283",
-            "sa-l5-015"
+            "sa-l5-015",
+            "sa-l5-712",
+            "sa-l5-713"
           ]
         }
       ],
@@ -2431,6 +2616,13 @@
           "kind": "summary",
           "lecture": 6,
           "sha256": "6df9aee904727a61097de5d689bfe36ab8bdc63ebed840b65790ba7b5a1dce50"
+        },
+        {
+          "fileId": "final-term-summary-lectures-1-8-youssef-nageh",
+          "title": "ملخص الفاينل — المحاضرات 1–8 (Final Term Summary · Youssef Nageh)",
+          "kind": "review",
+          "lecture": null,
+          "sha256": "31d69b12e883193102c9cace52ead3e16b06a943ba477c37f9f71c62557fafce"
         }
       ],
       "overviewAr": "تغوص المحاضرة السادسة في عصر Agile: فلسفة العمل بالـ Sticky Notes والسبورة، وأبرز أطر Agile السبعة (Scrum, Lean, Kanban, XP, Crystal, DSDM, FDD)، ثم تفصيل إطار Scrum بالكامل (الأدوار الثلاثة، والمهام والـ Sprints، ولوحة المهام Task Board، ومخطط Sprint Burndown، ومقياس Velocity، والـ Increment)، والمقارنة الدقيقة بين Scrum و Kanban، وأخيرًا أدوات النمذجة الرسومية الأربع (FDD, BPMN, DFD, UML).",
@@ -2464,7 +2656,8 @@
             "sa-l6-367",
             "sa-l6-368",
             "sa-l6-369",
-            "sa-l6-370"
+            "sa-l6-370",
+            "sa-l6-714"
           ]
         },
         {
@@ -2479,13 +2672,17 @@
             "الأدوار الثلاثة: 1) Product Owner (يدافع عن العميل ويدير ويرتّب Product Backlog)، 2) Scrum Master (يحافظ على التزام الفريق بمبادئ Scrum)، 3) Development Team (يختار العمل ويسلّم Increments بمسؤولية جماعية؛ ولا يدير الفريق أحد!).",
             "الوثائق (Artifacts): Product Backlog (قائمة أولويات القيمة القابلة للتسليم)، Sprint Backlog، Task Board (أعمدة To Do, In Progress, Done)، Sprint Burndown Chart (يوضح العمل المتبقي يوميًا بالساعات)، والـ Increment.",
             "الاجتماعات (Ceremonies): Sprint Planning (اختيار مهام السبرنت)، Daily Scrum / Standup (15 دقيقة يوميًا بمساعدة Task Board و Sprint Burndown)، Sprint Review (عرض الإنجاز لـ Stakeholders)، و Sprint Retrospective (مراجعة ما نجح وما يحتاج تحسين).",
-            "مؤشر Velocity هو عدد الـ Story Points المنجزة في الـ Sprint ويُحسب عبر Burndown Chart (فلو Velocity = 35 نقطة لا يقبل الفريق Sprint Backlog بـ 45 نقطة)."
+            "مؤشر Velocity هو عدد الـ Story Points المنجزة في الـ Sprint ويُحسب عبر Burndown Chart (فلو Velocity = 35 نقطة لا يقبل الفريق Sprint Backlog بـ 45 نقطة).",
+            "تفاصيل امتحانية مهمة في Scrum: سُميت الأدوار قديمًا مجازيًا «Pigs and Chickens» (الخنزير ملتزم بالكامل والدجاجة تشارك فقط)؛ ويتم تخطيط سبرنت واحد فقط في كل مرة (Only one Sprint is planned at a time)، وفي Sprint Planning يختار الفريق البنود القادمة (NEXT items وليس السابقة).",
+            "مثال الـ Velocity في المحاضرة: إذا كان متوسط فريق Scrum هو 35 نقطة (velocity = 35)، فلن يقبل الفريق Sprint Backlog يحتوي على 45 نقطة."
           ],
           "pointsEn": [
             "Three roles: 1) Product Owner (advocates for the customer and manages and prioritizes the Product Backlog), 2) Scrum Master (ensures the team adheres to Scrum principles), 3) Development Team (selects work and delivers Increments with collective responsibility; nobody manages the team!).",
             "Artifacts: Product Backlog (prioritized list of deliverable value), Sprint Backlog, Task Board (To Do, In Progress, Done columns), Sprint Burndown Chart (shows daily remaining work in hours), and Increment.",
             "Ceremonies: Sprint Planning (selecting Sprint tasks), Daily Scrum / Standup (15 minutes daily aided by the Task Board and Sprint Burndown), Sprint Review (demonstrating completed work to stakeholders), and Sprint Retrospective (reviewing what worked well and what needs improvement).",
-            "Velocity is the number of Story Points completed per Sprint, calculated via the Burndown Chart (if Velocity = 35 points, the team does not accept a 45-point Sprint Backlog)."
+            "Velocity is the number of Story Points completed per Sprint, calculated via the Burndown Chart (if Velocity = 35 points, the team does not accept a 45-point Sprint Backlog).",
+            "Key Scrum exam details: Scrum roles were historically nicknamed \"Pigs and Chickens\"; only ONE Sprint is planned at a time; and Sprint Planning selects the NEXT items (not previous items) from the Product Backlog.",
+            "Lecture Velocity example: if a team completes an average of 35 story points per sprint (velocity = 35), it will not accept a sprint backlog containing 45 points."
           ],
           "examTrap": "فرّق بين Sprint Review (عرض المنتج لأصحاب المصلحة) و Sprint Retrospective (تقييم الفريق لأسلوب عمله وتحسينه)، ولا تنس أن مدة السبرنت 2–4 أسابيع، واجتماع Daily Scrum 15 دقيقة، ومالك الـ Product Backlog هو Product Owner.",
           "examTrapEn": "Distinguish Sprint Review (demonstrating the product to stakeholders) from Sprint Retrospective (the team evaluating and improving its own work process); also remember Sprint length is 2–4 weeks, Daily Scrum is 15 minutes, and the Product Backlog owner is the Product Owner.",
@@ -2520,7 +2717,13 @@
             "sa-l6-398",
             "sa-l6-399",
             "sa-l6-400",
-            "sa-l6-401"
+            "sa-l6-401",
+            "sa-l6-715",
+            "sa-l6-716",
+            "sa-l6-717",
+            "sa-l6-718",
+            "sa-l6-719",
+            "sa-l6-724"
           ]
         },
         {
@@ -2541,10 +2744,12 @@
             "Agile disadvantages: requires high technical and communication skills, and minimal structure/documentation may cause overlapping roles and loss of corporate knowledge.",
             "Scrum vs. Kanban: Scrum uses fixed-length sprints, defined roles, and Velocity, and is recommended when an IT team supports multiple organizations (e.g., a software firm); Kanban uses continuous flow with no prescribed roles, tracks Cycle time, and is recommended when an IT team supports a single organization."
           ],
-          "examTrap": "عبارة «Both Scrum and Kanban are quite similar» هي False! الاختلافات الأربعة بينهما (Sprints vs Flow، Roles vs No Roles، Velocity vs Cycle Time، Many Orgs vs One Org) أساسية جدًا.",
-          "examTrapEn": "The statement \"Both Scrum and Kanban are quite similar\" is False! The four core differences between them (Sprints vs. Flow, Roles vs. No Roles, Velocity vs. Cycle Time, Many Orgs vs. One Org) are fundamental.",
+          "examTrap": "تحت مظلة Agile، يشترك Scrum و Kanban في الفلسفة العامة (جملة «both Scrum and Kanban are quite similar» وردت في البنك بصيغة True)، لكن عند المقارنة التفصيلية يختلفان في 4 نقاط: Sprints مقابل Flow، وجود Roles مقابل عدم وجودها، Velocity مقابل Cycle Time، ودعم عدة مؤسسات مقابل مؤسسة واحدة.",
+          "examTrapEn": "Under the Agile umbrella, Scrum and Kanban share the same philosophy (the bank statement \"both Scrum and Kanban are quite similar\" is keyed True), while differing specifically on fixed sprints vs. continuous flow, defined roles vs. none, velocity vs. cycle time, and multi-org vs. single-org use.",
           "linkedQuestionIds": [
-            "sa-l6-402"
+            "sa-l6-402",
+            "sa-l6-720",
+            "sa-l6-721"
           ]
         },
         {
@@ -2577,7 +2782,9 @@
             "sa-l6-407",
             "sa-l6-408",
             "sa-l6-409",
-            "sa-l6-410"
+            "sa-l6-410",
+            "sa-l6-722",
+            "sa-l6-723"
           ]
         }
       ],
@@ -2885,6 +3092,13 @@
           "kind": "summary",
           "lecture": 7,
           "sha256": "b50cc94cbbafddc5a944dfe0d36dc92d324222d375b8a3369c27c4c24741a9af"
+        },
+        {
+          "fileId": "final-term-summary-lectures-1-8-youssef-nageh",
+          "title": "ملخص الفاينل — المحاضرات 1–8 (Final Term Summary · Youssef Nageh)",
+          "kind": "review",
+          "lecture": null,
+          "sha256": "31d69b12e883193102c9cace52ead3e16b06a943ba477c37f9f71c62557fafce"
         }
       ],
       "overviewAr": "تركّز المحاضرة السابعة على الجانب العملي لجمع الحقائق (Fact-Finding): اكتشاف نقطة الألم الحقيقية للعميل (Pain Point) بدل التنفيذ الحرفي لطلبه، وأطر البنية المؤسسية (Zachman و TOGAF)، والخطوات السبع لإجراء المقابلات الاحترافية (Interviews)، وبقية تقنيات جمع الحقائق (مراجعة الوثائق، الملاحظة و Hawthorne Effect، الاستبيانات، أخذ العينات بأنواعه الثلاثة، والبحث)، وأدوات التوثيق البرمجية.",
@@ -2902,13 +3116,15 @@
             "فهم Pain Point العميل أهم من مجرد تنفيذ كلامه حرفيًا؛ ومقولة Bill Gates: «Your most unhappy customers are your greatest source of learning».",
             "أسئلة Fact-Finding الأساسية تغطي: وظائف النظام الحالي، الأهداف الاستراتيجية، TCO (التكلفة الكلية للملكية) والفوائد، المعاملات، التكامل مع Legacy Systems، إجراءات يمكن حذفها بـ BPR، الأمان، المخاطر المقبولة، والميزانية والجدول.",
             "Zachman Framework: إطار شهير لنمذجة البنية المؤسسية (Enterprise Architectures) وتنظيم خطة تقصي الحقائق.",
-            "TOGAF (طوّرته The Open Group): يساعد الشركات على مواءمة أهداف الـ IT مع أهداف البزنس وتنظيم جهود الإدارات وتحديد المتطلبات قبل بدء المشروع لتقليل الأخطاء."
+            "TOGAF (طوّرته The Open Group): يساعد الشركات على مواءمة أهداف الـ IT مع أهداف البزنس وتنظيم جهود الإدارات وتحديد المتطلبات قبل بدء المشروع لتقليل الأخطاء.",
+            "مصفوفة Zachman Framework تصف نظم معلومات المنظمة عبر تقاطع المنظورات (Perspectives: Planner, Owner, Designer...) مع الجوانب الستة (Aspects: What, How, Where, Who, When, Why) — سؤال مقالي وشفوي هام."
           ],
           "pointsEn": [
             "Understanding the customer's Pain Point matters more than literally executing what they ask for; Bill Gates' quote: \"Your most unhappy customers are your greatest source of learning\".",
             "Core Fact-Finding questions cover: current system functions, strategic goals, TCO (Total Cost of Ownership) and benefits, transactions, integration with Legacy Systems, procedures removable via BPR, security, acceptable risk, and budget/schedule.",
             "Zachman Framework: a renowned framework for modeling Enterprise Architectures and organizing a fact-finding plan.",
-            "TOGAF (developed by The Open Group): helps enterprises align IT goals with business goals, coordinate departmental efforts, and define requirements before project start to reduce errors."
+            "TOGAF (developed by The Open Group): helps enterprises align IT goals with business goals, coordinate departmental efforts, and define requirements before project start to reduce errors.",
+            "The Zachman Framework matrix describes an organization's information systems by crossing perspectives (planner, owner, designer...) against six aspects (what, how, where, who, when, why) — an important essay and oral exam topic."
           ],
           "examTrap": "انتبه للتفريق: TOGAF من تطوير The Open Group ويركّز على مواءمة أهداف الـ IT والبزنس وتنظيم العمل بين الأقسام، بينما Zachman أسلوب لنمذجة البنية المؤسسية وتنظيم أسئلة Fact-Finding.",
           "examTrapEn": "Note the distinction: TOGAF was developed by The Open Group and focuses on aligning IT and business goals and organizing cross-departmental work, whereas Zachman is an approach for modeling enterprise architecture and structuring fact-finding questions.",
@@ -2917,7 +3133,9 @@
             "sa-l7-427",
             "sa-l7-588",
             "sa-l7-589",
-            "sa-l7-635"
+            "sa-l7-635",
+            "sa-l7-728",
+            "sa-l7-729"
           ]
         },
         {
@@ -2935,7 +3153,8 @@
             "4) التحضير (Prepare): إرسال قائمة المواضيع للمُقابَل قبل الموعد بعدة أيام لتجنب الحاجة لاجتماع متابعة.",
             "5) إجراء المقابلة (Conduct): البدء بالتعارف وشرح المشروع والأهداف، وممارسة Engaged Listening (التركيز على الكلام وملاحظة لغة الجسد Nonverbal communication بدل سماع ما يتوقعه المحلل فقط).",
             "6) التوثيق (Document): تقليل الكتابة أثناء المقابلة لأن 50% من الحوار يُنسى خلال 30 دقيقة، لذا يجب كتابة الحقائق فور انتهاء المقابلة مباشرة.",
-            "7) التقييم (Evaluate): رصد أي تحيز (Bias) مثل محاولة الموظف حماية قسمه أو إخفاء معلومات أو المبالغة بناءً على آراء شخصية حادة."
+            "7) التقييم (Evaluate): رصد أي تحيز (Bias) مثل محاولة الموظف حماية قسمه أو إخفاء معلومات أو المبالغة بناءً على آراء شخصية حادة.",
+            "تنبيه المجموعة (Group Interviews): توفر الوقت وتتيح ملاحظة التفاعل بين المشاركين، لكنها قد تسبب مشاكل (مثل صعوبة تنسيق المواعيد أو سيطرة شخص واحد على الحوار)."
           ],
           "pointsEn": [
             "1) Determine People: select the right interviewees, account for informal structures, and know the pros and cons of group interviews.",
@@ -2944,12 +3163,16 @@
             "4) Prepare: send a list of topics to the interviewee several days ahead to avoid needing a follow-up meeting.",
             "5) Conduct: begin with introductions and explain the project and goals, practicing Engaged Listening (focusing on spoken words and observing nonverbal communication rather than hearing only what the analyst expects).",
             "6) Document: minimize note-taking during the interview because 50% of a conversation is forgotten within 30 minutes, so facts must be written down immediately after the interview ends.",
-            "7) Evaluate: identify any bias, such as an employee trying to protect their department, concealing information, or exaggerating based on strong personal opinions."
+            "7) Evaluate: identify any bias, such as an employee trying to protect their department, concealing information, or exaggerating based on strong personal opinions.",
+            "Group interviews note: they save time and allow observing interaction among participants, but CAN present problems (such as scheduling conflicts or dominating participants)."
           ],
           "examTrap": "ثلاث نقاط ذهبية في المقابلات: تجنّب Leading Questions، إرسال الموضوعات قبل الموعد بأيام، وتذكر نسبة النسيان: 50% من المحادثة يُنسى خلال 30 دقيقة!",
           "examTrapEn": "Three golden exam points on interviews: avoid Leading Questions, send topics several days before the appointment, and remember the forgetting rate: 50% of a conversation is forgotten within 30 minutes!",
           "linkedQuestionIds": [
-            "sa-l7-637"
+            "sa-l7-637",
+            "sa-l7-725",
+            "sa-l7-726",
+            "sa-l7-727"
           ]
         },
         {
@@ -3234,6 +3457,13 @@
           "kind": "summary",
           "lecture": 8,
           "sha256": "b56164f73b00f3712963567dee08bbbbea91aac0f235fbc23ba04ea89aa5066a"
+        },
+        {
+          "fileId": "final-term-summary-lectures-1-8-youssef-nageh",
+          "title": "ملخص الفاينل — المحاضرات 1–8 (Final Term Summary · Youssef Nageh)",
+          "kind": "review",
+          "lecture": null,
+          "sha256": "31d69b12e883193102c9cace52ead3e16b06a943ba477c37f9f71c62557fafce"
         }
       ],
       "overviewAr": "تركّز المحاضرة الثامنة على تقنيات تحليل المتطلبات في بيئة Agile، وعلى رأسها بناء الشخصيات (Personas) كشخصيات خيالية مستندة إلى أبحاث حقيقية لتمثيل أنواع المستخدمين المختلفين، مع استعراض المنظورات الأربعة للـ Personas (الموجّهة بالأهداف، القائمة على الدور، التفاعلية، والخيالية)، والنصائح الثماني لإعدادها باحترافية (Roman Pichler)، وقصص المستخدمين (User Stories)، ومنهجية النمذجة الرشيقة Agile Modeling (AM) كمنهجية خفيفة قائمة على الممارسات والقيم والمبادئ.",
@@ -3249,23 +3479,22 @@
           "summaryEn": "Personas are fictional characters created from real research and interviews to represent different user types of a product or service, helping the team visualize requirements from the actual user's perspective. The lecture opens with Jonathan Ive's quote that technology is at its most empowering when it disappears. To be believable, any persona description must be grounded in knowledge gained from direct interaction with target users rather than guesswork, and per Roman Pichler's tips, personas should focus on user goals, needs, and product-relevant pain points.",
           "points": [
             "مقولة Jonathan Ive: «We believe that technology is at its very best; at its most empowering when it disappears» (التكنولوجيا في أفضل حالاتها عندما تصبح سلسة غير محسوسة للمستخدم).",
-            "الـ Persona ليست مستخدمًا حقيقيًا بعينه، بل شخصية تمثيلية (Archetype) مستخلصة من بيانات وبحوث حقيقية عن المستخدمين المستهدفين.",
-            "لجعل الـ Personas قابلة للتصديق (Believable)، يجب أن تبنى على معلومات من التفاعل المباشر مع المستخدمين المستهدفين (مقابلات، ملاحظة، أبحاث) مع تجنب التفاصيل الزائدة غير المفيدة.",
-            "وفق نصائح Roman Pichler الثماني لإنشاء Agile Personas: يجب أن تركز الـ Persona على ما هو ذو صلة بالمنتج (أهداف المستخدم وسلوكياته واحتياجاته)، وأن تبقى بسيطة وقابلة للتحديث مع تطور الفهم."
+            "نصائح Roman Pichler الثماني (أدرجت المحاضرة 8 من أصل 10): (1) تعرّف على المستخدمين بالتفاعل المباشر، (2) اجعل الـ Persona مختصرة تناسب ورقة A4 واحدة بدون تفاصيل غير مهمة (مثل هواية زائدة أو حيوان أليف)، (3) فرّق بين User Persona و Buyer Persona لجعل الأهداف المتعارضة أسهل في الرؤية، (4) اختر Primary Persona واحدة أساسية للتصميم.",
+            "(5) اجعل الـ Personas قابلة للتصديق (Believable) عبر البحث المباشر واختيار اسم وصورة معبرين وصياغتها مع فريق التطوير، (6) ركّز على المشكلة أو الفائدة الرئيسية (Pain point)، (7) اربط الـ Personas بـ User Stories بحيث تكون الـ Primary Persona هي البطل، (8) اعرضها للجميع بصريًا (Paper-based على Product Canvas، وإدارة المتطلبات عبر Azure DevOps boards)."
           ],
           "pointsEn": [
             "Jonathan Ive's quote: \"We believe that technology is at its very best; at its most empowering when it disappears\" (technology is strongest when it feels effortless to the user).",
-            "A Persona is not one real individual, but a representative archetype synthesized from real research about target users.",
-            "To make personas believable, descriptions must be based on knowledge gained from direct interaction with target users (interviews, observation, research) while avoiding irrelevant fluff.",
-            "According to Roman Pichler's eight tips for creating agile personas, personas should focus on product-relevant goals, behaviors, and needs, while staying concise and evolving with learning."
+            "Roman Pichler's 8 tips covered in the lecture (out of 10): (1) Get to know users via direct interaction, (2) Keep personas concise to fit on one A4 sheet without irrelevant details (such as a spare-time hobby or cute pet), (3) Distinguish user and buyer personas so conflicting goals are EASIER to see, (4) Choose one Primary Persona to mainly design and build for.",
+            "(5) Make personas believable using first-hand user research, a representative name and picture, and formulating them together with the development team, (6) Focus on one main benefit or problem (pain point), (7) Connect personas and user stories with the primary persona as protagonist, (8) Visualize personas for everyone (paper-based on a Product Canvas, and managing requirements/user stories with Azure DevOps boards)."
           ],
-          "examTrap": "انتبه في أسئلة الصح والخطأ: رغم أن الـ Persona شخصية «خيالية» (Fictional character)، فإن وصفها لا يُخترع من فراغ بل يجب أن يستند إلى معرفة ناتجة عن تفاعل مباشر مع المستخدمين المستهدفين (إلا في منظور Fictional Personas المحدود كاستثناء).",
-          "examTrapEn": "Watch out in True/False questions: even though a Persona is a \"fictional\" character, its description must be grounded in direct interaction with target users (with the pure Fictional Persona perspective being the specific exception).",
+          "examTrap": "فخّان مهمان في المحاضرة الثامنة: (1) الفصل بين User و Buyer Persona يجعل الأهداف المتعارضة أسهل (EASIER) في الرؤية وليس أصعب (Harder)! (2) حجم وصف الـ Persona الموصى به هو ورقة A4 واحدة بدون حشو.",
+          "examTrapEn": "Two key Lecture 8 traps: (1) Separating user and buyer personas makes conflicting goals EASIER to see (NOT harder)! (2) Recommended persona size is one A4 sheet without irrelevant details.",
           "linkedQuestionIds": [
             "sa-l8-458",
             "sa-l8-590",
             "sa-l8-592",
-            "sa-l8-593"
+            "sa-l8-593",
+            "sa-l8-736"
           ]
         },
         {
@@ -3274,8 +3503,8 @@
           "headingAr": "المنظورات الأربعة للـ Personas",
           "pages": "Slide 3+",
           "sourceFileId": "system-analysis-lecture-08",
-          "summaryAr": "تصنّف المحاضرة الـ Personas إلى أربعة منظورات مختلفة حسب الغرض ومصدر البيانات: (1) Goal-Directed Personas التي تركز على أهداف المستخدم وتتكون من ثلاثية (Persona - Goal - Scenario)، و(2) Role-Based Personas التي تركز على دور المستخدم داخل المؤسسة أو النظام وما يُسمح له بفعله، و(3) Engaging Personas التي تضيف قصصًا وتفاصيل حية تجعل الفريق يتعاطف ويشارك بعمق، و(4) Fictional Personas التي تعتمد على خيال وافتراضات فريق التصميم عند غياب البحث المباشر.",
-          "summaryEn": "The lecture classifies personas into four perspectives depending on focus and data source: (1) Goal-Directed Personas focusing on user goals via the triad (Persona - Goal - Scenario), (2) Role-Based Personas focusing on the user's organizational/system role and permissions, (3) Engaging Personas adding rich stories and context to foster team empathy and engagement, and (4) Fictional Personas built from the design team's imagination and assumptions when direct user research is unavailable.",
+          "summaryAr": "صنّفت Lene Nielsen (من IT University of Copenhagen) الشخصيات إلى أربعة منظورات مختلفة حسب الغرض ومصدر البيانات: (1) Goal-Directed Personas التي تركز على أهداف المستخدم وسير العمل المفضل لديه وتتكون من ثلاثية (Persona - Goal - Scenario)، و(2) Role-Based Personas الموجّهة أيضًا بالأهداف وتركز على السلوك ودور المستخدم في المؤسسة وتعتمد بكثافة على البيانات الكمية والنوعية، و(3) Engaging Personas القائمة على قوة القصص لخلق التفاعل وتضم عناصر Goal-directed و Role-based، و(4) Fictional Personas التي لا تأتي من بحث المستخدمين بل من خبرة وافتراضات فريق UX.",
+          "summaryEn": "Lene Nielsen (IT University of Copenhagen) classified personas into four perspectives depending on focus and data source: (1) Goal-Directed Personas focusing on user goals and preferred workflows via the triad (Persona - Goal - Scenario), (2) Role-Based Personas that are also goal-directed, focus on behavior and organizational role, and are heavily data-driven (qualitative & quantitative), (3) Engaging Personas rooted in stories to create involvement and insight (able to incorporate goal- and role-directed personas), and (4) Fictional Personas emerging from the UX team's experience rather than user research.",
           "points": [
             "Goal-Directed Personas: تركز على الأهداف التي يريد المستخدم تحقيقها باستخدام النظام، وتتكوّن بنيتها الأساسية من (Persona – Goal – Scenario).",
             "Role-Based Personas: تركز على الدور الوظيفي للمستخدم داخل النظام وصلاحياته ومسؤولياته (تجمع بين البحث الكمي والنوعي).",
@@ -3291,7 +3520,11 @@
           "examTrap": "ثلاثية Goal-Directed Persona في الامتحان هي: (Persona - Goal - Scenario). لا تخلط بينها وبين Role-Based التي تركز على الدور والصلاحيات.",
           "examTrapEn": "The exam triad for a Goal-Directed Persona is (Persona - Goal - Scenario). Do not confuse it with Role-Based Personas, which focus on system role and permissions.",
           "linkedQuestionIds": [
-            "sa-l8-591"
+            "sa-l8-591",
+            "sa-l8-730",
+            "sa-l8-733",
+            "sa-l8-734",
+            "sa-l8-735"
           ]
         },
         {
@@ -3306,18 +3539,22 @@
             "User Stories: صياغة مختصرة للمتطلب من منظور المستخدم بصيغة: As a <role>, I want <goal>, so that <value/benefit>، وتُستخدم كوحدات عمل في Product Backlog.",
             "Agile Modeling (AM): منهجية قائمة على الممارسات (Practice-based) لنمذجة وتوثيق النظم البرمجية بأسلوب خفيف الوزن (Lightweight) وفعّال.",
             "المستوى الأعلى لـ AM: مجموعة من الممارسات الأساسية (Core Practices) الموضحة في خريطة لغة الأنماط (Pattern Language Map).",
-            "المستوى التفصيلي لـ AM: منظومة من القيم (Values) والمبادئ (Principles) والممارسات (Practices) التي تشجع النمذجة التعاونية البسيطة والنماذج الكافية للغرض (Just Barely Good Enough) وتجنب التوثيق الزائد."
+            "المستوى التفصيلي لـ AM: منظومة من القيم (Values) والمبادئ (Principles) والممارسات (Practices) التي تشجع النمذجة التعاونية البسيطة والنماذج الكافية للغرض (Just Barely Good Enough) وتجنب التوثيق الزائد.",
+            "قالب User Story الرسمي في المحاضرة: As a <Persona>, I want <What?>, so that <Why?>، وأداة جيدة لإدارة المتطلبات والـ User Stories هي Azure DevOps boards."
           ],
           "pointsEn": [
             "User Stories: concise user-centric requirement statements formatted as \"As a <role>, I want <goal>, so that <value/benefit>\", used as work items in the Product Backlog.",
             "Agile Modeling (AM): a practice-based methodology for effective, lightweight modeling and documentation of software-based systems.",
             "High-level view of AM: a collection of Core Practices depicted in the pattern language map.",
-            "Detailed view of AM: a collection of values, principles, and practices encouraging simple collaborative modeling, \"just barely good enough\" artifacts, and avoiding wasteful documentation."
+            "Detailed view of AM: a collection of values, principles, and practices encouraging simple collaborative modeling, \"just barely good enough\" artifacts, and avoiding wasteful documentation.",
+            "Exact lecture User Story template: \"As a <Persona>, I want <What?>, so that <Why?>\", and a recommended tool for managing requirements and user stories is Azure DevOps boards."
           ],
           "examTrap": "عند سؤالك عمّا تشجّعه Agile Modeling (AM): تذكّر أنها تشجع النمذجة الخفيفة التعاونية وتوثيق النظم بشكل فعّال دون إفراط، وليس إلغاء التوثيق تمامًا أو الاعتماد على مستندات SRS ثقيلة.",
           "examTrapEn": "When asked what Agile Modeling (AM) encourages: remember it promotes lightweight, collaborative, effective modeling and documentation without bloat—neither zero documentation nor heavy SRS documents.",
           "linkedQuestionIds": [
-            "sa-l8-459"
+            "sa-l8-459",
+            "sa-l8-731",
+            "sa-l8-732"
           ]
         }
       ],
@@ -3356,6 +3593,24 @@
           "meaningEn": "A short, simple description of a feature or requirement written from the user's perspective specifying role, goal, and benefit.",
           "examNote": "تربط بين الـ Persona وعناصر الـ Product Backlog.",
           "examNoteEn": "Bridges Personas and Product Backlog items.",
+          "page": 3
+        },
+        {
+          "term": "Primary Persona",
+          "ar": "الشخصية الأساسية",
+          "meaning": "الشخصية الرئيسية المختارة من بين عدة Personas لتصميم المنتج وبنائه من أجلها بالأساس، وتكون بطلة قصص المستخدمين.",
+          "meaningEn": "The main character chosen from several personas that the product is primarily designed and built for, acting as the protagonist in user stories.",
+          "examNote": "يتم اختيار Primary Persona واحدة عند تعدد الشخصيات.",
+          "examNoteEn": "Choose one primary persona when creating several personas.",
+          "page": 3
+        },
+        {
+          "term": "User vs. Buyer Persona",
+          "ar": "شخصية المستخدم مقابل المشتري",
+          "meaning": "إنشاء شخصيات منفصلة للمستخدم والعميل/المشتري عندما لا يكونان نفس الشخص، مما يبرز احتياجات كل منهما ويجعل تعارض الأهداف أسهل في الرؤية.",
+          "meaningEn": "Creating separate user and customer/buyer personas whenever they are not the same people, capturing distinct needs and making conflicting goals easier to see.",
+          "examNote": "يجعل الأهداف المتعارضة أسهل (Easier) في الاكتشاف لا أصعب.",
+          "examNoteEn": "Makes divergent or conflicting goals EASIER to see.",
           "page": 3
         }
       ],

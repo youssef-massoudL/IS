@@ -114,6 +114,10 @@
   var examStats = { subjects: {}, questions: {} };
   var ensureBankHook = null;
   var returnToSourceHook = null;
+  var onSubjectChangeHook = null;
+  function isExamPeriodDom() {
+    return typeof document !== "undefined" && document.documentElement.dataset.examPeriod === "1";
+  }
   var ui = {
     container: null,
     kind: null,
@@ -133,7 +137,8 @@
     retryFeedback: null,
     finishConfirm: false,
     resultFilter: "wrong",
-    customOpen: typeof window !== "undefined" && window.innerWidth > 720,
+    customOpen: typeof window !== "undefined" && !isExamPeriodDom() && window.innerWidth > 720,
+    customTouched: false,
   };
   var timerId = null;
   var examKeysBound = false;
@@ -203,6 +208,14 @@
   }
 
   function updateData(options) {
+    if (options && Array.isArray(options.subjects)) {
+      subjects = options.subjects.filter(function (subject) {
+        if (window.HubData && typeof window.HubData.isStudySubject === "function") {
+          return window.HubData.isStudySubject(subject);
+        }
+        return Boolean(subject && subject.id && !subject.isVirtual && !subject.excludeFromStudy);
+      });
+    }
     if (options && options.banks) {
       banks = options.banks;
       questionById = {};
@@ -231,6 +244,8 @@
       options && typeof options.ensureBank === "function" ? options.ensureBank : ensureBankHook;
     returnToSourceHook =
       options && typeof options.onReturnToSource === "function" ? options.onReturnToSource : returnToSourceHook;
+    onSubjectChangeHook =
+      options && typeof options.onSubjectChange === "function" ? options.onSubjectChange : onSubjectChangeHook;
     subjects = ((options && options.subjects) || []).filter(function (subject) {
       if (window.HubData && typeof window.HubData.isStudySubject === "function") {
         return window.HubData.isStudySubject(subject);
@@ -902,6 +917,7 @@
         var details = event.target;
         if (details && details.matches && details.matches("[data-quiz-custom-details]")) {
           ui.customOpen = details.open;
+          ui.customTouched = true;
         }
       },
       true,
@@ -1068,6 +1084,9 @@
       ? poolFor(ui.subjectId, { difficulty: "all", labs: [], scope: "labs" }).length
       : 0;
     var totalForSubject = isLabs ? labCount : lecCount;
+    var examOnlyCount = !isLabs
+      ? poolFor(ui.subjectId, { difficulty: "all", lectures: [], examsOnly: true, scope: "lectures" }).length
+      : 0;
     var matchingMistakes = mistakeEntries().filter(function (entry) {
       if (ui.subjectId !== "all" && entry.subjectId !== ui.subjectId) return false;
       if (hasLabs) {
@@ -1075,6 +1094,7 @@
       }
       return true;
     }).length;
+    var scopeInsideCustom = isExamPeriodDom() && !isLabs;
     var scopeSwitcherHtml = hasLabs
       ? '<section class="quiz-panel quiz-scope-panel" style="--accent:' +
         esc(subjectAccentColor) +
@@ -1103,8 +1123,13 @@
     var presetsHtml =
       '<section class="quiz-panel quiz-presets-panel">' +
       "<h3>ابدأ بسرعة</h3>" +
+      (canResume
+        ? '<button type="button" class="btn quiz-resume-btn" data-quiz-action="resume">استكمل الجلسة السابقة</button>'
+        : "") +
       '<div class="quiz-presets">' +
-      '<button type="button" class="quiz-preset-btn" data-quiz-action="preset-quick"' +
+      '<button type="button" class="quiz-preset-btn' +
+      (!canResume ? " is-primary-preset" : "") +
+      '" data-quiz-action="preset-quick"' +
       (totalForSubject ? "" : " disabled") +
       ">" +
       '<span class="quiz-preset-icon" aria-hidden="true">' + ICONS.play + "</span>" +
@@ -1112,6 +1137,13 @@
       (isLabs ? "تدريب عملي سريع" : "تدريب سريع") +
       "</strong><span>10 أسئلة · تصحيح فوري</span></span>" +
       "</button>" +
+      (!isLabs && examOnlyCount > 0
+        ? '<button type="button" class="quiz-preset-btn is-exam-preset" data-quiz-action="preset-exams-only">' +
+          '<span class="quiz-preset-icon" aria-hidden="true">' + ICONS.trophy + "</span>" +
+          '<span class="quiz-preset-text"><strong>أسئلة الامتحانات السابقة</strong><span>' +
+          Math.min(20, examOnlyCount) +
+          " سؤال من امتحانات سابقة · تصحيح فوري</span></span></button>"
+        : "") +
       '<button type="button" class="quiz-preset-btn" data-quiz-action="preset-midterm"' +
       (totalForSubject ? "" : " disabled") +
       ">" +
@@ -1140,9 +1172,6 @@
           " سؤال للمراجعة</span></span></button>"
         : "") +
       "</div>" +
-      (canResume
-        ? '<button type="button" class="btn quiz-resume-btn" data-quiz-action="resume">استكمل الجلسة السابقة</button>'
-        : "") +
       "</section>";
     var subjectRail =
       '<section class="quiz-panel">' +
@@ -1178,7 +1207,7 @@
     return (
       '<div class="quiz-builder">' +
       subjectRail +
-      scopeSwitcherHtml +
+      (scopeInsideCustom ? "" : scopeSwitcherHtml) +
       presetsHtml +
       '<details class="quiz-custom-details" data-quiz-custom-details' +
       (ui.customOpen ? " open" : "") +
@@ -1191,6 +1220,7 @@
       '<span class="ci-summary-chevron" aria-hidden="true">▾</span>' +
       "</summary>" +
       '<div class="quiz-custom-body">' +
+      (scopeInsideCustom ? scopeSwitcherHtml : "") +
       scopeFilterSection +
       '<section class="quiz-panel quiz-two-col">' +
       "<div><h3>2. مستوى الصعوبة</h3><div class=\"qchips\">" +
@@ -1335,6 +1365,9 @@
   function renderPractice(container, options) {
     bind(container);
     ui.container = container;
+    if (!ui.customTouched && isExamPeriodDom()) {
+      ui.customOpen = false;
+    }
     var subjectId = (options && options.subjectId) || "all";
     var requestedScope =
       options && options.scope === "labs" && hasLabQuestions(subjectId) ? "labs" : options && options.scope === "lectures" ? "lectures" : null;
@@ -3690,6 +3723,7 @@
       if (!hasLabQuestions(value)) ui.scope = "lectures";
       setConfig({ lectures: [], labs: [] });
       ui.message = "";
+      if (onSubjectChangeHook) onSubjectChangeHook(value);
       rerender();
       if (ensureBankHook && ((value === "all") || !banks[value])) {
         Promise.resolve(ensureBankHook(value === "all" ? null : value)).then(function () {
@@ -3766,6 +3800,26 @@
         lectures: [],
         labs: [],
         scope: ui.scope,
+      });
+      return;
+    }
+    if (action === "preset-exams-only") {
+      var examPoolCount = poolFor(ui.subjectId, {
+        difficulty: "all",
+        lectures: [],
+        examsOnly: true,
+        scope: "lectures",
+      }).length;
+      startSession("practice", ui.subjectId, {
+        difficulty: "all",
+        mode: "practice",
+        revealMode: "instant",
+        count: Math.min(20, examPoolCount || 20),
+        shuffle: true,
+        lectures: [],
+        labs: [],
+        examsOnly: true,
+        scope: "lectures",
       });
       return;
     }
@@ -3971,6 +4025,7 @@
       ui.mistakesLecture = "all";
       ui.retryingId = null;
       ui.retryFeedback = null;
+      if (onSubjectChangeHook) onSubjectChangeHook(ui.mistakesSubject);
       rerender();
       return;
     }
@@ -4036,6 +4091,9 @@
       ui.session = null;
       ui.message = "";
       ui.mastered = 0;
+      if (!ui.customTouched && isExamPeriodDom()) {
+        ui.customOpen = false;
+      }
       clearTimer();
       setExamActiveClass(false);
     },

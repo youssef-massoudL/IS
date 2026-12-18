@@ -2,6 +2,7 @@
   "use strict";
 
   var LANG_STORAGE_KEY = "guides:lang";
+  var LAST_UNIT_PREFIX = "guides:lastUnit:";
   var EXAM_CIRCLE_ICON =
     '<svg class="guide-inline-icon guide-exam-circle" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
     '<circle cx="12" cy="12" r="9.5" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.9"/>' +
@@ -43,10 +44,61 @@
     qaRevealAll: false,
     qaRevealedIds: {},
     statusMessage: "",
+    readingFocus: false,
   };
 
   var activeCtx = null;
   var boundContainer = null;
+  var focusKeyBound = false;
+
+  function isExamPeriodDom() {
+    return typeof document !== "undefined" && document.documentElement.dataset.examPeriod === "1";
+  }
+
+  function syncReadingFocusClass() {
+    if (typeof document !== "undefined" && document.body) {
+      document.body.classList.toggle("is-guide-focus", Boolean(ui.readingFocus));
+    }
+  }
+
+  function exitFocus() {
+    if (!ui.readingFocus) {
+      syncReadingFocusClass();
+      return;
+    }
+    ui.readingFocus = false;
+    syncReadingFocusClass();
+    if (activeCtx && activeCtx.container && activeCtx.container.isConnected) {
+      renderView();
+    }
+  }
+
+  function saveLastUnit(subjectId, unitId) {
+    if (!subjectId || !unitId) return;
+    var key = LAST_UNIT_PREFIX + subjectId;
+    try {
+      if (window.HubStorage && typeof window.HubStorage.set === "function") {
+        window.HubStorage.set(key, String(unitId));
+        return;
+      }
+      localStorage.setItem(key, String(unitId));
+    } catch {
+      // Ignore storage write errors
+    }
+  }
+
+  function loadLastUnit(subjectId) {
+    if (!subjectId) return null;
+    var key = LAST_UNIT_PREFIX + subjectId;
+    try {
+      if (window.HubStorage && typeof window.HubStorage.get === "function") {
+        return window.HubStorage.get(key, null);
+      }
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
 
   function esc(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
@@ -1743,6 +1795,26 @@
       "</button>" +
       "</div>";
 
+    var focusToggleBtnHtml =
+      '<button type="button" class="btn btn-sm guide-focus-toggle' +
+      (ui.readingFocus ? " is-active" : "") +
+      '" data-guide-action="toggle-reading-focus" aria-pressed="' +
+      (ui.readingFocus ? "true" : "false") +
+      '">' +
+      (en ? (ui.readingFocus ? "Exit Focus" : "Focus Mode") : ui.readingFocus ? "خروج" : "وضع القراءة") +
+      "</button>";
+
+    var wrappedActionsHtml = isExamPeriodDom()
+      ? focusToggleBtnHtml +
+        '<details class="guide-tools-menu">' +
+        '<summary class="btn btn-sm guide-tools-summary"><span>' +
+        (en ? "Tools" : "أدوات") +
+        '</span><span class="ci-summary-chevron" aria-hidden="true">▾</span></summary>' +
+        '<div class="guide-tools-panel">' +
+        guideActionsHtml +
+        "</div></details>"
+      : focusToggleBtnHtml + guideActionsHtml;
+
     var unitNavRowHtml =
       '<div class="guide-unit-nav-row">' +
       '<button type="button" class="icon-btn guide-step-btn" data-guide-action="prev-unit" aria-label="' +
@@ -1768,7 +1840,7 @@
       '><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="' +
       nextArrowPath +
       '" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
-      guideActionsHtml +
+      wrappedActionsHtml +
       "</div>";
 
     var mergeDrawerHtml = "";
@@ -1959,9 +2031,61 @@
       merged: merged,
     };
 
+    syncReadingFocusClass();
+
+    var focusBarHtml = ui.readingFocus
+      ? '<div class="guide-focus-bar">' +
+        '<button type="button" class="icon-btn guide-step-btn" data-guide-action="prev-unit" aria-label="' +
+        (en ? "Previous unit" : "الوحدة السابقة") +
+        '"' +
+        (canPrev ? "" : " disabled") +
+        '><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="' +
+        prevArrowPath +
+        '" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+        '<strong class="guide-focus-title">' +
+        esc(headerTitlePrimary) +
+        "</strong>" +
+        '<button type="button" class="icon-btn guide-step-btn" data-guide-action="next-unit" aria-label="' +
+        (en ? "Next unit" : "الوحدة التالية") +
+        '"' +
+        (canNext ? "" : " disabled") +
+        '><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="' +
+        nextArrowPath +
+        '" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+        '<button type="button" class="btn btn-sm guide-focus-lang" data-guide-action="set-lang" data-value="' +
+        (en ? "ar" : "en") +
+        '">' +
+        (en ? "عربي" : "EN") +
+        "</button>" +
+        '<button type="button" class="btn btn-sm guide-focus-exit" data-guide-action="toggle-reading-focus">' +
+        (en ? "Exit Focus" : "خروج من القراءة") +
+        "</button>" +
+        "</div>"
+      : "";
+
+    var nextArrowChar = en ? "→" : "←";
+    var bottomNextHtml =
+      ui.tab === "summary" && (merged.questions.length > 0 || canNext)
+        ? '<div class="guide-bottom-next">' +
+          (merged.questions.length > 0
+            ? '<button type="button" class="btn btn-primary btn-sm" data-guide-action="quiz-scope">' +
+              (en ? "Quiz This Unit (" : "امتحن نفسك في الوحدة دي (") +
+              merged.questions.length +
+              ")</button>"
+            : "") +
+          (canNext
+            ? '<button type="button" class="btn btn-sm" data-guide-action="next-unit">' +
+              (en ? "Next Unit " : "الوحدة التالية ") +
+              nextArrowChar +
+              "</button>"
+            : "") +
+          "</div>"
+        : "";
+
     container.innerHTML =
       '<div class="feature-page guide-shell' +
       (en ? " is-ltr" : "") +
+      (ui.readingFocus ? " is-focus" : "") +
       '" dir="' +
       (en ? "ltr" : "rtl") +
       '" lang="' +
@@ -1969,6 +2093,7 @@
       '" style="--accent:' +
       esc(subject.accent || "#4e8d9c") +
       '">' +
+      focusBarHtml +
       '<div class="guide-controls-card is-compact">' +
       '<div class="guide-controls-top">' +
       '<div class="guide-controls-head">' +
@@ -1989,6 +2114,7 @@
       innerTabsHtml +
       '<div class="guide-panel" role="tabpanel">' +
       panelHtml +
+      bottomNextHtml +
       "</div>" +
       "</div>";
 
@@ -2071,6 +2197,13 @@
       return;
     }
 
+    if (action === "toggle-reading-focus") {
+      ui.readingFocus = !ui.readingFocus;
+      syncReadingFocusClass();
+      renderView();
+      return;
+    }
+
     if (action === "set-category") {
       var nextCat = value === "section" ? "section" : "lecture";
       var nextPool = unitsForCategory(guide, nextCat);
@@ -2084,6 +2217,7 @@
         ui.statusMessage = "";
         ui.unitId = nextPool[0].id;
         ui.selectedUnitIds = [nextPool[0].id];
+        if (!guide.isVirtual) saveLastUnit(subject.id, ui.unitId);
         window.HubAnalytics?.trackEvent?.("guide_category_switch", {
           subject_id: subject.id,
           category: nextCat,
@@ -2131,6 +2265,7 @@
         ui.unitId = value;
         ui.qaSectionId = null;
         ui.statusMessage = "";
+        if (!guide.isVirtual) saveLastUnit(subject.id, value);
         window.HubAnalytics?.trackEvent?.("guide_unit_select", {
           subject_id: subject.id,
           unit_id: value,
@@ -2154,6 +2289,7 @@
         ui.tocExpanded = false;
         ui.qaSectionId = null;
         ui.statusMessage = "";
+        if (!guide.isVirtual) saveLastUnit(subject.id, targetUnit.id);
         window.HubAnalytics?.trackEvent?.("guide_unit_select", {
           subject_id: subject.id,
           unit_id: targetUnit.id,
@@ -2161,6 +2297,9 @@
         });
         if (activeCtx.onUnitChange) activeCtx.onUnitChange(targetUnit.id);
         renderView();
+        if (action === "next-unit" && typeof window !== "undefined") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
       }
       return;
     }
@@ -2605,6 +2744,7 @@
         ui.unitId = chosenId;
         ui.qaSectionId = null;
         ui.statusMessage = "";
+        if (!activeCtx.guide.isVirtual) saveLastUnit(activeCtx.subject.id, chosenId);
         if (activeCtx.onUnitChange) activeCtx.onUnitChange(chosenId);
         renderView();
       }
@@ -2753,17 +2893,26 @@
       ui.category = unitCategory(matchedUnit);
       ui.unitId = options.unitId;
       ui.mode = "single";
+      if (!guide.isVirtual) saveLastUnit(subject.id, ui.unitId);
       if (matchedUnit && matchedUnit.track && ui.track !== "all" && ui.track !== matchedUnit.track) {
         ui.track = matchedUnit.track;
       }
     } else if (subjectChanged || !unitById(guide, ui.unitId)) {
-      var defaultPool =
-        ui.category === "section" && sectionUnits.length
-          ? sectionUnits
-          : lectureUnits.length
-            ? lectureUnits
-            : guide.units;
-      ui.unitId = defaultPool[0] ? defaultPool[0].id : null;
+      var savedUnitId = !guide.isVirtual ? loadLastUnit(subject.id) : null;
+      var savedUnit = savedUnitId ? unitById(guide, savedUnitId) : null;
+      if (savedUnit) {
+        ui.category = unitCategory(savedUnit);
+        ui.unitId = savedUnit.id;
+        ui.mode = "single";
+      } else {
+        var defaultPool =
+          ui.category === "section" && sectionUnits.length
+            ? sectionUnits
+            : lectureUnits.length
+              ? lectureUnits
+              : guide.units;
+        ui.unitId = defaultPool[0] ? defaultPool[0].id : null;
+      }
     }
     if (!options.unitId && !restore && ui.unitId && !guide.isVirtual && typeof options.onUnitChange === "function") {
       options.onUnitChange(ui.unitId);
@@ -2783,6 +2932,17 @@
         true,
       );
       boundContainer = container;
+    }
+
+    if (!focusKeyBound) {
+      focusKeyBound = true;
+      document.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape" || !ui.readingFocus) return;
+        var modalEl = document.getElementById("modal");
+        var uploadEl = document.getElementById("upload");
+        if ((modalEl && !modalEl.hidden) || (uploadEl && !uploadEl.hidden)) return;
+        exitFocus();
+      });
     }
 
     activeCtx = {
@@ -2828,5 +2988,6 @@
   window.HubGuides = {
     render: render,
     resolveUnitForFile: resolveUnitForFile,
+    exitFocus: exitFocus,
   };
 })();

@@ -9944,5 +9944,1440 @@
     ],
     "answer": 0,
     "explanation": "لتحقيق جودة عالية بتكلفة مناسبة، يجب التضحية بالسرعة (not fast)."
+  },
+  {
+    "id": "sa-l1-645",
+    "subjectId": "system-analysis",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "_______ can be cheap or implemented in an effective timely manner, or the more viable and achieve the good quality measure.",
+    "options": [
+      "System planning",
+      "System analysis",
+      "System design",
+      "System analyst"
+    ],
+    "answer": 0,
+    "explanation": "System planning checks that a solution is viable: affordable, deliverable on time, and of good quality. (التخطيط بيتأكد إن الحل ممكن ينفع وتكلفته معقولة)."
+  },
+  {
+    "id": "sa-l1-646",
+    "subjectId": "system-analysis",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "_______ is a process of collecting and interpreting facts, identifying the problems, and decomposition of a system into its components.",
+    "options": [
+      "System planning",
+      "System analysis",
+      "System design",
+      "System analyst"
+    ],
+    "answer": 1,
+    "explanation": "System analysis involves collecting facts, understanding problems, and decomposing the system into its components. (التحليل معناه جمع الحقائق وفهم المشكلة وتقسيم النظام لأجزائه)."
+  },
+  {
+    "id": "sa-l1-647",
+    "subjectId": "system-analysis",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "_______ is a process of planning a new business system or replacing an existing system by defining its components or modules to satisfy specific requirements.",
+    "options": [
+      "System planning",
+      "System analysis",
+      "System design",
+      "System analyst"
+    ],
+    "answer": 2,
+    "explanation": "System design defines the components or modules of the new or replacement system to satisfy specific requirements."
+  },
+  {
+    "id": "sa-l1-648",
+    "subjectId": "system-analysis",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Analysts shouldn't be excellent communicators with strong analytical and critical thinking skills.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "False: Systems analysts SHOULD be excellent communicators with strong analytical and critical thinking skills."
+  },
+  {
+    "id": "sa-l1-649",
+    "subjectId": "system-analysis",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "_______ is being shaped by three major trends driven by the power of the internet.",
+    "options": [
+      "System",
+      "Mission-critical system",
+      "Business today",
+      "CASE tool"
+    ],
+    "answer": 2,
+    "explanation": "Business today is being shaped by three major trends driven by the power of the internet."
+  },
+  {
+    "id": "sa-l1-650",
+    "subjectId": "system-analysis",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "_______ refers to the combination of hardware, software, and services that people use to manage, communicate, and share information.",
+    "options": [
+      "IT (Information Technology)",
+      "IS (Information System)",
+      "CS (Computer Science)",
+      "ERP"
+    ],
+    "answer": 0,
+    "explanation": "Information Technology (IT) is the combination of hardware, software, and services used to manage, communicate, and share information."
+  },
+  {
+    "id": "sa-l1-651",
+    "subjectId": "system-analysis",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In _______, consumers can go online to purchase an enormous variety of products and services.",
+    "options": [
+      "B2C (Business-to-Consumer)",
+      "B2B (Business-to-Business)",
+      "ERP",
+      "TPS"
+    ],
+    "answer": 0,
+    "explanation": "B2C (Business-to-Consumer) enables consumers to go online to purchase a wide variety of products and services."
+  },
+  {
+    "id": "sa-l1-652",
+    "subjectId": "system-analysis",
+    "lecture": 1,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which e-commerce model characterizes a large-scale market, emotionally driven decisions, and a focus on brand awareness?",
+    "options": [
+      "B2C",
+      "B2B",
+      "C2C",
+      "G2B"
+    ],
+    "answer": 0,
+    "explanation": "B2C targets a large-scale market where buying decisions are emotionally driven and brand awareness is crucial."
+  },
+  {
+    "id": "sa-l1-653",
+    "subjectId": "system-analysis",
+    "lecture": 1,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which e-commerce model characterizes a niche market, rationally driven decisions, and lead generation (lead gen)?",
+    "options": [
+      "B2C",
+      "B2B",
+      "C2C",
+      "TPS"
+    ],
+    "answer": 1,
+    "explanation": "B2B targets a niche market where buying decisions are rationally driven and focused on lead generation. (B2B سوق صغير متخصص والقرار فيه بالعقل)."
+  },
+  {
+    "id": "sa-l1-654",
+    "subjectId": "system-analysis",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "_______ is an overview of a company's mission, functions, organization, and operations.",
+    "options": [
+      "Business profile",
+      "Business process",
+      "Business Process Modeling Notation (BPMN)",
+      "Prototyping"
+    ],
+    "answer": 0,
+    "explanation": "A business profile is an overview of a company's mission, functions, organization, etc."
+  },
+  {
+    "id": "sa-l1-655",
+    "subjectId": "system-analysis",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "_______ is a specific set of transactions, events, and results that can be described and documented.",
+    "options": [
+      "Business profile",
+      "Business process",
+      "Business Process Modeling Notation (BPMN)",
+      "Business model"
+    ],
+    "answer": 1,
+    "explanation": "A business process is a specific set of transactions, events, and results that can be described and documented."
+  },
+  {
+    "id": "sa-l1-656",
+    "subjectId": "system-analysis",
+    "lecture": 1,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "_______ includes standard shapes and symbols to represent events, processes, workflows, and more.",
+    "options": [
+      "Business profile",
+      "Business process",
+      "Business Process Modeling Notation (BPMN)",
+      "CASE tools"
+    ],
+    "answer": 2,
+    "explanation": "BPMN (Business Process Modeling Notation) provides standard shapes and symbols to represent events, processes, and workflows. (Erratum note: Bank PDF 1.18 highlighted B, but BPMN is the exact correct concept)."
+  },
+  {
+    "id": "sa-l1-657",
+    "subjectId": "system-analysis",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is the role of top managers? [Source: Oral Exam]",
+    "options": [
+      "Develop long-range plans, called strategic plans, which define the company's overall mission and goals",
+      "Provide direction, necessary resources, and performance feedback to supervisors and team leaders",
+      "Oversee operational employees and carry out day-to-day functions",
+      "Use transaction processing systems (TPS) to enter and receive daily data"
+    ],
+    "answer": 0,
+    "explanation": "Top managers develop long-range strategic plans that define the company's overall mission and goals. (من أسئلة الشفوي الأساسية)."
+  },
+  {
+    "id": "sa-l1-658",
+    "subjectId": "system-analysis",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "_______ often called team leaders, oversee operational employees and carry out day-to-day functions.",
+    "options": [
+      "Top managers",
+      "Middle managers",
+      "Supervisors",
+      "Operational employees"
+    ],
+    "answer": 2,
+    "explanation": "Supervisors (team leaders) oversee operational employees and carry out day-to-day functions."
+  },
+  {
+    "id": "sa-l1-659",
+    "subjectId": "system-analysis",
+    "lecture": 1,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "_______ describes the information that a system must provide and the value provided to customers in 9 blocks to show brief and viable information about the organization. [Source: Final 2024 Q37]",
+    "options": [
+      "Modeling",
+      "Prototyping",
+      "CASE tools",
+      "Business model (Business Model Canvas)"
+    ],
+    "answer": 3,
+    "explanation": "A Business Model (Canvas) describes what the system must provide and the value delivered to customers across 9 blocks."
+  },
+  {
+    "id": "sa-l1-660",
+    "subjectId": "system-analysis",
+    "lecture": 1,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Prototyping slows the development process significantly.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "False: Prototyping speeds up the development process significantly by letting users test concepts early."
+  },
+  {
+    "id": "sa-l1-661",
+    "subjectId": "system-analysis",
+    "lecture": 1,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which is one of the biggest commercial tools in CASE Tools?",
+    "options": [
+      "Visual Paradigm",
+      "Visual Studio Code",
+      "Visual Basic",
+      "Notepad++"
+    ],
+    "answer": 0,
+    "explanation": "Visual Paradigm (alongside Microsoft Visio) is one of the biggest commercial CASE tools."
+  },
+  {
+    "id": "sa-l1-662",
+    "subjectId": "system-analysis",
+    "lecture": 1,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "_______ are sets of inter-related procedures using IT infrastructure in a business enterprise to generate and disseminate desired information. [Source: Final 2023 Q4]",
+    "options": [
+      "BIS (Business Information Systems)",
+      "MIS",
+      "KMS",
+      "CMS"
+    ],
+    "answer": 0,
+    "explanation": "A Business Information System (BIS) is a set of interrelated procedures using IT infrastructure to generate and disseminate information."
+  },
+  {
+    "id": "sa-l2-663",
+    "subjectId": "system-analysis",
+    "lecture": 2,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What is structured analysis? [Source: Oral Exam]",
+    "options": [
+      "A traditional systems development technique that is time-tested and easy to understand (waterfall model)",
+      "An iterative agile framework using 2–4 week sprints with no team leader",
+      "A method that combines data and processes into objects using classes",
+      "A fact-finding technique that brings users into a facilitated workshop"
+    ],
+    "answer": 0,
+    "explanation": "Structured analysis is a traditional, time-tested, and easy-to-understand systems development technique based on an overall predictive plan (like the waterfall model)."
+  },
+  {
+    "id": "sa-l2-664",
+    "subjectId": "system-analysis",
+    "lecture": 2,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Waterfall and parallel models do not emphasize interactivity among the phases. [Source: Final 2022 Q26]",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "True: Waterfall and parallel models do not emphasize interactivity among phases (unlike the spiral model used by Agile)."
+  },
+  {
+    "id": "sa-l2-665",
+    "subjectId": "system-analysis",
+    "lecture": 2,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which SDLC phase creates a physical model that satisfies all documented requirements for the system?",
+    "options": [
+      "System implementation",
+      "System analysis",
+      "System planning",
+      "System design"
+    ],
+    "answer": 3,
+    "explanation": "System design creates the physical model that satisfies all documented requirements."
+  },
+  {
+    "id": "sa-l2-666",
+    "subjectId": "system-analysis",
+    "lecture": 2,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In _______, _______ is also determined, which programmers will use to transform the logical design into program modules and code. [Source: Final 2025 Q18]",
+    "options": [
+      "Application design",
+      "Application system",
+      "Application architecture",
+      "Business profile"
+    ],
+    "answer": 2,
+    "explanation": "Application architecture is determined during system design so programmers can transform the logical design into program modules and code."
+  },
+  {
+    "id": "sa-l2-667",
+    "subjectId": "system-analysis",
+    "lecture": 2,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "The objective during the system support and security phase is to minimize return on the IT investment.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "False: The objective of system support and security is to MAXIMIZE return on the IT investment (ROI), not minimize it."
+  },
+  {
+    "id": "sa-l2-668",
+    "subjectId": "system-analysis",
+    "lecture": 2,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "A well-designed system must be secure, unreliable, maintainable, and scalable.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "False: A well-designed system must be secure, RELIABLE, maintainable, and scalable (not unreliable)."
+  },
+  {
+    "id": "sa-l2-669",
+    "subjectId": "system-analysis",
+    "lecture": 2,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Waterfall model is hard to understand due to its simple linear structure; it helps to define the goals and deliverables at the early stage of the project.",
+    "options": [
+      "True / True",
+      "True / False",
+      "False / True",
+      "False / False"
+    ],
+    "answer": 2,
+    "explanation": "False / True: Waterfall is EASY (not hard) to understand due to its simple linear structure, and it helps define goals and deliverables early."
+  },
+  {
+    "id": "sa-l2-670",
+    "subjectId": "system-analysis",
+    "lecture": 2,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Successful execution of a waterfall project depends on precise requirements from the start.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "True: Success in a waterfall project depends on having precise requirements defined up front."
+  },
+  {
+    "id": "sa-l2-671",
+    "subjectId": "system-analysis",
+    "lecture": 2,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The most important and fundamental requirements are bundled into the first version of the system; this is a type of JAD development.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "False: Bundling the most important requirements into version 1 and developing sequential versions is Phased Development, not JAD."
+  },
+  {
+    "id": "sa-l2-672",
+    "subjectId": "system-analysis",
+    "lecture": 2,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The difference is that RAD focuses on team-based fact-finding (only one phase), whereas JAD is more like a compressed version of the entire process.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "False: It is reversed — JAD focuses on team-based fact-finding (one phase), whereas RAD is a compressed version of the entire development process."
+  },
+  {
+    "id": "sa-l2-673",
+    "subjectId": "system-analysis",
+    "lecture": 2,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "_______ is a document that identifies four key values and 12 principles that software developers should use to guide their work.",
+    "options": [
+      "Structured analysis",
+      "Agile methods",
+      "The Agile Manifesto",
+      "SDLC"
+    ],
+    "answer": 2,
+    "explanation": "The Agile Manifesto (by 17 developers at Snowbird, Utah) defines 4 key values and 12 principles."
+  },
+  {
+    "id": "sa-l2-674",
+    "subjectId": "system-analysis",
+    "lecture": 2,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Agile methods typically use a spiral model, which represents a series of iterations, or revisions, based on user feedback. [Source: Oral Exam]",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "True: Agile methods typically use a spiral model consisting of iterations/revisions driven by user feedback."
+  },
+  {
+    "id": "sa-l2-675",
+    "subjectId": "system-analysis",
+    "lecture": 2,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "XP (Extreme Programming) projects deliver results sooner than even RAD approaches, and rarely get bogged down in gathering requirements.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "True: XP delivers results sooner than RAD and avoids getting bogged down in lengthy upfront requirements gathering."
+  },
+  {
+    "id": "sa-l2-676",
+    "subjectId": "system-analysis",
+    "lecture": 2,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "The creators of the Scrum method believe that no matter how much you plan, as soon as the software begins to be developed, chaos breaks out and the plans go out the window.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "True: Scrum assumes uncertainty/chaos emerges once coding begins, so rigid upfront plans quickly become obsolete."
+  },
+  {
+    "id": "sa-l2-677",
+    "subjectId": "system-analysis",
+    "lecture": 2,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Teams are self-organized and self-directed; unlike other approaches, Scrum teams have a designated team leader.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "False: Scrum teams are self-organized and have NO designated team leader."
+  },
+  {
+    "id": "sa-l2-678",
+    "subjectId": "system-analysis",
+    "lecture": 2,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Merging DevOps and Agile approaches improves software quality and decreases project time by _______.",
+    "options": [
+      "56%",
+      "37%",
+      "47%",
+      "50%"
+    ],
+    "answer": 1,
+    "explanation": "Merging DevOps and Agile improves quality and reduces project time by 37%."
+  },
+  {
+    "id": "sa-l2-679",
+    "subjectId": "system-analysis",
+    "lecture": 2,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Choosing a methodology is simple because one methodology is always best.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "False: No single methodology is always best; selection depends on project requirements, technology familiarity, complexity, reliability, and schedule."
+  },
+  {
+    "id": "sa-l2-680",
+    "subjectId": "system-analysis",
+    "lecture": 2,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "Which of the following is a more contemporary (recent) approach favored by many analysts? [Source: Final 2025 Q28]",
+    "options": [
+      "Object-oriented (O-O) analysis",
+      "Agile methods",
+      "Structured analysis",
+      "Adaptive methods"
+    ],
+    "answer": 0,
+    "explanation": "Per the lecture slides, Object-oriented (O-O) analysis is described as the more contemporary approach favored by many analysts (note: a circulating 2025 student sheet mistakenly circled Agile)."
+  },
+  {
+    "id": "sa-l2-681",
+    "subjectId": "system-analysis",
+    "lecture": 2,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "_______ are also known as adaptive methods, which include the latest trends in software development. [Source: Final 2025 Q30]",
+    "options": [
+      "Object-oriented (O-O) analysis",
+      "Agile methods",
+      "Structured analysis",
+      "Waterfall model"
+    ],
+    "answer": 1,
+    "explanation": "Agile methods are known as adaptive methods and represent the latest trends in software development."
+  },
+  {
+    "id": "sa-l2-682",
+    "subjectId": "system-analysis",
+    "lecture": 2,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What are the three methodologies in system development, and under which method are Activity, UML, and Class diagrams located? [Source: Oral Exam]",
+    "options": [
+      "Structured analysis, Agile methodology, O-O methodology — diagrams belong to O-O methodology",
+      "Waterfall, Spiral, and RAD — diagrams belong to Structured analysis",
+      "Planning, Analysis, and Design — diagrams belong to Agile methodology",
+      "JAD, RAD, and Prototyping — diagrams belong to RAD"
+    ],
+    "answer": 0,
+    "explanation": "The three methodologies in system development are Structured analysis, Agile methodology, and O-O (Object-Oriented) methodology; UML, Activity, and Class diagrams belong to O-O methodology."
+  },
+  {
+    "id": "sa-l3-683",
+    "subjectId": "system-analysis",
+    "lecture": 3,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "A strategic plan looks beyond day-to-day activities and focuses on a horizon that is three, five, ten, or more years in the future.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "True: Strategic plans look beyond daily operations to a 3-, 5-, 10-year (or longer) horizon."
+  },
+  {
+    "id": "sa-l3-684",
+    "subjectId": "system-analysis",
+    "lecture": 3,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Internal and external factors affect every business decision that a company makes.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "True: Both internal and external factors influence every business decision."
+  },
+  {
+    "id": "sa-l3-685",
+    "subjectId": "system-analysis",
+    "lecture": 3,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "The first step in evaluating feasibility is to identify and weed out systems requests that are not feasible.",
+    "options": [
+      "Evaluating feasibility",
+      "Setting priorities",
+      "Preliminary investigation",
+      "Risk identification"
+    ],
+    "answer": 0,
+    "explanation": "Evaluating feasibility begins by identifying and weeding out systems requests that are not feasible."
+  },
+  {
+    "id": "sa-l3-686",
+    "subjectId": "system-analysis",
+    "lecture": 3,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "All requirements can't be addressed with a PICK chart.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "False: All requirements CAN be addressed using a PICK chart (to prioritize feasible requests with low health and high importance)."
+  },
+  {
+    "id": "sa-l3-687",
+    "subjectId": "system-analysis",
+    "lecture": 3,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "If a systems request involves a new information system or a substantial change in an existing system, analysts might need to develop a _______.",
+    "options": [
+      "Business profile",
+      "Fishbone diagram",
+      "Project scope",
+      "Network diagram"
+    ],
+    "answer": 0,
+    "explanation": "For a new system or substantial change, analysts may need to develop a business profile."
+  },
+  {
+    "id": "sa-l3-688",
+    "subjectId": "system-analysis",
+    "lecture": 3,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Is the constraint something that must be met as soon as the system is developed or modified?",
+    "options": [
+      "Present versus future",
+      "Internal versus external",
+      "Mandatory versus desirable"
+    ],
+    "answer": 0,
+    "explanation": "Present vs. future asks whether a constraint must be met immediately upon development/modification or in the future."
+  },
+  {
+    "id": "sa-l3-689",
+    "subjectId": "system-analysis",
+    "lecture": 3,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Is the constraint due to a requirement within the organization?",
+    "options": [
+      "Present versus future",
+      "Internal versus external",
+      "Mandatory versus desirable"
+    ],
+    "answer": 1,
+    "explanation": "Internal vs. external determines whether the constraint originates inside the organization or from outside (e.g., regulations)."
+  },
+  {
+    "id": "sa-l3-690",
+    "subjectId": "system-analysis",
+    "lecture": 3,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Is the constraint mandatory? Is it absolutely essential to meet the constraint?",
+    "options": [
+      "Present versus future",
+      "Internal versus external",
+      "Mandatory versus desirable"
+    ],
+    "answer": 2,
+    "explanation": "Mandatory vs. desirable evaluates whether meeting the constraint is strictly required or optional/desirable."
+  },
+  {
+    "id": "sa-l3-691",
+    "subjectId": "system-analysis",
+    "lecture": 3,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "If cost and benefit data were gathered, financial analysis and impact statements can't be prepared using spreadsheets and other decision-support tools.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "False: Financial analysis and impact statements CAN be prepared using spreadsheets and decision-support tools."
+  },
+  {
+    "id": "sa-l3-692",
+    "subjectId": "system-analysis",
+    "lecture": 3,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "When presenting preliminary investigation results, it might be that no action is necessary or that another strategy, such as additional training, is needed.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "True: Sometimes no new system is needed—no action, additional training, or a simple fix for a minor problem may suffice."
+  },
+  {
+    "id": "sa-l3-693",
+    "subjectId": "system-analysis",
+    "lecture": 3,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Preliminary investigation is an important fact-finding tool during the systems analysis phase. It is a planned meeting during which the analyst obtains information from another person. [Source: Final 2025 Q5]",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "False: The planned meeting during systems analysis to obtain information from another person is an INTERVIEW, whereas preliminary investigation belongs to the planning phase."
+  },
+  {
+    "id": "sa-l4-694",
+    "subjectId": "system-analysis",
+    "lecture": 4,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Systems development projects tend to be dynamic and challenging. [Source: Final 2022 Q24]",
+    "options": [
+      "Project management",
+      "Systems development",
+      "Project triangle",
+      "Gantt chart"
+    ],
+    "answer": 1,
+    "explanation": "Systems development projects tend to be dynamic and challenging."
+  },
+  {
+    "id": "sa-l4-695",
+    "subjectId": "system-analysis",
+    "lecture": 4,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "There isn't always a balance between constraints and interactive elements such as project cost, scope, and time.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "False: There IS always a balance among the three legs of the project triangle: cost, scope, and time."
+  },
+  {
+    "id": "sa-l4-696",
+    "subjectId": "system-analysis",
+    "lecture": 4,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Decisions need to be all-or-nothing, recognizing that any change in one leg of the project triangle affects the other two legs.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "False: Decisions need NOT be all-or-nothing, even though changing one leg of the triangle affects the other two."
+  },
+  {
+    "id": "sa-l4-697",
+    "subjectId": "system-analysis",
+    "lecture": 4,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "_______ was developed by the U.S. Navy to manage very complex projects, such as the construction of nuclear submarines.",
+    "options": [
+      "PERT",
+      "CPM",
+      "COM",
+      "Gantt chart"
+    ],
+    "answer": 0,
+    "explanation": "PERT (Program Evaluation Review Technique) was developed by the U.S. Navy for complex projects like nuclear submarines."
+  },
+  {
+    "id": "sa-l4-698",
+    "subjectId": "system-analysis",
+    "lecture": 4,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "_______ was developed by private industry to meet similar project management needs; the distinction between the two methods has disappeared over time.",
+    "options": [
+      "PERT",
+      "CPM",
+      "COM",
+      "WBS"
+    ],
+    "answer": 1,
+    "explanation": "CPM (Critical Path Method) was developed by private industry; today PERT and CPM are essentially merged as PERT/CPM."
+  },
+  {
+    "id": "sa-l4-699",
+    "subjectId": "system-analysis",
+    "lecture": 4,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "_______ is a bottom-up technique because it analyzes a large, complex project as a series of individual tasks. [Source: Final 2025 Q11]",
+    "options": [
+      "Gantt charts",
+      "Ghandi charts",
+      "PERT/CPM chart",
+      "Fishbone diagram"
+    ],
+    "answer": 2,
+    "explanation": "PERT/CPM is the bottom-up technique that breaks a large complex project into individual tasks. (Also appears in Oral Exam & Mid MCQs)."
+  },
+  {
+    "id": "sa-l4-700",
+    "subjectId": "system-analysis",
+    "lecture": 4,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "If it takes one person 20 days to perform a particular task, it might be true that two people could complete the same task in 10 days.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "True: It MIGHT be true in some cases (though not always, due to communication overhead / Brooks' law)."
+  },
+  {
+    "id": "sa-l4-701",
+    "subjectId": "system-analysis",
+    "lecture": 4,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Task patterns can't involve dependent tasks, multiple successor tasks, and multiple predecessor tasks.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "False: Task patterns CAN involve dependent tasks, multiple successor tasks, and multiple predecessor tasks."
+  },
+  {
+    "id": "sa-l4-702",
+    "subjectId": "system-analysis",
+    "lecture": 4,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Structured walk-throughs take place throughout the SDLC and are called _______ in the maintenance phase. [Source: Final 2025 Q21]",
+    "options": [
+      "Code review",
+      "Test review",
+      "Design review",
+      "Planning phase"
+    ],
+    "answer": 1,
+    "explanation": "Structured walk-throughs are called design review (Design), code review (Implementation), and test review (Support & Maintenance)."
+  },
+  {
+    "id": "sa-l4-703",
+    "subjectId": "system-analysis",
+    "lecture": 4,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "_______ involves breaking a project down into a series of smaller tasks. [Source: Midterm Exam]",
+    "options": [
+      "WBS (Work Breakdown Structure)",
+      "Fishbone diagram",
+      "Burndown chart",
+      "PERT/CPM"
+    ],
+    "answer": 0,
+    "explanation": "WBS (Work Breakdown Structure) breaks a project down into a series of smaller tasks. (Note: 'WPS' in older sheets is a typo for WBS)."
+  },
+  {
+    "id": "sa-l5-704",
+    "subjectId": "system-analysis",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "_______ often find it difficult to clearly describe what they want the system to do; when they list requirements, the result tends to be an unprioritized set of conflicting capabilities.",
+    "options": [
+      "Customers",
+      "Managers",
+      "Programmers",
+      "Analysts"
+    ],
+    "answer": 0,
+    "explanation": "Customers often struggle to articulate requirements clearly, producing an unprioritized set of conflicting capabilities."
+  },
+  {
+    "id": "sa-l5-705",
+    "subjectId": "system-analysis",
+    "lecture": 5,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "For Object-Oriented development, requirements are typically represented using _______.",
+    "options": [
+      "Use case",
+      "SRS",
+      "Personas",
+      "DFD"
+    ],
+    "answer": 0,
+    "explanation": "Object-oriented development represents requirements with Use Cases (and other UML diagrams), Structured uses SRS, and Agile uses Personas/User Stories."
+  },
+  {
+    "id": "sa-l5-706",
+    "subjectId": "system-analysis",
+    "lecture": 5,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "For Agile development, requirements are represented using _______.",
+    "options": [
+      "Use case",
+      "SRS",
+      "Personas",
+      "DFD"
+    ],
+    "answer": 2,
+    "explanation": "Agile development represents requirements using Personas and User Stories."
+  },
+  {
+    "id": "sa-l5-707",
+    "subjectId": "system-analysis",
+    "lecture": 5,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Successful systems shouldn't be user-oriented, and users do not need to be involved at every stage of system development.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "False: Successful systems MUST be user-oriented, and users must be involved formally or informally at every stage."
+  },
+  {
+    "id": "sa-l5-708",
+    "subjectId": "system-analysis",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a JAD session, who provides enterprise-level authorization and support for the project?",
+    "options": [
+      "JAD project leader",
+      "Top Management",
+      "Managers",
+      "Recorder"
+    ],
+    "answer": 1,
+    "explanation": "Top Management provides enterprise-level authorization and support; department managers provide department-level support."
+  },
+  {
+    "id": "sa-l5-709",
+    "subjectId": "system-analysis",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In a JAD session, who documents results and works with systems analysts to build system models and develop CASE tool documentation?",
+    "options": [
+      "JAD project leader",
+      "Recorder",
+      "System Analyst & IT staff",
+      "Users"
+    ],
+    "answer": 1,
+    "explanation": "The Recorder documents JAD session results and works with analysts to build models and CASE documentation."
+  },
+  {
+    "id": "sa-l5-710",
+    "subjectId": "system-analysis",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "JAD is more expensive and can be cumbersome if the group is too large relative to the size of the project — JAD allows key users to participate effectively in requirements modeling. [Source: Final 2025 Q34]",
+    "options": [
+      "True / True",
+      "True / False",
+      "False / True",
+      "False / False"
+    ],
+    "answer": 0,
+    "explanation": "True / True: Both statements are correct — JAD is costly/cumbersome if too large, yet enables effective key-user participation."
+  },
+  {
+    "id": "sa-l5-711",
+    "subjectId": "system-analysis",
+    "lecture": 5,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "RAD can result in a more accurate statement of system requirements, a better understanding of common goals, and a stronger commitment to the success of the new system.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "False: Those benefits (more accurate requirements, common goals, stronger commitment) belong to JAD, not RAD."
+  },
+  {
+    "id": "sa-l5-712",
+    "subjectId": "system-analysis",
+    "lecture": 5,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "It is especially important to unlimit the cost of changes that typically occur in a long, drawn-out development schedule.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "False: In RAD, it is important to LIMIT (not unlimit) the cost of changes."
+  },
+  {
+    "id": "sa-l5-713",
+    "subjectId": "system-analysis",
+    "lecture": 5,
+    "difficulty": "hard",
+    "type": "mcq",
+    "q": "RAD stresses the mechanics of the system itself and does not emphasize the company's strategic business needs. A system might work well in the long term.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "False: RAD systems might work well in the SHORT term, not the long term (because RAD focuses on technical mechanics over strategic business needs)."
+  },
+  {
+    "id": "sa-l6-714",
+    "subjectId": "system-analysis",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In Agile, _______ goal is to create learning loops to quickly gather and integrate customer feedback.",
+    "options": [
+      "Scrum",
+      "Kanban",
+      "Lean",
+      "FDD"
+    ],
+    "answer": 2,
+    "explanation": "Lean creates learning loops to quickly gather and integrate customer feedback."
+  },
+  {
+    "id": "sa-l6-715",
+    "subjectId": "system-analysis",
+    "lecture": 6,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Scrum moves fast, with sprints of two to at most _______ weeks with clear start and finish dates.",
+    "options": [
+      "5",
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "Sprints last two to at most four (4) weeks."
+  },
+  {
+    "id": "sa-l6-716",
+    "subjectId": "system-analysis",
+    "lecture": 6,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In Scrum, _______ chooses the work to be done, delivers increments, and demonstrates collective accountability.",
+    "options": [
+      "Product owner",
+      "Scrum master",
+      "Development team",
+      "Project manager"
+    ],
+    "answer": 2,
+    "explanation": "The Development Team chooses the work to be done, delivers increments, and shares collective accountability."
+  },
+  {
+    "id": "sa-l6-717",
+    "subjectId": "system-analysis",
+    "lecture": 6,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "_______ is the way to figure out the velocity in Scrum.",
+    "options": [
+      "Velocity",
+      "Backlog",
+      "Task board",
+      "Burndown chart"
+    ],
+    "answer": 3,
+    "explanation": "The Burndown chart tracks remaining work and is used to figure out the team's velocity."
+  },
+  {
+    "id": "sa-l6-718",
+    "subjectId": "system-analysis",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Sprint Planning selects the previous items on the Product Backlog and the cycle repeats.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "False: Sprint Planning selects the NEXT items from the Product Backlog, not the previous items."
+  },
+  {
+    "id": "sa-l6-719",
+    "subjectId": "system-analysis",
+    "lecture": 6,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Only one Sprint is planned at a time. [Source: Final 2022]",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "True: Scrum plans only one Sprint at a time."
+  },
+  {
+    "id": "sa-l6-720",
+    "subjectId": "system-analysis",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "_______ focuses on fixed-length sprints, has defined roles, and uses velocity as a key metric — recommended when an IT team supports many organizations.",
+    "options": [
+      "Scrum",
+      "Kanban",
+      "Waterfall",
+      "RAD"
+    ],
+    "answer": 0,
+    "explanation": "Scrum uses fixed-length sprints, defined roles, and velocity, and suits IT teams supporting multiple organizations."
+  },
+  {
+    "id": "sa-l6-721",
+    "subjectId": "system-analysis",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "_______ is a continuous flow model, does not define specific team roles, and champions cycle time — recommended when an IT team supports one organization.",
+    "options": [
+      "Scrum",
+      "Kanban",
+      "Waterfall",
+      "XP"
+    ],
+    "answer": 1,
+    "explanation": "Kanban is a continuous flow model with no defined roles and uses cycle time, suiting teams supporting one organization."
+  },
+  {
+    "id": "sa-l6-722",
+    "subjectId": "system-analysis",
+    "lecture": 6,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "_______ is a top-down representation of a function or process that starts at the top and works downwards.",
+    "options": [
+      "DFD",
+      "Use case",
+      "BPMN",
+      "FDD (Functional Decomposition Diagram)"
+    ],
+    "answer": 3,
+    "explanation": "FDD (Functional Decomposition Diagram) starts at the top and decomposes functions downwards like an organization chart."
+  },
+  {
+    "id": "sa-l6-723",
+    "subjectId": "system-analysis",
+    "lecture": 6,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "In which of the following methodologies is UML (Unified Modeling Language) used? [Source: Oral Exam]",
+    "options": [
+      "O-O methodology",
+      "Structured analysis",
+      "Agile methodology",
+      "Parallel model"
+    ],
+    "answer": 0,
+    "explanation": "UML (Unified Modeling Language) is used in Object-Oriented (O-O) methodology to visualize and document software systems."
+  },
+  {
+    "id": "sa-l6-724",
+    "subjectId": "system-analysis",
+    "lecture": 6,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "_______ is a simple description of a product feature written from the end users' point of view. [Source: Final 2025 Q27]",
+    "options": [
+      "User story",
+      "Product backlog",
+      "Sprint backlog",
+      "Notes"
+    ],
+    "answer": 0,
+    "explanation": "A User Story is a simple description of a product feature written from the end user's point of view."
+  },
+  {
+    "id": "sa-l7-725",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Group interviews can't present problems.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "False: Group interviews CAN present problems, such as scheduling conflicts or one participant dominating the discussion."
+  },
+  {
+    "id": "sa-l7-726",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "Upper-level managers can provide the big picture to help understand the system as a whole.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "True: Upper-level managers provide the big picture of the organization and system."
+  },
+  {
+    "id": "sa-l7-727",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Range-of-responses questions ask the person to evaluate something by providing limited answers to specific responses or on a numeric scale. [Source: Final 2024]",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "True: Range-of-response questions use limited specific options or a numeric scale."
+  },
+  {
+    "id": "sa-l7-728",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Which list includes the six fact-finding techniques covered in systems analysis? [Source: Oral Exam]",
+    "options": [
+      "Interviews, Observations, Document Review, Sampling, Research, and Questionnaires",
+      "Planning, Scheduling, Monitoring, Reporting, Sampling, and Testing",
+      "Use Case, Activity, Sequence, Class, DFD, and FDD",
+      "Personas, User Stories, Sprints, Velocity, Burndown, and Kanban"
+    ],
+    "answer": 0,
+    "explanation": "The six fact-finding techniques are Interviews, Observations, Document Review, Sampling, Research, and Questionnaires (surveys)."
+  },
+  {
+    "id": "sa-l7-729",
+    "subjectId": "system-analysis",
+    "lecture": 7,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "What is the main difference between the Zachman Framework and TOGAF? [Source: Oral Exam]",
+    "options": [
+      "Zachman models enterprise architectures, while TOGAF helps businesses define and organize requirements before a project starts",
+      "Zachman is for Agile sprints, while TOGAF is for Waterfall databases",
+      "Zachman is a diagramming tool like Visio, while TOGAF is a programming language",
+      "Both are identical frameworks created by Microsoft for DevOps"
+    ],
+    "answer": 0,
+    "explanation": "The Zachman Framework is a matrix approach for modeling enterprise architectures, while TOGAF helps businesses define and organize requirements and align IT with business before a project starts."
+  },
+  {
+    "id": "sa-l8-730",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "easy",
+    "type": "mcq",
+    "q": "What are the four perspectives of personas, and who classified them? [Source: Oral Exam]",
+    "options": [
+      "Goal-directed, Role-based, Engaging, and Fictional — classified by Lene Nielsen",
+      "Strategic, Tactical, Operational, and Supervisory — classified by Henry Gantt",
+      "Product Owner, Scrum Master, Developer, and Tester — classified by Roman Pichler",
+      "Planning, Analysis, Design, and Implementation — classified by Brooks"
+    ],
+    "answer": 0,
+    "explanation": "Lene Nielsen (IT University of Copenhagen) classified personas into four perspectives: Goal-directed, Role-based, Engaging, and Fictional."
+  },
+  {
+    "id": "sa-l8-731",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "At a _______ level, Agile Modeling (AM) is a collection of Core Practices depicted in the pattern language map.",
+    "options": [
+      "High",
+      "Detailed",
+      "Average",
+      "Low"
+    ],
+    "answer": 0,
+    "explanation": "At a high level, AM is a collection of Core Practices depicted in the pattern language map."
+  },
+  {
+    "id": "sa-l8-732",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "At a more _______ level, Agile Modeling (AM) is a collection of values, principles, and practices for modeling software in an effective and lightweight manner.",
+    "options": [
+      "High",
+      "Detailed",
+      "Average",
+      "Low"
+    ],
+    "answer": 1,
+    "explanation": "At a more detailed level, AM is a collection of values, principles, and practices."
+  },
+  {
+    "id": "sa-l8-733",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "_______ perspective is also goal-directed, focuses on behavior, and is massively data-driven from qualitative and quantitative sources.",
+    "options": [
+      "Goal-directed persona",
+      "Role-based perspective",
+      "Engaging perspective",
+      "Fictional persona"
+    ],
+    "answer": 1,
+    "explanation": "The Role-based perspective is also goal-directed, focuses on behavior and the user's organizational role, and is massively data-driven."
+  },
+  {
+    "id": "sa-l8-734",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "_______ is rooted in the ability of stories to produce involvement and insight, incorporating both goal- and role-directed personas.",
+    "options": [
+      "Goal-directed persona",
+      "Role-based perspective",
+      "Engaging perspective",
+      "Fictional persona"
+    ],
+    "answer": 2,
+    "explanation": "The Engaging perspective / Engaging personas use characters and stories to create vivid, realistic descriptions and involvement."
+  },
+  {
+    "id": "sa-l8-735",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "_______ does not emerge from user research, unlike the other personas, but emerges from the experience of the UX design team.",
+    "options": [
+      "Engaging perspective",
+      "Primary persona",
+      "Fictional persona",
+      "Role-based persona"
+    ],
+    "answer": 2,
+    "explanation": "A Fictional persona comes from the UX design team's experience and assumptions rather than direct user research."
+  },
+  {
+    "id": "sa-l8-736",
+    "subjectId": "system-analysis",
+    "lecture": 8,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "Distinguishing user and buyer personas captures specific needs and makes divergent or conflicting goals harder to see.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "False: Creating separate user and buyer personas makes divergent or conflicting goals EASIER (not harder) to see."
+  },
+  {
+    "id": "sa-l9-737",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In DFD analysis, what is the difference between a Black hole and a Gray hole? [Source: Oral Exam]",
+    "options": [
+      "A Black hole has input but no output data flow; a Gray hole has insufficient input to produce the observed output",
+      "A Black hole produces output with no input; a Gray hole aligns input and output flows",
+      "A Black hole decomposes diagrams into primitives; a Gray hole stores external entities",
+      "Both terms refer to balanced data stores in a context diagram"
+    ],
+    "answer": 0,
+    "explanation": "Black hole = process has input but no output; Gray hole = process has insufficient input for its output; Spontaneous generation = output with no input."
+  },
+  {
+    "id": "sa-l9-738",
+    "subjectId": "system-analysis",
+    "lecture": 9,
+    "difficulty": "medium",
+    "type": "mcq",
+    "q": "In DFD modeling, what is Leveling and Balancing? [Source: Oral Exam]",
+    "options": [
+      "Leveling creates progressively detailed diagrams to identify functional primitives; Balancing ensures consistency by aligning input and output data flows",
+      "Leveling estimates task duration; Balancing adjusts cost, scope, and time",
+      "Leveling removes outdated documentation; Balancing runs user surveys",
+      "Leveling builds user stories; Balancing tracks sprint velocity"
+    ],
+    "answer": 0,
+    "explanation": "Leveling creates progressively detailed DFD diagrams down to functional primitives, while Balancing ensures consistency between parent and child input/output data flows."
   }
 ]

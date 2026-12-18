@@ -79,6 +79,7 @@ const state = {
   homeSectionDrawerOpen: false,
   homeLecturesExpanded: false,
   countdownExpanded: false,
+  activeExamSubject: null,
 };
 
 let pendingMistakesSort = null;
@@ -118,6 +119,10 @@ const mobileToolsToggleEl = $("#mobile-tools-toggle");
 const mobileToolsSecondaryEl = $("#mobile-tools-secondary");
 const mobileToolsBackdropEl = $("#mobile-tools-backdrop");
 const SECTION_PICKED_KEY = "hub:sectionPicked";
+const ACTIVE_EXAM_SUBJECT_KEY = "hub:activeExamSubject";
+const LAST_EXAM_TOOL_KEY = "hub:lastExamTool";
+const EXAM_TOOL_IDS = new Set(["practice", "guides", "flashcards", "mistakes"]);
+const DEFAULT_SITE_SUBTITLE = "ملازم ومحاضرات ومراجعات";
 let pendingScheduleSection = null;
 let lastCountdownSignature = "";
 
@@ -1350,8 +1355,120 @@ function resolveToday() {
   return { label: "قريباً", dayName: "", entries: [], date: now };
 }
 
+function isExamPeriodActive(now = getCountdownNow()) {
+  if (!state.schedule) return false;
+  const phase = resolveExamCountdownPhase(now);
+  return phase?.key === "finals-upcoming" || phase?.key === "finals-active";
+}
+
+function syncExamPeriodUi(now = getCountdownNow()) {
+  const active = isExamPeriodActive(now);
+  if (typeof document !== "undefined" && document.documentElement) {
+    if (active) document.documentElement.dataset.examPeriod = "1";
+    else delete document.documentElement.dataset.examPeriod;
+  }
+  const subtitleEl = document.getElementById("site-subtitle");
+  if (subtitleEl) {
+    subtitleEl.textContent = active ? "فترة امتحانات الفاينل" : DEFAULT_SITE_SUBTITLE;
+  }
+  return active;
+}
+
+function getExamOrderedSubjects(list = state.data?.subjects || [], now = getCountdownNow()) {
+  const arr = Array.isArray(list) ? list.slice() : [];
+  if (!isExamPeriodActive(now)) return arr;
+  const rows = getFinalExamRows(state.schedule, now);
+  if (!rows.length) return arr;
+  const rowMap = new Map();
+  rows.forEach((row, index) => {
+    rowMap.set(row.subjectId, { index, isPast: Boolean(row.isPast) });
+  });
+  const origIndex = new Map(arr.map((s, idx) => [s.id, idx]));
+  return arr.sort((a, b) => {
+    const ra = rowMap.get(a.id);
+    const rb = rowMap.get(b.id);
+    if (ra && rb) {
+      if (ra.isPast !== rb.isPast) return ra.isPast ? 1 : -1;
+      return ra.index - rb.index;
+    }
+    if (ra) return -1;
+    if (rb) return 1;
+    return (origIndex.get(a.id) ?? 0) - (origIndex.get(b.id) ?? 0);
+  });
+}
+
 function defaultSubjectId() {
+  if (isExamPeriodActive()) {
+    const rows = getFinalExamRows();
+    const nextRow = rows.find((row) => !row.isPast && row.subject && isStudySubject(row.subject));
+    if (nextRow?.subject) return nextRow.subject.id;
+    const ordered = getExamOrderedSubjects(state.data?.subjects || []).find(isStudySubject);
+    if (ordered) return ordered.id;
+  }
   return subjectById("system-analysis")?.id || state.data?.subjects?.[0]?.id || null;
+}
+
+function syncExamSubtabLinks(subjectId) {
+  const sid =
+    subjectId && subjectId !== "all" && isStudySubject(subjectById(subjectId))
+      ? subjectId
+      : resolveActiveExamSubject();
+  const suffix = sid ? `/${sid}` : "";
+  for (const tool of EXAM_TOOL_IDS) {
+    const link = document.querySelector(`.exam-subtab[data-exam-subtab="${tool}"]`);
+    if (link) link.setAttribute("href", `#${tool}${suffix}`);
+  }
+}
+
+function setActiveExamSubject(subjectId) {
+  const subj = subjectId ? subjectById(subjectId) : null;
+  if (!subj || !isStudySubject(subj)) return null;
+  state.activeExamSubject = subj.id;
+  store.set(ACTIVE_EXAM_SUBJECT_KEY, subj.id);
+  syncExamSubtabLinks(subj.id);
+  return subj.id;
+}
+
+function resolveActiveExamSubject(now = getCountdownNow()) {
+  const isValid = (id) => {
+    const s = id ? subjectById(id) : null;
+    return Boolean(s && isStudySubject(s));
+  };
+  if (isValid(state.activeExamSubject)) {
+    return state.activeExamSubject;
+  }
+  const examActive = isExamPeriodActive(now);
+  const examRows = examActive ? getFinalExamRows(state.schedule, now) : [];
+  const hasUpcoming = examRows.some((row) => !row.isPast);
+  const isPastStoredExam = (id) => {
+    if (!examActive || !hasUpcoming) return false;
+    const row = examRows.find((r) => r.subjectId === id);
+    return Boolean(row && row.isPast);
+  };
+  const storedCandidates = [store.get(ACTIVE_EXAM_SUBJECT_KEY, null), state.lastSubject];
+  for (const candidate of storedCandidates) {
+    if (isValid(candidate) && !isPastStoredExam(candidate)) {
+      state.activeExamSubject = candidate;
+      return candidate;
+    }
+  }
+  const fallback = defaultSubjectId();
+  if (isValid(fallback)) {
+    state.activeExamSubject = fallback;
+    return fallback;
+  }
+  return getExamOrderedSubjects(state.data?.subjects || [], now).find(isStudySubject)?.id || null;
+}
+
+function rememberExamTool(tool) {
+  if (EXAM_TOOL_IDS.has(tool)) {
+    store.set(LAST_EXAM_TOOL_KEY, tool);
+  }
+}
+
+function getLastExamTool() {
+  const saved = store.get(LAST_EXAM_TOOL_KEY, "practice");
+  return EXAM_TOOL_IDS.has(saved) ? saved : "practice";
 }
 
 function countdownLabel(date) {
@@ -1648,13 +1765,29 @@ function isNotificationActive(item, keyId = item?.id, now = new Date()) {
   const nowMs = now.getTime();
   const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
+  if (item.startsAt) {
+    if (String(item.startsAt).includes("T")) {
+      const startMs = Date.parse(item.startsAt);
+      if (!Number.isNaN(startMs) && nowMs < startMs) return false;
+    } else {
+      const startDate = parseDateParts(item.startsAt);
+      if (!Number.isNaN(startDate.getTime()) && todayMid < startDate) return false;
+    }
+  }
+
   if (item.expiresAt) {
-    const expires = parseDateParts(item.expiresAt);
-    if (!Number.isNaN(expires.getTime()) && todayMid > expires) return false;
+    if (String(item.expiresAt).includes("T")) {
+      const expMs = Date.parse(item.expiresAt);
+      if (!Number.isNaN(expMs) && nowMs > expMs) return false;
+    } else {
+      const expires = parseDateParts(item.expiresAt);
+      if (!Number.isNaN(expires.getTime()) && todayMid > expires) return false;
+    }
   }
 
   if (item.createdAt) {
     const createdMs = Date.parse(item.createdAt);
+    if (!Number.isNaN(createdMs) && nowMs < createdMs) return false;
     if (!Number.isNaN(createdMs) && nowMs - createdMs > NOTIF_MAX_AGE_MS) return false;
     return true;
   }
@@ -1682,6 +1815,7 @@ function buildNotifications() {
       id: note.id,
       kind: note.kind || "announcement",
       tag: note.tag || null,
+      hideTag: Boolean(note.hideTag),
       priority: 0,
       title: note.title,
       meta: note.meta || "",
@@ -1760,8 +1894,9 @@ function renderNotifications() {
     ? items
         .map((item) => {
           const unread = !seen.has(item.id);
-          const badge =
-            item.tag
+          const badge = item.hideTag
+            ? ""
+            : item.tag
               ? `<span class="notif-tag${item.tag !== "خبر" && (item.kind === "announcement" || item.kind === "task") ? " is-soon" : ""}">${esc(item.tag)}</span>`
               : item.kind === "announcement"
                 ? `<span class="notif-tag is-soon">تحديث</span>`
@@ -1831,6 +1966,8 @@ function renderTopNoticeBar() {
   );
   if (!notes.length) {
     topNoticeBarEl.hidden = true;
+    topNoticeBarEl.innerHTML = "";
+    topNoticeBarEl.dataset.noticeIds = "";
     return;
   }
 
@@ -1874,12 +2011,15 @@ function renderTopNoticeBar() {
       const secondaryBtn = note.secondaryHref
         ? `<a class="top-notice-btn" href="${esc(note.secondaryHref)}" data-top-notice-link="1" data-notice-id="${esc(note.id)}">${esc(note.secondaryLabel || "عرض")}</a>`
         : "";
-      return `<div class="top-notice-item" style="--notice-accent:${esc(accent)}">
-        <div class="top-notice-main">
-          <span class="top-notice-badge">
+      const leadHtml = note.hideTag
+        ? `<span class="notif-dot" style="background:${esc(accent)}" aria-hidden="true"></span>`
+        : `<span class="top-notice-badge">
             <span class="ec-pulse" aria-hidden="true"></span>
             <span>${esc(note.tag || "تحديث")}</span>
-          </span>
+          </span>`;
+      return `<div class="top-notice-item" style="--notice-accent:${esc(accent)}">
+        <div class="top-notice-main">
+          ${leadHtml}
           <strong class="top-notice-title">${esc(note.title)}</strong>
         </div>
         <div class="top-notice-actions">
@@ -1915,7 +2055,7 @@ topNoticeBarEl?.addEventListener("click", (event) => {
 
 function renderSmartStrip() {
   if (!smartStripEl) return;
-  if (!state.schedule || state.feature !== "schedule" || searchActive() || state.filtersOpen) {
+  if (!state.schedule || state.feature !== "schedule" || searchActive() || state.filtersOpen || isExamPeriodActive()) {
     smartStripEl.hidden = true;
     smartStripEl.innerHTML = "";
     return;
@@ -1980,10 +2120,15 @@ function setMobileTabsOpen(open) {
 function renderTabs() {
   const searching = searchActive();
   const featureActive = Boolean(state.feature) && !searching;
-  const regularSubjects = state.data.subjects;
+  const examActive = isExamPeriodActive();
+  const regularSubjects = getExamOrderedSubjects(state.data.subjects);
   const examsCount = getAllExamRevisionCount();
+  const examRowsById = examActive
+    ? new Map(getFinalExamRows().map((row) => [row.subjectId, row]))
+    : null;
+  const mountKey = examActive ? "exam" : "term";
 
-  if (!tabsEl.dataset.mounted) {
+  if (tabsEl.dataset.mounted !== mountKey) {
     const examsTab = `<button class="tab tab-exams" type="button" data-route="exams" style="--tab-accent:var(--palette-flower, #c85f6b)">
       <span class="tab-exams-icon" aria-hidden="true">${ICONS.revision}</span>
       <span>مراجعة الامتحانات</span>
@@ -1991,11 +2136,14 @@ function renderTabs() {
     </button>`;
     const subjectTabs = regularSubjects
       .map((subject) => {
+        const examRow = examRowsById?.get(subject.id) || null;
         const { studied, total } = getSubjectStudyRatio(subject);
-        const progressHtml = total
-          ? `<span class="tab-progress${studied === total ? " is-done" : ""}" data-tab-progress="${esc(subject.id)}">${studied === total ? "✓" : `${studied}/${total}`}</span>`
-          : "";
-        return `<button class="tab" type="button"
+        const progressHtml = examRow
+          ? `<span class="tab-exam-date${examRow.isPast ? " is-past" : ""}">${esc(examRow.isPast ? "✓ انتهى" : examRow.dateLabel)}</span>`
+          : total
+            ? `<span class="tab-progress${studied === total ? " is-done" : ""}" data-tab-progress="${esc(subject.id)}">${studied === total ? "✓" : `${studied}/${total}`}</span>`
+            : "";
+        return `<button class="tab${examRow?.isPast ? " is-past-exam" : ""}" type="button"
           data-subject="${subject.id}" style="--tab-accent:${subject.accent}">
           <span class="dot" aria-hidden="true"></span>
           <span>${esc(subject.nameAr)}</span>
@@ -2004,7 +2152,7 @@ function renderTabs() {
       })
       .join("");
     tabsEl.innerHTML = examsTab + subjectTabs;
-    tabsEl.dataset.mounted = "1";
+    tabsEl.dataset.mounted = mountKey;
   }
 
   if (midtermPinEl) {
@@ -2013,17 +2161,22 @@ function renderTabs() {
       subjectById(state.subjectId) ||
       subjectById(state.lastSubject) ||
       subjectById(defaultSubjectId());
+    const activeExamRow = !isExams && activeSubject ? examRowsById?.get(activeSubject.id) || null : null;
     const activeAccent = isExams
       ? "var(--palette-flower, #c85f6b)"
       : activeSubject?.accent || "#4e8d9c";
-    const activeKicker = isExams ? "القسم الحالي" : "المادة الحالية";
+    const activeKicker = isExams
+      ? "القسم الحالي"
+      : activeExamRow
+        ? `امتحان ${activeExamRow.day} ${activeExamRow.dateLabel} · ${activeExamRow.statusLabel}`
+        : "المادة الحالية";
     const activeLabel = isExams
       ? "مراجعة الامتحانات"
       : activeSubject?.nameAr || "اختر المادة";
     let triggerCountHtml = "";
     if (isExams) {
       triggerCountHtml = `<span class="tab-progress">${examsCount}</span>`;
-    } else if (activeSubject) {
+    } else if (!examActive && activeSubject) {
       const { studied, total } = getSubjectStudyRatio(activeSubject);
       if (total) {
         triggerCountHtml = `<span class="tab-progress${studied === total ? " is-done" : ""}">${studied === total ? "✓" : `${studied}/${total}`}</span>`;
@@ -2651,20 +2804,15 @@ function renderCourseInfo(subject) {
           ${meta.examLocation ? `<span class="ci-exam-sub">${esc(meta.examLocation)}</span>` : ""}
         </div>`
       : "";
-  return `<details class="course-info-card" id="sec-course-info" data-spy-section="course-info" data-spy-label="معلومات المادة" style="--accent:${subject.accent}">
+  return `<details class="course-info-card" id="sec-course-info" data-spy-section="course-info" data-spy-label="معلومات المادة | فيديوهات شرح" style="--accent:${subject.accent}">
     <summary class="course-info-summary">
-      <span class="ci-summary-title">معلومات المادة — ${esc(subject.nameAr)}</span>
-      <span class="ci-summary-en" dir="ltr">${esc(subject.name)}</span>
+      <span class="ci-summary-title">معلومات المادة | فيديوهات شرح</span>
       ${examSummaryBadge}
       <span class="ci-summary-chevron" aria-hidden="true">▾</span>
     </summary>
     <div class="course-info">
       <div class="ci-item"><span class="ci-label">الدكتور</span><strong>${esc((meta.doctors || []).join("، ") || "غير محدد")}</strong></div>
       <div class="ci-item"><span class="ci-label">معيد سكشنك (${esc(state.section)})</span><strong>${esc(instructors || "غير محدد")}</strong></div>
-      <div class="ci-item">
-        <span class="ci-label">الدرجات المتبقية</span>
-        <strong>${esc(meta.remainingMarksText || (meta.remainingMarks != null ? `${meta.remainingMarks} درجة من ${meta.totalMarks || 100}` : "غير محدد"))}</strong>
-      </div>
       ${examInfoItem}
       ${renderSubjectLinksBox(subject)}
     </div>
@@ -3250,9 +3398,8 @@ function renderUnitsHub(subject, activeTab = "lectures") {
     ${tracksHtml}`;
 }
 
-function readinessCardMarkup(subject) {
-  if (!window.HubReadiness || !subject) return "";
-  return window.HubReadiness.renderSubjectCard(subject, state.schedule, state.examStats, state.questions);
+function readinessCardMarkup() {
+  return "";
 }
 
 function dedupeFilesByPath(files) {
@@ -3298,7 +3445,7 @@ function renderSubject(subject) {
           <span>${useMatrix ? "عرض كأقسام كلاسيكية (القديم)" : "عرض كجدول محاضرات (الجديد)"}</span>
         </button>`
       : "";
-  const subjectMoreOpen = typeof window !== "undefined" && window.innerWidth > 720;
+  const subjectMoreOpen = typeof window !== "undefined" && !isExamPeriodActive() && window.innerWidth > 720;
   const subjectMore = `<details class="hub-more-menu subject-more-menu" data-subject-more${subjectMoreOpen ? " open" : ""}>
         <summary class="hub-more-summary" aria-label="خيارات إضافية">
           <span>المزيد</span>
@@ -3326,6 +3473,23 @@ function renderSubject(subject) {
           : renderMatrix(subject, "lectures")
         : renderClassicSections(subject);
 
+  const examActive = isExamPeriodActive();
+  const examRow = examActive ? getFinalExamRows().find((row) => row.subjectId === subject.id) || null : null;
+  const subjectExamCount = getSubjectExamFiles(subject).length;
+  const examStripHtml = examRow
+    ? `<div class="subject-exam-strip" style="--accent:${esc(subject.accent)}">
+        <div class="subject-exam-info">
+          <span class="subject-exam-date">${esc(examRow.day)} ${esc(examRow.dateLabel)} · <bdi dir="ltr">${esc(examRow.timeLabel)}</bdi></span>
+          <span class="exam-tt-status-pill ${esc(examRow.statusClass)}">${esc(examRow.statusLabel)}</span>
+        </div>
+        <div class="subject-exam-actions">
+          <a class="btn btn-sm btn-primary" href="#practice/${esc(subject.id)}">${ICONS.question}<span>امتحني</span></a>
+          <a class="btn btn-sm" href="#guides/${esc(subject.id)}">${ICONS.summary}<span>الملخصات</span></a>
+          ${subjectExamCount > 0 ? `<a class="btn btn-sm" href="#exams/${esc(subject.id)}">${ICONS.revision}<span>امتحانات سابقة</span></a>` : ""}
+        </div>
+      </div>`
+    : "";
+
   viewEl.innerHTML = `<div class="subject-wrap" style="--accent:${subject.accent}">
     <div class="subject-head">
       <div class="subject-titles">
@@ -3333,16 +3497,20 @@ function renderSubject(subject) {
         <h2>${esc(subject.nameAr)}</h2>
       </div>
       <div class="subject-actions">
-        <button class="btn btn-summarize-highlight" type="button" data-summarize-subject="${esc(subject.id)}">
+        ${
+          examStripHtml
+            ? ""
+            : `<button class="btn btn-summarize-highlight" type="button" data-summarize-subject="${esc(subject.id)}">
           ${ICONS.summary}
           <span>ملخص مخصص</span>
-        </button>
+        </button>`
+        }
         ${subjectMore}
       </div>
     </div>
+    ${examStripHtml}
     ${renderCourseInfo(subject)}
     ${renderFinalBlueprint(subject)}
-    ${readinessCardMarkup(subject)}
     ${toggle}
     ${bookmarksSlotMarkup(subject)}
     ${body}
@@ -3524,7 +3692,26 @@ function renderFinalExamsSection(schedule, now = getCountdownNow()) {
   const rangeLabel = firstDate ? formatRange(firstDate, lastDate) : "";
 
   const rowsHtml = rows
-    .map((exam) => {
+    .map((exam, idx) => {
+      let gapHtml = "";
+      if (idx > 0 && !exam.isPast) {
+        const prevDate = parseDateParts(rows[idx - 1].date);
+        const currDate = parseDateParts(exam.date);
+        if (!Number.isNaN(prevDate.getTime()) && !Number.isNaN(currDate.getTime())) {
+          const gapDays = Math.max(0, daysBetweenDates(prevDate, currDate) - 1);
+          const gapText =
+            gapDays === 0
+              ? "مباشرة بعد السابق"
+              : gapDays === 1
+                ? "يوم واحد للمراجعة"
+                : gapDays === 2
+                  ? "يومان للمراجعة"
+                  : gapDays <= 10
+                    ? `${gapDays} أيام للمراجعة`
+                    : `${gapDays} يوم للمراجعة`;
+          gapHtml = `<span class="exam-tt-gap-pill">${esc(gapText)}</span>`;
+        }
+      }
       const subjectHref = exam.subject ? `#${esc(exam.subject.id)}` : "";
       const titleHtml = subjectHref
         ? `<a class="exam-tt-subject-link" href="${subjectHref}">
@@ -3535,10 +3722,14 @@ function renderFinalExamsSection(schedule, now = getCountdownNow()) {
             <span class="exam-tt-dot" style="background:${esc(exam.accent)}"></span>
             <span class="exam-tt-subject-name">${esc(exam.title)}</span>
           </span>`;
+      const reviewLinkHtml = exam.subject
+        ? `<a class="exam-tt-review-link" href="#guides/${esc(exam.subject.id)}">ابدأ المراجعة</a>`
+        : "";
       return `<div class="exam-tt-row ${esc(exam.statusClass)}" role="row" style="--accent:${esc(exam.accent)}">
         <div class="exam-tt-cell exam-tt-date" role="cell">
           <strong>${esc(exam.day)}</strong>
           <span>${esc(exam.dateLabel)}</span>
+          ${gapHtml}
         </div>
         <div class="exam-tt-cell exam-tt-subject" role="cell">
           ${titleHtml}
@@ -3557,6 +3748,7 @@ function renderFinalExamsSection(schedule, now = getCountdownNow()) {
         </div>
         <div class="exam-tt-cell exam-tt-status" role="cell">
           <span class="exam-tt-status-pill ${esc(exam.statusClass)}">${esc(exam.statusLabel)}</span>
+          ${reviewLinkHtml}
         </div>
       </div>`;
     })
@@ -3684,9 +3876,7 @@ function renderSchedule() {
     )
     .join("");
 
-  viewEl.innerHTML = `<div class="feature-page schedule-page">
-    ${finalExamsHtml}
-    <div class="schedule-toolbar">
+  const weekSectionHtml = `<div class="schedule-toolbar">
       <div class="segment">
         <button class="btn btn-sm${!all ? " is-active" : ""}" type="button" data-schedule-all="0">سكشنك فقط</button>
         <button class="btn btn-sm${all ? " is-active" : ""}" type="button" data-schedule-all="1">كل السكاشن</button>
@@ -3697,16 +3887,40 @@ function renderSchedule() {
       <h2>${weekHeading}</h2>
       <p>المحاضرات المشتركة تظهر تلقائيًا حسب السكشن المختار.</p>
       <div class="week-grid">${week}</div>
-    </section>
-    <section class="schedule-block" id="sec-calendar" data-spy-section="calendar" data-spy-label="الخريطة الزمنية">
+    </section>`;
+  const calendarSectionHtml = `<section class="schedule-block" id="sec-calendar" data-spy-section="calendar" data-spy-label="الخريطة الزمنية">
       <h2>الخريطة الزمنية للترم</h2>
       <div class="calendar-grid">${calendar}</div>
-    </section>
-    <section class="schedule-block" id="sec-periods" data-spy-section="periods" data-spy-label="مواعيد الفترات">
+    </section>`;
+  const periodsSectionHtml = `<section class="schedule-block" id="sec-periods" data-spy-section="periods" data-spy-label="مواعيد الفترات">
       <h2>مواعيد الفترات</h2>
       <p>${withLtrYears(schedule.term)}</p>
       <div class="period-grid">${periods}</div>
-    </section>
+    </section>`;
+
+  if (isExamPeriodActive(now)) {
+    viewEl.innerHTML = `<div class="feature-page schedule-page">
+      ${finalExamsHtml}
+      ${calendarSectionHtml}
+      <details class="schedule-archive">
+        <summary>
+          <span>الجدول الدراسي ومواعيد الفترات (انتهى الترم)</span>
+          <span class="ci-summary-chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="schedule-archive-body">
+          ${weekSectionHtml}
+          ${periodsSectionHtml}
+        </div>
+      </details>
+    </div>`;
+    return;
+  }
+
+  viewEl.innerHTML = `<div class="feature-page schedule-page">
+    ${finalExamsHtml}
+    ${weekSectionHtml}
+    ${calendarSectionHtml}
+    ${periodsSectionHtml}
   </div>`;
 }
 
@@ -3719,17 +3933,19 @@ function examSubtabsHtml(activeTab) {
   const mistakesCount =
     mistakesObj && typeof mistakesObj === "object" ? Object.keys(mistakesObj).length : 0;
   const dueCards = flashcardsDueCount();
+  const subId = resolveActiveExamSubject();
+  const suffix = subId ? `/${esc(subId)}` : "";
   return `<div class="exam-subtabs" role="tablist" aria-label="أقسام المذاكرة والامتحانات">
-    <a class="exam-subtab${activeTab === "practice" ? " is-active" : ""}" href="#practice" role="tab" aria-selected="${activeTab === "practice"}" tabindex="${activeTab === "practice" ? "0" : "-1"}">
+    <a class="exam-subtab${activeTab === "practice" ? " is-active" : ""}" data-exam-subtab="practice" href="#practice${suffix}" role="tab" aria-selected="${activeTab === "practice"}" tabindex="${activeTab === "practice" ? "0" : "-1"}">
       ${ICONS.question}<span>امتحني</span>
     </a>
-    <a class="exam-subtab${activeTab === "guides" ? " is-active" : ""}" href="#guides" role="tab" aria-selected="${activeTab === "guides"}" tabindex="${activeTab === "guides" ? "0" : "-1"}">
+    <a class="exam-subtab${activeTab === "guides" ? " is-active" : ""}" data-exam-subtab="guides" href="#guides${suffix}" role="tab" aria-selected="${activeTab === "guides"}" tabindex="${activeTab === "guides" ? "0" : "-1"}">
       ${ICONS.summary}<span>الملخصات</span>
     </a>
-    <a class="exam-subtab${activeTab === "flashcards" ? " is-active" : ""}" href="#flashcards" role="tab" aria-selected="${activeTab === "flashcards"}" tabindex="${activeTab === "flashcards" ? "0" : "-1"}">
+    <a class="exam-subtab${activeTab === "flashcards" ? " is-active" : ""}" data-exam-subtab="flashcards" href="#flashcards${suffix}" role="tab" aria-selected="${activeTab === "flashcards"}" tabindex="${activeTab === "flashcards" ? "0" : "-1"}">
       ${ICONS.cards}<span>البطاقات</span>${dueCards > 0 ? `<span class="exam-subtab-badge" data-flashcards-badge>${dueCards}</span>` : ""}
     </a>
-    <a class="exam-subtab${activeTab === "mistakes" ? " is-active" : ""}" href="#mistakes" role="tab" aria-selected="${activeTab === "mistakes"}" tabindex="${activeTab === "mistakes" ? "0" : "-1"}">
+    <a class="exam-subtab${activeTab === "mistakes" ? " is-active" : ""}" data-exam-subtab="mistakes" href="#mistakes${suffix}" role="tab" aria-selected="${activeTab === "mistakes"}" tabindex="${activeTab === "mistakes" ? "0" : "-1"}">
       ${ICONS.bolt}<span>أخطائي</span>${mistakesCount > 0 ? `<span class="exam-subtab-badge">${mistakesCount}</span>` : ""}
     </a>
   </div><div id="quiz-mount"></div>`;
@@ -3739,7 +3955,7 @@ function syncMistakesBadge() {
   const mistakesObj = store.getJson("hub:mistakes", {});
   const count =
     mistakesObj && typeof mistakesObj === "object" ? Object.keys(mistakesObj).length : 0;
-  const link = document.querySelector('.exam-subtab[href="#mistakes"]');
+  const link = document.querySelector('.exam-subtab[data-exam-subtab="mistakes"]');
   if (!link) return;
   let badge = link.querySelector(".exam-subtab-badge");
   if (!count) {
@@ -3756,7 +3972,7 @@ function syncMistakesBadge() {
 
 function syncFlashcardsBadge() {
   const count = flashcardsDueCount();
-  const link = document.querySelector('.exam-subtab[href="#flashcards"]');
+  const link = document.querySelector('.exam-subtab[data-exam-subtab="flashcards"]');
   if (!link) return;
   let badge = link.querySelector("[data-flashcards-badge]");
   if (!count) {
@@ -3781,8 +3997,10 @@ function renderQuizLoadingMount(activeTab, title, subtitle) {
 }
 
 function renderPractice() {
-  const targetSubject =
+  const explicitSubject =
     state.practiceSubject && subjectById(state.practiceSubject) ? state.practiceSubject : null;
+  const targetSubject =
+    explicitSubject || (isExamPeriodActive() ? resolveActiveExamSubject() : null);
   const needsLoad = targetSubject
     ? !attemptedQuestionSubjects.has(targetSubject) && !state.questions?.[targetSubject]
     : !allQuestionsAttempted;
@@ -3796,7 +4014,7 @@ function renderPractice() {
   if (window.HubQuiz) {
     viewEl.innerHTML = examSubtabsHtml("practice");
     window.HubQuiz.renderPractice($("#quiz-mount", viewEl), {
-      subjectId: state.practiceSubject || "all",
+      subjectId: targetSubject || "all",
       scope: state.practiceScope || "lectures",
     });
     if (pendingQuickPracticeSubject && window.HubQuiz.startQuickPractice) {
@@ -3843,9 +4061,10 @@ function renderMistakes() {
     return;
   }
   if (window.HubQuiz) {
+    const defaultMistakesSubj = isExamPeriodActive() ? resolveActiveExamSubject() || "all" : "all";
     viewEl.innerHTML = examSubtabsHtml("mistakes");
     window.HubQuiz.renderMistakes($("#quiz-mount", viewEl), {
-      subjectId: state.mistakesSubject || "all",
+      subjectId: state.mistakesSubject || defaultMistakesSubj,
       sort: state.mistakesSort || "recent",
     });
     return;
@@ -3861,8 +4080,10 @@ function renderMistakes() {
 }
 
 function renderFlashcards() {
-  const targetSubject =
+  const explicitSubject =
     state.flashcardsSubject && subjectById(state.flashcardsSubject) ? state.flashcardsSubject : null;
+  const targetSubject =
+    explicitSubject || (isExamPeriodActive() ? resolveActiveExamSubject() : null);
   const needsLoad = targetSubject
     ? !attemptedQuestionSubjects.has(targetSubject) && !state.questions?.[targetSubject]
     : !allQuestionsAttempted;
@@ -3876,7 +4097,7 @@ function renderFlashcards() {
   if (window.HubFlashcards) {
     viewEl.innerHTML = examSubtabsHtml("flashcards");
     window.HubFlashcards.render($("#quiz-mount", viewEl), {
-      subjectId: state.flashcardsSubject || "all",
+      subjectId: targetSubject || "all",
     });
     return;
   }
@@ -3929,16 +4150,18 @@ async function ensureGuideLoaded(subjectId) {
 }
 
 function renderGuides() {
-  const studySubjects = (state.data?.subjects || []).filter(isStudySubject);
+  const studySubjects = getExamOrderedSubjects(state.data?.subjects || []).filter(isStudySubject);
   const storedSubject = store.get("hub:lastGuideSubject", null);
   const validId = (id) => id && studySubjects.some((s) => s.id === id);
   const targetSubject = validId(state.guidesSubject)
     ? state.guidesSubject
-    : validId(storedSubject)
-      ? storedSubject
-      : validId(state.lastSubject)
-        ? state.lastSubject
-        : studySubjects[0]?.id || null;
+    : isExamPeriodActive()
+      ? resolveActiveExamSubject()
+      : validId(storedSubject)
+        ? storedSubject
+        : validId(state.lastSubject)
+          ? state.lastSubject
+          : studySubjects[0]?.id || null;
 
   const subject = targetSubject ? subjectById(targetSubject) : null;
   document.title = subject
@@ -3994,6 +4217,7 @@ function renderGuides() {
       questions: state.questions?.[targetSubject] || [],
       examStats: state.examStats,
       onSelectSubject: (nextSubjectId) => {
+        setActiveExamSubject(nextSubjectId);
         state.guidesSubject = nextSubjectId;
         state.guidesUnit = null;
         navigate(`guides/${nextSubjectId}`);
@@ -4190,7 +4414,7 @@ function renderExamRevision() {
 }
 
 function renderReview() {
-  const studySubjects = (state.data?.subjects || []).filter(isStudySubject);
+  const studySubjects = getExamOrderedSubjects(state.data?.subjects || []).filter(isStudySubject);
   const validId = (id) => id && studySubjects.some((subject) => subject.id === id);
   const storedReview = store.get("hub:lastReviewSubject", null);
   const storedGuide = store.get("hub:lastGuideSubject", null);
@@ -4919,6 +5143,29 @@ function homeFocusCardMarkup() {
   const bySubject = summary?.bySubject || {};
   const subjects = (state.data?.subjects || []).filter(isStudySubject);
 
+  if (isExamPeriodActive()) {
+    let goal = 60;
+    try {
+      goal = Number(window.HubPomodoro?.getFocusGoal?.()) || 60;
+    } catch {
+      goal = 60;
+    }
+    const pct = Math.min(100, Math.round((Math.max(0, today) / goal) * 100));
+    const activeSubj = resolveActiveExamSubject();
+    return `<section class="home-card exam-focus-bar${pct >= 100 ? " is-complete" : ""}">
+      <button class="exam-focus-meta" type="button" data-open-pomodoro-tracker aria-label="عرض سجل التركيز وتعديل الهدف اليومي">
+        <div class="exam-focus-copy">
+          <span class="exam-focus-label">تركيز اليوم</span>
+          <strong dir="ltr">${esc(formatFocusDurationAr(today))} / ${esc(formatFocusDurationAr(goal))}</strong>
+        </div>
+        <span class="home-focus-goal-bar" aria-hidden="true"><span style="width:${pct}%"></span></span>
+      </button>
+      <button class="btn btn-sm exam-focus-start" type="button" data-open-pomodoro-subject="${esc(activeSubj || "")}">
+        ${ICONS.clock}<span>ابدأ 25 د</span>
+      </button>
+    </section>`;
+  }
+
   if (!total) {
     return `<section class="home-card home-focus-card">
       <div class="home-card-head">
@@ -5075,12 +5322,245 @@ function renderHomeSummarizerSpot() {
   </section>`;
 }
 
+function getSubjectInProgressQuiz(subjectId) {
+  if (!subjectId) return null;
+  for (const scope of ["lectures", "labs"]) {
+    const key = scope === "labs" ? `hub:examState:${subjectId}:labs` : `hub:examState:${subjectId}`;
+    const session = store.getJson(key, null);
+    if (session && !session.finished && Array.isArray(session.ids) && session.ids.length) {
+      const answered = session.answers && typeof session.answers === "object" ? Object.keys(session.answers).length : 0;
+      return {
+        subjectId,
+        scope,
+        answered,
+        total: session.ids.length,
+      };
+    }
+  }
+  return null;
+}
+
+function getSubjectMistakesCount(subjectId) {
+  if (!subjectId) return 0;
+  const mistakesObj = store.getJson("hub:mistakes", {});
+  if (!mistakesObj || typeof mistakesObj !== "object") return 0;
+  let count = 0;
+  for (const entry of Object.values(mistakesObj)) {
+    if (entry && entry.subjectId === subjectId) count += 1;
+  }
+  return count;
+}
+
+function renderExamHome(now = getCountdownNow()) {
+  const allRows = getFinalExamRows(state.schedule, now);
+  const orderedRows = [...allRows.filter((row) => !row.isPast), ...allRows.filter((row) => row.isPast)];
+  const studySubjects = getExamOrderedSubjects(state.data?.subjects || [], now).filter(isStudySubject);
+  const resolvedId = resolveActiveExamSubject(now);
+  const activeRow =
+    orderedRows.find((row) => row.subjectId === resolvedId) ||
+    orderedRows[0] ||
+    null;
+  const selectedId = activeRow?.subjectId || resolvedId || studySubjects[0]?.id || null;
+  if (selectedId && selectedId !== state.activeExamSubject) {
+    state.activeExamSubject = selectedId;
+  }
+
+  const activeSubject = selectedId ? subjectById(selectedId) : null;
+  if (!activeSubject) {
+    viewEl.innerHTML = `<div class="home-page exam-home"><div class="empty">${ICONS.calendar}<strong>لا توجد امتحانات مسجلة</strong></div></div>`;
+    return;
+  }
+
+  if (
+    selectedId &&
+    !attemptedQuestionSubjects.has(selectedId) &&
+    !state.questions?.[selectedId]
+  ) {
+    ensureQuestionsLoaded(selectedId).then(() => {
+      if (
+        state.feature === "home" &&
+        !searchActive() &&
+        isExamPeriodActive() &&
+        resolveActiveExamSubject() === selectedId
+      ) {
+        renderHome();
+      }
+    });
+  }
+
+  const railHtml = orderedRows.length
+    ? `<details class="exam-rail-picker" data-exam-rail-picker>
+        <summary class="exam-rail-summary">
+          <span class="exam-rail-summary-lead">
+            <span class="exam-rail-dots" aria-hidden="true">
+              ${orderedRows.map((row) => `<span class="exam-rail-dot${row.subjectId === selectedId ? " is-active" : ""}" style="background:${esc(row.accent)}"></span>`).join("")}
+            </span>
+            <strong>تبديل المادة</strong>
+            <span class="exam-rail-summary-count">${orderedRows.length} امتحانات</span>
+          </span>
+          <span class="exam-rail-summary-cue">
+            <span>تغيير</span>
+            <svg class="mobile-subject-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </summary>
+        <nav class="exam-home-rail" aria-label="الامتحانات القادمة">
+          ${orderedRows
+            .map((row) => {
+              const active = row.subjectId === selectedId;
+              return `<button class="exam-rail-pill${active ? " is-active" : ""}${row.isPast ? " is-past" : ""}" type="button" data-home-exam-subject="${esc(row.subjectId)}" aria-pressed="${active}" style="--accent:${esc(row.accent)}">
+                <span class="exam-rail-top">
+                  <span class="exam-rail-dot" aria-hidden="true"></span>
+                  <strong class="exam-rail-name">${esc(row.title)}</strong>
+                </span>
+                <span class="exam-rail-meta">
+                  <span>${esc(row.dateLabel)}</span>
+                  <span class="exam-rail-status ${esc(row.statusClass)}">${esc(row.isPast ? "✓ انتهى" : row.statusLabel)}</span>
+                </span>
+              </button>`;
+            })
+            .join("")}
+        </nav>
+      </details>`
+    : "";
+
+  const inProgress = getSubjectInProgressQuiz(selectedId);
+  const bankLoaded = Boolean(attemptedQuestionSubjects.has(selectedId) || state.questions?.[selectedId]);
+  const quizSummaryMistakes = bankLoaded
+    ? window.HubQuiz?.getSummary?.()?.bySubject?.[selectedId]?.activeMistakes
+    : null;
+  const mistakesCount =
+    typeof quizSummaryMistakes === "number" ? quizSummaryMistakes : getSubjectMistakesCount(selectedId);
+  const dueCount = bankLoaded ? window.HubFlashcards?.getDueCount?.(selectedId) || 0 : 0;
+
+  const pendingItems = [];
+  if (inProgress) {
+    pendingItems.push({
+      kind: "resume",
+      label: `استكمل الاختبار (${inProgress.answered} من ${inProgress.total})`,
+      whisper: `استكمل الاختبار (${inProgress.answered} من ${inProgress.total})`,
+      href: `#practice/${selectedId}${inProgress.scope === "labs" ? "/labs" : ""}`,
+    });
+  }
+  if (mistakesCount > 0) {
+    pendingItems.push({
+      kind: "mistakes",
+      label: `راجع أخطائك (${mistakesCount} سؤال)`,
+      whisper: `راجع ${mistakesCount} خطأ في المادة`,
+      href: `#mistakes/${selectedId}`,
+    });
+  }
+  if (dueCount > 0) {
+    pendingItems.push({
+      kind: "flashcards",
+      label: `راجع البطاقات المستحقة (${dueCount})`,
+      whisper: `${dueCount} بطاقة مستحقة اليوم`,
+      href: `#flashcards/${selectedId}`,
+    });
+  }
+
+  const primaryCtaHtml = pendingItems.length
+    ? `<a class="btn btn-primary exam-hero-primary" href="${esc(pendingItems[0].href)}">${ICONS.play}<span>${esc(pendingItems[0].label)}</span></a>`
+    : `<button class="btn btn-primary exam-hero-primary" type="button" data-review-quick="${esc(selectedId)}">${ICONS.play}<span>ابدأ تدريب سريع — 10 أسئلة</span></button>`;
+
+  const whisperHtml =
+    pendingItems.length > 1
+      ? `<a class="exam-next-whisper" href="${esc(pendingItems[1].href)}"><span>وبعدها: ${esc(pendingItems[1].whisper)}</span><span aria-hidden="true">←</span></a>`
+      : "";
+
+  const blueprint = state.schedule?.coursesMeta?.[selectedId]?.finalBlueprint;
+  const chapters = Array.isArray(blueprint?.chapters) ? blueprint.chapters : [];
+  const blueprintHtml = chapters.length
+    ? `<details class="exam-hero-blueprint">
+        <summary>
+          <span>${esc(blueprint.title || "توزيع امتحان الفاينل")} (${chapters.length} أجزاء)</span>
+          <span class="ci-summary-chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="exam-hero-blueprint-list">
+          ${chapters
+            .map(
+              (ch) => `<div class="exam-hero-bp-row">
+                <span class="fb-ch-badge" dir="ltr">Ch ${esc(ch.chapter)}</span>
+                <span class="exam-hero-bp-badge">${esc(ch.badge || "")}</span>
+                ${ch.summary ? `<span class="exam-hero-bp-text">${esc(ch.summary)}</span>` : ""}
+              </div>`,
+            )
+            .join("")}
+        </div>
+      </details>`
+    : "";
+
+  const phaseLabel = activeRow
+    ? activeRow.isNext
+      ? "الامتحان القادم"
+      : activeRow.isToday
+        ? "امتحان اليوم"
+        : activeRow.isPast
+          ? "امتحان منتهي"
+          : "امتحان الفاينل"
+    : "المادة النشطة";
+  const examMetaLine = activeRow
+    ? `${phaseLabel} · ${activeRow.day} ${activeRow.dateLabel} · <bdi dir="ltr">${esc(activeRow.timeLabel)}</bdi>`
+    : "";
+
+  const guidesSub = "مراجعة للمادة كاملة";
+  const cardsSub = !bankLoaded
+    ? "مراجعة المفاهيم"
+    : dueCount > 0
+      ? `${dueCount} مستحقة اليوم`
+      : "لا بطاقات مستحقة";
+  const mistakesSub = mistakesCount > 0 ? `${mistakesCount} سؤال للمراجعة` : "لا أخطاء مسجلة";
+  const examFilesCount = getSubjectExamFiles(activeSubject).length;
+
+  viewEl.innerHTML = `<div class="home-page exam-home">
+    ${railHtml}
+    <section class="home-card exam-hero-card" style="--accent:${esc(activeSubject.accent || "#4e8d9c")}">
+      <div class="exam-hero-head">
+        <div class="exam-hero-titles">
+          ${examMetaLine ? `<span class="exam-hero-eyebrow">${examMetaLine}</span>` : ""}
+          <h2>${esc(activeSubject.nameAr)}</h2>
+        </div>
+        ${activeRow ? `<span class="exam-hero-badge ${esc(activeRow.statusClass)}">${esc(activeRow.isPast ? "✓ انتهى" : activeRow.statusLabel)}</span>` : ""}
+      </div>
+      ${blueprintHtml}
+      ${primaryCtaHtml}
+      ${whisperHtml}
+      <div class="exam-launcher-grid" role="navigation" aria-label="أدوات المراجعة للمادة">
+        <a class="exam-tile is-guides" href="#guides/${esc(selectedId)}">
+          <span class="exam-tile-icon" aria-hidden="true">${ICONS.summary}</span>
+          <span class="exam-tile-copy"><strong>الملخصات</strong><span>${esc(guidesSub)}</span></span>
+        </a>
+        <a class="exam-tile is-practice" href="#practice/${esc(selectedId)}">
+          <span class="exam-tile-icon" aria-hidden="true">${ICONS.question}</span>
+          <span class="exam-tile-copy"><strong>امتحني</strong><span>تدريب أو محاكاة مخصصة</span></span>
+        </a>
+        <a class="exam-tile is-flashcards" href="#flashcards/${esc(selectedId)}">
+          <span class="exam-tile-icon" aria-hidden="true">${ICONS.cards}</span>
+          <span class="exam-tile-copy"><strong>البطاقات</strong><span>${esc(cardsSub)}</span></span>
+        </a>
+        <a class="exam-tile is-mistakes" href="#mistakes/${esc(selectedId)}">
+          <span class="exam-tile-icon" aria-hidden="true">${ICONS.bolt}</span>
+          <span class="exam-tile-copy"><strong>أخطائي</strong><span>${esc(mistakesSub)}</span></span>
+        </a>
+      </div>
+      <div class="exam-hero-links">
+        ${examFilesCount > 0 ? `<a href="#exams/${esc(selectedId)}">امتحانات سابقة (${examFilesCount})</a>` : ""}
+        <a href="#${esc(selectedId)}">ملفات المادة</a>
+      </div>
+    </section>
+    ${renderHomeFocusSlot()}
+  </div>`;
+}
+
 function renderHome() {
+  const now = getCountdownNow();
+  if (isExamPeriodActive(now)) {
+    renderExamHome(now);
+    return;
+  }
   if (!state.sectionPicked) {
     viewEl.innerHTML = renderSectionOnboarding();
     return;
   }
-  const now = getCountdownNow();
   const sched = resolveHomeSchedule(state.section, now);
   viewEl.innerHTML = `<div class="home-page">
     <div class="home-grid">
@@ -5093,24 +5573,10 @@ function renderHome() {
 }
 
 function homeReadinessMarkup() {
-  if (!window.HubReadiness || !state.data) return "";
-  return window.HubReadiness.renderHomeCard(state.data, state.schedule, state.examStats, state.questions);
+  return "";
 }
 
-function refreshReadiness() {
-  if (searchActive() || !window.HubReadiness) return;
-  if (state.feature === "home") return;
-  if (state.feature) return;
-  const subject = subjectById(state.subjectId);
-  const card = viewEl.querySelector(".readiness-card");
-  if (!subject || !card) return;
-  card.outerHTML = window.HubReadiness.renderSubjectCard(
-    subject,
-    state.schedule,
-    state.examStats,
-    state.questions,
-  );
-}
+function refreshReadiness() {}
 
 function trackCurrentRouteView() {
   if (!window.HubAnalytics || typeof window.HubAnalytics.trackPageView !== "function") return;
@@ -5207,6 +5673,7 @@ function trackCurrentRouteView() {
 }
 
 function render() {
+  syncExamPeriodUi();
   renderModeSwitcher();
   renderExamCountdown();
   renderNotifications();
@@ -5368,6 +5835,10 @@ function shouldConfirmQuizLeave(parsed) {
 function route() {
   window.HubQuiz?.closeSync?.();
   const parsed = parseHash();
+  if (parsed?.subjectId !== "guides") {
+    if (window.HubGuides?.exitFocus) window.HubGuides.exitFocus();
+    else document.body?.classList?.remove("is-guide-focus");
+  }
   if (shouldConfirmQuizLeave(parsed)) {
     const ok = window.confirm(
       "لديك اختبار قيد التقدم. هل تريد مغادرته وفقدان الإجابات غير المحفوظة؟",
@@ -5445,6 +5916,10 @@ function route() {
 
   if (parsed.subjectId === "practice") {
     state.feature = "practice";
+    rememberExamTool("practice");
+    if (parsed.sectionId && subjectById(parsed.sectionId) && isStudySubject(subjectById(parsed.sectionId))) {
+      setActiveExamSubject(parsed.sectionId);
+    }
     state.practiceSubject = parsed.sectionId || null;
     state.practiceScope = parsed.fileId === "labs" ? "labs" : "lectures";
     window.HubQuiz?.reset();
@@ -5498,10 +5973,12 @@ function route() {
 
   if (parsed.subjectId === "guides") {
     state.feature = "guides";
+    rememberExamTool("guides");
     const requested = parsed.sectionId;
     const valid =
       requested &&
       (state.data?.subjects || []).some((subject) => subject.id === requested && isStudySubject(subject));
+    if (valid) setActiveExamSubject(requested);
     state.guidesSubject = valid ? requested : null;
     state.guidesUnit = parsed.fileId || null;
     const hasReturn = Boolean(pendingGuideReturn || history.state?.guideReturn);
@@ -5515,11 +5992,11 @@ function route() {
 
   if (parsed.subjectId === "flashcards") {
     state.feature = "flashcards";
+    rememberExamTool("flashcards");
     const requested = parsed.sectionId;
-    state.flashcardsSubject =
-      requested && (state.data?.subjects || []).some((subject) => subject.id === requested)
-        ? requested
-        : null;
+    const valid = requested && (state.data?.subjects || []).some((subject) => subject.id === requested);
+    if (valid && isStudySubject(subjectById(requested))) setActiveExamSubject(requested);
+    state.flashcardsSubject = valid ? requested : null;
     clearSearch();
     if (!modalEl.hidden) closePreview(false);
     render();
@@ -5530,9 +6007,11 @@ function route() {
 
   if (parsed.subjectId === "mistakes") {
     state.feature = "mistakes";
+    rememberExamTool("mistakes");
     const requested = parsed.sectionId;
-    state.mistakesSubject =
-      requested && (state.data?.subjects || []).some((subject) => subject.id === requested) ? requested : null;
+    const valid = requested && (state.data?.subjects || []).some((subject) => subject.id === requested);
+    if (valid && isStudySubject(subjectById(requested))) setActiveExamSubject(requested);
+    state.mistakesSubject = valid ? requested : null;
     state.mistakesSort = pendingMistakesSort;
     pendingMistakesSort = null;
     window.HubQuiz?.reset();
@@ -5560,6 +6039,7 @@ function route() {
   state.feature = null;
   state.subjectId = subject.id;
   state.lastSubject = subject.id;
+  if (isStudySubject(subject)) setActiveExamSubject(subject.id);
   state.tabsExpanded = false;
   if (prevSubjectId !== subject.id) state.subjectTab = "lectures";
   if (parsed.sectionId) {
@@ -5866,6 +6346,27 @@ viewEl.addEventListener("click", (event) => {
 
   if (event.target.closest("[data-open-pomodoro]")) {
     window.HubPomodoro?.open({ tab: "timer" });
+    return;
+  }
+
+  const pomoSubjBtn = event.target.closest("[data-open-pomodoro-subject]");
+  if (pomoSubjBtn) {
+    const sid = pomoSubjBtn.dataset.openPomodoroSubject;
+    if (sid && window.HubPomodoro?.openForSubject) {
+      window.HubPomodoro.openForSubject(sid, { durationMin: 25, autoStart: false });
+    } else {
+      window.HubPomodoro?.open?.({ tab: "timer" });
+    }
+    return;
+  }
+
+  const examRailBtn = event.target.closest("[data-home-exam-subject]");
+  if (examRailBtn) {
+    const sid = examRailBtn.dataset.homeExamSubject;
+    if (sid && subjectById(sid)) {
+      setActiveExamSubject(sid);
+      renderHome();
+    }
     return;
   }
 
@@ -6192,11 +6693,15 @@ modeSwitcherEl?.addEventListener("click", (event) => {
   if (mode === "home") {
     navigate("home");
   } else if (mode === "lectures") {
-    navigate(state.lastSubject || defaultSubjectId());
+    const targetSubj =
+      state.lastSubject || (isExamPeriodActive() ? resolveActiveExamSubject() : defaultSubjectId());
+    navigate(targetSubj);
   } else if (mode === "schedule") {
     navigate("schedule");
   } else if (mode === "exam") {
-    navigate("practice");
+    const targetTool = getLastExamTool();
+    const targetSubj = resolveActiveExamSubject();
+    navigate(targetSubj ? `${targetTool}/${targetSubj}` : targetTool);
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
@@ -7333,15 +7838,20 @@ async function ensureQuestionsLoaded(subjectId = null) {
 
   state.data = data;
   state.schedule = schedule;
+  syncExamPeriodUi();
+  const orderedSubjects = getExamOrderedSubjects(state.data.subjects);
   initSection();
   renderSectionPicker();
   state.questions = {};
   state.examStats = null;
   window.HubQuiz?.init({
     banks: state.questions,
-    subjects: state.data.subjects,
+    subjects: orderedSubjects,
     examStats: state.examStats,
     ensureBank: (subjectId) => ensureQuestionsLoaded(subjectId || null),
+    onSubjectChange: (sid) => {
+      if (sid && sid !== "all") setActiveExamSubject(sid);
+    },
     onReturnToSource: (returnTo) => {
       if (!returnTo || !returnTo.subjectId) {
         navigate("guides");
@@ -7355,14 +7865,17 @@ async function ensureQuestionsLoaded(subjectId = null) {
   });
   window.HubFlashcards?.init({
     banks: state.questions,
-    subjects: state.data.subjects,
+    subjects: orderedSubjects,
     examStats: state.examStats,
     ensureBank: (subjectId) => ensureQuestionsLoaded(subjectId || null),
+    onSubjectChange: (sid) => {
+      if (sid && sid !== "all") setActiveExamSubject(sid);
+    },
     isActive: () => state.feature === "flashcards" && !searchActive(),
   });
   window.HubPomodoro?.init({
     topbarBtnEl: $("#pomo-toggle"),
-    subjects: state.data.subjects,
+    subjects: orderedSubjects,
     getCurrentSubjectId: () => (!state.feature && !searchActive() ? state.subjectId : null),
     getStudyItems: pomodoroStudyItems,
     onStudyChanged: handlePomodoroStudyChanged,
@@ -7373,9 +7886,14 @@ async function ensureQuestionsLoaded(subjectId = null) {
   renderTopNoticeBar();
   maybeSendBrowserNotifications();
 
-  window.setInterval(renderExamCountdown, 60000);
+  const refreshTimedUi = () => {
+    renderExamCountdown();
+    renderNotifications();
+    renderTopNoticeBar();
+  };
+  window.setInterval(refreshTimedUi, 60000);
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) renderExamCountdown();
+    if (!document.hidden) refreshTimedUi();
   });
   window.addEventListener("online", updateOfflineStatus);
   window.addEventListener("offline", updateOfflineStatus);

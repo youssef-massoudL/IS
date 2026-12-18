@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11",
+  "generatedAt": "2026-12-18",
   "hubId": "fcis-is-y3-t1-2026",
   "subjects": {
     "computer-networks": {
@@ -241,61 +241,68 @@
       ]
     },
     "system-analysis": {
-      "totalExams": 11,
+      "totalExams": 17,
       "examLabels": [
+        "Final 2022",
         "Final 2022-2023 (Solved)",
         "Final 2022–2023 (Solved)",
+        "Final 2023",
+        "Final 2024",
         "Final 2024 (Solved)",
         "Final 2024 (Solved)",
         "Final 2025",
         "Final 2025 (Solved)",
         "Midterm 2023 (Solved)",
+        "Midterm Exam",
+        "Oral Exam",
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Mid & Oral Solved",
         "System Analysis — Mid & Oral Unsolved",
         "System Analysis — Previous Exams (Midterm)",
         "System Analysis — Solved Exams IS312P"
       ],
       "lecturePct": {
-        "1": 23,
-        "2": 14,
-        "3": 18,
-        "4": 20,
-        "5": 15,
-        "6": 0,
-        "7": 1,
+        "1": 22,
+        "2": 15,
+        "3": 15,
+        "4": 17,
+        "5": 14,
+        "6": 7,
+        "7": 2,
+        "8": 1,
         "9": 1,
-        "10": 5,
-        "11": 3
+        "10": 3,
+        "11": 2
       },
       "highYieldKeywords": [
         "system",
-        "analysis",
         "project",
+        "analysis",
         "design",
-        "systems",
         "development",
-        "phase",
+        "systems",
         "planning",
+        "phase",
+        "team",
+        "business",
         "information",
         "called",
-        "structured",
-        "data",
-        "business",
-        "tasks",
-        "logical",
-        "model",
-        "time",
-        "user",
-        "diagram",
-        "process",
-        "strategic",
-        "team",
-        "users",
         "agile",
         "requirements",
+        "process",
+        "structured",
+        "data",
+        "time",
+        "model",
+        "users",
+        "user",
+        "tasks",
         "software",
-        "goals",
-        "managers"
+        "modeling",
+        "management",
+        "work",
+        "analyst",
+        "diagram"
       ]
     }
   },
@@ -20453,557 +20460,562 @@
     },
     "sa-l1-001": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-002": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-003": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-004": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-005": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-006": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-007": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-008": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-009": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-010": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-011": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-012": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-013": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-014": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-015": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-076": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-077": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-078": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-079": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-080": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-081": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-082": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-083": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-084": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-085": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-086": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 22,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-087": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-088": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-089": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-090": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-091": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-092": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-093": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-094": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-095": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-096": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-097": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-098": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-099": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-100": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-101": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-102": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-103": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-104": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-105": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-106": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-107": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-108": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-109": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-110": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-111": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-112": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-113": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-114": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-115": {
-      "examCount": 2,
-      "totalExams": 11,
+      "examCount": 3,
+      "totalExams": 17,
       "questionExamPct": 18,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": [
         "Final 2022–2023 (Solved)",
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-116": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-117": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-118": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 22,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-119": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-120": {
-      "examCount": 2,
-      "totalExams": 11,
+      "examCount": 3,
+      "totalExams": 17,
       "questionExamPct": 18,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Mid & Oral Solved",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-121": {
-      "examCount": 2,
-      "totalExams": 11,
+      "examCount": 3,
+      "totalExams": 17,
       "questionExamPct": 18,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Mid & Oral Solved",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-285": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-286": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l1-287": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l1-295": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l1-296": {
       "examCount": 2,
-      "totalExams": 11,
-      "questionExamPct": 18,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 22,
       "examSources": [
         "Final 2022–2023 (Solved)",
         "System Analysis — Solved Exams IS312P"
@@ -21011,48 +21023,48 @@
     },
     "sa-l1-298": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-300": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-302": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-303": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l1-304": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l1-306": {
       "examCount": 3,
-      "totalExams": 11,
-      "questionExamPct": 27,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 18,
+      "topicExamPct": 22,
       "examSources": [
         "Final 2022–2023 (Solved)",
         "Final 2024 (Solved)",
@@ -21061,145 +21073,151 @@
     },
     "sa-l1-307": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-308": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-310": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-311": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-313": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l1-315": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 22,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-317": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-320": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-321": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l1-323": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 22,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l1-326": {
-      "examCount": 0,
-      "totalExams": 11,
-      "questionExamPct": 0,
-      "topicExamPct": 23,
-      "examSources": []
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
     },
     "sa-l1-327": {
-      "examCount": 0,
-      "totalExams": 11,
-      "questionExamPct": 0,
-      "topicExamPct": 23,
-      "examSources": []
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
     },
     "sa-l1-328": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-329": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l1-330": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-338": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-339": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-341": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-342": {
       "examCount": 2,
-      "totalExams": 11,
-      "questionExamPct": 18,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 22,
       "examSources": [
         "Final 2022–2023 (Solved)",
         "System Analysis — Solved Exams IS312P"
@@ -21207,9 +21225,9 @@
     },
     "sa-l1-344": {
       "examCount": 2,
-      "totalExams": 11,
-      "questionExamPct": 18,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 22,
       "examSources": [
         "Final 2022–2023 (Solved)",
         "System Analysis — Solved Exams IS312P"
@@ -21217,9 +21235,9 @@
     },
     "sa-l1-345": {
       "examCount": 2,
-      "totalExams": 11,
-      "questionExamPct": 18,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 22,
       "examSources": [
         "Final 2022–2023 (Solved)",
         "System Analysis — Solved Exams IS312P"
@@ -21227,381 +21245,547 @@
     },
     "sa-l1-347": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-348": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-351": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 22,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l1-352": {
-      "examCount": 0,
-      "totalExams": 11,
-      "questionExamPct": 0,
-      "topicExamPct": 23,
-      "examSources": []
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
     },
     "sa-l1-353": {
-      "examCount": 0,
-      "totalExams": 11,
-      "questionExamPct": 0,
-      "topicExamPct": 23,
-      "examSources": []
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
     },
     "sa-l1-354": {
-      "examCount": 0,
-      "totalExams": 11,
-      "questionExamPct": 0,
-      "topicExamPct": 23,
-      "examSources": []
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
     },
     "sa-l1-355": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": []
     },
     "sa-l1-358": {
-      "examCount": 2,
-      "totalExams": 11,
+      "examCount": 3,
+      "totalExams": 17,
       "questionExamPct": 18,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": [
         "Final 2022–2023 (Solved)",
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l1-360": {
-      "examCount": 2,
-      "totalExams": 11,
+      "examCount": 3,
+      "totalExams": 17,
       "questionExamPct": 18,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": [
         "Final 2022–2023 (Solved)",
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l1-363": {
-      "examCount": 2,
-      "totalExams": 11,
+      "examCount": 3,
+      "totalExams": 17,
       "questionExamPct": 18,
-      "topicExamPct": 23,
+      "topicExamPct": 22,
       "examSources": [
         "Final 2022–2023 (Solved)",
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l1-636": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "Final 2025"
       ]
     },
     "sa-l1-641": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 23,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
       "examSources": [
         "Final 2025"
       ]
     },
+    "sa-l1-645": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l1-646": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l1-647": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l1-648": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 22,
+      "examSources": []
+    },
+    "sa-l1-649": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l1-650": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l1-651": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l1-652": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 22,
+      "examSources": []
+    },
+    "sa-l1-653": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 22,
+      "examSources": []
+    },
+    "sa-l1-654": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 22,
+      "examSources": []
+    },
+    "sa-l1-655": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l1-656": {
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 22,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
+        "System Analysis — Previous Exams (Midterm)"
+      ]
+    },
+    "sa-l1-657": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
+      "examSources": [
+        "Oral Exam"
+      ]
+    },
+    "sa-l1-658": {
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 22,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
+        "System Analysis — Previous Exams (Midterm)"
+      ]
+    },
+    "sa-l1-659": {
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 22,
+      "examSources": [
+        "Final 2024",
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l1-660": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 22,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l1-661": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 22,
+      "examSources": []
+    },
+    "sa-l1-662": {
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 22,
+      "examSources": [
+        "Final 2023",
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
     "sa-l10-489": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-490": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-491": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-492": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-493": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-494": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-495": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-496": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-497": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-498": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-499": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-500": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-501": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-502": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-503": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-504": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-505": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-506": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-507": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-508": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-509": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-510": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-511": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-512": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-513": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-514": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-515": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-516": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-517": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-518": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": []
     },
     "sa-l10-612": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 5,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 3,
       "examSources": [
         "Final 2024 (Solved)"
       ]
     },
     "sa-l10-613": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 5,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 3,
       "examSources": [
         "Final 2024 (Solved)"
       ]
     },
     "sa-l10-614": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 5,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 3,
       "examSources": [
         "Final 2024 (Solved)"
       ]
     },
     "sa-l10-615": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 5,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 3,
       "examSources": [
         "Final 2024 (Solved)"
       ]
     },
     "sa-l10-616": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 5,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 3,
       "examSources": [
         "Final 2024 (Solved)"
       ]
     },
     "sa-l10-617": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 5,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 3,
       "examSources": [
         "Final 2024 (Solved)"
       ]
     },
     "sa-l10-618": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 5,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 3,
       "examSources": [
         "Final 2024 (Solved)"
       ]
     },
     "sa-l10-619": {
       "examCount": 2,
-      "totalExams": 11,
-      "questionExamPct": 18,
-      "topicExamPct": 5,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 3,
       "examSources": [
         "Final 2024 (Solved)",
         "Final 2024 (Solved)"
@@ -21609,336 +21793,337 @@
     },
     "sa-l10-620": {
       "examCount": 2,
-      "totalExams": 11,
-      "questionExamPct": 18,
-      "topicExamPct": 5,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 3,
       "examSources": [
         "Final 2024 (Solved)",
         "Final 2024 (Solved)"
       ]
     },
     "sa-l10-621": {
-      "examCount": 2,
-      "totalExams": 11,
+      "examCount": 3,
+      "totalExams": 17,
       "questionExamPct": 18,
-      "topicExamPct": 5,
+      "topicExamPct": 3,
       "examSources": [
         "Final 2024 (Solved)",
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l10-622": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 5,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 3,
       "examSources": [
         "Final 2024 (Solved)"
       ]
     },
     "sa-l10-623": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 5,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 3,
       "examSources": [
         "Final 2024 (Solved)"
       ]
     },
     "sa-l10-624": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 5,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 3,
       "examSources": [
         "Final 2024 (Solved)"
       ]
     },
     "sa-l11-519": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-520": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-521": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-522": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-523": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-524": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-525": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-526": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-527": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-528": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-529": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-530": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-531": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-532": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-533": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-534": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-535": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-536": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-537": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-538": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-539": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-540": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-541": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-542": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-543": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-544": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-545": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-546": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-547": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-548": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-549": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-550": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-551": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-552": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-553": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-554": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-555": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-556": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-557": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-558": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 3,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l11-625": {
       "examCount": 4,
-      "totalExams": 11,
-      "questionExamPct": 36,
-      "topicExamPct": 3,
+      "totalExams": 17,
+      "questionExamPct": 24,
+      "topicExamPct": 2,
       "examSources": [
         "Final 2022-2023 (Solved)",
         "Final 2022–2023 (Solved)",
@@ -21948,9 +22133,9 @@
     },
     "sa-l11-626": {
       "examCount": 4,
-      "totalExams": 11,
-      "questionExamPct": 36,
-      "topicExamPct": 3,
+      "totalExams": 17,
+      "questionExamPct": 24,
+      "topicExamPct": 2,
       "examSources": [
         "Final 2022-2023 (Solved)",
         "Final 2022–2023 (Solved)",
@@ -21960,9 +22145,9 @@
     },
     "sa-l11-627": {
       "examCount": 2,
-      "totalExams": 11,
-      "questionExamPct": 18,
-      "topicExamPct": 3,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 2,
       "examSources": [
         "Final 2022-2023 (Solved)",
         "Final 2022–2023 (Solved)"
@@ -21970,9 +22155,9 @@
     },
     "sa-l11-628": {
       "examCount": 2,
-      "totalExams": 11,
-      "questionExamPct": 18,
-      "topicExamPct": 3,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 2,
       "examSources": [
         "Final 2022-2023 (Solved)",
         "Final 2022–2023 (Solved)"
@@ -21980,1233 +22165,1543 @@
     },
     "sa-l11-629": {
       "examCount": 2,
-      "totalExams": 11,
-      "questionExamPct": 18,
-      "topicExamPct": 3,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 2,
       "examSources": [
         "Final 2022-2023 (Solved)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l11-630": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 3,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 2,
       "examSources": [
-        "Final 2022-2023 (Solved)"
+        "Final 2022-2023 (Solved)",
+        "System Analysis — Final Question Bank (Lecs 1–8)"
       ]
     },
     "sa-l11-631": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 3,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 2,
       "examSources": [
-        "Final 2022-2023 (Solved)"
+        "Final 2022-2023 (Solved)",
+        "System Analysis — Final Question Bank (Lecs 1–8)"
       ]
     },
     "sa-l11-632": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 3,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 2,
       "examSources": [
         "Final 2022-2023 (Solved)"
       ]
     },
     "sa-l11-633": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 3,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 2,
       "examSources": [
-        "Final 2022-2023 (Solved)"
+        "Final 2022-2023 (Solved)",
+        "System Analysis — Final Question Bank (Lecs 1–8)"
       ]
     },
     "sa-l2-001": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 14,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l2-002": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 14,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l2-003": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 14,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l2-004": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 14,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l2-005": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 14,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l2-006": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 14,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l2-007": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 14,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l2-008": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 14,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l2-009": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 14,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l2-010": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 14,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l2-011": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 14,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l2-012": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 14,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l2-013": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 14,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l2-014": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 14,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l2-015": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 14,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l2-122": {
       "examCount": 2,
-      "totalExams": 11,
-      "questionExamPct": 18,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Mid & Oral Solved",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-123": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 15,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-124": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-125": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-126": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-127": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-128": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-129": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 15,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-130": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-131": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-132": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 15,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-133": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 15,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-134": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-135": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 15,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-136": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-137": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-138": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-139": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-140": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-141": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-142": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-143": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 15,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-144": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-145": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-146": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-147": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 15,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-148": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 15,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-149": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 15,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-150": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 15,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-151": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-152": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-153": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 15,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-316": {
-      "examCount": 0,
-      "totalExams": 11,
-      "questionExamPct": 0,
-      "topicExamPct": 14,
-      "examSources": []
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
     },
     "sa-l2-322": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 14,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l2-332": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l2-336": {
-      "examCount": 2,
-      "totalExams": 11,
+      "examCount": 3,
+      "totalExams": 17,
       "questionExamPct": 18,
-      "topicExamPct": 14,
+      "topicExamPct": 15,
       "examSources": [
         "Final 2022–2023 (Solved)",
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l2-337": {
-      "examCount": 2,
-      "totalExams": 11,
+      "examCount": 3,
+      "totalExams": 17,
       "questionExamPct": 18,
-      "topicExamPct": 14,
+      "topicExamPct": 15,
       "examSources": [
         "Final 2022–2023 (Solved)",
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l2-346": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 14,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l2-356": {
-      "examCount": 3,
-      "totalExams": 11,
-      "questionExamPct": 27,
-      "topicExamPct": 14,
+      "examCount": 4,
+      "totalExams": 17,
+      "questionExamPct": 24,
+      "topicExamPct": 15,
       "examSources": [
         "Final 2022–2023 (Solved)",
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)",
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l2-357": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 14,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l2-361": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 14,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l2-362": {
-      "examCount": 0,
-      "totalExams": 11,
-      "questionExamPct": 0,
-      "topicExamPct": 14,
-      "examSources": []
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
     },
     "sa-l2-639": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "Final 2025"
       ]
     },
     "sa-l2-640": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 14,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "Final 2025"
       ]
     },
+    "sa-l2-663": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
+      "examSources": [
+        "Oral Exam"
+      ]
+    },
+    "sa-l2-664": {
+      "examCount": 3,
+      "totalExams": 17,
+      "questionExamPct": 18,
+      "topicExamPct": 15,
+      "examSources": [
+        "Final 2022",
+        "System Analysis — Final Question Bank (Lecs 1–8)",
+        "System Analysis — Previous Exams (Midterm)"
+      ]
+    },
+    "sa-l2-665": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 15,
+      "examSources": []
+    },
+    "sa-l2-666": {
+      "examCount": 3,
+      "totalExams": 17,
+      "questionExamPct": 18,
+      "topicExamPct": 15,
+      "examSources": [
+        "Final 2025",
+        "System Analysis — Final Question Bank (Lecs 1–8)",
+        "System Analysis — Previous Exams (Midterm)"
+      ]
+    },
+    "sa-l2-667": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l2-668": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l2-669": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l2-670": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l2-671": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l2-672": {
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 15,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
+        "System Analysis — Previous Exams (Midterm)"
+      ]
+    },
+    "sa-l2-673": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l2-674": {
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 15,
+      "examSources": [
+        "Oral Exam",
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l2-675": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 15,
+      "examSources": []
+    },
+    "sa-l2-676": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l2-677": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l2-678": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l2-679": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l2-680": {
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 15,
+      "examSources": [
+        "Final 2025",
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l2-681": {
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 15,
+      "examSources": [
+        "Final 2025",
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l2-682": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
+      "examSources": [
+        "Oral Exam"
+      ]
+    },
     "sa-l3-001": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 18,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l3-002": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 18,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l3-003": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 18,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l3-004": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 18,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l3-005": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 18,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l3-006": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 18,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l3-007": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 18,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l3-008": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 18,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l3-009": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 18,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l3-010": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 18,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l3-011": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 18,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l3-012": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 18,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l3-013": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 18,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l3-014": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 18,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l3-015": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 18,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l3-154": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-155": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-156": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-157": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-158": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-159": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 18,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l3-160": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-161": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-162": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-163": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-164": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-165": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-166": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-167": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-168": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-169": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-170": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-171": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-172": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-173": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-174": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-175": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-176": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-177": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-178": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 18,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l3-179": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-180": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-181": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-182": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-183": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-184": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-185": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-186": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-187": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-188": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-189": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-190": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-191": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-192": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-193": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-194": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-195": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-196": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 15,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-197": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-198": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 15,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l3-199": {
-      "examCount": 4,
-      "totalExams": 11,
-      "questionExamPct": 36,
-      "topicExamPct": 18,
+      "examCount": 5,
+      "totalExams": 17,
+      "questionExamPct": 29,
+      "topicExamPct": 15,
       "examSources": [
         "Final 2022–2023 (Solved)",
         "Final 2024 (Solved)",
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)",
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l3-290": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 18,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l3-297": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 18,
+      "topicExamPct": 15,
       "examSources": []
     },
     "sa-l3-359": {
-      "examCount": 2,
-      "totalExams": 11,
+      "examCount": 3,
+      "totalExams": 17,
       "questionExamPct": 18,
-      "topicExamPct": 18,
+      "topicExamPct": 15,
       "examSources": [
         "Final 2022–2023 (Solved)",
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l3-364": {
-      "examCount": 0,
-      "totalExams": 11,
-      "questionExamPct": 0,
-      "topicExamPct": 18,
-      "examSources": []
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
     },
     "sa-l3-634": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "Final 2025"
       ]
     },
     "sa-l3-638": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "Final 2025"
       ]
     },
     "sa-l3-644": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 18,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
       "examSources": [
         "Final 2025"
       ]
     },
+    "sa-l3-683": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l3-684": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l3-685": {
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 15,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
+        "System Analysis — Previous Exams (Midterm)"
+      ]
+    },
+    "sa-l3-686": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 15,
+      "examSources": []
+    },
+    "sa-l3-687": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l3-688": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l3-689": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l3-690": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l3-691": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 15,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l3-692": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 15,
+      "examSources": []
+    },
+    "sa-l3-693": {
+      "examCount": 3,
+      "totalExams": 17,
+      "questionExamPct": 18,
+      "topicExamPct": 15,
+      "examSources": [
+        "Final 2025",
+        "System Analysis — Final Question Bank (Lecs 1–8)",
+        "System Analysis — Previous Exams (Midterm)"
+      ]
+    },
     "sa-l4-001": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 20,
+      "topicExamPct": 17,
       "examSources": []
     },
     "sa-l4-002": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 20,
+      "topicExamPct": 17,
       "examSources": []
     },
     "sa-l4-003": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 20,
+      "topicExamPct": 17,
       "examSources": []
     },
     "sa-l4-004": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 20,
+      "topicExamPct": 17,
       "examSources": []
     },
     "sa-l4-005": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 20,
+      "topicExamPct": 17,
       "examSources": []
     },
     "sa-l4-006": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 20,
+      "topicExamPct": 17,
       "examSources": []
     },
     "sa-l4-007": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 20,
+      "topicExamPct": 17,
       "examSources": []
     },
     "sa-l4-008": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 20,
+      "topicExamPct": 17,
       "examSources": []
     },
     "sa-l4-009": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 20,
+      "topicExamPct": 17,
       "examSources": []
     },
     "sa-l4-010": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 20,
+      "topicExamPct": 17,
       "examSources": []
     },
     "sa-l4-011": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 20,
+      "topicExamPct": 17,
       "examSources": []
     },
     "sa-l4-012": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 20,
+      "topicExamPct": 17,
       "examSources": []
     },
     "sa-l4-013": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 20,
+      "topicExamPct": 17,
       "examSources": []
     },
     "sa-l4-014": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 20,
+      "topicExamPct": 17,
       "examSources": []
     },
     "sa-l4-015": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 20,
+      "topicExamPct": 17,
       "examSources": []
     },
     "sa-l4-200": {
-      "examCount": 5,
-      "totalExams": 11,
-      "questionExamPct": 45,
-      "topicExamPct": 20,
+      "examCount": 6,
+      "totalExams": 17,
+      "questionExamPct": 35,
+      "topicExamPct": 17,
       "examSources": [
         "Final 2022–2023 (Solved)",
         "Final 2024 (Solved)",
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Mid & Oral Solved",
         "System Analysis — Mid & Oral Unsolved",
         "System Analysis — Previous Exams (Midterm)"
@@ -23214,1233 +23709,1899 @@
     },
     "sa-l4-201": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-202": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-203": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-204": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-205": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-206": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 20,
+      "topicExamPct": 17,
       "examSources": []
     },
     "sa-l4-207": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-208": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-209": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-210": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-211": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-212": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-213": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-214": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-215": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-216": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-217": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-218": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-219": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-220": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-221": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-222": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-223": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-224": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-225": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-226": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-227": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-228": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-229": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-230": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-231": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-232": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-233": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-234": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-235": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-236": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-237": {
-      "examCount": 0,
-      "totalExams": 11,
-      "questionExamPct": 0,
-      "topicExamPct": 20,
-      "examSources": []
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
     },
     "sa-l4-238": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-239": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-240": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-241": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-242": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-243": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-244": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-245": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-246": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-247": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-248": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-249": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-250": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-251": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-284": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l4-288": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l4-289": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 20,
+      "topicExamPct": 17,
       "examSources": []
     },
     "sa-l4-291": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l4-292": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 20,
+      "topicExamPct": 17,
       "examSources": []
     },
     "sa-l4-333": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 20,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l4-335": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 20,
+      "topicExamPct": 17,
       "examSources": []
+    },
+    "sa-l4-694": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
+      "examSources": [
+        "Final 2022"
+      ]
+    },
+    "sa-l4-695": {
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
+        "System Analysis — Previous Exams (Midterm)"
+      ]
+    },
+    "sa-l4-696": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 17,
+      "examSources": []
+    },
+    "sa-l4-697": {
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
+        "System Analysis — Previous Exams (Midterm)"
+      ]
+    },
+    "sa-l4-698": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l4-699": {
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
+      "examSources": [
+        "Final 2025",
+        "System Analysis — Previous Exams (Midterm)"
+      ]
+    },
+    "sa-l4-700": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 17,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l4-701": {
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
+        "System Analysis — Previous Exams (Midterm)"
+      ]
+    },
+    "sa-l4-702": {
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 17,
+      "examSources": [
+        "Final 2025",
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l4-703": {
+      "examCount": 3,
+      "totalExams": 17,
+      "questionExamPct": 18,
+      "topicExamPct": 17,
+      "examSources": [
+        "Midterm Exam",
+        "System Analysis — Final Question Bank (Lecs 1–8)",
+        "System Analysis — Previous Exams (Midterm)"
+      ]
     },
     "sa-l5-001": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-002": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-003": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-004": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-005": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-006": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-007": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-008": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-009": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-010": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-011": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-012": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-013": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-014": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-015": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-252": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-253": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-254": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-255": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-256": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-257": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-258": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-259": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-260": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-261": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-262": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-263": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 14,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-264": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-265": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 14,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-266": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-267": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 14,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-268": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-269": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-270": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-271": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-272": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-273": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-274": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-275": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-276": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-277": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-278": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-279": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-280": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-281": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 14,
       "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-282": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-283": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Previous Exams (Midterm)"
       ]
     },
     "sa-l5-293": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l5-294": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l5-299": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-301": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-305": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l5-309": {
-      "examCount": 0,
-      "totalExams": 11,
-      "questionExamPct": 0,
-      "topicExamPct": 15,
-      "examSources": []
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
     },
     "sa-l5-312": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l5-314": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-318": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-319": {
-      "examCount": 2,
-      "totalExams": 11,
+      "examCount": 3,
+      "totalExams": 17,
       "questionExamPct": 18,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": [
         "Final 2024 (Solved)",
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Solved Exams IS312P"
       ]
     },
     "sa-l5-324": {
-      "examCount": 0,
-      "totalExams": 11,
-      "questionExamPct": 0,
-      "topicExamPct": 15,
-      "examSources": []
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
     },
     "sa-l5-325": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-331": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-334": {
-      "examCount": 0,
-      "totalExams": 11,
-      "questionExamPct": 0,
-      "topicExamPct": 15,
-      "examSources": []
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
     },
     "sa-l5-340": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-343": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 15,
+      "topicExamPct": 14,
       "examSources": []
     },
     "sa-l5-349": {
-      "examCount": 0,
-      "totalExams": 11,
-      "questionExamPct": 0,
-      "topicExamPct": 15,
-      "examSources": []
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
     },
     "sa-l5-350": {
-      "examCount": 0,
-      "totalExams": 11,
-      "questionExamPct": 0,
-      "topicExamPct": 15,
-      "examSources": []
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
     },
     "sa-l5-608": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 14,
       "examSources": [
-        "Midterm 2023 (Solved)"
+        "Midterm 2023 (Solved)",
+        "System Analysis — Final Question Bank (Lecs 1–8)"
       ]
     },
     "sa-l5-609": {
-      "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "examCount": 2,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 14,
       "examSources": [
-        "Midterm 2023 (Solved)"
+        "Midterm 2023 (Solved)",
+        "System Analysis — Final Question Bank (Lecs 1–8)"
       ]
     },
     "sa-l5-610": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "Midterm 2023 (Solved)"
       ]
     },
     "sa-l5-611": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 15,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
       "examSources": [
         "Midterm 2023 (Solved)"
       ]
     },
-    "sa-l6-391": {
+    "sa-l5-704": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l5-705": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 14,
+      "examSources": []
+    },
+    "sa-l5-706": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 14,
+      "examSources": []
+    },
+    "sa-l5-707": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l5-708": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 14,
+      "examSources": []
+    },
+    "sa-l5-709": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l5-710": {
       "examCount": 2,
-      "totalExams": 11,
+      "totalExams": 17,
+      "questionExamPct": 12,
+      "topicExamPct": 14,
+      "examSources": [
+        "Final 2025",
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l5-711": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l5-712": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l5-713": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 14,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l6-365": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l6-366": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l6-367": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-368": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l6-369": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-370": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-371": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-372": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l6-373": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-374": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-375": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l6-376": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-377": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-378": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l6-379": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l6-380": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l6-381": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-382": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l6-383": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-384": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-385": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l6-386": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l6-387": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l6-388": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-389": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-390": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-391": {
+      "examCount": 3,
+      "totalExams": 17,
       "questionExamPct": 18,
-      "topicExamPct": 0,
+      "topicExamPct": 7,
       "examSources": [
         "Final 2022–2023 (Solved)",
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Solved Exams IS312P"
+      ]
+    },
+    "sa-l6-392": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-393": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-394": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l6-395": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-396": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l6-397": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-398": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-399": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-400": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-401": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-402": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l6-403": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l6-404": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-405": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l6-406": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-407": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-408": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-409": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l6-410": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-714": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l6-715": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l6-716": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l6-717": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-718": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-719": {
+      "examCount": 4,
+      "totalExams": 17,
+      "questionExamPct": 24,
+      "topicExamPct": 7,
+      "examSources": [
+        "Final 2022",
+        "Final 2022–2023 (Solved)",
+        "System Analysis — Final Question Bank (Lecs 1–8)",
+        "System Analysis — Solved Exams IS312P"
+      ]
+    },
+    "sa-l6-720": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-721": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-722": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 7,
+      "examSources": []
+    },
+    "sa-l6-723": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "Oral Exam"
+      ]
+    },
+    "sa-l6-724": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 7,
+      "examSources": [
+        "Final 2025"
       ]
     },
     "sa-l7-411": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 1,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l7-412": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 1,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l7-413": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 1,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l7-414": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 1,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l7-415": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 1,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l7-416": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 1,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l7-417": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 1,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l7-418": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 1,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l7-419": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 1,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l7-420": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 1,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l7-421": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 1,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l7-422": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 1,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l7-423": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 1,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l7-424": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 1,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l7-425": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 1,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l7-426": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 1,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l7-427": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 1,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l7-428": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 1,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l7-429": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 1,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l7-588": {
-      "examCount": 6,
-      "totalExams": 11,
-      "questionExamPct": 55,
-      "topicExamPct": 1,
+      "examCount": 7,
+      "totalExams": 17,
+      "questionExamPct": 41,
+      "topicExamPct": 2,
       "examSources": [
         "Final 2022–2023 (Solved)",
         "Final 2024 (Solved)",
+        "System Analysis — Final Question Bank (Lecs 1–8)",
         "System Analysis — Mid & Oral Solved",
         "System Analysis — Mid & Oral Unsolved",
         "System Analysis — Previous Exams (Midterm)",
@@ -24449,334 +25610,672 @@
     },
     "sa-l7-589": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
-      "topicExamPct": 1,
+      "topicExamPct": 2,
       "examSources": []
     },
     "sa-l7-635": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 2,
       "examSources": [
         "Final 2025"
       ]
     },
     "sa-l7-637": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
-      "topicExamPct": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 2,
       "examSources": [
         "Final 2025"
       ]
     },
+    "sa-l7-725": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 2,
+      "examSources": []
+    },
+    "sa-l7-726": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 2,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l7-727": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 2,
+      "examSources": [
+        "Final 2024"
+      ]
+    },
+    "sa-l7-728": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 2,
+      "examSources": [
+        "Oral Exam"
+      ]
+    },
+    "sa-l7-729": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 2,
+      "examSources": [
+        "Oral Exam"
+      ]
+    },
+    "sa-l8-430": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-431": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-432": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-433": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 1,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l8-434": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-435": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-436": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-437": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-438": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-439": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-440": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-441": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-442": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-443": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-444": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-445": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-446": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-447": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-448": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-449": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-450": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-451": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-452": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-453": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-454": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-455": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-456": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-457": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-458": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-459": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-590": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-591": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-592": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-593": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-730": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 1,
+      "examSources": [
+        "Oral Exam"
+      ]
+    },
+    "sa-l8-731": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-732": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 1,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l8-733": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-734": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
+    "sa-l8-735": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 1,
+      "examSources": [
+        "System Analysis — Final Question Bank (Lecs 1–8)"
+      ]
+    },
+    "sa-l8-736": {
+      "examCount": 0,
+      "totalExams": 17,
+      "questionExamPct": 0,
+      "topicExamPct": 1,
+      "examSources": []
+    },
     "sa-l9-460": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-461": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-462": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-463": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-464": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-465": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-466": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-467": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-468": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-469": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-470": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-471": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-472": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-473": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-474": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-475": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-476": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-477": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-478": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-479": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-480": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-481": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-482": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-483": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-484": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-485": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-486": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-487": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-488": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-594": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-595": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-596": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-597": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-598": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-599": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-600": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-601": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-602": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-603": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-604": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-605": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-606": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-607": {
       "examCount": 0,
-      "totalExams": 11,
+      "totalExams": 17,
       "questionExamPct": 0,
       "topicExamPct": 1,
       "examSources": []
     },
     "sa-l9-642": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
+      "totalExams": 17,
+      "questionExamPct": 6,
       "topicExamPct": 1,
       "examSources": [
         "Final 2025"
@@ -24784,11 +26283,29 @@
     },
     "sa-l9-643": {
       "examCount": 1,
-      "totalExams": 11,
-      "questionExamPct": 9,
+      "totalExams": 17,
+      "questionExamPct": 6,
       "topicExamPct": 1,
       "examSources": [
         "Final 2025"
+      ]
+    },
+    "sa-l9-737": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 1,
+      "examSources": [
+        "Oral Exam"
+      ]
+    },
+    "sa-l9-738": {
+      "examCount": 1,
+      "totalExams": 17,
+      "questionExamPct": 6,
+      "topicExamPct": 1,
+      "examSources": [
+        "Oral Exam"
       ]
     }
   }
